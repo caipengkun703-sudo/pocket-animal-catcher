@@ -1,0 +1,63 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "node": "v24.22.0",
+  "npm": "11.19.1",
+  "results": [
+    {
+      "command": "npm.cmd ci",
+      "startedUtc": "2026-11-26T12:31:07.870173+00:00",
+      "durationSeconds": 1.953,
+      "exitCode": 0,
+      "log": "npm-ci.log"
+    },
+    {
+      "command": "npm.cmd test",
+      "startedUtc": "2026-11-26T12:31:10.187525+00:00",
+      "durationSeconds": 4.078,
+      "exitCode": 0,
+      "log": "npm-test.log"
+    },
+    {
+      "command": "npm.cmd run build",
+      "startedUtc": "2026-11-26T12:31:14.563218+00:00",
+      "durationSeconds": 3.203,
+      "exitCode": 0,
+      "log": "npm-build.log"
+    },
+    {
+      "command": "npm.cmd run verify:protected",
+      "startedUtc": "2026-11-26T12:31:18.068363+00:00",
+      "durationSeconds": 0.39,
+      "exitCode": 0,
+      "log": "npm-verify-protected.log"
+    },
+    {
+      "command": "npm.cmd run verify:levels",
+      "startedUtc": "2026-11-26T12:31:18.755559+00:00",
+      "durationSeconds": 1.047,
+      "exitCode": 0,
+      "log": "npm-verify-levels.log"
+    },
+    {
+      "command": "npm.cmd run verify:manual",
+      "startedUtc": "2026-11-26T12:31:20.097167+00:00",
+      "durationSeconds": 0.5,
+      "exitCode": 0,
+      "log": "npm-verify-manual.log"
+    },
+    {
+      "command": "npm.cmd run verify:bonds",
+      "startedUtc": "2026-11-26T12:31:20.896534+00:00",
+      "durationSeconds": 0.594,
+      "exitCode": 0,
+      "log": "npm-verify-bonds.log"
+    },
+    {
+      "command": "node scripts/verify-browser-bonds.mjs",
+      "startedUtc": "2026-11-26T12:31:21.791949+00:00",
+      "durationSeconds": 0.188,
+      "exitCode": 0,
+      "log": "verify-browser-bonds.log"
+    }
+  ]
+}

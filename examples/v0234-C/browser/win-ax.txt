@@ -1,0 +1,45 @@
+Browser tab: 13, Title: "动物捕捉器 V0.23.4 · 外部关卡客户端", URL: "http://127.0.0.1:5194/game/?preview=1&revision=1795681539761".
+0 AXWebArea 动物捕捉器 V0.23.4 · 外部关卡客户端, URL: 127.0.0.1:5194/game/?preview=1&revision=1795681539761
+	1 container
+		2 heading 动物捕捉器, Value: 1
+			3 text 动物捕捉器
+		4 button ⌂ 首页, ID: gameHome
+		5 checkbox 音效：开, Value: 1, ID: sound
+		6 button 重开, ID: reset
+		7 text 第 1 / 1 关 · V0.23.4 验收样例C
+		51 text 555 / 555 像素
+		9 heading 捕捉槽位 0/5, Value: 2
+			10 text 捕捉槽位
+			52 text 0/5
+		12 container slots
+			53 text + + + + +
+		14 heading 道具, Value: 2
+			15 text 道具
+		16 button ↶ 撤回 库存 0 · 可撤回, ID: toolUndo
+			17 text ↶
+			18 text 撤回
+			54 text 库存 0 · 可撤回
+		20 button (disabled) ▣＋ +1槽 库存 1 · 增加第六槽, ID: toolExtra
+			21 text ▣＋ +1槽
+			55 text 库存 1 · 增加第六槽
+		24 checkbox (disabled) 👆 随手拿 库存 1, Value: 0, ID: toolGrab
+			25 text 👆 随手拿
+			56 text 库存 1
+		28 button (disabled) 🥅 捕捉网 库存 1, ID: toolNet
+			29 text 🥅 捕捉网
+			57 text 库存 1
+		32 heading 捕捉球, Value: 2
+			33 text 捕捉球
+		58 text 剩余捕捉球：0 个
+		59 text 救援成功！
+		50 button 提示, ID: hint
+	60 container 救援成功！, ID: endOverlay
+		61 container endDialog
+			62 text 🎉
+			63 text 救援成功！
+			64 text 成功捕捉 V0.23.4 验收样例C！已加入「我的动物图鉴」🐾
+			65 button 重新挑战, ID: endRetry
+			66 button 再玩一局, ID: endSecondary
+			67 button 回到首页, ID: endHome
+
+The focused UI element is 0 AXWebArea 动物捕捉器 V0.23.4 · 外部关卡客户端, URL: 127.0.0.1:5194/game/?preview=1&revision=1795681539761

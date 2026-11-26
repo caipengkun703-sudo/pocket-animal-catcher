@@ -4,7 +4,7 @@ import QueueEditor from './QueueEditor.vue';
 import RuleEditor from './RuleEditor.vue';
 import {editRules,type RulePatch} from './rule-edit.mjs';
 import {createWorkerSession,queueGenerationRequest,exportVerifiedLevel} from './editor-jobs.mjs';
-import {editQueue,type QueueAction} from './queue-edit.mjs';
+import {editLevelQueue,type QueueAction} from './queue-edit.mjs';
 import PixelCanvas from './PixelCanvas.vue';
 import ImageImporter from './ImageImporter.vue';
 import {imageLevel,type ImageApplication} from './image-workflow';
@@ -61,7 +61,7 @@ function edit(patch:Partial<Draft>,withHistory=true,explicitOrder=false){try{con
 function editLevel(next:Level){edit({level:next});}
 function ruleAction(patch:RulePatch){if(!level.value||jsonDirty.value||painting.value)return;try{const next=editRules(level.value,patch);edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
 function requestClearBonds(){const expected=revisionKey.value;ask('清除全部静态绑定','将解除所有静态绑定，可一次撤销。','确认清除',()=>{if(expected!==revisionKey.value)throw Error('草稿已变化，请重新确认');queueAction({type:'clearBonds'});});}
-function queueAction(action:QueueAction){if(!level.value||jsonDirty.value||painting.value)return;try{const next=clone(level.value);next.queue=editQueue(next.queue,action);if(JSON.stringify(next.queue)===JSON.stringify(level.value.queue))return;delete next.referenceSolution;edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
+function queueAction(action:QueueAction){if(!level.value||jsonDirty.value||painting.value)return;try{const next=clone(level.value);next.queue=editLevelQueue(next,action);if(JSON.stringify(next.queue)===JSON.stringify(level.value.queue))return;delete next.referenceSolution;edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
 function generateQueue(){if(!level.value)return;const request=queueGenerationRequest(level.value,()=>revisionKey.value,()=>runWorker('queue'));if(request.needsConfirmation)ask('覆盖现有队列','重新生成将覆盖当前队列（可一次撤销）。','确认覆盖',request.run);else request.run();}
 const proofValid=computed(()=>solverRevision.value===revisionKey.value&&solverResult.value?.status==='solved'&&solverResult.value.verified===true&&!!solverResult.value.path?.length);
 function createImageDraft(result:ImageApplication){

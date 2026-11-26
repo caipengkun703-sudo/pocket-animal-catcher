@@ -1,4 +1,6 @@
 // Editor-only, immutable queue operations. No changes to runtime protocol.
+import {editRules} from './rule-edit.mjs';
+export function editLevelQueue(level,action){return editRules({...level,queue:editQueue(level.queue,action)},{}).queue;}
 const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 export function editQueue(queue,action){
  const q=structuredClone(queue), all=()=>q.flat();

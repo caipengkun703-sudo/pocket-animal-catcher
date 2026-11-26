@@ -1,0 +1,29 @@
+{
+  "checkedUtc": "2026-11-26T12:31:56.279194+00:00",
+  "checks": [
+    {
+      "mode": "dev",
+      "url": "http://127.0.0.1:5194/editor/",
+      "status": 200,
+      "bytes": 590
+    },
+    {
+      "mode": "dev",
+      "url": "http://127.0.0.1:5194/game/",
+      "status": 200,
+      "bytes": 988041
+    },
+    {
+      "mode": "production-preview",
+      "url": "http://127.0.0.1:4194/editor/",
+      "status": 200,
+      "bytes": 709
+    },
+    {
+      "mode": "production-preview",
+      "url": "http://127.0.0.1:4194/game/",
+      "status": 200,
+      "bytes": 988087
+    }
+  ]
+}
