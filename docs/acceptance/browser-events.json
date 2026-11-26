@@ -1,0 +1,109 @@
+[
+  {
+    "step": "fox drag crop",
+    "readout": "实际取样：X 127.40 · Y 98.41 · 1000.42 × 779.92 像素",
+    "count": "571 有效像素 / 784 格"
+  },
+  {
+    "step": "cover crop",
+    "readout": "实际取样：X 237.65 · Y 98.41 · 779.92 × 779.92 像素"
+  },
+  {
+    "step": "zoom 500 and right boundary",
+    "readout": "实际取样：X 1003.20 · Y 390.61 · 250.80 × 195.52 像素"
+  },
+  {
+    "step": "manual recolor existing",
+    "palette": [
+      "#123456",
+      "#d65b20",
+      "#ffad36",
+      "#ffe2a2",
+      "#fff8df",
+      "#211b1a"
+    ],
+    "counts": [
+      "色 0 · 134 像素",
+      "色 1 · 221 像素",
+      "色 2 · 50 像素",
+      "色 3 · 145 像素",
+      "色 4 · 0 像素",
+      "色 5 · 5 像素"
+    ]
+  },
+  {
+    "step": "capacity 785 over 28x28 is rejected",
+    "createEnabled": false
+  },
+  {
+    "step": "brush adds one pixel",
+    "total": "556\n/ 784 有效像素"
+  },
+  {
+    "step": "brush undo",
+    "total": "555\n/ 784 有效像素"
+  },
+  {
+    "step": "brush redo",
+    "total": "556\n/ 784 有效像素"
+  },
+  {
+    "step": "refresh restores complete level JSON",
+    "equal": true
+  },
+  {
+    "step": "cancel overwrite leaves old count and proof",
+    "total": "555\n/ 784 有效像素",
+    "proof": "已找到可重放的通关路径\n\n60 节点 · 51 ms · 59 步\n\n查看列选择顺序\n\n1 · 1 · 1 · 2 · 2 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 3 · 1 · 4 · 1 · 2 · 2 · 2 · 2 · 4 · 3 · 4 · 4 · 3 · 3 · 3 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 3 · 3 · 3 · 3 · 3 · 3 · 3 · 3 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4"
+  },
+  {
+    "step": "overwrite applied",
+    "total": "350\n/ 784 有效像素",
+    "proofCount": 0,
+    "stale": "数据已修改，旧求解结果已失效。",
+    "playEnabled": false
+  },
+  {
+    "step": "overwrite single undo restores full level incl queue and palette",
+    "equal": true
+  },
+  {
+    "step": "overwrite redo",
+    "total": "350\n/ 784 有效像素"
+  },
+  {
+    "step": "cancel conversion leaves existing draft unchanged",
+    "equal": true
+  },
+  {
+    "step": "creating other samples preserves existing playable fox",
+    "equal": true
+  },
+  {
+    "step": "solver after undo",
+    "result": "已找到可重放的通关路径\n\n60 节点 · 35 ms · 59 步\n\n查看列选择顺序\n\n1 · 1 · 1 · 2 · 2 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 3 · 1 · 4 · 1 · 2 · 2 · 2 · 2 · 4 · 3 · 4 · 4 · 3 · 3 · 3 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 3 · 3 · 3 · 3 · 3 · 3 · 3 · 3 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4 · 4"
+  },
+  {
+    "step": "independent game win",
+    "submittedSelections": 52,
+    "pixels": "555/555",
+    "slots": "0/5",
+    "allToolStocks": 1
+  },
+  {
+    "step": "reopen next day recovers three saved drafts",
+    "result": "3 saved drafts visible"
+  },
+  {
+    "step": "2026-11-26 full browser solution replay",
+    "submittedSelections": 10,
+    "pathLength": 59,
+    "pixels": "555 / 555 像素",
+    "tools": "↶\n撤回\n库存 1 · 可撤回; ▣＋\n+1槽\n库存 1 · 增加第六槽; 👆\n随手拿\n库存 1; 🥅\n捕捉网\n库存 1"
+  },
+  {
+    "step": "corrupt PNG native decoding error",
+    "message": "图片解码失败，文件可能损坏或浏览器不支持此编码，请重新导出 PNG、JPEG 或静态 WebP",
+    "createEnabled": false
+  }
+]

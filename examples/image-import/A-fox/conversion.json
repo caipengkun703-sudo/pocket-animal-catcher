@@ -1,0 +1,26 @@
+{
+  "sourceFile": "fox.png",
+  "decodedWidth": 1254,
+  "decodedHeight": 1254,
+  "size": 28,
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+  },
+  "fit": "contain",
+  "background": "alpha",
+  "backgroundColor": "#ffffff",
+  "tolerance": 44,
+  "alphaThreshold": 80,
+  "paletteMode": "extract",
+  "manualPalette": null,
+  "targetPixels": {
+    "min": 500,
+    "max": 600
+  },
+  "pipeline": "decodeSafely -> maskBackground on full decoded source -> proportional Canvas drawImage -> convertPixels(alpha) -> apply as independent draft",
+  "sourceSHA256": "e1cebddadd5828b3e52c4c96dbcdeb85d602907fd22c80922b58dbb356987e70",
+  "draftSHA256": "8ff2c0b26e20e7054477b6dfe0d6cfeaa84b6ae4b486c2b26ab7cf7dc3765e6d"
+}

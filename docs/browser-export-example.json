@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "example-one-pixel",
+  "order": 1,
+  "name": "修改JSON验收",
+  "emoji": "🧪",
+  "board": {
+    "width": 2,
+    "height": 2,
+    "cells": [
+      -1,
+      -1,
+      -1,
+      1
+    ]
+  },
+  "palette": [
+    "#78331e",
+    "#d65b20",
+    "#ffad36",
+    "#ffe2a2",
+    "#fff8df",
+    "#211b1a"
+  ],
+  "queue": [
+    [
+      {
+        "id": 1,
+        "c": 1,
+        "n": 1
+      }
+    ],
+    [],
+    [],
+    []
+  ],
+  "rules": {
+    "ruleset": "animal-catcher-v0229",
+    "slotCapacity": 5,
+    "queueColumns": 4,
+    "visibleRows": 3,
+    "legacyLevelIndex": 0,
+    "bondMilestones": []
+  },
+  "generation": {
+    "algorithm": "legacy-v0229",
+    "seed": 20261124,
+    "difficulty": 2
+  }
+}

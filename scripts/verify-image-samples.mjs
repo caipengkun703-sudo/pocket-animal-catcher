@@ -1,0 +1,24 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {createRules} from '../packages/core/index.js';
+import {assertLevel} from '../packages/level-format/index.js';
+import {pixelStats} from '../packages/editor-model/index.js';
+const root=new URL('../',import.meta.url);
+const read=name=>JSON.parse(readFileSync(new URL(name,root),'utf8'));
+const level=assertLevel(read('examples/level-31/level-31.level.json'));
+const solution=read('examples/level-31/solution.json'),browser=read('docs/acceptance/game-full-path-final.json');
+const rules=createRules({size:level.board.width,levelIndex:level.rules.legacyLevelIndex,seed:level.generation.seed,bondMilestones:level.rules.bondMilestones});
+const initial={a:level.board.cells,q:level.queue,ss:[]},stats=pixelStats(level);
+assert.deepEqual(browser.map(s=>s.column-1),solution.path);
+assert.equal(browser.length,59);
+const checkpoints=browser.map((event,i)=>{
+ const result=rules.validateSolution(initial,solution.path.slice(0,i+1),{capacity:5,total:stats.total});
+ const captured=stats.total-result.state.a.filter(c=>c>=0).length;
+ assert.equal(event.after,captured+' / '+stats.total+' 像素','browser/core difference at step '+(i+1));
+ return {step:i+1,column:event.column,captured,browserMatchesCore:true};
+});
+const replay=rules.validateSolution(initial,solution.path,{capacity:5,total:stats.total});
+assert.equal(replay.valid,true);assert.equal(replay.reason,'win');
+const report={date:'2026-11-26',level:level.id,order:level.order,total:stats.total,colors:stats.colors,capacity:stats.capacity,balls:stats.balls,slots:5,toolsUsed:0,steps:59,replay:{valid:replay.valid,reason:replay.reason,events:replay.events},allBrowserStepsMatchCore:true,checkpoints};
+writeFileSync(new URL('docs/acceptance/level31-replay-report.json',root),JSON.stringify(report,null,2)+'\n');
+console.log('PASS: 59 browser steps match shared-core replay pixel counts; 555/555 pixels; five slots; no tools.');

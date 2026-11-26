@@ -1,0 +1,21 @@
+{
+  "createdOn": "2026-11-25",
+  "method": "OpenAI image generation tool; original illustrations generated for this acceptance task. PNG originals preserved; JPEG/WebP derivatives only change encoding.",
+  "prompts": [
+    {
+      "key": "fox",
+      "transparent_background": true,
+      "prompt": "Create one original cute fox animal illustration, suitable as a source image for an image-to-pixel game level. It must be a smooth high-resolution raster illustration, NOT pixel art and not a grid. Square composition. A large front-facing fox head and rounded shoulders occupying about 85 percent of the canvas width and 85 percent of its height, centered with a small clear margin. Pointed ears, warm orange fur with golden highlights and darker russet ear interiors, cream cheek patches and muzzle, two clear black eyes and a small dark nose. A bold clean continuous dark brown outline and broad simple color regions, no fine fur texture. Friendly calm face. Flat clean children’s animal illustration with subtle painted shading, six-ish naturally distinct colors. Entire area outside the fox silhouette genuinely transparent with alpha. No text, props, logos, border, watermarks, shadows, or checkerboard. Original character, no existing franchise."
+    },
+    {
+      "key": "rabbit",
+      "transparent_background": false,
+      "prompt": "Create one original smooth high-resolution animal illustration, NOT pixel art, on a perfectly pure white #ffffff background. A front-facing cute white rabbit with two long upright ears, head, rounded body and small paws, centered in a square frame occupying roughly 80 percent of the height and 70 percent width. Clearly visible continuous dark gray outline around white body and face, pale cool gray soft shading, pink inner ears and tiny nose, dark charcoal eyes. The white fur must include large enclosed pure white regions which are separated from the background by the outline. Gentle friendly expression. Clean children’s book illustration with broad color regions suitable for later six-color downsampling, no fine hairs. No scenery, floor shadow, props, text, watermark or logos. Original animal design."
+    },
+    {
+      "key": "parrot",
+      "transparent_background": false,
+      "prompt": "Create one original smooth high-resolution colorful parrot animal illustration, NOT pixel art. A single friendly front-facing scarlet macaw with head, rounded torso, folded wings and short tail, centered on a solid muted pale cyan background #c6e5e7. Square frame, animal silhouette occupies about 82 percent width and 88 percent height. Broad saturated red and orange head/body, deep blue and turquoise wing feathers, golden yellow shoulder bands, cream face patches, charcoal beak and eyes. Bold clean dark outline, simple broad color shapes with gentle illustration shading, clearly readable silhouette. No branch, scenery, props, text, logo, watermark, frame or background texture. Original animal design suitable as a source image for deterministic six-color pixel conversion."
+    }
+  ]
+}

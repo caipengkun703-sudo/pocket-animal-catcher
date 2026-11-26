@@ -1,0 +1,35 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://animal-catcher.local/schemas/level-1.0.0.json",
+ "title":"Animal Catcher Level 1.0.0",
+ "type":"object",
+ "required":["schemaVersion","id","order","name","emoji","board","palette","queue","rules","generation"],
+ "properties":{
+  "schemaVersion":{"const":"1.0.0"},
+  "id":{"type":"string","pattern":"^[a-zA-Z0-9_-]{1,80}$"},
+  "order":{"type":"integer","minimum":1,"maximum":10000},
+  "name":{"type":"string","minLength":1,"maxLength":80},
+  "emoji":{"type":"string","minLength":1,"maxLength":20},
+  "board":{"type":"object","required":["width","height","cells"],"properties":{
+   "width":{"type":"integer","minimum":1,"maximum":64},"height":{"type":"integer","minimum":1,"maximum":64},
+   "cells":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":-1,"maximum":5}}
+  }},
+  "palette":{"type":"array","minItems":6,"maxItems":6,"items":{"type":"string","pattern":"^#[0-9A-Fa-f]{6}$"}},
+  "queue":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"array","maxItems":1000,"items":{"$ref":"#/$defs/ball"}}},
+  "rules":{"type":"object","required":["ruleset","slotCapacity","queueColumns","visibleRows","legacyLevelIndex","bondMilestones"],"properties":{
+   "ruleset":{"const":"animal-catcher-v0229"},"slotCapacity":{"const":5},"queueColumns":{"const":4},"visibleRows":{"const":3},
+   "legacyLevelIndex":{"type":"integer","minimum":0,"maximum":9999},
+   "bondMilestones":{"type":"array","maxItems":3,"items":{"type":"number","exclusiveMinimum":0,"exclusiveMaximum":1}}
+  }},
+  "generation":{"type":"object","required":["algorithm","seed","difficulty"],"properties":{
+   "algorithm":{"const":"legacy-v0229"},"seed":{"type":"integer","minimum":0,"maximum":4294967295},"difficulty":{"const":2}
+  }},
+  "referenceSolution":{"type":"object","required":["path","scope"],"properties":{
+   "path":{"type":"array","maxItems":4000,"items":{"type":"integer","minimum":0,"maximum":3}},"scope":{"const":"initial-queue-only"}
+  }}
+ },
+ "$defs":{"ball":{"type":"object","required":["id","c","n"],"properties":{
+  "id":{"type":"integer","minimum":1,"maximum":2147483647},"c":{"type":"integer","minimum":0,"maximum":5},"n":{"type":"integer","minimum":1,"maximum":12},"bond":{"type":"integer","minimum":1,"maximum":2147483647}
+ }}},
+ "$comment":"Use packages/level-format/assertLevel for cross-field invariants: square dimensions/cell count, nonempty artwork, per-color capacity totals, unique IDs, reciprocal bonds in distinct columns, first-level capacity <=8, ordered milestones and early-level binding restriction."
+}

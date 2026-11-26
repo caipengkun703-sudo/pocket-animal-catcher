@@ -1,0 +1,45 @@
+Browser tab: 5, Title: "动物捕捉器 V0.23.0 · 外部关卡客户端", URL: "http://127.0.0.1:5174/game/?preview=1&revision=1795657821536".
+0 AXWebArea 动物捕捉器 V0.23.0 · 外部关卡客户端, URL: 127.0.0.1:5174/game/?preview=1&revision=1795657821536
+	1 container
+		2 heading 动物捕捉器, Value: 1
+			3 text 动物捕捉器
+		4 button ⌂ 首页, ID: gameHome
+		5 checkbox 音效：开, Value: 1, ID: sound
+		6 button 重开, ID: reset
+		7 text 第 1 / 1 关 · 暖橙狐狸 · 图片验收31
+		54 text 555 / 555 像素
+		9 heading 捕捉槽位 0/5, Value: 2
+			10 text 捕捉槽位
+			55 text 0/5
+		12 container slots
+			56 text + + + + +
+		14 heading 道具, Value: 2
+			15 text 道具
+		16 button ↶ 撤回 库存 1 · 可撤回, ID: toolUndo
+			17 text ↶
+			53 text 撤回
+			57 text 库存 1 · 可撤回
+		19 button (disabled) ▣＋ +1槽 库存 1 · 增加第六槽, ID: toolExtra
+			20 text ▣＋ +1槽
+			58 text 库存 1 · 增加第六槽
+		23 checkbox (disabled) 👆 随手拿 库存 1, Value: 0, ID: toolGrab
+			24 text 👆 随手拿
+			59 text 库存 1
+		27 button (disabled) 🥅 捕捉网 库存 1, ID: toolNet
+			28 text 🥅 捕捉网
+			60 text 库存 1
+		31 heading 捕捉球, Value: 2
+			32 text 捕捉球
+		61 text 剩余捕捉球：0 个
+		62 text 救援成功！
+		49 button 提示, ID: hint
+	63 container 救援成功！, ID: endOverlay
+		64 container endDialog
+			65 text 🎉
+			66 text 救援成功！
+			67 text 成功捕捉 暖橙狐狸 · 图片验收31！已加入「我的动物图鉴」🐾
+			68 button 重新挑战, ID: endRetry
+			69 button 再玩一局, ID: endSecondary
+			70 button 回到首页, ID: endHome
+
+The focused UI element is 0 AXWebArea 动物捕捉器 V0.23.0 · 外部关卡客户端, URL: 127.0.0.1:5174/game/?preview=1&revision=1795657821536

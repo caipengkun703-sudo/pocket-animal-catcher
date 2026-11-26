@@ -1,0 +1,37 @@
+[
+  {
+    "command": "npm ci",
+    "exitCode": 0,
+    "startedUtc": "2026-11-26T07:11:40.9878614Z",
+    "endedUtc": "2026-11-26T07:11:45.1200513Z",
+    "log": "npm-ci.log"
+  },
+  {
+    "command": "npm test",
+    "exitCode": 0,
+    "startedUtc": "2026-11-26T07:11:45.1558792Z",
+    "endedUtc": "2026-11-26T07:11:50.1451587Z",
+    "log": "npm-test.log"
+  },
+  {
+    "command": "npm run verify:protected",
+    "exitCode": 0,
+    "startedUtc": "2026-11-26T07:11:50.1513263Z",
+    "endedUtc": "2026-11-26T07:11:50.6224949Z",
+    "log": "protected.log"
+  },
+  {
+    "command": "npm run verify:manual",
+    "exitCode": 0,
+    "startedUtc": "2026-11-26T07:11:50.6247323Z",
+    "endedUtc": "2026-11-26T07:11:51.1995415Z",
+    "log": "manual-replay.log"
+  },
+  {
+    "command": "npm run build",
+    "exitCode": 0,
+    "startedUtc": "2026-11-26T07:11:51.2014701Z",
+    "endedUtc": "2026-11-26T07:11:54.8866798Z",
+    "log": "build.log"
+  }
+]

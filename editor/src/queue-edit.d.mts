@@ -1,0 +1,3 @@
+import type {Ball} from '../../packages/level-format/index.js';
+export type QueueAction = {type:'add';column:number;color:number;capacity:number}|{type:'move';id:number;column:number;index:number}|{type:'delete'|'copy';id:number}|{type:'update';id:number;color:number;capacity:number}|{type:'split';id:number;parts:number[]}|{type:'merge';id:number;other:number};
+export function editQueue(queue:Ball[][],action:QueueAction):Ball[][];

@@ -1,0 +1,26 @@
+{
+  "sourceFile": "rabbit.jpg",
+  "decodedWidth": 1254,
+  "decodedHeight": 1254,
+  "size": 28,
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+  },
+  "fit": "contain",
+  "background": "white",
+  "backgroundColor": "#ffffff",
+  "tolerance": 44,
+  "alphaThreshold": 80,
+  "paletteMode": "extract",
+  "manualPalette": null,
+  "targetPixels": {
+    "min": 300,
+    "max": 400
+  },
+  "pipeline": "decodeSafely -> maskBackground on full decoded source -> proportional Canvas drawImage -> convertPixels(alpha) -> apply as independent draft",
+  "sourceSHA256": "82d913b4224c2d94f5d193b22de49b3918609888e119813e7667adf1e0195da4",
+  "draftSHA256": "ca56dca3131c52b4ffd524d23d667e93fb98fd66f85e2e9f02ca6dc3301fb82b"
+}

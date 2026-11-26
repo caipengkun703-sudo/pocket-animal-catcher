@@ -1,0 +1,26 @@
+// Editor-only, immutable queue operations. No changes to runtime protocol.
+const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+export function editQueue(queue,action){
+ const q=structuredClone(queue), all=()=>q.flat();
+ const locate=id=>{for(let c=0;c<4;c++){const r=q[c].findIndex(b=>b.id===id);if(r>=0)return [c,r];}throw Error('捕捉球不存在');};
+ const unique=()=>{const used=new Set(all().map(b=>b.id));let id=1;while(used.has(id))id++;return id;};
+ const protectedBall=b=>b.bond!==undefined||all().some(x=>x.bond===b.id);
+ const guard=b=>{if(protectedBall(b))throw Error('已有绑定关系，禁止删除、拆分或合并');};
+ const insert=(c,r,b)=>{if(!integer(c,0,3)||!integer(r,0,q[c].length))throw Error('非法插入位置');q[c].splice(r,0,b);};
+ const attrs=(c,n)=>{if(!integer(c,0,5)||!integer(n,1,12))throw Error('颜色须为0–5，容量须为1–12整数');};
+ if(action.type==='add'){attrs(action.color,action.capacity);insert(action.column,q[action.column]?.length,{id:unique(),c:action.color,n:action.capacity});}
+ else {
+ const [c,r]=locate(action.id),b=q[c][r];
+ switch(action.type){
+ case 'move':{const to=action.column,index=action.index;if(!integer(to,0,3)||!integer(index,0,q[to].length))throw Error('非法移动位置');q[c].splice(r,1);insert(to,index-(c===to&&r<index?1:0),b);break;}
+ case 'delete':guard(b);q[c].splice(r,1);break;
+ case 'copy':insert(c,r+1,{id:unique(),c:b.c,n:b.n});break;
+ case 'update':attrs(action.color,action.capacity);b.c=action.color;b.n=action.capacity;break;
+ case 'split':{guard(b);const parts=action.parts;if(!Array.isArray(parts)||parts.length<2||!parts.every(n=>integer(n,1,12))||parts.reduce((a,n)=>a+n,0)!==b.n)throw Error('拆分容量必须守恒，每颗1–12');q[c].splice(r,1);parts.forEach((n,i)=>insert(c,r+i,{id:i===0?b.id:unique(),c:b.c,n}));break;}
+ case 'merge':{const [tc,tr]=locate(action.other),other=q[tc][tr];if(other.id===b.id||other.c!==b.c||other.n+b.n>12)throw Error('仅可合并不同的同色球，容量不得超过12');guard(b);guard(other);b.n+=other.n;q[tc].splice(tr,1);break;}
+ default:throw Error('未知队列操作');
+ }}
+ const ids=new Map();q.forEach((col,c)=>{if(col.length>1000)throw Error('列长度超限');col.forEach(b=>{if(ids.has(b.id))throw Error('球ID重复');ids.set(b.id,{b,c});});});
+ for(const {b,c} of ids.values())if(b.bond!==undefined){const mate=ids.get(b.bond);if(!mate||mate.c===c||mate.b.bond!==b.id)throw Error('操作将破坏跨列双向绑定');}
+ return q;
+}

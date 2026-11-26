@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+const source=readFileSync(new URL('../editor/src/image-conversion.ts',import.meta.url),'utf8');
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const {convertPixels}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
+const options={background:'alpha',tolerance:12,paletteMode:'existing',existingPalette:['#000000','#ffffff','#ff0000','#00ff00','#0000ff','#ffff00']};
+const pixels=(arr)=>new Uint8ClampedArray(arr.flat());
+test('conversion: transparent pixels stay empty even at zero alpha threshold',()=>{const result=convertPixels(pixels([[0,0,0,0],[255,0,0,255]]),2,1,{...options,alphaThreshold:0});assert.deepEqual(result.cells,[-1,2]);assert.equal(result.count,1);});
+test('conversion: alpha threshold can exclude partially transparent pixels',()=>{const r=convertPixels(pixels([[0,0,0,100],[255,0,0,200]]),2,1,{...options,alphaThreshold:150});assert.deepEqual(r.cells,[-1,2]);});
+test('conversion: sampled background removal only removes edge-connected pixels',()=>{const arr=pixels([[255,255,255,255],[255,255,255,255],[255,255,255,255],[255,255,255,255],[255,0,0,255],[255,255,255,255],[255,255,255,255],[255,255,255,255],[255,255,255,255]]);const r=convertPixels(arr,3,3,{...options,background:'sample',backgroundColor:'#ffffff',tolerance:0});assert.equal(r.count,1);assert.equal(r.cells[4],2);});
+test('conversion: valid six-color palette and deterministic result',()=>{const a=pixels([[1,2,3,255],[20,40,60,255],[255,0,0,255],[0,200,0,255]]),r=convertPixels(a,2,2,{...options,paletteMode:'extract'});assert.equal(r.palette.length,6);assert.equal(r.cells.length,4);assert.deepEqual(r,convertPixels(a,2,2,{...options,paletteMode:'extract'}));});
+test('conversion: never fabricate missing pixels for target count',()=>{const a=pixels([[255,0,0,255],[0,0,0,0],[0,0,0,0],[0,0,0,0]]),r=convertPixels(a,2,2,options);assert.equal(r.count,1);});

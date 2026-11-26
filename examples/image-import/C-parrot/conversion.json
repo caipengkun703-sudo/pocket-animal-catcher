@@ -1,0 +1,26 @@
+{
+  "sourceFile": "parrot.webp",
+  "decodedWidth": 1254,
+  "decodedHeight": 1254,
+  "size": 32,
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+  },
+  "fit": "contain",
+  "background": "sample",
+  "backgroundColor": "#b4e1e5",
+  "tolerance": 45,
+  "alphaThreshold": 80,
+  "paletteMode": "extract",
+  "manualPalette": null,
+  "targetPixels": {
+    "min": 450,
+    "max": 550
+  },
+  "pipeline": "decodeSafely -> maskBackground on full decoded source -> proportional Canvas drawImage -> convertPixels(alpha) -> apply as independent draft",
+  "sourceSHA256": "3beaded51b378e845d17f09c002d6b8195f3360dde2fb9879236f63b2e7052ea",
+  "draftSHA256": "38831fce553725fb87467901cc542268f2b5ab561c46cf483b224dafc128d10a"
+}
