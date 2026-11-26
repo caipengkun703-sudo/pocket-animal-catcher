@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: bind sets two reciprocal IDs without mutating input
+ok 1 - bind sets two reciprocal IDs without mutating input
+  ---
+  duration_ms: 4.426292
+  type: 'test'
+  ...
+# Subtest: invalid partner 1 rejected
+ok 2 - invalid partner 1 rejected
+  ---
+  duration_ms: 0.778412
+  type: 'test'
+  ...
+# Subtest: invalid partner 2 rejected
+ok 3 - invalid partner 2 rejected
+  ---
+  duration_ms: 0.134448
+  type: 'test'
+  ...
+# Subtest: invalid partner 999 rejected
+ok 4 - invalid partner 999 rejected
+  ---
+  duration_ms: 0.116595
+  type: 'test'
+  ...
+# Subtest: repeated binding refused; movement preserves pair; same-column move rejected
+ok 5 - repeated binding refused; movement preserves pair; same-column move rejected
+  ---
+  duration_ms: 0.71612
+  type: 'test'
+  ...
+# Subtest: unbind and clear all restore unbound data
+ok 6 - unbind and clear all restore unbound data
+  ---
+  duration_ms: 0.904822
+  type: 'test'
+  ...
+# Subtest: dangling reference flagged and repairable
+ok 7 - dangling reference flagged and repairable
+  ---
+  duration_ms: 0.207386
+  type: 'test'
+  ...
+# Subtest: bound delete split merge rejected; copied ball unbound
+ok 8 - bound delete split merge rejected; copied ball unbound
+  ---
+  duration_ms: 0.548068
+  type: 'test'
+  ...
+# Subtest: percentage presets and original defaults
+ok 9 - percentage presets and original defaults
+  ---
+  duration_ms: 1.194379
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [0]
+ok 10 - reject invalid thresholds [0]
+  ---
+  duration_ms: 0.825545
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [100]
+ok 11 - reject invalid thresholds [100]
+  ---
+  duration_ms: 0.483473
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [50,25]
+ok 12 - reject invalid thresholds [50,25]
+  ---
+  duration_ms: 0.815918
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [25,25]
+ok 13 - reject invalid thresholds [25,25]
+  ---
+  duration_ms: 0.352666
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [10,20,30,40]
+ok 14 - reject invalid thresholds [10,20,30,40]
+  ---
+  duration_ms: 0.232191
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [null]
+ok 15 - reject invalid thresholds [null]
+  ---
+  duration_ms: 0.139258
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds ["25"]
+ok 16 - reject invalid thresholds ["25"]
+  ---
+  duration_ms: 0.185295
+  type: 'test'
+  ...
+# Subtest: advanced params preserve protocol and reject incompatible values
+ok 17 - advanced params preserve protocol and reject incompatible values
+  ---
+  duration_ms: 1.235459
+  type: 'test'
+  ...
+# Subtest: rule edit invalidates proof, keeps generation basis stale, history restores
+ok 18 - rule edit invalidates proof, keeps generation basis stale, history restores
+  ---
+  duration_ms: 7.537958
+  type: 'test'
+  ...
+# Subtest: stale worker response after rule revision ignored
+ok 19 - stale worker response after rule revision ignored
+  ---
+  duration_ms: 0.749919
+  type: 'test'
+  ...
+# Subtest: one free slot prevents selecting a bonded pair
+ok 20 - one free slot prevents selecting a bonded pair
+  ---
+  duration_ms: 1.154573
+  type: 'test'
+  ...
+# Subtest: sample A: protocol, replay and JSON roundtrip
+ok 21 - sample A: protocol, replay and JSON roundtrip
+  ---
+  duration_ms: 8.14379
+  type: 'test'
+  ...
+# Subtest: sample B: protocol, replay and JSON roundtrip
+ok 22 - sample B: protocol, replay and JSON roundtrip
+  ---
+  duration_ms: 7.032784
+  type: 'test'
+  ...
+# Subtest: sample C: protocol, replay and JSON roundtrip
+ok 23 - sample C: protocol, replay and JSON roundtrip
+  ---
+  duration_ms: 13.015611
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.995808

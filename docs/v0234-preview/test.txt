@@ -1,0 +1,1150 @@
+
+> animal-catcher-editor@0.23.4 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# node:internal/modules/esm/resolve:204
+#   const resolvedOption = FSLegacyMainResolve(pkgPath, packageConfig.main, baseStringified);
+#                          ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/fake-indexeddb/index.js' imported from /mnt/data/animal-catcher-v0233/tests/bond-persistence.test.mjs
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/bond-persistence.test.mjs
+not ok 1 - tests/bond-persistence.test.mjs
+  ---
+  duration_ms: 67.897582
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/bond-persistence.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: bind sets two reciprocal IDs without mutating input
+ok 2 - bind sets two reciprocal IDs without mutating input
+  ---
+  duration_ms: 3.486501
+  type: 'test'
+  ...
+# Subtest: invalid partner 1 rejected
+ok 3 - invalid partner 1 rejected
+  ---
+  duration_ms: 0.44309
+  type: 'test'
+  ...
+# Subtest: invalid partner 2 rejected
+ok 4 - invalid partner 2 rejected
+  ---
+  duration_ms: 0.11331
+  type: 'test'
+  ...
+# Subtest: invalid partner 999 rejected
+ok 5 - invalid partner 999 rejected
+  ---
+  duration_ms: 0.096394
+  type: 'test'
+  ...
+# Subtest: repeated binding refused; movement preserves pair; same-column move rejected
+ok 6 - repeated binding refused; movement preserves pair; same-column move rejected
+  ---
+  duration_ms: 0.734371
+  type: 'test'
+  ...
+# Subtest: unbind and clear all restore unbound data
+ok 7 - unbind and clear all restore unbound data
+  ---
+  duration_ms: 0.548848
+  type: 'test'
+  ...
+# Subtest: dangling reference flagged and repairable
+ok 8 - dangling reference flagged and repairable
+  ---
+  duration_ms: 0.407539
+  type: 'test'
+  ...
+# Subtest: bound delete split merge rejected; copied ball unbound
+ok 9 - bound delete split merge rejected; copied ball unbound
+  ---
+  duration_ms: 0.303118
+  type: 'test'
+  ...
+# Subtest: percentage presets and original defaults
+ok 10 - percentage presets and original defaults
+  ---
+  duration_ms: 1.47361
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [0]
+ok 11 - reject invalid thresholds [0]
+  ---
+  duration_ms: 0.555402
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [100]
+ok 12 - reject invalid thresholds [100]
+  ---
+  duration_ms: 0.448669
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [50,25]
+ok 13 - reject invalid thresholds [50,25]
+  ---
+  duration_ms: 0.651774
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [25,25]
+ok 14 - reject invalid thresholds [25,25]
+  ---
+  duration_ms: 0.200146
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [10,20,30,40]
+ok 15 - reject invalid thresholds [10,20,30,40]
+  ---
+  duration_ms: 0.241797
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds [null]
+ok 16 - reject invalid thresholds [null]
+  ---
+  duration_ms: 0.111061
+  type: 'test'
+  ...
+# Subtest: reject invalid thresholds ["25"]
+ok 17 - reject invalid thresholds ["25"]
+  ---
+  duration_ms: 0.090026
+  type: 'test'
+  ...
+# Subtest: advanced params preserve protocol and reject incompatible values
+ok 18 - advanced params preserve protocol and reject incompatible values
+  ---
+  duration_ms: 0.900977
+  type: 'test'
+  ...
+# Subtest: rule edit invalidates proof, keeps generation basis stale, history restores
+ok 19 - rule edit invalidates proof, keeps generation basis stale, history restores
+  ---
+  duration_ms: 7.408499
+  type: 'test'
+  ...
+# Subtest: stale worker response after rule revision ignored
+ok 20 - stale worker response after rule revision ignored
+  ---
+  duration_ms: 0.536207
+  type: 'test'
+  ...
+# Subtest: one free slot prevents selecting a bonded pair
+ok 21 - one free slot prevents selecting a bonded pair
+  ---
+  duration_ms: 0.692225
+  type: 'test'
+  ...
+# Subtest: sample A: protocol, replay and JSON roundtrip
+ok 22 - sample A: protocol, replay and JSON roundtrip
+  ---
+  duration_ms: 9.060806
+  type: 'test'
+  ...
+# Subtest: sample B: protocol, replay and JSON roundtrip
+ok 23 - sample B: protocol, replay and JSON roundtrip
+  ---
+  duration_ms: 5.03847
+  type: 'test'
+  ...
+# Subtest: sample C: protocol, replay and JSON roundtrip
+ok 24 - sample C: protocol, replay and JSON roundtrip
+  ---
+  duration_ms: 12.098945
+  type: 'test'
+  ...
+# node:internal/modules/esm/resolve:204
+#   const resolvedOption = FSLegacyMainResolve(pkgPath, packageConfig.main, baseStringified);
+#                          ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/fake-indexeddb/index.js' imported from /mnt/data/animal-catcher-v0233/tests/draft-storage.test.mjs
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/draft-storage.test.mjs
+not ok 3 - tests/draft-storage.test.mjs
+  ---
+  duration_ms: 67.670896
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/draft-storage.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: draft: empty board and empty queue are persistable but cannot enter runtime
+ok 26 - draft: empty board and empty queue are persistable but cannot enter runtime
+  ---
+  duration_ms: 9.896498
+  type: 'test'
+  ...
+# Subtest: draft: color capacity mismatch is allowed only in draft format
+ok 27 - draft: color capacity mismatch is allowed only in draft format
+  ---
+  duration_ms: 1.224755
+  type: 'test'
+  ...
+# Subtest: draft: fixed six colors, original rule constants and ball capacity remain structural constraints
+ok 28 - draft: fixed six colors, original rule constants and ball capacity remain structural constraints
+  ---
+  duration_ms: 1.160294
+  type: 'test'
+  ...
+# Subtest: draft: malformed structures return errors without throwing
+ok 29 - draft: malformed structures return errors without throwing
+  ---
+  duration_ms: 0.261254
+  type: 'test'
+  ...
+# Subtest: draft: legal square range is 1–64 with row-major cells
+ok 30 - draft: legal square range is 1–64 with row-major cells
+  ---
+  duration_ms: 2.622506
+  type: 'test'
+  ...
+# Subtest: draft: new UUID prevents duplicate order from becoming duplicate identity
+ok 31 - draft: new UUID prevents duplicate order from becoming duplicate identity
+  ---
+  duration_ms: 1.371818
+  type: 'test'
+  ...
+# Subtest: draft: recommendation skips occupied IDs and fills first available order
+ok 32 - draft: recommendation skips occupied IDs and fills first available order
+  ---
+  duration_ms: 9.020307
+  type: 'test'
+  ...
+# Subtest: draft: formal fork is a deep copy with source metadata
+ok 33 - draft: formal fork is a deep copy with source metadata
+  ---
+  duration_ms: 0.960389
+  type: 'test'
+  ...
+# Subtest: draft: changes preserve ID/creation date and advance revision
+ok 34 - draft: changes preserve ID/creation date and advance revision
+  ---
+  duration_ms: 1.060272
+  type: 'test'
+  ...
+# Subtest: draft: envelope rejects identity mismatch, reversed target, timestamps and protocol confusion
+ok 35 - draft: envelope rejects identity mismatch, reversed target, timestamps and protocol confusion
+  ---
+  duration_ms: 3.310236
+  type: 'test'
+  ...
+# Subtest: state: pixel edits invalidate embedded solution and queue basis
+ok 36 - state: pixel edits invalidate embedded solution and queue basis
+  ---
+  duration_ms: 0.480532
+  type: 'test'
+  ...
+# Subtest: state: rule and seed edits require queue regeneration
+ok 37 - state: rule and seed edits require queue regeneration
+  ---
+  duration_ms: 2.118982
+  type: 'test'
+  ...
+# Subtest: state: palette/name changes keep color-index capacity basis
+ok 38 - state: palette/name changes keep color-index capacity basis
+  ---
+  duration_ms: 0.74931
+  type: 'test'
+  ...
+# Subtest: state: editing queue removes embedded proof even if pixels do not change
+ok 39 - state: editing queue removes embedded proof even if pixels do not change
+  ---
+  duration_ms: 0.597721
+  type: 'test'
+  ...
+# Subtest: state: pending JSON blocks all formal actions even when last-applied level is legal
+ok 40 - state: pending JSON blocks all formal actions even when last-applied level is legal
+  ---
+  duration_ms: 0.640303
+  type: 'test'
+  ...
+# Subtest: state: applying JSON and visual edits share the same board and preserve draft identity
+ok 41 - state: applying JSON and visual edits share the same board and preserve draft identity
+  ---
+  duration_ms: 0.672055
+  type: 'test'
+  ...
+# Subtest: state: first formal JSON edit normalizes source identity/order without overwriting source
+ok 42 - state: first formal JSON edit normalizes source identity/order without overwriting source
+  ---
+  duration_ms: 0.490446
+  type: 'test'
+  ...
+# Subtest: state: invalid or occupied-order JSON cannot overwrite the applied state
+ok 43 - state: invalid or occupied-order JSON cannot overwrite the applied state
+  ---
+  duration_ms: 1.041506
+  type: 'test'
+  ...
+# Subtest: import/export: incomplete draft round-trip keeps text, targets and stale queue with a fresh ID
+ok 44 - import/export: incomplete draft round-trip keeps text, targets and stale queue with a fresh ID
+  ---
+  duration_ms: 0.517864
+  type: 'test'
+  ...
+# Subtest: import: a formal level becomes a draft without mutating original
+ok 45 - import: a formal level becomes a draft without mutating original
+  ---
+  duration_ms: 0.741407
+  type: 'test'
+  ...
+# Subtest: statistics: each of six colors and capacities are counted independently
+ok 46 - statistics: each of six colors and capacities are counted independently
+  ---
+  duration_ms: 0.329097
+  type: 'test'
+  ...
+# Subtest: queue: original generator can configure a painted draft for the unchanged formal validator
+ok 47 - queue: original generator can configure a painted draft for the unchanged formal validator
+  ---
+  duration_ms: 4.228938
+  type: 'test'
+  ...
+# Subtest: canvas: brush click writes row-major index without mutating input
+ok 48 - canvas: brush click writes row-major index without mutating input
+  ---
+  duration_ms: 0.280689
+  type: 'test'
+  ...
+# Subtest: canvas: fast horizontal, reverse and vertical drags have no gaps
+ok 49 - canvas: fast horizontal, reverse and vertical drags have no gaps
+  ---
+  duration_ms: 0.379149
+  type: 'test'
+  ...
+# Subtest: canvas: diagonal drag interpolates connected endpoints
+ok 50 - canvas: diagonal drag interpolates connected endpoints
+  ---
+  duration_ms: 0.143302
+  type: 'test'
+  ...
+# Subtest: canvas: eraser clears only affected cells with -1
+ok 51 - canvas: eraser clears only affected cells with -1
+  ---
+  duration_ms: 0.090593
+  type: 'test'
+  ...
+# Subtest: canvas: horizontal mirror respects even width and odd center
+ok 52 - canvas: horizontal mirror respects even width and odd center
+  ---
+  duration_ms: 0.097758
+  type: 'test'
+  ...
+# Subtest: canvas: off-board input never paints or wraps a row
+ok 53 - canvas: off-board input never paints or wraps a row
+  ---
+  duration_ms: 0.142313
+  type: 'test'
+  ...
+# Subtest: canvas: flood fill uses four neighbors, respects barriers and original buffer
+ok 54 - canvas: flood fill uses four neighbors, respects barriers and original buffer
+  ---
+  duration_ms: 0.534172
+  type: 'test'
+  ...
+# Subtest: canvas: full fill, repeated fill and symmetric disconnected regions
+ok 55 - canvas: full fill, repeated fill and symmetric disconnected regions
+  ---
+  duration_ms: 0.410699
+  type: 'test'
+  ...
+# Subtest: canvas: coordinate mapping is invariant under CSS zoom and rejects right/bottom edges
+ok 56 - canvas: coordinate mapping is invariant under CSS zoom and rejects right/bottom edges
+  ---
+  duration_ms: 1.760586
+  type: 'test'
+  ...
+# Subtest: canvas: resizing preserves upper-left pixels and transparently pads/crops
+ok 57 - canvas: resizing preserves upper-left pixels and transparently pads/crops
+  ---
+  duration_ms: 0.277185
+  type: 'test'
+  ...
+# Subtest: history: one drag is one transaction, undo/redo preserve complete board
+ok 58 - history: one drag is one transaction, undo/redo preserve complete board
+  ---
+  duration_ms: 0.400597
+  type: 'test'
+  ...
+# Subtest: history: branching clears redo and snapshots are isolated
+ok 59 - history: branching clears redo and snapshots are isolated
+  ---
+  duration_ms: 0.237347
+  type: 'test'
+  ...
+# Subtest: history: no-op ignored, limit enforced, clear forgets document history
+ok 60 - history: no-op ignored, limit enforced, clear forgets document history
+  ---
+  duration_ms: 0.100148
+  type: 'test'
+  ...
+# Subtest: JSON protocol accepts all shipped levels and rejects inconsistent structure or capacities
+ok 61 - JSON protocol accepts all shipped levels and rejects inconsistent structure or capacities
+  ---
+  duration_ms: 25.948873
+  type: 'test'
+  ...
+# Subtest: catalog loads external JSON and fails clearly for missing files, bad data and changed save order
+ok 62 - catalog loads external JSON and fails clearly for missing files, bad data and changed save order
+  ---
+  duration_ms: 31.754312
+  type: 'test'
+  ...
+# Subtest: legacy storage keys, valid progress, ninth-level fix and old two-tool inventory remain compatible
+ok 63 - legacy storage keys, valid progress, ninth-level fix and old two-tool inventory remain compatible
+  ---
+  duration_ms: 0.797864
+  type: 'test'
+  ...
+# Subtest: malformed or inaccessible storage falls back safely without overwriting originals
+ok 64 - malformed or inaccessible storage falls back safely without overwriting originals
+  ---
+  duration_ms: 0.628095
+  type: 'test'
+  ...
+# Subtest: save transfer round-trips original raw keys and preserves unrelated application data
+ok 65 - save transfer round-trips original raw keys and preserves unrelated application data
+  ---
+  duration_ms: 1.179185
+  type: 'test'
+  ...
+# Subtest: invalid save import is rejected before any write
+ok 66 - invalid save import is rejected before any write
+  ---
+  duration_ms: 0.474872
+  type: 'test'
+  ...
+# Subtest: game retains the original embedded music and uses the external core/data/storage adapters
+ok 67 - game retains the original embedded music and uses the external core/data/storage adapters
+  ---
+  duration_ms: 47.372155
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/typescript/index.js' imported from /mnt/data/animal-catcher-v0233/tests/load-typescript.mjs
+# Did you mean to import "typescript/lib/typescript.js"?
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/image-acceptance.test.mjs
+not ok 6 - tests/image-acceptance.test.mjs
+  ---
+  duration_ms: 98.148333
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/image-acceptance.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/typescript/index.js' imported from /mnt/data/animal-catcher-v0233/tests/image-conversion.test.mjs
+# Did you mean to import "typescript/lib/typescript.js"?
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/image-conversion.test.mjs
+not ok 7 - tests/image-conversion.test.mjs
+  ---
+  duration_ms: 49.146791
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/image-conversion.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/typescript/index.js' imported from /mnt/data/animal-catcher-v0233/tests/load-typescript.mjs
+# Did you mean to import "typescript/lib/typescript.js"?
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/image-geometry.test.mjs
+not ok 8 - tests/image-geometry.test.mjs
+  ---
+  duration_ms: 61.555609
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/image-geometry.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/typescript/index.js' imported from /mnt/data/animal-catcher-v0233/tests/load-typescript.mjs
+# Did you mean to import "typescript/lib/typescript.js"?
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/image-regressions.test.mjs
+not ok 9 - tests/image-regressions.test.mjs
+  ---
+  duration_ms: 46.680145
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/image-regressions.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/typescript/index.js' imported from /mnt/data/animal-catcher-v0233/tests/load-typescript.mjs
+# Did you mean to import "typescript/lib/typescript.js"?
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/image-workflow.test.mjs
+not ok 10 - tests/image-workflow.test.mjs
+  ---
+  duration_ms: 72.942954
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/image-workflow.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/resolve:204
+#   const resolvedOption = FSLegacyMainResolve(pkgPath, packageConfig.main, baseStringified);
+#                          ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/fake-indexeddb/index.js' imported from /mnt/data/animal-catcher-v0233/tests/queue-acceptance.test.mjs
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/queue-acceptance.test.mjs
+not ok 11 - tests/queue-acceptance.test.mjs
+  ---
+  duration_ms: 87.313848
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/queue-acceptance.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: same column move preserves ball attributes
+ok 74 - same column move preserves ball attributes
+  ---
+  duration_ms: 2.143768
+  type: 'test'
+  ...
+# Subtest: cross column move to empty and end
+ok 75 - cross column move to empty and end
+  ---
+  duration_ms: 0.271549
+  type: 'test'
+  ...
+# Subtest: add copy delete update and unique IDs
+ok 76 - add copy delete update and unique IDs
+  ---
+  duration_ms: 0.538859
+  type: 'test'
+  ...
+# Subtest: split conserves capacity and merge restores it
+ok 77 - split conserves capacity and merge restores it
+  ---
+  duration_ms: 0.282276
+  type: 'test'
+  ...
+# Subtest: invalid split merge and update rejected
+ok 78 - invalid split merge and update rejected
+  ---
+  duration_ms: 0.474677
+  type: 'test'
+  ...
+# Subtest: explicit bonds protected and cannot move into mate column
+ok 79 - explicit bonds protected and cannot move into mate column
+  ---
+  duration_ms: 0.336667
+  type: 'test'
+  ...
+# Subtest: queue edits integrate with draft history and clear old reference
+ok 80 - queue edits integrate with draft history and clear old reference
+  ---
+  duration_ms: 2.155494
+  type: 'test'
+  ...
+# Subtest: immutable V0.22.9 backup has the supplied SHA-256
+ok 81 - immutable V0.22.9 backup has the supplied SHA-256
+  ---
+  duration_ms: 4.97443
+  type: 'test'
+  ...
+# Subtest: all 30 external JSON levels match independent original data and generation
+    # Subtest: level 1: pixels, palette, capacity, queue, solution and step replay
+    ok 1 - level 1: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 398.844866
+      type: 'test'
+      ...
+    # Subtest: level 2: pixels, palette, capacity, queue, solution and step replay
+    ok 2 - level 2: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 351.633898
+      type: 'test'
+      ...
+    # Subtest: level 3: pixels, palette, capacity, queue, solution and step replay
+    ok 3 - level 3: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 297.159077
+      type: 'test'
+      ...
+    # Subtest: level 4: pixels, palette, capacity, queue, solution and step replay
+    ok 4 - level 4: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 328.433772
+      type: 'test'
+      ...
+    # Subtest: level 5: pixels, palette, capacity, queue, solution and step replay
+    ok 5 - level 5: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 269.365943
+      type: 'test'
+      ...
+    # Subtest: level 6: pixels, palette, capacity, queue, solution and step replay
+    ok 6 - level 6: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 232.567366
+      type: 'test'
+      ...
+    # Subtest: level 7: pixels, palette, capacity, queue, solution and step replay
+    ok 7 - level 7: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 311.089162
+      type: 'test'
+      ...
+    # Subtest: level 8: pixels, palette, capacity, queue, solution and step replay
+    ok 8 - level 8: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 252.583905
+      type: 'test'
+      ...
+    # Subtest: level 9: pixels, palette, capacity, queue, solution and step replay
+    ok 9 - level 9: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 254.281581
+      type: 'test'
+      ...
+    # Subtest: level 10: pixels, palette, capacity, queue, solution and step replay
+    ok 10 - level 10: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 205.328286
+      type: 'test'
+      ...
+    # Subtest: level 11: pixels, palette, capacity, queue, solution and step replay
+    ok 11 - level 11: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 106.443823
+      type: 'test'
+      ...
+    # Subtest: level 12: pixels, palette, capacity, queue, solution and step replay
+    ok 12 - level 12: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 89.310081
+      type: 'test'
+      ...
+    # Subtest: level 13: pixels, palette, capacity, queue, solution and step replay
+    ok 13 - level 13: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 102.540676
+      type: 'test'
+      ...
+    # Subtest: level 14: pixels, palette, capacity, queue, solution and step replay
+    ok 14 - level 14: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 77.888153
+      type: 'test'
+      ...
+    # Subtest: level 15: pixels, palette, capacity, queue, solution and step replay
+    ok 15 - level 15: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 61.645862
+      type: 'test'
+      ...
+    # Subtest: level 16: pixels, palette, capacity, queue, solution and step replay
+    ok 16 - level 16: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 46.699906
+      type: 'test'
+      ...
+    # Subtest: level 17: pixels, palette, capacity, queue, solution and step replay
+    ok 17 - level 17: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 55.797499
+      type: 'test'
+      ...
+    # Subtest: level 18: pixels, palette, capacity, queue, solution and step replay
+    ok 18 - level 18: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 59.97385
+      type: 'test'
+      ...
+    # Subtest: level 19: pixels, palette, capacity, queue, solution and step replay
+    ok 19 - level 19: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 59.977384
+      type: 'test'
+      ...
+    # Subtest: level 20: pixels, palette, capacity, queue, solution and step replay
+    ok 20 - level 20: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 55.713031
+      type: 'test'
+      ...
+    # Subtest: level 21: pixels, palette, capacity, queue, solution and step replay
+    ok 21 - level 21: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 66.946434
+      type: 'test'
+      ...
+    # Subtest: level 22: pixels, palette, capacity, queue, solution and step replay
+    ok 22 - level 22: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 57.822737
+      type: 'test'
+      ...
+    # Subtest: level 23: pixels, palette, capacity, queue, solution and step replay
+    ok 23 - level 23: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 71.969825
+      type: 'test'
+      ...
+    # Subtest: level 24: pixels, palette, capacity, queue, solution and step replay
+    ok 24 - level 24: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 85.700769
+      type: 'test'
+      ...
+    # Subtest: level 25: pixels, palette, capacity, queue, solution and step replay
+    ok 25 - level 25: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 79.054047
+      type: 'test'
+      ...
+    # Subtest: level 26: pixels, palette, capacity, queue, solution and step replay
+    ok 26 - level 26: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 73.694483
+      type: 'test'
+      ...
+    # Subtest: level 27: pixels, palette, capacity, queue, solution and step replay
+    ok 27 - level 27: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 70.769361
+      type: 'test'
+      ...
+    # Subtest: level 28: pixels, palette, capacity, queue, solution and step replay
+    ok 28 - level 28: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 67.153004
+      type: 'test'
+      ...
+    # Subtest: level 29: pixels, palette, capacity, queue, solution and step replay
+    ok 29 - level 29: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 74.390933
+      type: 'test'
+      ...
+    # Subtest: level 30: pixels, palette, capacity, queue, solution and step replay
+    ok 30 - level 30: pixels, palette, capacity, queue, solution and step replay
+      ---
+      duration_ms: 220.889066
+      type: 'test'
+      ...
+    1..30
+ok 82 - all 30 external JSON levels match independent original data and generation
+  ---
+  duration_ms: 4492.350848
+  type: 'test'
+  ...
+# Subtest: capture direction: lowest, left tie, locked column, color blockers and capacity
+ok 83 - capture direction: lowest, left tie, locked column, color blockers and capacity
+  ---
+  duration_ms: 3.161952
+  type: 'test'
+  ...
+# Subtest: all pure pixel branches match legacy over deterministic generated small boards
+ok 84 - all pure pixel branches match legacy over deterministic generated small boards
+  ---
+  duration_ms: 15.988737
+  type: 'test'
+  ...
+# Subtest: bonded pair needs two exposed tops and two slots; queue shifts only selected columns
+ok 85 - bonded pair needs two exposed tops and two slots; queue shifts only selected columns
+  ---
+  duration_ms: 0.723321
+  type: 'test'
+  ...
+# Subtest: grab is limited to visible rows, excludes lower bonded balls and respects capacity
+ok 86 - grab is limited to visible rows, excludes lower bonded balls and respects capacity
+  ---
+  duration_ms: 0.525523
+  type: 'test'
+  ...
+# Subtest: actual pump order restarts at oldest selection, and honors arrival/running barriers
+ok 87 - actual pump order restarts at oldest selection, and honors arrival/running barriers
+  ---
+  duration_ms: 2.144171
+  type: 'test'
+  ...
+# Subtest: dynamic binding activation matches original at thresholds and busy-state gates
+ok 88 - dynamic binding activation matches original at thresholds and busy-state gates
+  ---
+  duration_ms: 11.16445
+  type: 'test'
+  ...
+# Subtest: net removes equal same-color capacity, preserves input, cleans orphan bonds for every strategy
+ok 89 - net removes equal same-color capacity, preserves input, cleans orphan bonds for every strategy
+  ---
+  duration_ms: 3.630684
+  type: 'test'
+  ...
+# Subtest: seeded full net plan matches original and preserves per-color conservation
+ok 90 - seeded full net plan matches original and preserves per-color conservation
+  ---
+  duration_ms: 12.234253
+  type: 'test'
+  ...
+# Subtest: real solver distinguishes verified solutions, exhausted budget, and proven dead ends
+ok 91 - real solver distinguishes verified solutions, exhausted budget, and proven dead ends
+  ---
+  duration_ms: 1.229923
+  type: 'test'
+  ...
+# Subtest: changing JSON pixels and queue changes playable content without changing engine code
+ok 92 - changing JSON pixels and queue changes playable content without changing engine code
+  ---
+  duration_ms: 0.473155
+  type: 'test'
+  ...
+# Subtest: legacy progress ordering defect is documented and independently reproducible
+ok 93 - legacy progress ordering defect is documented and independently reproducible
+  ---
+  duration_ms: 1.495742
+  type: 'test'
+  ...
+# Subtest: all 30 real solver proofs replay through original pump and original future bindings
+    # Subtest: level 1: actual runtime and binding replay
+    ok 1 - level 1: actual runtime and binding replay
+      ---
+      duration_ms: 21.551048
+      type: 'test'
+      ...
+    # Subtest: level 2: actual runtime and binding replay
+    ok 2 - level 2: actual runtime and binding replay
+      ---
+      duration_ms: 17.107047
+      type: 'test'
+      ...
+    # Subtest: level 3: actual runtime and binding replay
+    ok 3 - level 3: actual runtime and binding replay
+      ---
+      duration_ms: 16.346971
+      type: 'test'
+      ...
+    # Subtest: level 4: actual runtime and binding replay
+    ok 4 - level 4: actual runtime and binding replay
+      ---
+      duration_ms: 25.394007
+      type: 'test'
+      ...
+    # Subtest: level 5: actual runtime and binding replay
+    ok 5 - level 5: actual runtime and binding replay
+      ---
+      duration_ms: 32.154808
+      type: 'test'
+      ...
+    # Subtest: level 6: actual runtime and binding replay
+    ok 6 - level 6: actual runtime and binding replay
+      ---
+      duration_ms: 27.109827
+      type: 'test'
+      ...
+    # Subtest: level 7: actual runtime and binding replay
+    ok 7 - level 7: actual runtime and binding replay
+      ---
+      duration_ms: 40.945816
+      type: 'test'
+      ...
+    # Subtest: level 8: actual runtime and binding replay
+    ok 8 - level 8: actual runtime and binding replay
+      ---
+      duration_ms: 39.50004
+      type: 'test'
+      ...
+    # Subtest: level 9: actual runtime and binding replay
+    ok 9 - level 9: actual runtime and binding replay
+      ---
+      duration_ms: 43.623015
+      type: 'test'
+      ...
+    # Subtest: level 10: actual runtime and binding replay
+    ok 10 - level 10: actual runtime and binding replay
+      ---
+      duration_ms: 67.677253
+      type: 'test'
+      ...
+    # Subtest: level 11: actual runtime and binding replay
+    ok 11 - level 11: actual runtime and binding replay
+      ---
+      duration_ms: 37.556669
+      type: 'test'
+      ...
+    # Subtest: level 12: actual runtime and binding replay
+    ok 12 - level 12: actual runtime and binding replay
+      ---
+      duration_ms: 56.990036
+      type: 'test'
+      ...
+    # Subtest: level 13: actual runtime and binding replay
+    ok 13 - level 13: actual runtime and binding replay
+      ---
+      duration_ms: 45.581818
+      type: 'test'
+      ...
+    # Subtest: level 14: actual runtime and binding replay
+    ok 14 - level 14: actual runtime and binding replay
+      ---
+      duration_ms: 31.556245
+      type: 'test'
+      ...
+    # Subtest: level 15: actual runtime and binding replay
+    ok 15 - level 15: actual runtime and binding replay
+      ---
+      duration_ms: 54.903654
+      type: 'test'
+      ...
+    # Subtest: level 16: actual runtime and binding replay
+    ok 16 - level 16: actual runtime and binding replay
+      ---
+      duration_ms: 38.954194
+      type: 'test'
+      ...
+    # Subtest: level 17: actual runtime and binding replay
+    ok 17 - level 17: actual runtime and binding replay
+      ---
+      duration_ms: 45.847516
+      type: 'test'
+      ...
+    # Subtest: level 18: actual runtime and binding replay
+    ok 18 - level 18: actual runtime and binding replay
+      ---
+      duration_ms: 56.219887
+      type: 'test'
+      ...
+    # Subtest: level 19: actual runtime and binding replay
+    ok 19 - level 19: actual runtime and binding replay
+      ---
+      duration_ms: 56.512366
+      type: 'test'
+      ...
+    # Subtest: level 20: actual runtime and binding replay
+    ok 20 - level 20: actual runtime and binding replay
+      ---
+      duration_ms: 63.191301
+      type: 'test'
+      ...
+    # Subtest: level 21: actual runtime and binding replay
+    ok 21 - level 21: actual runtime and binding replay
+      ---
+      duration_ms: 54.375651
+      type: 'test'
+      ...
+    # Subtest: level 22: actual runtime and binding replay
+    ok 22 - level 22: actual runtime and binding replay
+      ---
+      duration_ms: 44.486998
+      type: 'test'
+      ...
+    # Subtest: level 23: actual runtime and binding replay
+    ok 23 - level 23: actual runtime and binding replay
+      ---
+      duration_ms: 65.929446
+      type: 'test'
+      ...
+    # Subtest: level 24: actual runtime and binding replay
+    ok 24 - level 24: actual runtime and binding replay
+      ---
+      duration_ms: 106.442472
+      type: 'test'
+      ...
+    # Subtest: level 25: actual runtime and binding replay
+    ok 25 - level 25: actual runtime and binding replay
+      ---
+      duration_ms: 54.765248
+      type: 'test'
+      ...
+    # Subtest: level 26: actual runtime and binding replay
+    ok 26 - level 26: actual runtime and binding replay
+      ---
+      duration_ms: 64.564008
+      type: 'test'
+      ...
+    # Subtest: level 27: actual runtime and binding replay
+    ok 27 - level 27: actual runtime and binding replay
+      ---
+      duration_ms: 61.600541
+      type: 'test'
+      ...
+    # Subtest: level 28: actual runtime and binding replay
+    ok 28 - level 28: actual runtime and binding replay
+      ---
+      duration_ms: 70.170027
+      type: 'test'
+      ...
+    # Subtest: level 29: actual runtime and binding replay
+    ok 29 - level 29: actual runtime and binding replay
+      ---
+      duration_ms: 70.832621
+      type: 'test'
+      ...
+    # Subtest: level 30: actual runtime and binding replay
+    ok 30 - level 30: actual runtime and binding replay
+      ---
+      duration_ms: 1251.194376
+      type: 'test'
+      ...
+    1..30
+ok 94 - all 30 real solver proofs replay through original pump and original future bindings
+  ---
+  duration_ms: 2666.544522
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error: Cannot find package '/mnt/data/animal-catcher-v0233/node_modules/typescript/index.js' imported from /mnt/data/animal-catcher-v0233/tests/load-typescript.mjs
+# Did you mean to import "typescript/lib/typescript.js"?
+#     at legacyMainResolve (node:internal/modules/esm/resolve:204:26)
+#     at packageResolve (node:internal/modules/esm/resolve:778:12)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/safe-image.test.mjs
+not ok 14 - tests/safe-image.test.mjs
+  ---
+  duration_ms: 42.347116
+  type: 'test'
+  location: '/mnt/data/animal-catcher-v0233/tests/safe-image.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..95
+# tests 155
+# suites 0
+# pass 146
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7721.449618

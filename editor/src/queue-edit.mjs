@@ -8,10 +8,13 @@ export function editQueue(queue,action){
  const guard=b=>{if(protectedBall(b))throw Error('已有绑定关系，禁止删除、拆分或合并');};
  const insert=(c,r,b)=>{if(!integer(c,0,3)||!integer(r,0,q[c].length))throw Error('非法插入位置');q[c].splice(r,0,b);};
  const attrs=(c,n)=>{if(!integer(c,0,5)||!integer(n,1,12))throw Error('颜色须为0–5，容量须为1–12整数');};
- if(action.type==='add'){attrs(action.color,action.capacity);insert(action.column,q[action.column]?.length,{id:unique(),c:action.color,n:action.capacity});}
+ if(action.type==='clearBonds'){for(const b of all())delete b.bond;}
+ else if(action.type==='add'){attrs(action.color,action.capacity);insert(action.column,q[action.column]?.length,{id:unique(),c:action.color,n:action.capacity});}
  else {
  const [c,r]=locate(action.id),b=q[c][r];
  switch(action.type){
+ case 'bind':{const [tc,tr]=locate(action.other),mate=q[tc][tr];if(tc===c||mate.id===b.id||protectedBall(b)||protectedBall(mate))throw Error('绑定须为不同列的两颗未绑定球');b.bond=mate.id;mate.bond=b.id;break;}
+ case 'unbind':{delete b.bond;for(const mate of all())if(mate.bond===b.id)delete mate.bond;break;}
  case 'move':{const to=action.column,index=action.index;if(!integer(to,0,3)||!integer(index,0,q[to].length))throw Error('非法移动位置');q[c].splice(r,1);insert(to,index-(c===to&&r<index?1:0),b);break;}
  case 'delete':guard(b);q[c].splice(r,1);break;
  case 'copy':insert(c,r+1,{id:unique(),c:b.c,n:b.n});break;

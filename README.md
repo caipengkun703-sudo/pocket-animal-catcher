@@ -1,89 +1,37 @@
-# 动物捕捉器 V0.23.3
+# 动物捕捉器 V0.23.4 — 开发预览版（未完成正式验收）
 
-本版完成捕捉球可视化队列编辑的缺陷修复与正式验收。2026-11-26 在 Windows 11、Node 24.22.0、npm 11.19.1 和实际 Chromium 浏览器完成验证：**240/240 测试通过、生产构建成功、39/39 受保护文件与 V0.23.1 基线相同**。基于用户提供的 V0.23.3 preview 增量修改，没有重建工程或改动共享玩法。
+直接基于用户上传的 `animal-catcher-v0233-final.zip` 增量开发。V0.23.3 Windows 交付报告为 240 项测试及 24 项验收通过；本版 Linux 环境因缺失 npm 依赖无法复现全量测试及生产构建。经用户许可，先开发源码并运行可执行测试。**此包不是 Final。**
 
-555 像素、62 球的手动编排第 31 关已通过正式协议、默认五槽无道具求解和实际独立试玩，59 步全部与共享引擎逐步重放一致。第 31 关只保存在样例目录，未加入正式 30 关目录。本阶段到此停止，等待验收；没有开发 V0.23.4 绑定球编辑。
+## 启动与验收
 
-## 启动
-
-需要 Node.js 22.12+。在解压后的项目根目录执行：
+Node.js 22.12+；Windows 可使用 `npm.cmd`。解压后进入项目根目录：
 
 ```sh
 npm ci
 npm run dev
+npm test
+npm run build
+npm run verify:protected
+npm run verify:levels
+npm run verify:manual
+npm run verify:bonds
 ```
 
-打开 http://127.0.0.1:5173/editor/ 。Windows 如果执行策略阻止 npm.ps1，请使用 `npm.cmd ci` 和 `npm.cmd run dev`。使用项目本地 TypeScript/vue-tsc，无需安装全局版本。部署环境若设置了 NODE_ENV=production，请用 `npm ci --include=dev` 安装类型检查和测试依赖。
+开发页面 `http://127.0.0.1:5173/editor/`。成功构建后才使用 `npm run preview`。不包含未更新的 V0.23.3 dist，不包含 node_modules。原版操作详见 [历史 README](docs/README-v0233-final-history.md)。
 
-默认端口被占用时可运行 `npm run dev -- --port 5193`。本次开发验收使用 5193，生产预览使用 4193，临时服务已停止。草稿按浏览器及网址/端口隔离，换端口时通过草稿文件迁移。单击顶部“导入”，选择 `examples/level-31-manual-final/level.draft.json` 即可复现最终样例。
+## 新增功能（源码实现，界面尚未实机验收）
 
-```sh
-npm test                   # 240项：原203项 + 新增37项，无跳过
-npm run verify:protected   # 39个受保护文件的SHA-256
-npm run verify:levels      # 原30关共享规则求解
-npm run verify:manual      # 本次59步浏览器记录与共享引擎逐步比较
-npm run build              # vue-tsc --noEmit + Vite
-npm run preview            # http://127.0.0.1:4173/editor/
-```
+- 捕捉球队列中启用绑定编辑模式，点击两颗不同列的未绑定球建立双向绑定；退出该模式恢复拖拽。支持定位、解除、确认后批量清除；连线随滚动和窗口变化更新，非法引用高亮。
+- 队列操作复用现有绑定保护；绑定/规则变更经统一草稿修改接口，接入撤销重做、保存和 Worker 证明失效机制。
+- 队列下方的规则面板展示像素、容量、开局可选颜色和绑定数量；支持关闭/启用动态绑定、预设、自定义阈值、恢复默认值；高级参数仅限现有 legacyLevelIndex 和种子。阈值编辑后点击“应用阈值”。
+- 原共享引擎与协议未修改。达到动态阈值仅表示尝试激活；不虚构未来绑定关系。规则变化保留原 queueBasis，正确提示队列需要复查。正式导出沿用当前修订的求解门禁。
 
-ZIP 包含完整源码、锁文件、样例、测试、报告、截图及 `dist/`，不包含 `node_modules`。请使用 HTTP 服务，不要双击模块 HTML。
+## 三个验收样例
 
-## 队列工作区
+用编辑器的导入功能选择 `examples/v0234-A/level.draft.json`、`v0234-B` 或 `v0234-C` 对应文件。三者均由第31关同一图案和容量分布构造，555像素、62球。共享引擎已完成默认五槽无道具求解及重放：A 62步（无绑定），B 60步（2对静态绑定），C 57步（2对静态绑定及3次动态激活）。样例通过脚本构造，不是实际浏览器编辑或通关记录；不加入正式30关目录。每个样例包含草稿、协议 JSON 和引擎证明。
 
-进入“捕捉球队列”标签，可查看四列全部捕捉球、前三排和后续补位区域，以及六色像素/容量/差额统计。
+## 验证状态
 
-- 按住球拖动到插入区域，或其他球的上半部/下半部；支持同列、跨列、空列及末尾。靠近滚动区边缘自动滚动。Esc、失去焦点或松开到队列外取消；单击只选择，不修改队列。
-- 方向按钮移动选中球；可新增、复制、删除，修改六色索引和 1–12 的整数容量。
-- 拆分容量用逗号分隔，总和必须守恒；同色不同球可合并，总容量不得超过 12，保留选中球原位置与 ID。
-- 已有绑定关系不能删除、拆分或合并，也不能移动到绑定伙伴所在列。复制只复制颜色及容量，不复制绑定。没有添加绑定编辑功能。
-- 每次提交是一个完整撤销记录，自动保存到独立 IndexedDB 草稿库。刷新恢复关卡数据；撤销历史和求解证明仅在当前页面有效。
-- 重新生成非空队列需要覆盖确认，可一次撤销。正式关卡源文件只读，编辑会产生独立草稿。
-- 修改队列、像素、规则或待应用 JSON 会清除旧求解结果。过期 Worker 结果及错误都不能污染新草稿修订。
-- 正式导出需同时通过严格协议和当前修订的无道具求解重放；协议通过但未求解时可“调试试玩”。不合法关卡的求解、试玩及正式导出均被拦截，草稿仍可保存。
+见 [本版验收记录](docs/v0234-preview/README.md)、[实际测试输出](docs/v0234-preview/test.txt)、[样例事件](docs/v0234-preview/samples.txt)、[基线文件逐字节核对](docs/v0234-preview/baseline-integrity.json)。
 
-画布、JSON、调色板、像素统计、草稿管理和图片导入原有功能继续保留。快捷键：Ctrl+Z 撤销、Ctrl+Y/Ctrl+Shift+Z 重做、Ctrl+S 保存；B/E/F/I 为画笔/橡皮/填充/吸管。
-
-## 交付内容
-
-- [24项逐项验收结果、浏览器记录、测试与构建报告](docs/acceptance-v0233/README.md)
-- [完整手动编排关卡：正式JSON、草稿、59步实际通关记录](examples/level-31-manual-final/README.md)
-- [本版修改文件清单](docs/changes-v0233.md)
-- [39个受保护文件与实际V0.23.1 ZIP的哈希比较](docs/acceptance-v0233/protected-sha256.json)
-- [原203项测试文件字节一致性报告](docs/acceptance-v0233/original-tests-integrity.json)
-- [历史图片转换样例：狐狸PNG、白兔JPEG、鹦鹉WebP](examples/image-import/README.md)
-
-![本版生产构建实际截图](docs/acceptance-v0233/15-production-overview.jpg)
-
-## 目录
-
-```text
-animal-catcher-v0233/
-├─ editor/src/                 Vue工作台、画布、图片与队列编辑器
-│  ├─ QueueEditor.vue          四列可视化队列与鼠标拖动
-│  ├─ queue-edit.mjs           preview已有队列操作模块（未改）
-│  ├─ queue-drag.mjs           可测试的拖拽提交/取消状态
-│  ├─ editor-jobs.mjs          Worker生命周期、生成确认、正式导出门禁
-│  └─ App.vue                 共用草稿状态、历史、保存、求解
-├─ packages/                   既有核心、正式协议、草稿模型、存储
-├─ levels/                     原30关及正式协议（未改）
-├─ game/                       原客户端源文件（未改）
-├─ tests/                      全部原测试与37项新增测试
-├─ examples/level-31-manual/    preview原样例，保留其历史状态说明
-├─ examples/level-31-manual-final/ 本次通过可视化操作完成的正式样例
-├─ examples/image-import/      继承的真实图片样例
-├─ docs/acceptance-v0233/       本次报告、原始日志、实际截图
-├─ scripts/verify-manual-sample.mjs 可复查的59步比对
-└─ dist/                       本版成功生产构建
-```
-
-## 已知问题与未验证范围
-
-本轮要求的24项验收均已完成，无阻塞项。实际验证环境为 Windows/Chromium；没有宣称 Linux、Firefox 或 Safari 已实机验证。仓库保留 Windows/Ubuntu CI 矩阵，但本次未连接远端运行 CI。本目录及父目录没有 Git 仓库，因此未创建提交。
-
-游戏每步等待动画结算后重放；提前连续点击可能影响既有动态绑定时机，此行为属于受保护客户端，本版没有修改。宿主 Electron 在独立游戏窗口输出过两条 preload 错误，来源为 `node:electron/js2c/sandbox_bundle`；编辑器与生产页面无应用错误，独立游戏完整通关。原始日志保留在验收目录。
-
-npm 11 对 esbuild 安装脚本显示 allowScripts 提醒，但 npm ci 退出0，所需二进制可用，类型检查和生产构建实际成功；没有降低安装校验。浏览器本地存储被清理会丢失草稿，建议导出备份。
-
-为满足39文件保护要求，核心规则名、协议版本和冻结源文件里的历史版本字样保持不变。应用包、编辑器及运行中的游戏页面标题统一为 V0.23.3；Vite 仅转换游戏 HTML 标题，不改变受保护源文件或玩法。
-
-`docs/acceptance/`、`docs/v0233-preview/`、`docs/README-v0233-preview-history.md` 等是原始历史资料，保留当时失败与未完成的真实记录；本版验收以 `docs/acceptance-v0233/` 为准。
+旧版报告及截图仅为历史资料。没有本版实际浏览器截图、完整浏览器试玩、生产构建或全量测试成功证据。需在依赖完备的环境完成24条验收后再生成 Final。没有进入 V0.23.5。

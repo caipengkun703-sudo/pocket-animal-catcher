@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
 import QueueEditor from './QueueEditor.vue';
+import RuleEditor from './RuleEditor.vue';
+import {editRules,type RulePatch} from './rule-edit.mjs';
 import {createWorkerSession,queueGenerationRequest,exportVerifiedLevel} from './editor-jobs.mjs';
 import {editQueue,type QueueAction} from './queue-edit.mjs';
 import PixelCanvas from './PixelCanvas.vue';
@@ -57,6 +59,8 @@ function ensureDraft():Draft {
 }
 function edit(patch:Partial<Draft>,withHistory=true,explicitOrder=false){try{const wasOfficial=!activeDraft.value,oldName=level.value?.name,d=ensureDraft(),before=snapshot(d);const update=clone(patch);if(wasOfficial&&update.level){if(!explicitOrder)update.level.order=d.level.order;if(update.level.name===oldName)update.level.name=d.level.name;}const next=changeDraft(d,update);if(withHistory){history(d).push(before,snapshot(next));historyTick.value++;}changed(next);error.value='';}catch(e){error.value=(e as Error).message;}}
 function editLevel(next:Level){edit({level:next});}
+function ruleAction(patch:RulePatch){if(!level.value||jsonDirty.value||painting.value)return;try{const next=editRules(level.value,patch);edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
+function requestClearBonds(){const expected=revisionKey.value;ask('清除全部静态绑定','将解除所有静态绑定，可一次撤销。','确认清除',()=>{if(expected!==revisionKey.value)throw Error('草稿已变化，请重新确认');queueAction({type:'clearBonds'});});}
 function queueAction(action:QueueAction){if(!level.value||jsonDirty.value||painting.value)return;try{const next=clone(level.value);next.queue=editQueue(next.queue,action);if(JSON.stringify(next.queue)===JSON.stringify(level.value.queue))return;delete next.referenceSolution;edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
 function generateQueue(){if(!level.value)return;const request=queueGenerationRequest(level.value,()=>revisionKey.value,()=>runWorker('queue'));if(request.needsConfirmation)ask('覆盖现有队列','重新生成将覆盖当前队列（可一次撤销）。','确认覆盖',request.run);else request.run();}
 const proofValid=computed(()=>solverRevision.value===revisionKey.value&&solverResult.value?.status==='solved'&&solverResult.value.verified===true&&!!solverResult.value.path?.length);
@@ -127,7 +131,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
     <section v-if="listFilter!=='draft'" class="library-group"><h2>正式关卡 <span>{{ official.length }} · 只读</span></h2><button v-for="l in officialList" :key="l.id" class="level-item" :class="{selected:selected===l.id}" @click="select(l.id)"><span class="level-emoji">{{ l.emoji }}</span><span class="level-name">{{ l.name }}<small>#{{ String(l.order).padStart(2,'0') }} · 正式</small></span></button></section>
    </div>
    <section class="drawing-tools"><h2>绘制工具</h2><div class="tool-grid"><button v-for="item in toolItems" :key="item.id" :class="{active:tool===item.id}" :aria-pressed="tool===item.id" @click="tool=item.id"><span>{{ item.icon }}</span>{{ item.name }}<kbd>{{ item.key }}</kbd></button></div><label class="mirror-toggle"><input v-model="mirror" type="checkbox" />左右镜像绘制</label></section>
-   <div class="sidebar-footer"><span class="version-tag">V0.23.3</span><span>本地 IndexedDB 草稿</span></div>
+   <div class="sidebar-footer"><span class="version-tag">V0.23.4</span><span>本地 IndexedDB 草稿</span></div>
   </aside>
   <main class="main-workspace">
    <header class="topbar"><div class="topbar-title">像素画布 <span>/</span> {{ activeDraft?'草稿编辑':'正式关卡' }}</div><div class="top-actions"><button class="button primary" :disabled="loading" @click="openNew">新建</button><button class="button" :disabled="!level||jsonDirty" @click="duplicate">复制</button><button class="button" :disabled="!activeDraft||painting" @click="save">保存</button><button class="button" :disabled="loading" @click="importInput?.click()">导入</button><button class="button" :disabled="!level" @click="exportDraft">导出草稿</button><button class="button" :disabled="!canRun||!proofValid" title="需要通过正式协议及无道具求解" @click="exportLevel">导出关卡</button><button class="button play" :disabled="!canRun" @click="previewGame">{{proofValid?'已验证试玩':'调试试玩（未验证）'}}</button></div></header>
@@ -146,7 +150,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
        <div class="panel canvas-panel"><div class="canvas-toolbar"><div class="tabs" role="tablist"><button role="tab" :aria-selected="tab==='canvas'" :class="{active:tab==='canvas'}" @click="tab='canvas'">可视化画布</button><button role="tab" :aria-selected="tab==='image'" :class="{active:tab==='image'}" :disabled="jsonDirty" @click="tab='image'">图片生成</button><button role="tab" :aria-selected="tab==='queue'" :class="{active:tab==='queue'}" :disabled="jsonDirty" @click="tab='queue'">捕捉球队列</button><button role="tab" :aria-selected="tab==='json'" :class="{active:tab==='json'}" @click="tab='json'">JSON 编辑 <span v-if="jsonDirty">●</span></button></div><div class="history-controls"><button aria-label="撤销" :disabled="!canUndo||jsonDirty||painting" @click="undo()">↶ 撤销</button><button aria-label="重做" :disabled="!canRedo||jsonDirty||painting" @click="undo(true)">↷ 重做</button></div></div>
         <template v-if="tab==='canvas'"><div class="zoom-toolbar"><span class="canvas-dimensions">{{ level.board.width }} × {{ level.board.height }}</span><label><input v-model="grid" type="checkbox" />网格</label><button aria-label="缩小画布" @click="zoom=Math.max(25,zoom-25)">−</button><label class="zoom-value"><input v-model.number="zoom" aria-label="缩放百分比" type="number" min="25" max="400" @change="zoom=Math.max(25,Math.min(400,zoom||100))" />%</label><button aria-label="放大画布" @click="zoom=Math.min(400,zoom+25)">＋</button><button @click="canvasRef?.fit()">适应窗口</button></div><PixelCanvas ref="canvasRef" :cells="level.board.cells" :size="level.board.width" :palette="level.palette" :tool="tool" :color="color" :mirror="mirror" :grid="grid" :zoom="zoom" :disabled="jsonDirty" @begin="beginPaint" @paint="paint" @end="endPaint" @pick="pick" @zoom="zoom=$event" /></template>
         <template v-else-if="tab==='image'"><ImageImporter :key="selected" :palette="level.palette" :can-apply-current="!!activeDraft" :recommended-order="nextOrder(orders())" :size="level.board.width" :target-min="activeDraft?.targetPixels.min??500" :target-max="activeDraft?.targetPixels.max??600" :disabled="jsonDirty||painting" @create="createImageDraft" @apply="applyImage" @close="tab='canvas'" /></template>
-        <template v-else-if="tab==='queue'"><QueueEditor :key="selected" :level="level" :disabled="jsonDirty||painting" @action="queueAction" /></template>
+        <template v-else-if="tab==='queue'"><QueueEditor :key="selected" :level="level" :disabled="jsonDirty||painting" @action="queueAction" @clear-bonds="requestClearBonds" /><RuleEditor :key="selected" :level="level" :disabled="jsonDirty||painting" @change="ruleAction" /></template>
         <template v-else><p class="json-help">编辑同一份关卡内容；不要求球队列完整。ID 由草稿系统维护。未应用的文本也会保存。</p><textarea class="json-source" :value="jsonText" aria-label="关卡 JSON 源数据" spellcheck="false" @input="jsonInput"></textarea><div class="json-actions"><button class="button" :disabled="!jsonDirty" @click="discardJson">放弃文本修改</button><button class="button primary" :disabled="!jsonDirty" @click="applyJson">应用 JSON</button></div></template>
        </div>
        <section class="panel palette-panel"><div class="panel-heading"><div><h2>六色调色板</h2><p>选择颜色绘制，也可以修改 HEX 色值。</p></div><span>当前：色 {{ color }}</span></div><div class="palette-grid"><div v-for="(hex,i) in level.palette" :key="i" class="palette-item" :class="{selected:color===i}"><button class="swatch" :style="{background:hex}" :aria-label="`选择颜色 ${i}`" :aria-pressed="color===i" @click="color=i;tool='brush'"><span v-if="color===i">✓</span></button><label>色 {{ i }} <span>{{ stats.colors[i] }} 像素</span><CommitInput :value="hex" :aria-label="`颜色 ${i} HEX`" :disabled="jsonDirty" maxlength="7" @commit="paletteChange(i,$event)" /></label></div></div></section>
@@ -159,7 +163,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
        <section v-if="activeDraft" class="draft-meta"><p>创建 {{ new Date(activeDraft.createdAt).toLocaleString('zh-CN') }}</p><p>修改 {{ new Date(activeDraft.updatedAt).toLocaleString('zh-CN') }}</p><p>来源：{{ activeDraft.source?`#${activeDraft.source.order} ${activeDraft.source.name}`:'新建空白画布' }}</p><details><summary>草稿唯一 ID</summary><code>{{ activeDraft.id }}</code></details><button class="button danger-quiet full" @click="deleteDraft">删除草稿</button></section>
       </aside>
      </div>
-     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.3 · 自动保存 / Ctrl+S 手动保存</span></footer>
+     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.4 · 自动保存 / Ctrl+S 手动保存</span></footer>
     </template>
    </div>
   </main>
