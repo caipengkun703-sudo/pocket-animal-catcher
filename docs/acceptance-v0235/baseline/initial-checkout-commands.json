@@ -1,0 +1,19 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "results": [
+    {
+      "command": "npm.cmd ci",
+      "exitCode": 0,
+      "startedUtc": "2026-11-26T14:09:12.894977+00:00",
+      "seconds": 5.937,
+      "log": "npm-ci.log"
+    },
+    {
+      "command": "npm.cmd test",
+      "exitCode": 1,
+      "startedUtc": "2026-11-26T14:09:18.905814+00:00",
+      "seconds": 4.094,
+      "log": "npm-test.log"
+    }
+  ]
+}

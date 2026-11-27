@@ -1,0 +1,259 @@
+{
+  "source": "branch-fixture.level.json",
+  "uniqueChoice": {
+    "path": [
+      0,
+      0,
+      0
+    ],
+    "state": {
+      "a": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "q": [
+        [
+          {
+            "id": 4,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 5,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 6,
+            "c": 2,
+            "n": 1
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 8,
+            "c": 2,
+            "n": 1
+          },
+          {
+            "id": 9,
+            "c": 2,
+            "n": 1
+          }
+        ],
+        [],
+        []
+      ],
+      "ss": [
+        {
+          "id": 1,
+          "c": 0,
+          "n": 1,
+          "serial": 1,
+          "ready": true,
+          "running": false
+        },
+        {
+          "id": 2,
+          "c": 0,
+          "n": 1,
+          "serial": 2,
+          "ready": true,
+          "running": false
+        },
+        {
+          "id": 3,
+          "c": 0,
+          "n": 1,
+          "serial": 3,
+          "ready": true,
+          "running": false
+        }
+      ],
+      "bondsActivated": 0,
+      "bondTrySignature": ""
+    }
+  },
+  "certainDeadBranch": {
+    "path": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "state": {
+      "a": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "q": [
+        [
+          {
+            "id": 5,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 6,
+            "c": 2,
+            "n": 1
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 8,
+            "c": 2,
+            "n": 1
+          },
+          {
+            "id": 9,
+            "c": 2,
+            "n": 1
+          }
+        ],
+        [],
+        []
+      ],
+      "ss": [
+        {
+          "id": 1,
+          "c": 0,
+          "n": 1,
+          "serial": 1,
+          "ready": true,
+          "running": false
+        },
+        {
+          "id": 2,
+          "c": 0,
+          "n": 1,
+          "serial": 2,
+          "ready": true,
+          "running": false
+        },
+        {
+          "id": 3,
+          "c": 0,
+          "n": 1,
+          "serial": 3,
+          "ready": true,
+          "running": false
+        },
+        {
+          "id": 4,
+          "c": 1,
+          "n": 1,
+          "serial": 4,
+          "ready": true,
+          "running": false
+        }
+      ],
+      "bondsActivated": 0,
+      "bondTrySignature": ""
+    }
+  },
+  "multipleChoices": {
+    "path": [],
+    "state": {
+      "a": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "q": [
+        [
+          {
+            "id": 1,
+            "c": 0,
+            "n": 1
+          },
+          {
+            "id": 2,
+            "c": 0,
+            "n": 1
+          },
+          {
+            "id": 3,
+            "c": 0,
+            "n": 1
+          },
+          {
+            "id": 4,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 5,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 6,
+            "c": 2,
+            "n": 1
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "c": 1,
+            "n": 1
+          },
+          {
+            "id": 8,
+            "c": 2,
+            "n": 1
+          },
+          {
+            "id": 9,
+            "c": 2,
+            "n": 1
+          }
+        ],
+        [],
+        []
+      ],
+      "ss": [],
+      "bondsActivated": 0,
+      "bondTrySignature": ""
+    }
+  },
+  "budgetUnknown": {
+    "path": [
+      0,
+      0,
+      0
+    ],
+    "branchBudget": 1
+  }
+}
