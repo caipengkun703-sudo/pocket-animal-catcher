@@ -1,6 +1,6 @@
 {
   "name": "animal-catcher-editor",
-  "version": "0.23.5",
+  "version": "0.23.6",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,7 +18,8 @@
     "verify:bonds": "node scripts/verify-bond-samples.mjs",
     "analyze:samples": "node scripts/analyze-samples.mjs",
     "verify:analysis": "node scripts/verify-analysis.mjs",
-    "verify:browser-analysis": "node scripts/verify-browser-analysis.mjs"
+    "verify:browser-analysis": "node scripts/verify-browser-analysis.mjs",
+    "verify:browser-operations": "node scripts/verify-browser-operations.mjs"
   },
   "dependencies": {
     "vue": "^3.5.0"

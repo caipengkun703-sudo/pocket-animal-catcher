@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "parallel-2",
+  "order": 31,
+  "name": "2球并行验收",
+  "emoji": "🦊",
+  "board": {
+    "width": 2,
+    "height": 2,
+    "cells": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "palette": [
+    "#78331e",
+    "#d65b20",
+    "#ffad36",
+    "#ffe2a2",
+    "#fff8df",
+    "#211b1a"
+  ],
+  "queue": [
+    [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 2
+      }
+    ],
+    [
+      {
+        "id": 2,
+        "c": 1,
+        "n": 2
+      }
+    ],
+    [],
+    []
+  ],
+  "rules": {
+    "ruleset": "animal-catcher-v0229",
+    "slotCapacity": 5,
+    "queueColumns": 4,
+    "visibleRows": 3,
+    "legacyLevelIndex": 3,
+    "bondMilestones": []
+  },
+  "generation": {
+    "algorithm": "legacy-v0229",
+    "seed": 20261124,
+    "difficulty": 2
+  },
+  "referenceSolution": {
+    "scope": "initial-queue-only",
+    "path": [
+      1,
+      0
+    ]
+  }
+}

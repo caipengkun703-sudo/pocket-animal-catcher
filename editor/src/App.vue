@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
 import QueueEditor from './QueueEditor.vue';
+import OperationsWorkspace from './OperationsWorkspace.vue';
 import AnalysisWorkspace from './AnalysisWorkspace.vue';
 import RuleEditor from './RuleEditor.vue';
 import {editRules,type RulePatch} from './rule-edit.mjs';
@@ -17,6 +18,8 @@ import {assertDraft,assertDraftLevel,changeDraft,clone,createDraft,createHistory
 import type {Draft,History} from '../../packages/editor-model/index.js';
 import {createSaveCoordinator,openDraftStore} from '../../packages/draft-storage/index.js';
 import type {DraftStore,SaveCoordinator,SaveState} from '../../packages/draft-storage/index.js';
+const workspaceMode=ref<'editor'|'operations'>('editor');
+function copyOperatingLevel(l:Level){if(!allowedNavigation())return;addDraft(createDraft({order:nextOrder(orders()),level:l,name:`${l.name} 草稿`.slice(0,80),source:{kind:'import',id:l.id,name:l.name,order:l.order}}));workspaceMode.value='editor';}
 const official=ref<Level[]>([]),drafts=ref<Draft[]>([]),selected=ref(''),loading=ref(true),error=ref(''),message=ref(''),storageError=ref('');
 const saveStates=ref<Record<string,SaveState>>({}),search=ref(''),listFilter=ref('all');
 const tab=ref<'canvas'|'json'|'image'|'queue'|'analysis'>('canvas'),tool=ref<'brush'|'eraser'|'fill'|'picker'>('brush'),color=ref(1),mirror=ref(false),grid=ref(true),zoom=ref(100);
@@ -32,7 +35,7 @@ const queueDirty=computed(()=>activeDraft.value?queueNeedsUpdate(activeDraft.val
 const state=computed(()=>activeDraft.value?saveStates.value[activeDraft.value.id]:null);
 const statusText=(status?:string)=>({unsaved:'未保存',saving:'保存中',saved:'已保存',error:'保存失败'}[status??'']??'未保存');
 const match=(order:number,name:string,status:string)=>search.value.toLowerCase().trim().split(/\s+/).every(q=>`${order} ${name} ${status}`.toLowerCase().includes(q));
-const officialList=computed(()=>listFilter.value==='draft'?[]:official.value.filter(l=>match(l.order,l.name,'正式 只读')));
+const officialList=computed(()=>listFilter.value==='draft'?[]:official.value.filter(l=>match(l.order,l.name,'历史 只读')));
 const draftList=computed(()=>listFilter.value==='official'?[]:drafts.value.filter(d=>match(d.level.order,d.level.name,`草稿 ${statusText(saveStates.value[d.id]?.status)} ${validateLevel(d.level).valid?'可验证':'待配置'}`)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));
 const budget=ref(5000),workerKind=ref<'solve'|'queue'|null>(null),solverResult=ref<{status:string;path?:number[]|null;visits?:number;verified?:boolean}|null>(null),elapsed=ref(0),invalidated=ref(false),showErrors=ref(false);
 const revisionKey=computed(()=>activeDraft.value?`${activeDraft.value.id}:${activeDraft.value.revision}`:`${selected.value}:official`);
@@ -126,17 +129,19 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
  <div class="workspace">
   <aside class="sidebar">
    <div class="brand"><span class="brand-mark">✦</span><div>动物捕捉器<small>像素关卡工作台</small></div></div>
+   <nav class="filter-tabs"><button :class="{active:workspaceMode==='editor'}" @click="workspaceMode='editor'">关卡制作</button><button :class="{active:workspaceMode==='operations'}" @click="allowedNavigation()&&(workspaceMode='operations')">正式关卡管理</button></nav>
    <label class="search"><span>⌕</span><input v-model="search" aria-label="搜索编号、名称或状态" placeholder="编号、名称或状态" /></label>
-   <div class="filter-tabs"><button :class="{active:listFilter==='all'}" @click="listFilter='all'">全部</button><button :class="{active:listFilter==='official'}" @click="listFilter='official'">正式</button><button :class="{active:listFilter==='draft'}" @click="listFilter='draft'">草稿</button></div>
+   <div class="filter-tabs"><button :class="{active:listFilter==='all'}" @click="listFilter='all'">全部</button><button :class="{active:listFilter==='official'}" @click="listFilter='official'">历史</button><button :class="{active:listFilter==='draft'}" @click="listFilter='draft'">草稿</button></div>
    <div class="library-scroll">
     <section v-if="listFilter!=='official'" class="library-group"><h2>我的草稿 <span>{{ drafts.length }}</span></h2><p v-if="!draftList.length" class="empty-note">{{ drafts.length?'没有匹配草稿':'从一张空白画布开始' }}</p><button v-for="d in draftList" :key="d.id" class="level-item" :class="{selected:selected===d.id}" @click="select(d.id)"><span class="level-emoji">{{ d.level.emoji }}</span><span class="level-name">{{ d.level.name }}<small>#{{ d.level.order }} · {{ statusText(saveStates[d.id]?.status) }}</small></span></button></section>
-    <section v-if="listFilter!=='draft'" class="library-group"><h2>正式关卡 <span>{{ official.length }} · 只读</span></h2><button v-for="l in officialList" :key="l.id" class="level-item" :class="{selected:selected===l.id}" @click="select(l.id)"><span class="level-emoji">{{ l.emoji }}</span><span class="level-name">{{ l.name }}<small>#{{ String(l.order).padStart(2,'0') }} · 正式</small></span></button></section>
+    <section v-if="listFilter!=='draft'" class="library-group"><h2>历史关卡 <span>{{ official.length }} · 只读</span></h2><button v-for="l in officialList" :key="l.id" class="level-item" :class="{selected:selected===l.id}" @click="select(l.id)"><span class="level-emoji">{{ l.emoji }}</span><span class="level-name">{{ l.name }}<small>#{{ String(l.order).padStart(2,'0') }} · 历史</small></span></button></section>
    </div>
    <section class="drawing-tools"><h2>绘制工具</h2><div class="tool-grid"><button v-for="item in toolItems" :key="item.id" :class="{active:tool===item.id}" :aria-pressed="tool===item.id" @click="tool=item.id"><span>{{ item.icon }}</span>{{ item.name }}<kbd>{{ item.key }}</kbd></button></div><label class="mirror-toggle"><input v-model="mirror" type="checkbox" />左右镜像绘制</label></section>
-   <div class="sidebar-footer"><span class="version-tag">V0.23.5</span><span>本地 IndexedDB 草稿</span></div>
+   <div class="sidebar-footer"><span class="version-tag">V0.23.6</span><span>本地 IndexedDB 草稿</span></div>
   </aside>
-  <main class="main-workspace">
-   <header class="topbar"><div class="topbar-title">像素画布 <span>/</span> {{ activeDraft?'草稿编辑':'正式关卡' }}</div><div class="top-actions"><button class="button primary" :disabled="loading" @click="openNew">新建</button><button class="button" :disabled="!level||jsonDirty" @click="duplicate">复制</button><button class="button" :disabled="!activeDraft||painting" @click="save">保存</button><button class="button" :disabled="loading" @click="importInput?.click()">导入</button><button class="button" :disabled="!level" @click="exportDraft">导出草稿</button><button class="button" :disabled="!canRun||!proofValid" title="需要通过正式协议及无道具求解" @click="exportLevel">导出关卡</button><button class="button play" :disabled="!canRun" @click="previewGame">{{proofValid?'已验证试玩':'调试试玩（未验证）'}}</button></div></header>
+  <OperationsWorkspace v-if="workspaceMode==='operations'" :drafts="drafts" :current-draft-id="activeDraft?.id??''" @copy-draft="copyOperatingLevel"/>
+  <main v-show="workspaceMode==='editor'" class="main-workspace">
+   <header class="topbar"><div class="topbar-title">像素画布 <span>/</span> {{ activeDraft?'草稿编辑':'历史关卡' }}</div><div class="top-actions"><button class="button primary" :disabled="loading" @click="openNew">新建</button><button class="button" :disabled="!level||jsonDirty" @click="duplicate">复制</button><button class="button" :disabled="!activeDraft||painting" @click="save">保存</button><button class="button" :disabled="loading" @click="importInput?.click()">导入</button><button class="button" :disabled="!level" @click="exportDraft">导出草稿</button><button class="button" :disabled="!canRun||!proofValid" title="需要通过正式协议及无道具求解" @click="exportLevel">导出关卡</button><button class="button play" :disabled="!canRun" @click="previewGame">{{proofValid?'已验证试玩':'调试试玩（未验证）'}}</button></div></header>
    <input ref="importInput" type="file" class="visually-hidden" accept=".json,application/json" aria-label="导入草稿或正式关卡" @change="importFile" />
    <div class="content">
     <div v-if="storageError" class="notice error" role="alert">{{ storageError }} <button class="text-button" @click="connectStorage">重试连接</button></div>
@@ -144,7 +149,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
     <div v-if="message" class="notice" role="status">{{ message }}</div>
     <div v-if="loading" class="loading-card">正在载入正式关卡和本地草稿…</div>
     <template v-if="level&&!loading">
-     <div class="page-heading"><div><div class="eyebrow">{{ activeDraft?'MY DRAFT':'OFFICIAL COLLECTION' }}</div><h1>{{ level.emoji }} {{ level.name }} <span>#{{ level.order }}</span></h1><p>{{ activeDraft?'绘制属于你的动物，草稿会自动保存在当前浏览器。':'正式关卡只读；开始绘制或修改属性时，自动创建独立草稿。' }}</p></div><div class="save-badge" :class="state?.status??'official'" role="status">{{ activeDraft?statusText(state?.status):'正式关卡 · 受保护' }}<small v-if="activeDraft&&state?.status==='saved'">{{ new Date(activeDraft.updatedAt).toLocaleTimeString('zh-CN',{hour12:false}) }}</small></div></div>
+     <div class="page-heading"><div><div class="eyebrow">{{ activeDraft?'MY DRAFT':'HISTORICAL COLLECTION' }}</div><h1>{{ level.emoji }} {{ level.name }} <span>#{{ level.order }}</span></h1><p>{{ activeDraft?'绘制属于你的动物，草稿会自动保存在当前浏览器。':'历史关卡只读；开始绘制或修改属性时，自动创建独立草稿。' }}</p></div><div class="save-badge" :class="state?.status??'official'" role="status">{{ activeDraft?statusText(state?.status):'历史关卡 · 受保护' }}<small v-if="activeDraft&&state?.status==='saved'">{{ new Date(activeDraft.updatedAt).toLocaleTimeString('zh-CN',{hour12:false}) }}</small></div></div>
      <div v-if="state?.status==='error'" class="notice error" role="alert">保存失败：{{ state.error }} <button @click="save">重试保存</button><button @click="exportDraft">导出备份</button></div>
      <div v-if="jsonDirty" class="notice warning">JSON 文本尚未应用，已随草稿保存；画布编辑和正式操作暂时锁定，避免相互覆盖。<button @click="applyJson">应用 JSON</button><button @click="discardJson">放弃文本修改</button></div>
      <div class="editor-layout" :class="{'queue-layout':tab==='queue','analysis-layout':tab==='analysis'}">
@@ -166,7 +171,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
        <section v-if="activeDraft" class="draft-meta"><p>创建 {{ new Date(activeDraft.createdAt).toLocaleString('zh-CN') }}</p><p>修改 {{ new Date(activeDraft.updatedAt).toLocaleString('zh-CN') }}</p><p>来源：{{ activeDraft.source?`#${activeDraft.source.order} ${activeDraft.source.name}`:'新建空白画布' }}</p><details><summary>草稿唯一 ID</summary><code>{{ activeDraft.id }}</code></details><button class="button danger-quiet full" @click="deleteDraft">删除草稿</button></section>
       </aside>
      </div>
-     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.5 · 自动保存 / Ctrl+S 手动保存</span></footer>
+     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.6 · 自动保存 / Ctrl+S 手动保存</span></footer>
     </template>
    </div>
   </main>

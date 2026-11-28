@@ -1,0 +1,29 @@
+{
+  "version": "0.23.6",
+  "deliveryDate": "2026-11-28",
+  "platform": "Windows 11",
+  "tests": {
+    "passed": 386,
+    "failed": 0,
+    "skipped": 0,
+    "retainedBaselineTests": 343,
+    "newTests": 43,
+    "log": "final/12-test-after-storage-isolation.log"
+  },
+  "build": {
+    "passed": true,
+    "log": "final/13-build-after-storage-isolation.log"
+  },
+  "protectedFiles": 39,
+  "mainAcceptance": 35,
+  "parallelAcceptance": 14,
+  "screenshots": 24,
+  "mobileViewport": {
+    "width": 390,
+    "height": 844,
+    "physicalDeviceTested": false
+  },
+  "defaultOperatingLevels": 0,
+  "originalLevelsArchived": 30,
+  "scope": "V0.23.6 plus parallel capture presentation; no V0.23.7"
+}

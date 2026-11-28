@@ -1,0 +1,46 @@
+✔ operations: default catalog is empty and historical levels never become operating entries (1.5463ms)
+✔ animals: 100 unique IDs/names/numbers, four groups of 25, dog appears once (0.6013ms)
+✔ operations: Vue reactive values clone to plain data without altering originals (1.5196ms)
+✔ operations: drafts create independent stable IDs and preserve source (4.1176ms)
+✔ publish gate: requires valid enabled animal and fresh engine proof (7.4648ms)
+✔ publish gate: fake path, tools, six slots and capacity mismatch cannot enable (2.6134ms)
+✔ operations: updating via independent draft preserves ID, increments version and invalidates proof (2.3529ms)
+✔ operations: only first enabled entry initially accessible and disabled entries do not block (1.6687ms)
+✔ collection: unlocked/locked/planned states and separate opened progress (2.4713ms)
+✔ collection: repeated wins and several levels for the same animal are idempotent (1.3349ms)
+✔ collection: tool-assisted win unlocks but loss/editor/history never unlock (1.422ms)
+✔ collection: locked level or stale play session cannot write a win (1.1659ms)
+✔ collection: reorder and disabling preserve collection by ID (1.3229ms)
+✔ operations: delete unused entry retires ID; used entry is archived and retained (2.3462ms)
+✔ operations: used IDs/associations and revision replacement are protected (2.5391ms)
+✔ package: complete release and catalog round trip without mutating the protocol (6.3096ms)
+✔ package: corruption and rehashed but invalid enablement are rejected (3.4397ms)
+✔ assets: normalized PNG checksum verifies and malformed/truncated data is rejected (1.0517ms)
+✔ IndexedDB: draft workspace does not appear in published catalog until atomic publish (9.08ms)
+✔ IndexedDB: conflict and failed publish keep the previous snapshot intact (10.707ms)
+✔ IndexedDB: concurrent repeated wins merge once and reopen restores every record (6.0122ms)
+✔ IndexedDB: deleting used data fails before any workspace write (6.3272ms)
+✔ parallel: 2 balls receive unique engine-confirmed events and share real settlement (2.6772ms)
+✔ parallel: 3 balls receive unique engine-confirmed events and share real settlement (0.5222ms)
+✔ parallel: 5 balls receive unique engine-confirmed events and share real settlement (0.6093ms)
+✔ parallel: same-color balls receive disjoint pixels in original serial order (0.1495ms)
+✔ parallel: a waiting ball cannot block other colors and resumes when exposed (0.1401ms)
+✔ parallel: arrival barriers and outer-layer order remain the engine responsibility (0.1199ms)
+✔ parallel: calling pump twice cannot settle any pixel twice (0.1284ms)
+✔ parallel: bound pair confirmation equals atomic shared-engine selection (0.5137ms)
+✔ animation lanes: all 2 balls actually start before any particle resolves (4.4073ms)
+✔ animation lanes: all 3 balls actually start before any particle resolves (0.4044ms)
+✔ animation lanes: all 5 balls actually start before any particle resolves (0.2758ms)
+✔ animation lanes: global particle cap is respected without starving a ball (0.5839ms)
+✔ animation lanes: appending new exposures never creates a second lane for same ball (0.3301ms)
+✔ animation lanes: undo/restart/exit cancellation prevents stale completion and releases pool (0.3718ms)
+✔ animation lanes: a new generation is independent of unresolved prior particles (0.2725ms)
+✔ parallel: all historical reference paths match shared settlement at every step (1764.3939ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1853.4151

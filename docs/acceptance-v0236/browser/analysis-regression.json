@@ -1,0 +1,1072 @@
+{
+  "format": "animal-catcher-analysis",
+  "analysisVersion": "1.0.0",
+  "scoreVersion": "1.0.0",
+  "level": {
+    "id": "draft-968497aa-4c73-4341-9220-f09729bc02d1",
+    "order": 34,
+    "name": "同色双球并行验收",
+    "emoji": "🦊",
+    "dataFingerprint": "1067783a04db6a7aff5c5320f7f8d2b87b3b19b9bc09a96e576868c4a2b682bc",
+    "ruleFingerprint": "[{\"width\":3,\"height\":3,\"cells\":[0,0,0,0,0,0,1,1,1]},{\"ruleset\":\"animal-catcher-v0229\",\"slotCapacity\":5,\"queueColumns\":4,\"visibleRows\":3,\"legacyLevelIndex\":0,\"bondMilestones\":[]},{\"algorithm\":\"legacy-v0229\",\"seed\":20261124,\"difficulty\":2}]",
+    "size": 3,
+    "palette": [
+      "#78331e",
+      "#d65b20",
+      "#ffad36",
+      "#ffe2a2",
+      "#fff8df",
+      "#211b1a"
+    ],
+    "pixels": 9,
+    "balls": 3
+  },
+  "config": {
+    "mode": "quick",
+    "branchBudget": 200,
+    "totalBudget": 20000,
+    "runs": 10,
+    "seed": 20261126,
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "proofSource": "shared-solver",
+  "status": "complete",
+  "progress": {
+    "phase": "complete",
+    "done": 30,
+    "total": 30
+  },
+  "replay": {
+    "path": [
+      2,
+      0,
+      1
+    ],
+    "frames": [
+      {
+        "step": 0,
+        "state": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "q": [
+            [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 3
+              }
+            ],
+            [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 3
+              }
+            ],
+            [
+              {
+                "id": 3,
+                "c": 1,
+                "n": 3
+              }
+            ],
+            []
+          ],
+          "ss": [],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 9,
+        "visibleQueue": [
+          [
+            {
+              "id": 1,
+              "c": 0,
+              "n": 3
+            }
+          ],
+          [
+            {
+              "id": 2,
+              "c": 0,
+              "n": 3
+            }
+          ],
+          [
+            {
+              "id": 3,
+              "c": 1,
+              "n": 3
+            }
+          ],
+          []
+        ],
+        "status": "play",
+        "selected": [],
+        "removed": 0,
+        "events": [],
+        "pressure": {
+          "before": 0,
+          "after": 0,
+          "required": 0,
+          "freeBefore": 5,
+          "freeAfter": 5,
+          "legalChoices": 3,
+          "allocationOccupancy": 0,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 1,
+        "state": {
+          "a": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "q": [
+            [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 3
+              }
+            ],
+            [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 3
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 6,
+        "visibleQueue": [
+          [
+            {
+              "id": 1,
+              "c": 0,
+              "n": 3
+            }
+          ],
+          [
+            {
+              "id": 2,
+              "c": 0,
+              "n": 3
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 2,
+        "selected": [
+          {
+            "id": 3,
+            "c": 1,
+            "n": 3,
+            "column": 2,
+            "color": 1,
+            "capacity": 3
+          }
+        ],
+        "removed": 3,
+        "events": [],
+        "pressure": {
+          "before": 0,
+          "after": 0,
+          "required": 1,
+          "freeBefore": 5,
+          "freeAfter": 5,
+          "legalChoices": 3,
+          "allocationOccupancy": 1,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 2,
+        "state": {
+          "a": [
+            -1,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "q": [
+            [],
+            [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 3
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 3,
+        "visibleQueue": [
+          [],
+          [
+            {
+              "id": 2,
+              "c": 0,
+              "n": 3
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 0,
+        "selected": [
+          {
+            "id": 1,
+            "c": 0,
+            "n": 3,
+            "column": 0,
+            "color": 0,
+            "capacity": 3
+          }
+        ],
+        "removed": 3,
+        "events": [],
+        "pressure": {
+          "before": 0,
+          "after": 0,
+          "required": 1,
+          "freeBefore": 5,
+          "freeAfter": 5,
+          "legalChoices": 2,
+          "allocationOccupancy": 1,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 3,
+        "state": {
+          "a": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "q": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "ss": [],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 0,
+        "visibleQueue": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "status": "win",
+        "column": 1,
+        "selected": [
+          {
+            "id": 2,
+            "c": 0,
+            "n": 3,
+            "column": 1,
+            "color": 0,
+            "capacity": 3
+          }
+        ],
+        "removed": 3,
+        "events": [],
+        "pressure": {
+          "before": 0,
+          "after": 0,
+          "required": 1,
+          "freeBefore": 5,
+          "freeAfter": 5,
+          "legalChoices": 1,
+          "allocationOccupancy": 1,
+          "instantaneousPeak": null
+        }
+      }
+    ],
+    "probeVisits": 0
+  },
+  "pressure": {
+    "steps": 3,
+    "averageOccupancy": 0,
+    "peakOccupancy": 0,
+    "highPressureSteps": 0,
+    "highPressureRatio": 0,
+    "longestHighPressureRun": 0,
+    "highPressureIntervals": [],
+    "doubleSlotChoices": 0,
+    "doubleSlotLoad": 0,
+    "allocationPeak": 1,
+    "instantaneousPeak": null
+  },
+  "decisions": [
+    {
+      "step": 0,
+      "operations": [
+        {
+          "key": "1",
+          "columns": [
+            0
+          ],
+          "ids": [
+            1
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 1,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 2,
+              "probeVisits": 0,
+              "path": [
+                2,
+                1
+              ],
+              "cached": false
+            }
+          ]
+        },
+        {
+          "key": "2",
+          "columns": [
+            1
+          ],
+          "ids": [
+            2
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 0,
+              "occupiedAfter": 1,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 2,
+              "probeVisits": 0,
+              "path": [
+                2,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        },
+        {
+          "key": "3",
+          "columns": [
+            2
+          ],
+          "ids": [
+            3
+          ],
+          "initiators": [
+            2
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 2,
+              "removed": 3,
+              "occupiedAfter": 0,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 2,
+              "probeVisits": 0,
+              "path": [
+                0,
+                1
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 3,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 3,
+      "uniqueCorrect": false,
+      "forced": false
+    },
+    {
+      "step": 1,
+      "operations": [
+        {
+          "key": "1",
+          "columns": [
+            0
+          ],
+          "ids": [
+            1
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 3,
+              "occupiedAfter": 0,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 1,
+              "probeVisits": 0,
+              "path": [
+                1
+              ],
+              "cached": false
+            }
+          ]
+        },
+        {
+          "key": "2",
+          "columns": [
+            1
+          ],
+          "ids": [
+            2
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 3,
+              "occupiedAfter": 0,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 1,
+              "probeVisits": 0,
+              "path": [
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 2,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 2,
+      "uniqueCorrect": false,
+      "forced": false
+    },
+    {
+      "step": 2,
+      "operations": [
+        {
+          "key": "2",
+          "columns": [
+            1
+          ],
+          "ids": [
+            2
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 3,
+              "occupiedAfter": 0,
+              "status": "solvable",
+              "path": [],
+              "visits": 0,
+              "probeVisits": 0
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 1,
+      "uniqueCorrect": false,
+      "forced": true
+    }
+  ],
+  "branches": {
+    "legalOperations": 6,
+    "knownOperations": 6,
+    "solvableOperations": 6,
+    "wrongOperations": 0,
+    "unknownOperations": 0,
+    "coverage": 1,
+    "provenWrongRatio": 0,
+    "wrongRatioLower": 0,
+    "wrongRatioUpper": 0,
+    "uniqueCorrectNodes": 0,
+    "decisionStates": 3,
+    "uncertainStates": 0
+  },
+  "simulations": [
+    {
+      "strategy": "random",
+      "label": "算法策略表现，不是真实玩家通关率",
+      "requested": 10,
+      "completed": 10,
+      "unknown": 0,
+      "winRate": 1,
+      "averageProgress": 1,
+      "averageFailureSteps": null,
+      "averageOperations": 3,
+      "commonFailures": [],
+      "trials": [
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 626552110
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "failure": null,
+          "seed": 3280987871
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 1640456336
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            1,
+            0,
+            2
+          ],
+          "failure": null,
+          "seed": 4294892097
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "failure": null,
+          "seed": 2654360562
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 1013829027
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            1,
+            0,
+            2
+          ],
+          "failure": null,
+          "seed": 3668264788
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 2027733253
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "failure": null,
+          "seed": 387201718
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "failure": null,
+          "seed": 3041637479
+        }
+      ]
+    },
+    {
+      "strategy": "release-slots",
+      "label": "算法策略表现，不是真实玩家通关率",
+      "requested": 10,
+      "completed": 10,
+      "unknown": 0,
+      "winRate": 1,
+      "averageProgress": 1,
+      "averageFailureSteps": null,
+      "averageOperations": 3,
+      "commonFailures": [],
+      "trials": [
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 2873374629
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 1232843094
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 3887278855
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 2246747320
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 606215785
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 3260651546
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 1620120011
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 4274555772
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 2634024237
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 993492702
+        }
+      ]
+    },
+    {
+      "strategy": "remove-pixels",
+      "label": "算法策略表现，不是真实玩家通关率",
+      "requested": 10,
+      "completed": 10,
+      "unknown": 0,
+      "winRate": 1,
+      "averageProgress": 1,
+      "averageFailureSteps": null,
+      "averageOperations": 3,
+      "commonFailures": [],
+      "trials": [
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 825229852
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 3479665613
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 1839134078
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 198602543
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 2853038304
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 1212506769
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 3866942530
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 2226410995
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 585879460
+        },
+        {
+          "status": "win",
+          "steps": 3,
+          "progress": 1,
+          "path": [
+            2,
+            1,
+            0
+          ],
+          "failure": null,
+          "seed": 3240315221
+        }
+      ]
+    }
+  ],
+  "score": {
+    "version": "1.0.0",
+    "value": 0,
+    "rating": "入门",
+    "confidence": "完整覆盖",
+    "coverage": 1,
+    "range": [
+      0,
+      1
+    ],
+    "components": [
+      {
+        "key": "pressure",
+        "weight": 30,
+        "normalized": 0,
+        "points": 0,
+        "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+      },
+      {
+        "key": "risk",
+        "weight": 30,
+        "normalized": 0,
+        "points": 0,
+        "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+      },
+      {
+        "key": "decisions",
+        "weight": 20,
+        "normalized": 0,
+        "points": 0,
+        "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+      },
+      {
+        "key": "binding",
+        "weight": 10,
+        "normalized": 0,
+        "points": 0,
+        "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+      },
+      {
+        "key": "length",
+        "weight": 10,
+        "normalized": 0.03,
+        "points": 0.3,
+        "explanation": "min(通关步数/100, 1)"
+      }
+    ],
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "budget": {
+    "limit": 20000,
+    "used": 170,
+    "mainVisits": 11,
+    "probeVisits": 0,
+    "transitionUnits": 159,
+    "cacheHits": 0,
+    "overrun": 0,
+    "replayProbeVisits": 0
+  },
+  "limitations": [
+    "回放为真实引擎稳定状态，不含动画帧。瞬时峰值接口未公开；入槽占用是原子选取的槽位需求，不是动画采样。",
+    "总预算计主搜索节点、绑定探测节点和转换次数。必要证明回放先完整验证；其成本及原引擎不可切片的单次调用可能超额，随后不再启动分支或模拟工作。Worker可立即终止。",
+    "绑定联合操作只计一次；双方发起次序分别检查，详情保留各自结果。",
+    "评分基于所选通关路径及相邻合法选择，不覆盖全部可达状态；初始权重尚未用真实玩家数据校准。",
+    "评分和模拟仅解释算法表现，不等同真实玩家体验，不影响正式关卡导出。"
+  ]
+}

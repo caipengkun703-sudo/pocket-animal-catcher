@@ -1,0 +1,82 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "commands": [
+    {
+      "command": "npm.cmd ci",
+      "start": "2026-11-27T16:56:51.491471+00:00",
+      "end": "2026-11-27T16:56:58.154199+00:00",
+      "exitCode": 0,
+      "log": "01-ci.log"
+    },
+    {
+      "command": "npm.cmd test",
+      "start": "2026-11-27T16:56:58.220524+00:00",
+      "end": "2026-11-27T16:57:02.862163+00:00",
+      "exitCode": 0,
+      "log": "02-test.log"
+    },
+    {
+      "command": "npm.cmd run build",
+      "start": "2026-11-27T16:57:02.863161+00:00",
+      "end": "2026-11-27T16:57:06.740849+00:00",
+      "exitCode": 0,
+      "log": "03-run-build.log"
+    },
+    {
+      "command": "npm.cmd run verify:protected",
+      "start": "2026-11-27T16:57:06.741849+00:00",
+      "end": "2026-11-27T16:57:07.154773+00:00",
+      "exitCode": 0,
+      "log": "04-run-verify-protected.log"
+    },
+    {
+      "command": "npm.cmd run verify:levels",
+      "start": "2026-11-27T16:57:07.154773+00:00",
+      "end": "2026-11-27T16:57:08.222025+00:00",
+      "exitCode": 0,
+      "log": "05-run-verify-levels.log"
+    },
+    {
+      "command": "npm.cmd run verify:manual",
+      "start": "2026-11-27T16:57:08.222025+00:00",
+      "end": "2026-11-27T16:57:08.750110+00:00",
+      "exitCode": 0,
+      "log": "06-run-verify-manual.log"
+    },
+    {
+      "command": "npm.cmd run verify:bonds",
+      "start": "2026-11-27T16:57:08.750110+00:00",
+      "end": "2026-11-27T16:57:09.397256+00:00",
+      "exitCode": 0,
+      "log": "07-run-verify-bonds.log"
+    },
+    {
+      "command": "node scripts/verify-browser-bonds.mjs",
+      "start": "2026-11-27T16:57:09.397256+00:00",
+      "end": "2026-11-27T16:57:09.584520+00:00",
+      "exitCode": 0,
+      "log": "08-scripts-verify-browser-bonds.mjs.log"
+    },
+    {
+      "command": "npm.cmd run verify:analysis",
+      "start": "2026-11-27T16:57:09.585525+00:00",
+      "end": "2026-11-27T16:57:20.783591+00:00",
+      "exitCode": 0,
+      "log": "09-run-verify-analysis.log"
+    },
+    {
+      "command": "npm.cmd run verify:browser-analysis",
+      "start": "2026-11-27T16:57:20.783591+00:00",
+      "end": "2026-11-27T16:57:36.123649+00:00",
+      "exitCode": 0,
+      "log": "10-run-verify-browser-analysis.log"
+    },
+    {
+      "command": "npm.cmd run verify:browser-operations",
+      "start": "2026-11-27T16:57:36.124647+00:00",
+      "end": "2026-11-27T16:57:37.029631+00:00",
+      "exitCode": 0,
+      "log": "11-run-verify-browser-operations.log"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "commands": [
+    {
+      "command": "npm.cmd ci",
+      "start": "2026-11-27T02:28:07.053335+00:00",
+      "end": "2026-11-27T02:28:11.065539+00:00",
+      "exitCode": 0,
+      "log": "01-ci.log"
+    },
+    {
+      "command": "npm.cmd test",
+      "start": "2026-11-27T02:28:11.131753+00:00",
+      "end": "2026-11-27T02:28:15.283190+00:00",
+      "exitCode": 0,
+      "log": "02-test.log"
+    },
+    {
+      "command": "npm.cmd run build",
+      "start": "2026-11-27T02:28:15.283190+00:00",
+      "end": "2026-11-27T02:28:19.263582+00:00",
+      "exitCode": 0,
+      "log": "03-run-build.log"
+    },
+    {
+      "command": "npm.cmd run verify:protected",
+      "start": "2026-11-27T02:28:19.263582+00:00",
+      "end": "2026-11-27T02:28:19.682084+00:00",
+      "exitCode": 0,
+      "log": "04-run-verify-protected.log"
+    },
+    {
+      "command": "npm.cmd run verify:levels",
+      "start": "2026-11-27T02:28:19.683086+00:00",
+      "end": "2026-11-27T02:28:20.784952+00:00",
+      "exitCode": 0,
+      "log": "05-run-verify-levels.log"
+    },
+    {
+      "command": "npm.cmd run verify:manual",
+      "start": "2026-11-27T02:28:20.785952+00:00",
+      "end": "2026-11-27T02:28:21.302589+00:00",
+      "exitCode": 0,
+      "log": "06-run-verify-manual.log"
+    },
+    {
+      "command": "npm.cmd run verify:bonds",
+      "start": "2026-11-27T02:28:21.303109+00:00",
+      "end": "2026-11-27T02:28:21.923126+00:00",
+      "exitCode": 0,
+      "log": "07-run-verify-bonds.log"
+    },
+    {
+      "command": "npm.cmd run verify:analysis",
+      "start": "2026-11-27T02:28:21.923126+00:00",
+      "end": "2026-11-27T02:28:33.294063+00:00",
+      "exitCode": 0,
+      "log": "08-run-verify-analysis.log"
+    },
+    {
+      "command": "npm.cmd run verify:browser-analysis",
+      "start": "2026-11-27T02:28:33.294063+00:00",
+      "end": "2026-11-27T02:28:46.668690+00:00",
+      "exitCode": 0,
+      "log": "09-run-verify-browser-analysis.log"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "version": "0.23.6",
+  "main": [
+    {
+      "number": 1,
+      "name": "原30关从运营列表移除",
+      "status": "passed",
+      "evidence": "默认 published.entries 为空；正式游戏只读启用目录。空状态实操。"
+    },
+    {
+      "number": 2,
+      "name": "历史30关完整保留",
+      "status": "passed",
+      "evidence": "39文件SHA报告及30关求解回归，编辑器历史列表30关。"
+    },
+    {
+      "number": 3,
+      "name": "空列表正常展示",
+      "status": "passed",
+      "evidence": "02、19、22截图；开始按钮禁用，无伪造关卡。"
+    },
+    {
+      "number": 4,
+      "name": "从草稿创建正式关卡",
+      "status": "passed",
+      "evidence": "实际复制历史狐狸草稿并生成独立UUID条目。"
+    },
+    {
+      "number": 5,
+      "name": "正式JSON导入",
+      "status": "passed",
+      "evidence": "实际导入4个合法小型关卡。"
+    },
+    {
+      "number": 6,
+      "name": "批量导入及错误报告",
+      "status": "passed",
+      "evidence": "4个成功、1个容量不守恒失败；03截图。"
+    },
+    {
+      "number": 7,
+      "name": "排序可调整",
+      "status": "passed",
+      "evidence": "验收赤狐调到30位，15截图，原ID/记录保持。"
+    },
+    {
+      "number": 8,
+      "name": "启用与停用",
+      "status": "passed",
+      "evidence": "3关启用发布，未启用样例不显示，最后全部归档停用。"
+    },
+    {
+      "number": 9,
+      "name": "内容更新与版本隔离",
+      "status": "passed",
+      "evidence": "第3条目更新为v2；未发布时正式游戏仍0/9像素，发布后绑定4像素。"
+    },
+    {
+      "number": 10,
+      "name": "严格启用门禁",
+      "status": "passed",
+      "evidence": "无动物/无证明/内容过期拒绝；重新求解1步后启用。正式协议不变。"
+    },
+    {
+      "number": 11,
+      "name": "100种动物资料",
+      "status": "passed",
+      "evidence": "自动测试检查唯一ID/名称/编号，原始配置100条。"
+    },
+    {
+      "number": 12,
+      "name": "四大分类",
+      "status": "passed",
+      "evidence": "各25条；家养重复狗去重，实际森林筛选。"
+    },
+    {
+      "number": 13,
+      "name": "动物资料独立编辑",
+      "status": "passed",
+      "evidence": "编辑赤狐介绍、分类筛选，与正式关卡协议分离。"
+    },
+    {
+      "number": 14,
+      "name": "上传图鉴图片",
+      "status": "passed",
+      "evidence": "实际上传历史原创fox.png，经安全解码规范化PNG。"
+    },
+    {
+      "number": 15,
+      "name": "生成剪影",
+      "status": "passed",
+      "evidence": "完整关卡像素图生成+透明度剪影，上传图片后再次生成。"
+    },
+    {
+      "number": 16,
+      "name": "正式关卡关联动物",
+      "status": "passed",
+      "evidence": "3关关联森林赤狐/家养家兔，2关共用赤狐。"
+    },
+    {
+      "number": 17,
+      "name": "图鉴总进度",
+      "status": "passed",
+      "evidence": "实际显示0/100、2/100，开放2种与开放0种独立统计。"
+    },
+    {
+      "number": 18,
+      "name": "分类进度",
+      "status": "passed",
+      "evidence": "森林1/25、家养1/25实操截图09。"
+    },
+    {
+      "number": 19,
+      "name": "三种动物状态",
+      "status": "passed",
+      "evidence": "未通关前2种未解锁、其余待开放；通关后2种已解锁。"
+    },
+    {
+      "number": 20,
+      "name": "首次正式成功解锁",
+      "status": "passed",
+      "evidence": "实际首关三次点击通关，06首次弹窗与player-records.json。"
+    },
+    {
+      "number": 21,
+      "name": "重复通关不重复收藏",
+      "status": "passed",
+      "evidence": "第3关同一动物+重复挑战，仍3条通关/2个动物。"
+    },
+    {
+      "number": 22,
+      "name": "道具通关正常解锁",
+      "status": "passed",
+      "evidence": "第二关实际+1槽后通关，usedTools:true写入。"
+    },
+    {
+      "number": 23,
+      "name": "试玩不解锁",
+      "status": "passed",
+      "evidence": "五球、绑定、同色试玩后正式玩家JSON保持不变。"
+    },
+    {
+      "number": 24,
+      "name": "首次捕捉展示",
+      "status": "passed",
+      "evidence": "完整像素图、名字、分类、编号、介绍、分类进度及两按钮。"
+    },
+    {
+      "number": 25,
+      "name": "刷新恢复",
+      "status": "passed",
+      "evidence": "编辑器、正式游戏多次刷新恢复目录、草稿、素材与收藏。"
+    },
+    {
+      "number": 26,
+      "name": "重排保留记录",
+      "status": "passed",
+      "evidence": "排序后全部已通关可再挑战，玩家JSON逐字段不变。"
+    },
+    {
+      "number": 27,
+      "name": "历史存档隔离",
+      "status": "passed",
+      "evidence": "独立IDB与存储前缀；旧键原值不改写/不映射，专项测试通过。"
+    },
+    {
+      "number": 28,
+      "name": "完整包导入导出",
+      "status": "passed",
+      "evidence": "UI导出→重新导入→再次导出；除工作修订号外内容全等。"
+    },
+    {
+      "number": 29,
+      "name": "原343测试保留通过",
+      "status": "passed",
+      "evidence": "21个原测试/辅助文件SHA与Git基线逐字节一致，全量386通过。"
+    },
+    {
+      "number": 30,
+      "name": "新增专项测试",
+      "status": "passed",
+      "evidence": "43项：运营/动物/收藏/IDB/隔离27项，并行事件/调度16项。"
+    },
+    {
+      "number": 31,
+      "name": "生产构建",
+      "status": "passed",
+      "evidence": "vue-tsc及Vite最终构建成功，13-build-after-storage-isolation.log。"
+    },
+    {
+      "number": 32,
+      "name": "39保护文件不变",
+      "status": "passed",
+      "evidence": "protected-sha256.json 39/39。"
+    },
+    {
+      "number": 33,
+      "name": "历史关卡与样例回归",
+      "status": "passed",
+      "evidence": "30关；555像素手动31关59步；A/B/C为62/60/57步。"
+    },
+    {
+      "number": 34,
+      "name": "分析工具正常",
+      "status": "passed",
+      "evidence": "34报告、1652帧、3619可解分支、1500试验路径复核；新UI实际分析并跳至通关。"
+    },
+    {
+      "number": 35,
+      "name": "真实浏览器端到端",
+      "status": "passed",
+      "evidence": "截图/导出包/游戏状态/玩家记录均来自实际UI，详见browser-report.md。"
+    }
+  ],
+  "parallel": [
+    {
+      "number": 1,
+      "name": "2种颜色同时吸附",
+      "status": "passed",
+      "evidence": "绑定双球实际峰值2；bound-two-state.json。"
+    },
+    {
+      "number": 2,
+      "name": "3颗以上同时吸附",
+      "status": "passed",
+      "evidence": "正式首关与同色夹具均实际峰值3。"
+    },
+    {
+      "number": 3,
+      "name": "5颗球同时吸附",
+      "status": "passed",
+      "evidence": "桌面与390×844两次实际峰值5球/10轨迹。"
+    },
+    {
+      "number": 4,
+      "name": "同色不重复归属",
+      "status": "passed",
+      "evidence": "same-color-state.json 9个唯一像素；2颗同色球各3个不同像素。"
+    },
+    {
+      "number": 5,
+      "name": "等待不阻塞",
+      "status": "passed",
+      "evidence": "前4球等待，第5球暴露新颜色后5球同时播放；事件严格由consume确认。"
+    },
+    {
+      "number": 6,
+      "name": "绑定球同时播放",
+      "status": "passed",
+      "evidence": "双球联合入槽并行，正式与试玩事件完全相同。"
+    },
+    {
+      "number": 7,
+      "name": "快速点击状态一致",
+      "status": "passed",
+      "evidence": "连续选取5球与3球；单次事件唯一、最终容量0、完整清空。"
+    },
+    {
+      "number": 8,
+      "name": "撤销/重开/退出清理",
+      "status": "passed",
+      "evidence": "真实UI撤回等待球、吸附前重开/退出；effects=0；异步中断专项测试。"
+    },
+    {
+      "number": 9,
+      "name": "胜负与引擎一致",
+      "status": "passed",
+      "evidence": "实际win/lose记录独立通过共享引擎和事件验证。"
+    },
+    {
+      "number": 10,
+      "name": "正式与试玩一致",
+      "status": "passed",
+      "evidence": "bound-official-state与bound-two-state的事件、队列、槽位和像素全等。"
+    },
+    {
+      "number": 11,
+      "name": "历史及绑定回归",
+      "status": "passed",
+      "evidence": "30关逐步并行事件结算等于引擎settle，A/B/C求解重放通过。"
+    },
+    {
+      "number": 12,
+      "name": "求解和难度不变",
+      "status": "passed",
+      "evidence": "共享引擎未修改；34个原分析报告重算比对通过。"
+    },
+    {
+      "number": 13,
+      "name": "新增并行专项测试",
+      "status": "passed",
+      "evidence": "16项，包括粒子上限、公平调度、同色、等待、联合绑定、取消及新旧代隔离。"
+    },
+    {
+      "number": 14,
+      "name": "浏览器及移动尺寸",
+      "status": "passed",
+      "evidence": "实际Chromium、390×844；非实体手机测试。"
+    }
+  ]
+}

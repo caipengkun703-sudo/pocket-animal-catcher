@@ -1,0 +1,42 @@
+- main:
+  - heading "动物捕捉器" [level=1]
+  - button "⌂ 首页"
+  - button "音效：开" [pressed]
+  - button "重开"
+  - generic: 第 3 / 3 关 · 赤狐重复捕捉
+  - generic: 0 / 9 像素
+  - heading "捕捉槽位 0/5" [level=2]:
+    - text: 捕捉槽位
+    - generic: 0/5
+  - generic: +
+  - generic: +
+  - generic: +
+  - generic: +
+  - generic: +
+  - heading "道具" [level=2]
+  - button "↶ 撤回 库存 1 · 暂无记录" [disabled]:
+    - generic: ↶
+    - generic: 撤回
+    - generic: 库存 1 · 暂无记录
+  - button "▣＋ +1槽 库存 1 · 增加第六槽":
+    - generic: ▣＋
+    - generic: +1槽
+    - generic: 库存 1 · 增加第六槽
+  - button "👆 随手拿 库存 1":
+    - generic: 👆
+    - generic: 随手拿
+    - generic: 库存 1
+  - button "🥅 捕捉网 库存 1":
+    - generic: 🥅
+    - generic: 捕捉网
+    - generic: 库存 1
+  - heading "捕捉球" [level=2]
+  - button "第1排第1列捕捉球，容量3":
+    - generic: "3"
+  - button "第1排第2列捕捉球，容量3":
+    - generic: "3"
+  - button "第1排第3列捕捉球，容量3":
+    - generic: "3"
+  - generic: 剩余捕捉球：3 个
+  - generic: 选择合适颜色的捕捉球
+  - button "提示"
