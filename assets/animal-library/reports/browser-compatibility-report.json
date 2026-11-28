@@ -1,0 +1,2004 @@
+{
+  "format": "animal-library-browser-record-audit",
+  "version": 1,
+  "executedAt": "2026-11-28T15:08:07.048808+00:00",
+  "method": "Read-only audit of saved real browser UI observations; Pillow PNG decode and per-cell RGBA reconstruction. This script does not perform or substitute for browser operations.",
+  "pythonVersion": "3.12.0",
+  "pillowVersion": "12.1.1",
+  "status": "passed",
+  "cases": 24,
+  "passed": 24,
+  "failed": 0,
+  "globalChecks": {
+    "eightAnimalsTwentyFourVariants": true,
+    "exactAnimalVariantSet": true,
+    "refreshFlagRecorded": true,
+    "refreshDeepEqualToLastGenerated": true,
+    "allTwentyFourDraftIdsUnique": true,
+    "sourceEvidenceUnmodified": true
+  },
+  "globalErrors": [],
+  "browserObservationWindow": {
+    "first": "2026-11-28T14:54:21.527Z",
+    "lastImport": "2026-11-28T15:04:55.282Z",
+    "refresh": "2026-11-28T15:05:08.237Z"
+  },
+  "evidenceHashes": {
+    "animal-domestic-004-large-preview.jpg": "bce321200a52f69dcfa1234581f72d37792fc0683f6db3bafa105fbe555748c9",
+    "animal-domestic-004-medium-preview.jpg": "ad7ae07c31d3ea2e31db31f0c8bc7ddfb605db87215e9e4a53f727f8408e99dc",
+    "animal-domestic-007-large-preview.jpg": "5c05938d4c6696c12f26dbf3047e273a59d70ce82c1def8b3c7b9713274d91b8",
+    "animal-domestic-007-medium-preview.jpg": "1a4477688ceeec8edb41b8491c29298a19e9633e3c90c1c4c98a84588710784a",
+    "animal-domestic-007-small-preview.jpg": "efb346baad0f2c87c94bcf0020082cade5ee3580c0b4489ee1aeb208f1342b28",
+    "animal-forest-001-large-preview.jpg": "349af56f18aed884a7bae863aece155407399bd7bb8763122a7b6e4238b69e02",
+    "animal-forest-001-medium-preview.jpg": "c7bc56e17b1e2650db0e10f59e9ef8851e58f4449c4da6f1ad5a068c3d196197",
+    "animal-forest-001-small-preview.jpg": "76ffc607f0e9d59b85b67c9880e80958436112d9b002e18f3d427358cfd26e9a",
+    "animal-forest-010-large-preview.jpg": "bb9b7a27d4610b418b7a4530c5c0a460982a99f537d33b9424f0c6ed638b88f6",
+    "animal-forest-010-medium-preview.jpg": "25e03dfc2beb20fce52a4fc73935ac6e6e1472473158bbe5cc33aaa20dd0054a",
+    "animal-forest-010-small-preview.jpg": "1da063193a61d0652a7a802ef3aa905c1a5bc03d9808b24efcf582ae2273244e",
+    "animal-grassland-001-large-preview.jpg": "52024651aa6d4e62f0705853b70a7079c10efd96761e7ed21787fc526fa06f29",
+    "animal-grassland-001-medium-preview.jpg": "4b491b226133c4a628d96c3eef24ad7fa7b78efbccce0dfcf7f86fdb6fe16e4a",
+    "animal-grassland-001-small-preview.jpg": "248fd514c3b5762dda89a1aa86616736ab14f21492db5d4c8b113ead3efaca07",
+    "animal-grassland-003-large-preview.jpg": "2ad30a1bb63acbedb635f74d90def7f257350c4c31952370652a4b6029ed366a",
+    "animal-grassland-003-medium-preview.jpg": "d37bb43093420699a9678d17caf8ef523ae8f77245847204c2cb70a12fca6d04",
+    "animal-grassland-003-small-preview.jpg": "4ad9360e0717d6651a93e320c2bfce8549ae853470c180c480271b0508acbde9",
+    "animal-ocean-001-large-preview.jpg": "633d6470f64e9b30739a3f2d1f99ea779154a3052397568cfa0d8cadf169cdd2",
+    "animal-ocean-001-medium-preview.jpg": "08305c6cdee10b8ac8553c53ecd419d70a0f3e4969ca85c70ab7889d935972e1",
+    "animal-ocean-001-small-preview.jpg": "7853606db4a8f5112b37874bdc207a0cf6d837e80a3eb35b1a6bd6273f2d3224",
+    "animal-ocean-014-large-preview.jpg": "d012aad626b0eb2937c253f031c1d40b3b3697580c054be851515e15349ea3ca",
+    "animal-ocean-014-medium-preview.jpg": "ae256eca181b51c06d7344a377c50a6ae787de53f4a52c1789a4bbc0468dc9b1",
+    "animal-ocean-014-small-preview.jpg": "6d261b02b170b89ba85c1502f950aefac2104fcc759a403878c3235a8e18d819",
+    "cow-small-draft.jpg": "a227b5b215f0f442199d868255e2adfe10316bd7cfe1790c389591138b6ba020",
+    "import-records.json": "90358b7075daa27068a08ae3a4d8b184756a2f7ab3ead15f1c7f06af1e3057be",
+    "library-preview.jpg": "5ff31a53a95c43f3fc9fdf652f11391fbe24480f879a6869e1225f27946a9f52",
+    "preview-ui-records.json": "36524e2bd74a6aed87059634c595530fb6ebaf62347e866882e28ffee9eae433",
+    "refresh-record.json": "7fb3683b52167e0fe64de2c8f8a3bf862e5d3b92f649a8ede329943ae5825ed6"
+  },
+  "records": [
+    {
+      "animalId": "animal-domestic-004",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:54:21.527Z",
+      "name": "奶牛",
+      "source": "domestic/animal-domestic-004/small.png",
+      "sourceSha256": "d9d8dd9a5ab647a3af09e6637232c091cb53d52398ea3c6dd0947cf7808a98ba",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 339,
+        "colorPixels": [
+          170,
+          69,
+          18,
+          18,
+          32,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "91b89c741f04486f440624a670d96dac39b9505c9d9f8d99da7b8d995dd129eb"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 339,
+        "colorPixels": [
+          170,
+          69,
+          18,
+          18,
+          32,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "91b89c741f04486f440624a670d96dac39b9505c9d9f8d99da7b8d995dd129eb"
+      },
+      "draftId": "draft-b4e8f951-7bff-44b1-98f8-29a78499b0cc",
+      "order": 31,
+      "generatedBalls": 37,
+      "colorCapacity": [
+        170,
+        69,
+        18,
+        18,
+        32,
+        32
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/cow-small-draft.jpg",
+      "screenshotSha256": "a227b5b215f0f442199d868255e2adfe10316bd7cfe1790c389591138b6ba020",
+      "accessibilityEvidenceFields": [],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-004",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:13.065Z",
+      "name": "奶牛",
+      "source": "domestic/animal-domestic-004/medium.png",
+      "sourceSha256": "8918a55d1315755f6ca625317ef0ec8e700cfdaecb11d0db89addce861ea5111",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 467,
+        "colorPixels": [
+          227,
+          92,
+          33,
+          24,
+          46,
+          45
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "512ae9f5bea86ab127b27f51de05a0169ea3ae1a0cd6fa5ee9ea2b2648b412a1"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 467,
+        "colorPixels": [
+          227,
+          92,
+          33,
+          24,
+          46,
+          45
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "512ae9f5bea86ab127b27f51de05a0169ea3ae1a0cd6fa5ee9ea2b2648b412a1"
+      },
+      "draftId": "draft-0fd0f22f-0a08-4c2b-8e41-500fe7eaaec3",
+      "order": 32,
+      "generatedBalls": 47,
+      "colorCapacity": [
+        227,
+        92,
+        33,
+        24,
+        46,
+        45
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-domestic-004-medium-preview.jpg",
+      "screenshotSha256": "ad7ae07c31d3ea2e31db31f0c8bc7ddfb605db87215e9e4a53f727f8408e99dc",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-004",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:17.449Z",
+      "name": "奶牛",
+      "source": "domestic/animal-domestic-004/large.png",
+      "sourceSha256": "f52917359e374c452b321a85fb831598d2da925e71aa8901d45cb7140b901de8",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 549,
+        "colorPixels": [
+          269,
+          102,
+          42,
+          24,
+          49,
+          63
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "1469a730631754f4fa9b07d2a057ecd864eae8b589b61554c9ff97d80ba1c994"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 549,
+        "colorPixels": [
+          269,
+          102,
+          42,
+          24,
+          49,
+          63
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "1469a730631754f4fa9b07d2a057ecd864eae8b589b61554c9ff97d80ba1c994"
+      },
+      "draftId": "draft-31a5e334-1bbb-4d9d-a03f-51f940146a77",
+      "order": 33,
+      "generatedBalls": 55,
+      "colorCapacity": [
+        269,
+        102,
+        42,
+        24,
+        49,
+        63
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-domestic-004-large-preview.jpg",
+      "screenshotSha256": "bce321200a52f69dcfa1234581f72d37792fc0683f6db3bafa105fbe555748c9",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:31.027Z",
+      "name": "小猪",
+      "source": "domestic/animal-domestic-007/small.png",
+      "sourceSha256": "a80f681b18f5adc18908d3afda5fa154ce3dcc81159aff3ba4482b8011e62f48",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 393,
+        "colorPixels": [
+          123,
+          135,
+          29,
+          35,
+          52,
+          19
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "49abe94d8bea1356e4c063f2f82c1a542b61a29deafa70ced5e8ca1993d0d10f"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 393,
+        "colorPixels": [
+          123,
+          135,
+          29,
+          35,
+          52,
+          19
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "49abe94d8bea1356e4c063f2f82c1a542b61a29deafa70ced5e8ca1993d0d10f"
+      },
+      "draftId": "draft-ffc6fa45-bb2b-4ec6-a249-41ef5ee07509",
+      "order": 34,
+      "generatedBalls": 46,
+      "colorCapacity": [
+        123,
+        135,
+        29,
+        35,
+        52,
+        19
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-domestic-007-small-preview.jpg",
+      "screenshotSha256": "efb346baad0f2c87c94bcf0020082cade5ee3580c0b4489ee1aeb208f1342b28",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:35.349Z",
+      "name": "小猪",
+      "source": "domestic/animal-domestic-007/medium.png",
+      "sourceSha256": "b46a59facb010714d6774e8854fdc267cacaaf5a386a84d9325300e425388e7b",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 500,
+        "colorPixels": [
+          145,
+          168,
+          43,
+          45,
+          72,
+          27
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "b396260f8e48cc9009ac90472b4be4c02f5d30eacb6512a9c09f1e33882dc80e"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 500,
+        "colorPixels": [
+          145,
+          168,
+          43,
+          45,
+          72,
+          27
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "b396260f8e48cc9009ac90472b4be4c02f5d30eacb6512a9c09f1e33882dc80e"
+      },
+      "draftId": "draft-2aa9052b-750e-4ca8-97a2-269c0db55856",
+      "order": 35,
+      "generatedBalls": 55,
+      "colorCapacity": [
+        145,
+        168,
+        43,
+        45,
+        72,
+        27
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-domestic-007-medium-preview.jpg",
+      "screenshotSha256": "1a4477688ceeec8edb41b8491c29298a19e9633e3c90c1c4c98a84588710784a",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:39.753Z",
+      "name": "小猪",
+      "source": "domestic/animal-domestic-007/large.png",
+      "sourceSha256": "d684fe7adb2a9346607634a33c1f35aaa26248b5596bf9fe07612c6f52cf0dbc",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 588,
+        "colorPixels": [
+          154,
+          206,
+          51,
+          47,
+          97,
+          33
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "4515103edff9c1ee96b05c091b1f34e1c8832c7785c39eb60079c0a5e6366a26"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 588,
+        "colorPixels": [
+          154,
+          206,
+          51,
+          47,
+          97,
+          33
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "4515103edff9c1ee96b05c091b1f34e1c8832c7785c39eb60079c0a5e6366a26"
+      },
+      "draftId": "draft-be2bbff3-4ce4-41e2-9bb0-4a4edb827a21",
+      "order": 36,
+      "generatedBalls": 65,
+      "colorCapacity": [
+        154,
+        206,
+        51,
+        47,
+        97,
+        33
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-domestic-007-large-preview.jpg",
+      "screenshotSha256": "5c05938d4c6696c12f26dbf3047e273a59d70ce82c1def8b3c7b9713274d91b8",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-forest-001",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:44.128Z",
+      "name": "赤狐",
+      "source": "forest/animal-forest-001/small.png",
+      "sourceSha256": "60acaa2db9a2b851cc37380d027164dd7eccaba8889776a44fc5af9daa7e7f0d",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 373,
+        "colorPixels": [
+          134,
+          72,
+          66,
+          32,
+          49,
+          20
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "192b10062dc79f14be45d39a05db32dce82a53abfdd286baceeb30262d9e313c"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 373,
+        "colorPixels": [
+          134,
+          72,
+          66,
+          32,
+          49,
+          20
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "192b10062dc79f14be45d39a05db32dce82a53abfdd286baceeb30262d9e313c"
+      },
+      "draftId": "draft-670a6fda-538c-4269-806e-94ceb0cb4a18",
+      "order": 37,
+      "generatedBalls": 43,
+      "colorCapacity": [
+        134,
+        72,
+        66,
+        32,
+        49,
+        20
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-forest-001-small-preview.jpg",
+      "screenshotSha256": "76ffc607f0e9d59b85b67c9880e80958436112d9b002e18f3d427358cfd26e9a",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-forest-001",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:48.469Z",
+      "name": "赤狐",
+      "source": "forest/animal-forest-001/medium.png",
+      "sourceSha256": "813c53f21468fb5b8b820b04cff41e733646c586e34a1f6f746495dce8e49ea8",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 494,
+        "colorPixels": [
+          159,
+          89,
+          95,
+          48,
+          78,
+          25
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6e2b9e1a8dce863575cba4099c1bf35a418c7ac866745f9b3d1e584400220c89"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 494,
+        "colorPixels": [
+          159,
+          89,
+          95,
+          48,
+          78,
+          25
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6e2b9e1a8dce863575cba4099c1bf35a418c7ac866745f9b3d1e584400220c89"
+      },
+      "draftId": "draft-cf6e1d37-8f5f-46a1-9a18-1a5f7bc5bfd6",
+      "order": 38,
+      "generatedBalls": 50,
+      "colorCapacity": [
+        159,
+        89,
+        95,
+        48,
+        78,
+        25
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-forest-001-medium-preview.jpg",
+      "screenshotSha256": "c7bc56e17b1e2650db0e10f59e9ef8851e58f4449c4da6f1ad5a068c3d196197",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-forest-001",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:52.861Z",
+      "name": "赤狐",
+      "source": "forest/animal-forest-001/large.png",
+      "sourceSha256": "646cd56a315ae932dc4ba66cb06ed7094a67f39da78d300e94044cc0cdf2ceaf",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 597,
+        "colorPixels": [
+          173,
+          134,
+          101,
+          50,
+          111,
+          28
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "ce4ed53b1cdedd78c5737bfda7e47eee027d557083b337b71ff29f0bf1cfd5dc"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 597,
+        "colorPixels": [
+          173,
+          134,
+          101,
+          50,
+          111,
+          28
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "ce4ed53b1cdedd78c5737bfda7e47eee027d557083b337b71ff29f0bf1cfd5dc"
+      },
+      "draftId": "draft-9f0959b5-e0dd-4e43-99b7-045f46016d05",
+      "order": 39,
+      "generatedBalls": 60,
+      "colorCapacity": [
+        173,
+        134,
+        101,
+        50,
+        111,
+        28
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-forest-001-large-preview.jpg",
+      "screenshotSha256": "349af56f18aed884a7bae863aece155407399bd7bb8763122a7b6e4238b69e02",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-forest-010",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:55:57.201Z",
+      "name": "大熊猫",
+      "source": "forest/animal-forest-010/small.png",
+      "sourceSha256": "6d441e03a81bf3d1dd1c047101970985dc3d35dba7abaf2027c8580fb9e80556",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 354,
+        "colorPixels": [
+          186,
+          85,
+          28,
+          15,
+          16,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "0003fc0c4e967f834d361677405cf81ac3c8655dad325e6fad7c43ac98683720"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 354,
+        "colorPixels": [
+          186,
+          85,
+          28,
+          15,
+          16,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "0003fc0c4e967f834d361677405cf81ac3c8655dad325e6fad7c43ac98683720"
+      },
+      "draftId": "draft-2438b08b-14c4-44f5-aa14-e34286ded030",
+      "order": 40,
+      "generatedBalls": 39,
+      "colorCapacity": [
+        186,
+        85,
+        28,
+        15,
+        16,
+        24
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-forest-010-small-preview.jpg",
+      "screenshotSha256": "1da063193a61d0652a7a802ef3aa905c1a5bc03d9808b24efcf582ae2273244e",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-forest-010",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T14:56:01.522Z",
+      "name": "大熊猫",
+      "source": "forest/animal-forest-010/medium.png",
+      "sourceSha256": "3d4416e01314eccbfbcc2fc526b2929daabb5545d59ed7728e968fcd1e341fbd",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 496,
+        "colorPixels": [
+          237,
+          149,
+          30,
+          32,
+          24,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "0c8cd1729ff24457ce4405c5685e3c3eeab00d315b8710357e0c25800dc82b4e"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 496,
+        "colorPixels": [
+          237,
+          149,
+          30,
+          32,
+          24,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "0c8cd1729ff24457ce4405c5685e3c3eeab00d315b8710357e0c25800dc82b4e"
+      },
+      "draftId": "draft-f4a21f24-685b-4bca-b413-088601ddc13c",
+      "order": 41,
+      "generatedBalls": 49,
+      "colorCapacity": [
+        237,
+        149,
+        30,
+        32,
+        24,
+        24
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-forest-010-medium-preview.jpg",
+      "screenshotSha256": "25e03dfc2beb20fce52a4fc73935ac6e6e1472473158bbe5cc33aaa20dd0054a",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-forest-010",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:01:49.566Z",
+      "name": "大熊猫",
+      "source": "forest/animal-forest-010/large.png",
+      "sourceSha256": "87649fadd58db8cb4d54ac45c6be345c076bd3c86209cbd664ee29153a60adbb",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 588,
+        "colorPixels": [
+          259,
+          200,
+          28,
+          49,
+          28,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "0229a97e68f9e70c922e1706b8b6dac15da0b88a5b32d831545febf076865b33"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 588,
+        "colorPixels": [
+          259,
+          200,
+          28,
+          49,
+          28,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "0229a97e68f9e70c922e1706b8b6dac15da0b88a5b32d831545febf076865b33"
+      },
+      "draftId": "draft-24c1b208-3d18-4aa1-818b-a6dc369236df",
+      "order": 42,
+      "generatedBalls": 59,
+      "colorCapacity": [
+        259,
+        200,
+        28,
+        49,
+        28,
+        24
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-forest-010-large-preview.jpg",
+      "screenshotSha256": "bb9b7a27d4610b418b7a4530c5c0a460982a99f537d33b9424f0c6ed638b88f6",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:01:59.110Z",
+      "name": "狮子",
+      "source": "grassland/animal-grassland-001/small.png",
+      "sourceSha256": "c0528f4c9d8096e894d247a314b35339f958fdd21a856bf85b8d9cd8da49a873",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 348,
+        "colorPixels": [
+          99,
+          73,
+          56,
+          27,
+          60,
+          33
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "2f0821d06a87acf2872201c74937d4b1662a36046eb370f1d1006326dd7307b7"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 348,
+        "colorPixels": [
+          99,
+          73,
+          56,
+          27,
+          60,
+          33
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "2f0821d06a87acf2872201c74937d4b1662a36046eb370f1d1006326dd7307b7"
+      },
+      "draftId": "draft-1c12a0ac-04f2-4813-8e37-3576c237efd0",
+      "order": 43,
+      "generatedBalls": 41,
+      "colorCapacity": [
+        99,
+        73,
+        56,
+        27,
+        60,
+        33
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-grassland-001-small-preview.jpg",
+      "screenshotSha256": "248fd514c3b5762dda89a1aa86616736ab14f21492db5d4c8b113ead3efaca07",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:02:03.678Z",
+      "name": "狮子",
+      "source": "grassland/animal-grassland-001/medium.png",
+      "sourceSha256": "f9f17552308e9a3d7184cb21225c6267bf0f9b9bbf053478203cd2585398aacc",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 484,
+        "colorPixels": [
+          123,
+          80,
+          91,
+          39,
+          104,
+          47
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "2b3b6f4c184cad449a7a965fb0ab8f3540e38816b3027dd042bb3dc121674ccb"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 484,
+        "colorPixels": [
+          123,
+          80,
+          91,
+          39,
+          104,
+          47
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "2b3b6f4c184cad449a7a965fb0ab8f3540e38816b3027dd042bb3dc121674ccb"
+      },
+      "draftId": "draft-1535344e-7506-421c-a955-50af415b51c7",
+      "order": 44,
+      "generatedBalls": 54,
+      "colorCapacity": [
+        123,
+        80,
+        91,
+        39,
+        104,
+        47
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-grassland-001-medium-preview.jpg",
+      "screenshotSha256": "4b491b226133c4a628d96c3eef24ad7fa7b78efbccce0dfcf7f86fdb6fe16e4a",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:02:08.240Z",
+      "name": "狮子",
+      "source": "grassland/animal-grassland-001/large.png",
+      "sourceSha256": "451008c0c4815e117935357d7a4516e681c9bef400b03956aaba7a6c9a12bc60",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 574,
+        "colorPixels": [
+          134,
+          100,
+          117,
+          44,
+          126,
+          53
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6c33bfa40bd6ba89e9919d264be57216686f68ca2eeee3a4f57a2b692474ff2e"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 574,
+        "colorPixels": [
+          134,
+          100,
+          117,
+          44,
+          126,
+          53
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6c33bfa40bd6ba89e9919d264be57216686f68ca2eeee3a4f57a2b692474ff2e"
+      },
+      "draftId": "draft-a40dac02-bf69-4e2e-bb20-0a774440590a",
+      "order": 45,
+      "generatedBalls": 52,
+      "colorCapacity": [
+        134,
+        100,
+        117,
+        44,
+        126,
+        53
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-grassland-001-large-preview.jpg",
+      "screenshotSha256": "52024651aa6d4e62f0705853b70a7079c10efd96761e7ed21787fc526fa06f29",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:02:20.071Z",
+      "name": "长颈鹿",
+      "source": "grassland/animal-grassland-003/small.png",
+      "sourceSha256": "2ad796a0615f3931117d819e891fa450ad5c279e1cb375659b39adce81080151",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 341,
+        "colorPixels": [
+          111,
+          26,
+          83,
+          40,
+          65,
+          16
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "60526b0f2fa2ea22a75d99e9800dd69a20d74b92c897141b8416518b235dacce"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 341,
+        "colorPixels": [
+          111,
+          26,
+          83,
+          40,
+          65,
+          16
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "60526b0f2fa2ea22a75d99e9800dd69a20d74b92c897141b8416518b235dacce"
+      },
+      "draftId": "draft-542d5bd3-6f2d-4b05-9c1b-d56df51845ec",
+      "order": 46,
+      "generatedBalls": 41,
+      "colorCapacity": [
+        111,
+        26,
+        83,
+        40,
+        65,
+        16
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-grassland-003-small-preview.jpg",
+      "screenshotSha256": "4ad9360e0717d6651a93e320c2bfce8549ae853470c180c480271b0508acbde9",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:02:24.614Z",
+      "name": "长颈鹿",
+      "source": "grassland/animal-grassland-003/medium.png",
+      "sourceSha256": "fca099d5312d6537300812574851b3b966736d30873cd03659f65b1c532ce27b",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 448,
+        "colorPixels": [
+          137,
+          29,
+          133,
+          56,
+          66,
+          27
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "685eab2a4a2c460adb21d0b77052889e73b18029ff5e7df6be451e3b98906499"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 448,
+        "colorPixels": [
+          137,
+          29,
+          133,
+          56,
+          66,
+          27
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "685eab2a4a2c460adb21d0b77052889e73b18029ff5e7df6be451e3b98906499"
+      },
+      "draftId": "draft-ba760296-1d82-4cce-afbc-723a33645d8e",
+      "order": 47,
+      "generatedBalls": 52,
+      "colorCapacity": [
+        137,
+        29,
+        133,
+        56,
+        66,
+        27
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-grassland-003-medium-preview.jpg",
+      "screenshotSha256": "d37bb43093420699a9678d17caf8ef523ae8f77245847204c2cb70a12fca6d04",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:02:29.117Z",
+      "name": "长颈鹿",
+      "source": "grassland/animal-grassland-003/large.png",
+      "sourceSha256": "93097b4deb7410eed07731fb69fc39e15d7cb7f7df3c14ae1a9fe38a661a87b4",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 525,
+        "colorPixels": [
+          152,
+          29,
+          177,
+          65,
+          70,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "955b5fb61392e539172ba02deaf62e16fc44f23003386b2abf644c5a53b8bb5b"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 525,
+        "colorPixels": [
+          152,
+          29,
+          177,
+          65,
+          70,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "955b5fb61392e539172ba02deaf62e16fc44f23003386b2abf644c5a53b8bb5b"
+      },
+      "draftId": "draft-365e235e-0aca-455a-b4b8-4fefd6880275",
+      "order": 48,
+      "generatedBalls": 56,
+      "colorCapacity": [
+        152,
+        29,
+        177,
+        65,
+        70,
+        32
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-grassland-003-large-preview.jpg",
+      "screenshotSha256": "2ad30a1bb63acbedb635f74d90def7f257350c4c31952370652a4b6029ed366a",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:03:27.508Z",
+      "name": "海豚",
+      "source": "ocean/animal-ocean-001/small.png",
+      "sourceSha256": "e4bb40b38f9bd1e90fb1123a6e1ee41b9c55954530298a4595ca005fd8b67544",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 305,
+        "colorPixels": [
+          94,
+          51,
+          41,
+          17,
+          84,
+          18
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "8947b0e16cb4def1c895ce0535a252b1e9961c7a9134d843b1d81c67ae20af13"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 305,
+        "colorPixels": [
+          94,
+          51,
+          41,
+          17,
+          84,
+          18
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "8947b0e16cb4def1c895ce0535a252b1e9961c7a9134d843b1d81c67ae20af13"
+      },
+      "draftId": "draft-33cb8801-1111-404b-91aa-df48fc591dcd",
+      "order": 49,
+      "generatedBalls": 34,
+      "colorCapacity": [
+        94,
+        51,
+        41,
+        17,
+        84,
+        18
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-ocean-001-small-preview.jpg",
+      "screenshotSha256": "7853606db4a8f5112b37874bdc207a0cf6d837e80a3eb35b1a6bd6273f2d3224",
+      "accessibilityEvidenceFields": [
+        "generatedState"
+      ],
+      "recordNote": "First same-color center click made no change; selecting coral then painting succeeded, undo/redo returned original cells.",
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:04:05.972Z",
+      "name": "海豚",
+      "source": "ocean/animal-ocean-001/medium.png",
+      "sourceSha256": "841333faabf111645bc73eeb59e34b7437934cec4506451b9488812bf8fc55d6",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 421,
+        "colorPixels": [
+          114,
+          85,
+          60,
+          15,
+          118,
+          29
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "e8192c38c1c6a29ea3a95831d2267eab46f6e0b12699d700e4cd4a28bbff7d9f"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 421,
+        "colorPixels": [
+          114,
+          85,
+          60,
+          15,
+          118,
+          29
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "e8192c38c1c6a29ea3a95831d2267eab46f6e0b12699d700e4cd4a28bbff7d9f"
+      },
+      "draftId": "draft-8d510797-7fe9-46fe-aeba-e2bc67eb5ece",
+      "order": 50,
+      "generatedBalls": 46,
+      "colorCapacity": [
+        114,
+        85,
+        60,
+        15,
+        118,
+        29
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-ocean-001-medium-preview.jpg",
+      "screenshotSha256": "08305c6cdee10b8ac8553c53ecd419d70a0f3e4969ca85c70ab7889d935972e1",
+      "accessibilityEvidenceFields": [
+        "generatedState"
+      ],
+      "recordNote": "Same-color center click retried with coral; then undo/redo restored artwork.",
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:04:33.412Z",
+      "name": "海豚",
+      "source": "ocean/animal-ocean-001/large.png",
+      "sourceSha256": "2196bad8735369546d0ab47c9f1e4f1e02a8ae724ea2601ad91fbbd83b3f8afc",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 512,
+        "colorPixels": [
+          123,
+          114,
+          83,
+          17,
+          145,
+          30
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "dae40a938fc3bd42202525fcd6d1055bc30045a5d304da1f43f32578d819a074"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 512,
+        "colorPixels": [
+          123,
+          114,
+          83,
+          17,
+          145,
+          30
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "dae40a938fc3bd42202525fcd6d1055bc30045a5d304da1f43f32578d819a074"
+      },
+      "draftId": "draft-04be67c9-fa9c-43a7-b66b-7736df84e342",
+      "order": 51,
+      "generatedBalls": 50,
+      "colorCapacity": [
+        123,
+        114,
+        83,
+        17,
+        145,
+        30
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-ocean-001-large-preview.jpg",
+      "screenshotSha256": "633d6470f64e9b30739a3f2d1f99ea779154a3052397568cfa0d8cadf169cdd2",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "variant": "small",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:04:46.014Z",
+      "name": "小丑鱼",
+      "source": "ocean/animal-ocean-014/small.png",
+      "sourceSha256": "eef53b90499d2215529abf962fb83e748fe5344a039cf2477ae40d97f6e9ae5b",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 350,
+        "colorPixels": [
+          137,
+          67,
+          48,
+          52,
+          16,
+          30
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "7f16da8689db5d79768074f70a18a8faeef56a27023bb23e5c990ceeb2782373"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 350,
+        "colorPixels": [
+          137,
+          67,
+          48,
+          52,
+          16,
+          30
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "7f16da8689db5d79768074f70a18a8faeef56a27023bb23e5c990ceeb2782373"
+      },
+      "draftId": "draft-0dda14b8-8e64-4ee8-bde2-aba9f99cb06c",
+      "order": 52,
+      "generatedBalls": 40,
+      "colorCapacity": [
+        137,
+        67,
+        48,
+        52,
+        16,
+        30
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-ocean-014-small-preview.jpg",
+      "screenshotSha256": "6d261b02b170b89ba85c1502f950aefac2104fcc759a403878c3235a8e18d819",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "variant": "medium",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:04:50.654Z",
+      "name": "小丑鱼",
+      "source": "ocean/animal-ocean-014/medium.png",
+      "sourceSha256": "e13ce8b355b364d15c72e937ab7f2965595a3ba33ed7c6caba5303bc20aaac59",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 495,
+        "colorPixels": [
+          170,
+          108,
+          84,
+          71,
+          26,
+          36
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "f70b56d51091cf52d139ccdc12bf2638127267e3cbde1b13e74a021b8a805d5c"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 495,
+        "colorPixels": [
+          170,
+          108,
+          84,
+          71,
+          26,
+          36
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "f70b56d51091cf52d139ccdc12bf2638127267e3cbde1b13e74a021b8a805d5c"
+      },
+      "draftId": "draft-a6783a64-dd98-4837-9112-16861d724750",
+      "order": 53,
+      "generatedBalls": 50,
+      "colorCapacity": [
+        170,
+        108,
+        84,
+        71,
+        26,
+        36
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-ocean-014-medium-preview.jpg",
+      "screenshotSha256": "ae256eca181b51c06d7344a377c50a6ae787de53f4a52c1789a4bbc0468dc9b1",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "variant": "large",
+      "status": "passed",
+      "observedAt": "2026-11-28T15:04:55.282Z",
+      "name": "小丑鱼",
+      "source": "ocean/animal-ocean-014/large.png",
+      "sourceSha256": "21105445c158c4be17a5b1abb3a2f9b73c7654311e62515d378f49bce691796f",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 586,
+        "colorPixels": [
+          188,
+          142,
+          119,
+          86,
+          28,
+          23
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "42077265b3c402566063ec4578321a5af339453bc02798b89706fd13a31d4993"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 586,
+        "colorPixels": [
+          188,
+          142,
+          119,
+          86,
+          28,
+          23
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "42077265b3c402566063ec4578321a5af339453bc02798b89706fd13a31d4993"
+      },
+      "draftId": "draft-53f79ba1-6ff4-47cb-be95-395dce9e8c39",
+      "order": 54,
+      "generatedBalls": 55,
+      "colorCapacity": [
+        188,
+        142,
+        119,
+        86,
+        28,
+        23
+      ],
+      "paintUndoRedoObserved": true,
+      "screenshot": "reports/browser/animal-ocean-014-large-preview.jpg",
+      "screenshotSha256": "d012aad626b0eb2937c253f031c1d40b3b3697580c054be851515e15349ea3ca",
+      "accessibilityEvidenceFields": [
+        "previewState",
+        "generatedState"
+      ],
+      "recordNote": null,
+      "checks": {
+        "nativeSizeMatches": true,
+        "transparentMaskMatches": true,
+        "exactSixRgbColors": true,
+        "everyImportedPixelMatches": true,
+        "everyPostEditAndGeneratedPixelMatches": true,
+        "queueCapacityConservedPerColor": true,
+        "sourceScreenshotDecodes": true
+      }
+    }
+  ],
+  "limitations": [
+    "Drawing/undo/redo is confirmed by the recorded true operation flag and exact final pixel reconstruction, not re-executed by this auditing script.",
+    "Screenshots are preserved and decoded for integrity; this script does not use screenshot OCR to infer UI actions.",
+    "Only the last draft has a refresh record. All 24 cases have actual image import, draft creation, drawing/undo/redo and queue generation observations.",
+    "Queue order may differ between drafts because order affects legacy rule context. Validation compares exact image content and per-color capacity, not queue equality with the separate algorithm report.",
+    "Successful import, formal structure and conserved capacity do not prove a playable level. No official publication or solver proof is claimed."
+  ]
+}

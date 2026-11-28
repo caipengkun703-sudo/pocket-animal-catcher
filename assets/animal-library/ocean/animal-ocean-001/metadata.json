@@ -1,0 +1,1224 @@
+{
+  "animalId": "animal-ocean-001",
+  "name": "海豚",
+  "categoryId": "ocean",
+  "displayNumber": 76,
+  "assetVersion": "1.0.0-stage1",
+  "artApproval": "pending-planner-review",
+  "variants": {
+    "small": {
+      "errors": [],
+      "warnings": [],
+      "width": 22,
+      "height": 22,
+      "effectivePixels": 305,
+      "transparentPixels": 179,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 94,
+          "percentage": 30.81967213114754
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 17,
+          "percentage": 5.573770491803279
+        },
+        {
+          "hex": "#8174D7",
+          "count": 84,
+          "percentage": 27.540983606557376
+        },
+        {
+          "hex": "#E58116",
+          "count": 41,
+          "percentage": 13.442622950819672
+        },
+        {
+          "hex": "#F93665",
+          "count": 18,
+          "percentage": 5.901639344262295
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 51,
+          "percentage": 16.721311475409838
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "e4bb40b38f9bd1e90fb1123a6e1ee41b9c55954530298a4595ca005fd8b67544",
+      "decodedPixelSha256": "8947b0e16cb4def1c895ce0535a252b1e9961c7a9134d843b1d81c67ae20af13",
+      "alphaSha256": "e038f9eab74006f5eea6c6bbcc7dfc77b2acf7dba8f387198d30ba4e76d53681",
+      "passed": true,
+      "nativeGridAuthoring": "dolphin: independent 22x22 anatomy plan",
+      "anatomyParameters": {
+        "method": "native integer-polygon drawing; no inter-size resizing",
+        "species": "dolphin",
+        "nativeSize": 22,
+        "anatomy": {
+          "body": [
+            [
+              4,
+              17
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              8
+            ],
+            [
+              18,
+              9
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              11,
+              16
+            ],
+            [
+              8,
+              18
+            ]
+          ],
+          "tail": [
+            [
+              4,
+              16
+            ],
+            [
+              7,
+              16
+            ],
+            [
+              9,
+              18
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              12,
+              21
+            ],
+            [
+              9,
+              21
+            ],
+            [
+              6,
+              20
+            ],
+            [
+              3,
+              21
+            ],
+            [
+              0,
+              21
+            ],
+            [
+              0,
+              19
+            ],
+            [
+              2,
+              17
+            ]
+          ],
+          "dorsal": [
+            [
+              5,
+              7
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "snout": [
+            17,
+            5,
+            21,
+            8
+          ],
+          "flipper": [
+            [
+              11,
+              9
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              18,
+              14
+            ],
+            [
+              20,
+              17
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              10,
+              12
+            ]
+          ],
+          "belly": [
+            [
+              4,
+              15
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              18,
+              8
+            ],
+            [
+              16,
+              11
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              5,
+              18
+            ]
+          ],
+          "eye": [
+            15,
+            5
+          ]
+        },
+        "contourWidth": 1,
+        "palette": [
+          "#101E36",
+          "#FFF5E1",
+          "#E58116",
+          "#8174D7",
+          "#1CC3AD",
+          "#F93665"
+        ]
+      }
+    },
+    "medium": {
+      "errors": [],
+      "warnings": [],
+      "width": 26,
+      "height": 26,
+      "effectivePixels": 421,
+      "transparentPixels": 255,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 114,
+          "percentage": 27.078384798099762
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 15,
+          "percentage": 3.5629453681710213
+        },
+        {
+          "hex": "#8174D7",
+          "count": 118,
+          "percentage": 28.028503562945367
+        },
+        {
+          "hex": "#E58116",
+          "count": 60,
+          "percentage": 14.251781472684085
+        },
+        {
+          "hex": "#F93665",
+          "count": 29,
+          "percentage": 6.888361045130641
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 85,
+          "percentage": 20.19002375296912
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "841333faabf111645bc73eeb59e34b7437934cec4506451b9488812bf8fc55d6",
+      "decodedPixelSha256": "e8192c38c1c6a29ea3a95831d2267eab46f6e0b12699d700e4cd4a28bbff7d9f",
+      "alphaSha256": "0f8ac4d7d78d5f6fd19e615168f387d17802a364f3afe5e4bd241329d5b2110c",
+      "passed": true,
+      "nativeGridAuthoring": "dolphin: independent 26x26 anatomy plan",
+      "anatomyParameters": {
+        "method": "native integer-polygon drawing; no inter-size resizing",
+        "species": "dolphin",
+        "nativeSize": 26,
+        "anatomy": {
+          "body": [
+            [
+              4,
+              20
+            ],
+            [
+              2,
+              17
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              18,
+              2
+            ],
+            [
+              21,
+              4
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              25,
+              6
+            ],
+            [
+              25,
+              9
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              13,
+              18
+            ],
+            [
+              9,
+              21
+            ]
+          ],
+          "tail": [
+            [
+              5,
+              19
+            ],
+            [
+              8,
+              19
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              15,
+              24
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              11,
+              25
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              3,
+              25
+            ],
+            [
+              0,
+              25
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          "dorsal": [
+            [
+              6,
+              9
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "snout": [
+            20,
+            6,
+            25,
+            10
+          ],
+          "flipper": [
+            [
+              13,
+              11
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              21,
+              17
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              20,
+              22
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "belly": [
+            [
+              4,
+              17
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              21,
+              9
+            ],
+            [
+              19,
+              13
+            ],
+            [
+              15,
+              17
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              6,
+              21
+            ]
+          ],
+          "eye": [
+            18,
+            6
+          ]
+        },
+        "contourWidth": 1,
+        "palette": [
+          "#101E36",
+          "#FFF5E1",
+          "#E58116",
+          "#8174D7",
+          "#1CC3AD",
+          "#F93665"
+        ]
+      }
+    },
+    "large": {
+      "errors": [],
+      "warnings": [],
+      "width": 28,
+      "height": 28,
+      "effectivePixels": 512,
+      "transparentPixels": 272,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 123,
+          "percentage": 24.0234375
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 17,
+          "percentage": 3.3203125
+        },
+        {
+          "hex": "#8174D7",
+          "count": 145,
+          "percentage": 28.3203125
+        },
+        {
+          "hex": "#E58116",
+          "count": 83,
+          "percentage": 16.2109375
+        },
+        {
+          "hex": "#F93665",
+          "count": 30,
+          "percentage": 5.859375
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 114,
+          "percentage": 22.265625
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "2196bad8735369546d0ab47c9f1e4f1e02a8ae724ea2601ad91fbbd83b3f8afc",
+      "decodedPixelSha256": "dae40a938fc3bd42202525fcd6d1055bc30045a5d304da1f43f32578d819a074",
+      "alphaSha256": "cd67cae7e17c65bb9bdf04f0831bdba98131c7a868aa6bae11b1962d6ecba221",
+      "passed": true,
+      "nativeGridAuthoring": "dolphin: independent 28x28 anatomy plan",
+      "anatomyParameters": {
+        "method": "native integer-polygon drawing; no inter-size resizing",
+        "species": "dolphin",
+        "nativeSize": 28,
+        "anatomy": {
+          "body": [
+            [
+              4,
+              22
+            ],
+            [
+              1,
+              18
+            ],
+            [
+              1,
+              13
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              22,
+              4
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              27,
+              6
+            ],
+            [
+              27,
+              10
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              21,
+              13
+            ],
+            [
+              18,
+              17
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              9,
+              23
+            ]
+          ],
+          "tail": [
+            [
+              5,
+              21
+            ],
+            [
+              9,
+              21
+            ],
+            [
+              11,
+              23
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              15,
+              27
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              7,
+              25
+            ],
+            [
+              3,
+              27
+            ],
+            [
+              0,
+              27
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              3,
+              22
+            ]
+          ],
+          "dorsal": [
+            [
+              6,
+              9
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "snout": [
+            21,
+            6,
+            27,
+            11
+          ],
+          "flipper": [
+            [
+              14,
+              12
+            ],
+            [
+              20,
+              13
+            ],
+            [
+              23,
+              18
+            ],
+            [
+              25,
+              22
+            ],
+            [
+              22,
+              24
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              13,
+              16
+            ]
+          ],
+          "belly": [
+            [
+              3,
+              18
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              23,
+              10
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              17,
+              19
+            ],
+            [
+              11,
+              23
+            ],
+            [
+              6,
+              23
+            ]
+          ],
+          "eye": [
+            19,
+            6
+          ]
+        },
+        "contourWidth": 1,
+        "palette": [
+          "#101E36",
+          "#FFF5E1",
+          "#E58116",
+          "#8174D7",
+          "#1CC3AD",
+          "#F93665"
+        ]
+      }
+    },
+    "collection": {
+      "errors": [],
+      "warnings": [],
+      "width": 512,
+      "height": 512,
+      "effectivePixels": 131072,
+      "transparentPixels": 131072,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 31488,
+          "percentage": 24.0234375
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 4352,
+          "percentage": 3.3203125
+        },
+        {
+          "hex": "#8174D7",
+          "count": 37120,
+          "percentage": 28.3203125
+        },
+        {
+          "hex": "#E58116",
+          "count": 21248,
+          "percentage": 16.2109375
+        },
+        {
+          "hex": "#F93665",
+          "count": 7680,
+          "percentage": 5.859375
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 29184,
+          "percentage": 22.265625
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "720476347b46d1b71e5b534d9795ce43bccc9e4a2656f0886ecb61f33de104fa",
+      "decodedPixelSha256": "9614f1b2347b3c1998342a75a70f560134a61c083a10f3b7d67d6e3081014183",
+      "alphaSha256": "a715653e1a1ba04c25ef5669b9bdf70ac20e400d907944767f94c600307022f3",
+      "passed": true
+    },
+    "silhouette": {
+      "errors": [],
+      "warnings": [],
+      "width": 512,
+      "height": 512,
+      "effectivePixels": 131072,
+      "transparentPixels": 131072,
+      "semiTransparentPixels": 0,
+      "colorCount": 1,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 131072,
+          "percentage": 100.0
+        }
+      ],
+      "minDeltaE00": null,
+      "pairwiseDeltaE00": [],
+      "meetsStretch30": false,
+      "sha256": "62c1a3394c230f7430b8b8bb018c5041556858ab0c0f337958799d24e49ff24c",
+      "decodedPixelSha256": "1b52ff178c906e076dc239677637792de93b9e1086d6e87815143a06419a36b9",
+      "alphaSha256": "a715653e1a1ba04c25ef5669b9bdf70ac20e400d907944767f94c600307022f3",
+      "passed": true
+    }
+  },
+  "production": {
+    "concept": "Original built-in image_gen reference; see art-tools/concepts",
+    "nativeMethod": "Individually authored integer anatomy polygons at each native grid, no bitmap resize",
+    "collectionMethod": "L enlarged 16x nearest-neighbour, centered in 512x512",
+    "randomPixelPadding": false,
+    "palettePurpose": "High-contrast sorting; deliberately stylized anatomy colors"
+  },
+  "errors": [],
+  "warnings": [],
+  "previews": {
+    "grayscale": "ocean/animal-ocean-001/previews/large-grayscale.png",
+    "protanopia": "ocean/animal-ocean-001/previews/large-protanopia.png",
+    "deuteranopia": "ocean/animal-ocean-001/previews/large-deuteranopia.png",
+    "tritanopia": "ocean/animal-ocean-001/previews/large-tritanopia.png"
+  }
+}

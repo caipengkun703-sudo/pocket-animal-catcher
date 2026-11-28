@@ -1,0 +1,141 @@
+{
+  "checkedAt": "2026-11-28T15:08:22.772209+00:00",
+  "environment": "Windows-11-10.0.26200-SP0",
+  "baselineCommit": "f9a337b21d97e3103abb72189e6765096fc5a71c",
+  "tests": {
+    "tests": 490,
+    "pass": 490,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scripts": [
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:07:21.319794+00:00",
+      "completedAt": "2026-11-28T15:07:25.171409+00:00",
+      "durationSeconds": 3.851951199998439,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "build.stdout.txt",
+      "stderrFile": "build.stderr.txt",
+      "stdoutSha256": "d5e4bbceecfe729dfd7a50953130f1bdfb84ef4f98c07f99adea2c408d807e02",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:07:16.649628+00:00",
+      "completedAt": "2026-11-28T15:07:21.312172+00:00",
+      "durationSeconds": 4.662954299994453,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "test.stdout.txt",
+      "stderrFile": "test.stderr.txt",
+      "stdoutSha256": "d5a5ccfde1357c2a72bdf282aabc5eb4945ec53a0fc052a11af57e0f0dea1d56",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:analysis"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:06:53.276156+00:00",
+      "completedAt": "2026-11-28T15:07:04.552226+00:00",
+      "durationSeconds": 11.27622220000194,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-analysis.stdout.txt",
+      "stderrFile": "verify-analysis.stderr.txt",
+      "stdoutSha256": "1ad2924c3b7832a5832439163262d88366abcda43e6f7d5d4bb990535401e928",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:bonds"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:06:52.462832+00:00",
+      "completedAt": "2026-11-28T15:06:53.267152+00:00",
+      "durationSeconds": 0.8041950000042561,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-bonds.stdout.txt",
+      "stderrFile": "verify-bonds.stderr.txt",
+      "stdoutSha256": "962f35ec6929d094d0e5db4fd7d8168dad137587f3348da9e691acda3ed2816f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:levels"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:06:49.828455+00:00",
+      "completedAt": "2026-11-28T15:06:51.828108+00:00",
+      "durationSeconds": 1.9998459000053117,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-levels.stdout.txt",
+      "stderrFile": "verify-levels.stderr.txt",
+      "stdoutSha256": "42f0e9d3a806839b40e4df036923d9222493c52fe51bfa4f60c273ce7a5c33a7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:manual"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:06:51.830109+00:00",
+      "completedAt": "2026-11-28T15:06:52.460743+00:00",
+      "durationSeconds": 0.6302132999990135,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-manual.stdout.txt",
+      "stderrFile": "verify-manual.stderr.txt",
+      "stdoutSha256": "c21320e5f7d30bfdab81cd2f27c3dbf132053392dc21d6070d3309873c7d8087",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:protected"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:06:49.297830+00:00",
+      "completedAt": "2026-11-28T15:06:49.826452+00:00",
+      "durationSeconds": 0.5279633999962243,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-protected.stdout.txt",
+      "stderrFile": "verify-protected.stderr.txt",
+      "stdoutSha256": "b1c3bb462a94dc9e453ab9fb7bb5e90580aa909edd20505fa53d1355ea1ee9cc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "allCommandsPassed": true,
+  "protectedFiles": {
+    "count": 39,
+    "unchanged": 39
+  },
+  "trackedSourceDiffEmpty": true,
+  "trackedTestFiles": 32,
+  "browserRegressionRerun": false
+}

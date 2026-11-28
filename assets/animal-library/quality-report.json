@@ -1,0 +1,5376 @@
+{
+  "schemaVersion": "1.0",
+  "assetVersion": "1.0.0-stage1",
+  "checkedAt": "2026-11-28T14:51:48.086435+00:00",
+  "stage": 1,
+  "databaseSha256": "418f8222d0b97f09cb0c76d44ffb11ee0f891fe7cfb20170c3dfc13315e3d2ee",
+  "measurement": {
+    "colorSpace": "sRGB / CIELAB D65",
+    "formula": "CIEDE2000 kL=kC=kH=1",
+    "mandatoryMinimumDeltaE00": 20,
+    "optionalTargetDeltaE00": 30,
+    "suggestedMinimumColorPercentage": 3
+  },
+  "errors": [],
+  "warnings": [],
+  "animals": [
+    {
+      "animalId": "animal-domestic-001",
+      "name": "小鸡",
+      "categoryId": "domestic",
+      "displayNumber": 1,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-002",
+      "name": "小猫",
+      "categoryId": "domestic",
+      "displayNumber": 2,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-003",
+      "name": "狗",
+      "categoryId": "domestic",
+      "displayNumber": 3,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-004",
+      "name": "奶牛",
+      "categoryId": "domestic",
+      "displayNumber": 4,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 339,
+          "transparentPixels": 145,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 170,
+              "percentage": 50.147492625368734
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 18,
+              "percentage": 5.3097345132743365
+            },
+            {
+              "hex": "#8174D7",
+              "count": 32,
+              "percentage": 9.43952802359882
+            },
+            {
+              "hex": "#E58116",
+              "count": 18,
+              "percentage": 5.3097345132743365
+            },
+            {
+              "hex": "#F93665",
+              "count": 32,
+              "percentage": 9.43952802359882
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 69,
+              "percentage": 20.353982300884955
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "d9d8dd9a5ab647a3af09e6637232c091cb53d52398ea3c6dd0947cf7808a98ba",
+          "decodedPixelSha256": "91b89c741f04486f440624a670d96dac39b9505c9d9f8d99da7b8d995dd129eb",
+          "alphaSha256": "635ea16404adf92f046e64f16c6b47a69daeec126817c9c0098ac0433d67bbd3",
+          "passed": true,
+          "path": "domestic/animal-domestic-004/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 467,
+          "transparentPixels": 209,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 227,
+              "percentage": 48.60813704496788
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 24,
+              "percentage": 5.139186295503212
+            },
+            {
+              "hex": "#8174D7",
+              "count": 46,
+              "percentage": 9.850107066381156
+            },
+            {
+              "hex": "#E58116",
+              "count": 33,
+              "percentage": 7.0663811563169165
+            },
+            {
+              "hex": "#F93665",
+              "count": 45,
+              "percentage": 9.635974304068522
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 92,
+              "percentage": 19.700214132762312
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "8918a55d1315755f6ca625317ef0ec8e700cfdaecb11d0db89addce861ea5111",
+          "decodedPixelSha256": "512ae9f5bea86ab127b27f51de05a0169ea3ae1a0cd6fa5ee9ea2b2648b412a1",
+          "alphaSha256": "559db5be69b5ab1bf22e4684ea4edc22d173a2c6e3682d395a0693717dd4f6cf",
+          "passed": true,
+          "path": "domestic/animal-domestic-004/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 549,
+          "transparentPixels": 235,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 269,
+              "percentage": 48.998178506375226
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 24,
+              "percentage": 4.371584699453552
+            },
+            {
+              "hex": "#8174D7",
+              "count": 49,
+              "percentage": 8.925318761384336
+            },
+            {
+              "hex": "#E58116",
+              "count": 42,
+              "percentage": 7.6502732240437155
+            },
+            {
+              "hex": "#F93665",
+              "count": 63,
+              "percentage": 11.475409836065573
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 102,
+              "percentage": 18.579234972677597
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "f52917359e374c452b321a85fb831598d2da925e71aa8901d45cb7140b901de8",
+          "decodedPixelSha256": "1469a730631754f4fa9b07d2a057ecd864eae8b589b61554c9ff97d80ba1c994",
+          "alphaSha256": "55a7574599ac008c2ff108861ee7583c39c30b2dd200f0d9265d14f469832009",
+          "passed": true,
+          "path": "domestic/animal-domestic-004/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 140544,
+          "transparentPixels": 121600,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 68864,
+              "percentage": 48.998178506375226
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 6144,
+              "percentage": 4.371584699453552
+            },
+            {
+              "hex": "#8174D7",
+              "count": 12544,
+              "percentage": 8.925318761384336
+            },
+            {
+              "hex": "#E58116",
+              "count": 10752,
+              "percentage": 7.6502732240437155
+            },
+            {
+              "hex": "#F93665",
+              "count": 16128,
+              "percentage": 11.475409836065573
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 26112,
+              "percentage": 18.579234972677597
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "867d1a76d24d98160d807af5d1b5f57c5a58d5d3ab8196b1a8a877ff67b150ef",
+          "decodedPixelSha256": "3bff4a9a60cc7d449054162ecb56f799f09b6886d85894f352b38e5183be5313",
+          "alphaSha256": "ee5ec19783fafe29fdc13ca20e2d6e47ed29f10322c7d3133f2849bb09f0537f",
+          "passed": true,
+          "path": "domestic/animal-domestic-004/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 140544,
+          "transparentPixels": 121600,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 140544,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "740b59038a62ade3bb6756d365a770decc1eb8787702a711447be3502d097063",
+          "decodedPixelSha256": "82679f0f7371d36b2d1fccb96f5e9afdcbef7cde48ffc535e217d3d90e5e6e77",
+          "alphaSha256": "ee5ec19783fafe29fdc13ca20e2d6e47ed29f10322c7d3133f2849bb09f0537f",
+          "passed": true,
+          "path": "domestic/animal-domestic-004/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-domestic-005",
+      "name": "水牛",
+      "categoryId": "domestic",
+      "displayNumber": 5,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-006",
+      "name": "黄牛",
+      "categoryId": "domestic",
+      "displayNumber": 6,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "name": "小猪",
+      "categoryId": "domestic",
+      "displayNumber": 7,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 393,
+          "transparentPixels": 91,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 123,
+              "percentage": 31.297709923664122
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 35,
+              "percentage": 8.9058524173028
+            },
+            {
+              "hex": "#8174D7",
+              "count": 52,
+              "percentage": 13.231552162849873
+            },
+            {
+              "hex": "#E58116",
+              "count": 29,
+              "percentage": 7.379134860050891
+            },
+            {
+              "hex": "#F93665",
+              "count": 19,
+              "percentage": 4.8346055979643765
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 135,
+              "percentage": 34.35114503816794
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "a80f681b18f5adc18908d3afda5fa154ce3dcc81159aff3ba4482b8011e62f48",
+          "decodedPixelSha256": "49abe94d8bea1356e4c063f2f82c1a542b61a29deafa70ced5e8ca1993d0d10f",
+          "alphaSha256": "6593f2652d4708f87719025147db8e3ba7034afdc67dae9aa8c0a868fc829f9e",
+          "passed": true,
+          "path": "domestic/animal-domestic-007/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 500,
+          "transparentPixels": 176,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 145,
+              "percentage": 29.0
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 45,
+              "percentage": 9.0
+            },
+            {
+              "hex": "#8174D7",
+              "count": 72,
+              "percentage": 14.4
+            },
+            {
+              "hex": "#E58116",
+              "count": 43,
+              "percentage": 8.6
+            },
+            {
+              "hex": "#F93665",
+              "count": 27,
+              "percentage": 5.4
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 168,
+              "percentage": 33.6
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "b46a59facb010714d6774e8854fdc267cacaaf5a386a84d9325300e425388e7b",
+          "decodedPixelSha256": "b396260f8e48cc9009ac90472b4be4c02f5d30eacb6512a9c09f1e33882dc80e",
+          "alphaSha256": "e3be9f1ab9fa020d91fa18fa6987b86699fa17d84dbf1ac6f85cc0968dc666bc",
+          "passed": true,
+          "path": "domestic/animal-domestic-007/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 588,
+          "transparentPixels": 196,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 154,
+              "percentage": 26.19047619047619
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 47,
+              "percentage": 7.993197278911564
+            },
+            {
+              "hex": "#8174D7",
+              "count": 97,
+              "percentage": 16.496598639455783
+            },
+            {
+              "hex": "#E58116",
+              "count": 51,
+              "percentage": 8.673469387755102
+            },
+            {
+              "hex": "#F93665",
+              "count": 33,
+              "percentage": 5.612244897959184
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 206,
+              "percentage": 35.034013605442176
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "d684fe7adb2a9346607634a33c1f35aaa26248b5596bf9fe07612c6f52cf0dbc",
+          "decodedPixelSha256": "4515103edff9c1ee96b05c091b1f34e1c8832c7785c39eb60079c0a5e6366a26",
+          "alphaSha256": "3f5076c241a31182648ab061e8dce8a97a24fdf7f9ca6af6a98b0d9094cda6fe",
+          "passed": true,
+          "path": "domestic/animal-domestic-007/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 150528,
+          "transparentPixels": 111616,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 39424,
+              "percentage": 26.19047619047619
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 12032,
+              "percentage": 7.993197278911564
+            },
+            {
+              "hex": "#8174D7",
+              "count": 24832,
+              "percentage": 16.496598639455783
+            },
+            {
+              "hex": "#E58116",
+              "count": 13056,
+              "percentage": 8.673469387755102
+            },
+            {
+              "hex": "#F93665",
+              "count": 8448,
+              "percentage": 5.612244897959184
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 52736,
+              "percentage": 35.034013605442176
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "f6d344cb54b7c380108ec2bb1db7a111ce419f6cbf55617682f4d1967af0d7ce",
+          "decodedPixelSha256": "363e8b1f9c7ce62e57f0b7463621560bd4c7632c0798b7b59ac50504c3e603ad",
+          "alphaSha256": "b48a23d866e589c22b2e2a4585a9fcb9f5a3820a200a62d231df359dfe2baa24",
+          "passed": true,
+          "path": "domestic/animal-domestic-007/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 150528,
+          "transparentPixels": 111616,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 150528,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "63f883d064c0bd6d8022150269c99794537cd0d3ea2acbb32012b0929b145e77",
+          "decodedPixelSha256": "d1a349f3aaa3b57a3110a680e912f4294b3681469121fd5255b09c371de55ae8",
+          "alphaSha256": "b48a23d866e589c22b2e2a4585a9fcb9f5a3820a200a62d231df359dfe2baa24",
+          "passed": true,
+          "path": "domestic/animal-domestic-007/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-domestic-008",
+      "name": "绵羊",
+      "categoryId": "domestic",
+      "displayNumber": 8,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-009",
+      "name": "山羊",
+      "categoryId": "domestic",
+      "displayNumber": 9,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-010",
+      "name": "马",
+      "categoryId": "domestic",
+      "displayNumber": 10,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-011",
+      "name": "驴",
+      "categoryId": "domestic",
+      "displayNumber": 11,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-012",
+      "name": "骆驼",
+      "categoryId": "domestic",
+      "displayNumber": 12,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-013",
+      "name": "羊驼",
+      "categoryId": "domestic",
+      "displayNumber": 13,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-014",
+      "name": "家兔",
+      "categoryId": "domestic",
+      "displayNumber": 14,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-015",
+      "name": "公鸡",
+      "categoryId": "domestic",
+      "displayNumber": 15,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-016",
+      "name": "母鸡",
+      "categoryId": "domestic",
+      "displayNumber": 16,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-017",
+      "name": "鸭子",
+      "categoryId": "domestic",
+      "displayNumber": 17,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-018",
+      "name": "大鹅",
+      "categoryId": "domestic",
+      "displayNumber": 18,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-019",
+      "name": "火鸡",
+      "categoryId": "domestic",
+      "displayNumber": 19,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-020",
+      "name": "鸽子",
+      "categoryId": "domestic",
+      "displayNumber": 20,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-021",
+      "name": "鹌鹑",
+      "categoryId": "domestic",
+      "displayNumber": 21,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-022",
+      "name": "仓鼠",
+      "categoryId": "domestic",
+      "displayNumber": 22,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-023",
+      "name": "豚鼠",
+      "categoryId": "domestic",
+      "displayNumber": 23,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-024",
+      "name": "金鱼",
+      "categoryId": "domestic",
+      "displayNumber": 24,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-domestic-025",
+      "name": "锦鲤",
+      "categoryId": "domestic",
+      "displayNumber": 25,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-001",
+      "name": "赤狐",
+      "categoryId": "forest",
+      "displayNumber": 26,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 373,
+          "transparentPixels": 111,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 134,
+              "percentage": 35.924932975871315
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 32,
+              "percentage": 8.579088471849866
+            },
+            {
+              "hex": "#8174D7",
+              "count": 49,
+              "percentage": 13.136729222520108
+            },
+            {
+              "hex": "#E58116",
+              "count": 66,
+              "percentage": 17.694369973190348
+            },
+            {
+              "hex": "#F93665",
+              "count": 20,
+              "percentage": 5.361930294906166
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 72,
+              "percentage": 19.302949061662197
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "60acaa2db9a2b851cc37380d027164dd7eccaba8889776a44fc5af9daa7e7f0d",
+          "decodedPixelSha256": "192b10062dc79f14be45d39a05db32dce82a53abfdd286baceeb30262d9e313c",
+          "alphaSha256": "5ef53d9846eca5b2b835a114c561da623fffb786bf805e6efb3703625b2bd15f",
+          "passed": true,
+          "path": "forest/animal-forest-001/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 494,
+          "transparentPixels": 182,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 159,
+              "percentage": 32.18623481781376
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 48,
+              "percentage": 9.7165991902834
+            },
+            {
+              "hex": "#8174D7",
+              "count": 78,
+              "percentage": 15.789473684210526
+            },
+            {
+              "hex": "#E58116",
+              "count": 95,
+              "percentage": 19.23076923076923
+            },
+            {
+              "hex": "#F93665",
+              "count": 25,
+              "percentage": 5.060728744939271
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 89,
+              "percentage": 18.016194331983804
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "813c53f21468fb5b8b820b04cff41e733646c586e34a1f6f746495dce8e49ea8",
+          "decodedPixelSha256": "6e2b9e1a8dce863575cba4099c1bf35a418c7ac866745f9b3d1e584400220c89",
+          "alphaSha256": "acc95963cc72a6f7eded582e8edbbdd48c05a046a1887626e36fcc66373f0b15",
+          "passed": true,
+          "path": "forest/animal-forest-001/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 597,
+          "transparentPixels": 187,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 173,
+              "percentage": 28.97822445561139
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 50,
+              "percentage": 8.375209380234505
+            },
+            {
+              "hex": "#8174D7",
+              "count": 111,
+              "percentage": 18.592964824120603
+            },
+            {
+              "hex": "#E58116",
+              "count": 101,
+              "percentage": 16.917922948073702
+            },
+            {
+              "hex": "#F93665",
+              "count": 28,
+              "percentage": 4.690117252931323
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 134,
+              "percentage": 22.445561139028477
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "646cd56a315ae932dc4ba66cb06ed7094a67f39da78d300e94044cc0cdf2ceaf",
+          "decodedPixelSha256": "ce4ed53b1cdedd78c5737bfda7e47eee027d557083b337b71ff29f0bf1cfd5dc",
+          "alphaSha256": "7d86ab7047647a285f280c4b8446a8e5e923e788d643fc06c93b32edff405798",
+          "passed": true,
+          "path": "forest/animal-forest-001/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 152832,
+          "transparentPixels": 109312,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 44288,
+              "percentage": 28.97822445561139
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 12800,
+              "percentage": 8.375209380234505
+            },
+            {
+              "hex": "#8174D7",
+              "count": 28416,
+              "percentage": 18.592964824120603
+            },
+            {
+              "hex": "#E58116",
+              "count": 25856,
+              "percentage": 16.917922948073702
+            },
+            {
+              "hex": "#F93665",
+              "count": 7168,
+              "percentage": 4.690117252931323
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 34304,
+              "percentage": 22.445561139028477
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "22001efc37551d5d07fd6804c6bb85ec5faea40841ad48dfa47bf3d99669e336",
+          "decodedPixelSha256": "84df6912ccd6c4b30605f8ecdbf1f8b5e4d42ad7d598a6874aa5edbc55b2532c",
+          "alphaSha256": "8ab435e2599293944ea9862eba309ae9c2dfd2bd640b244eb99fd1fded0b0b63",
+          "passed": true,
+          "path": "forest/animal-forest-001/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 152832,
+          "transparentPixels": 109312,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 152832,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "47dcaf242f0d98330238721a5a263f891f32206cc239b4bb4e8a67c27b52c014",
+          "decodedPixelSha256": "b84a6bd2869942e33f8ae23406c9dcbf2618bb526f2b9260d4f60f369b9fbc95",
+          "alphaSha256": "8ab435e2599293944ea9862eba309ae9c2dfd2bd640b244eb99fd1fded0b0b63",
+          "passed": true,
+          "path": "forest/animal-forest-001/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-forest-002",
+      "name": "棕熊",
+      "categoryId": "forest",
+      "displayNumber": 27,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-003",
+      "name": "黑熊",
+      "categoryId": "forest",
+      "displayNumber": 28,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-004",
+      "name": "灰狼",
+      "categoryId": "forest",
+      "displayNumber": 29,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-005",
+      "name": "梅花鹿",
+      "categoryId": "forest",
+      "displayNumber": 30,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-006",
+      "name": "驼鹿",
+      "categoryId": "forest",
+      "displayNumber": 31,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-007",
+      "name": "松鼠",
+      "categoryId": "forest",
+      "displayNumber": 32,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-008",
+      "name": "刺猬",
+      "categoryId": "forest",
+      "displayNumber": 33,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-009",
+      "name": "野猪",
+      "categoryId": "forest",
+      "displayNumber": 34,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-010",
+      "name": "大熊猫",
+      "categoryId": "forest",
+      "displayNumber": 35,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 354,
+          "transparentPixels": 130,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 186,
+              "percentage": 52.54237288135593
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 15,
+              "percentage": 4.237288135593221
+            },
+            {
+              "hex": "#8174D7",
+              "count": 16,
+              "percentage": 4.519774011299435
+            },
+            {
+              "hex": "#E58116",
+              "count": 28,
+              "percentage": 7.909604519774011
+            },
+            {
+              "hex": "#F93665",
+              "count": 24,
+              "percentage": 6.779661016949152
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 85,
+              "percentage": 24.01129943502825
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "6d441e03a81bf3d1dd1c047101970985dc3d35dba7abaf2027c8580fb9e80556",
+          "decodedPixelSha256": "0003fc0c4e967f834d361677405cf81ac3c8655dad325e6fad7c43ac98683720",
+          "alphaSha256": "0eb6bba1887f69007427c5e0033a9144627ff04de9dee1126de644af82dd9369",
+          "passed": true,
+          "path": "forest/animal-forest-010/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 496,
+          "transparentPixels": 180,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 237,
+              "percentage": 47.78225806451613
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 32,
+              "percentage": 6.451612903225806
+            },
+            {
+              "hex": "#8174D7",
+              "count": 24,
+              "percentage": 4.838709677419355
+            },
+            {
+              "hex": "#E58116",
+              "count": 30,
+              "percentage": 6.048387096774194
+            },
+            {
+              "hex": "#F93665",
+              "count": 24,
+              "percentage": 4.838709677419355
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 149,
+              "percentage": 30.04032258064516
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "3d4416e01314eccbfbcc2fc526b2929daabb5545d59ed7728e968fcd1e341fbd",
+          "decodedPixelSha256": "0c8cd1729ff24457ce4405c5685e3c3eeab00d315b8710357e0c25800dc82b4e",
+          "alphaSha256": "523becc7ae78d0c387da298e4ded2c3e6e3417da612038e4118ded74a53c4fda",
+          "passed": true,
+          "path": "forest/animal-forest-010/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 588,
+          "transparentPixels": 196,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 259,
+              "percentage": 44.04761904761905
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 49,
+              "percentage": 8.333333333333334
+            },
+            {
+              "hex": "#8174D7",
+              "count": 28,
+              "percentage": 4.761904761904762
+            },
+            {
+              "hex": "#E58116",
+              "count": 28,
+              "percentage": 4.761904761904762
+            },
+            {
+              "hex": "#F93665",
+              "count": 24,
+              "percentage": 4.081632653061225
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 200,
+              "percentage": 34.01360544217687
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "87649fadd58db8cb4d54ac45c6be345c076bd3c86209cbd664ee29153a60adbb",
+          "decodedPixelSha256": "0229a97e68f9e70c922e1706b8b6dac15da0b88a5b32d831545febf076865b33",
+          "alphaSha256": "f3400bdd24aab4c2393e36dab02dc93f354ad25ed7c705e1e2e38cbdcc512c3b",
+          "passed": true,
+          "path": "forest/animal-forest-010/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 150528,
+          "transparentPixels": 111616,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 66304,
+              "percentage": 44.04761904761905
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 12544,
+              "percentage": 8.333333333333334
+            },
+            {
+              "hex": "#8174D7",
+              "count": 7168,
+              "percentage": 4.761904761904762
+            },
+            {
+              "hex": "#E58116",
+              "count": 7168,
+              "percentage": 4.761904761904762
+            },
+            {
+              "hex": "#F93665",
+              "count": 6144,
+              "percentage": 4.081632653061225
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 51200,
+              "percentage": 34.01360544217687
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "86b169178dae2e67961a1a0f238f906314a126bedcc9301938bd7e4198ecedce",
+          "decodedPixelSha256": "18337345c035a4e7104dbc4ecabf323808db45ffa37cbf84acd99b88fa4e6ac8",
+          "alphaSha256": "8bcaac4b08901ad681e54d118e6de83a1cb6020a2ee107aa064ae5c042b3096b",
+          "passed": true,
+          "path": "forest/animal-forest-010/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 150528,
+          "transparentPixels": 111616,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 150528,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "b137e624ef914f52b707db4357e3064d0d477dd996821ba4625fc05c5d7c78a1",
+          "decodedPixelSha256": "9aefa964a949ef70101f4fcada34716087f7bc5ff6464cb6c9649b18a550c1f5",
+          "alphaSha256": "8bcaac4b08901ad681e54d118e6de83a1cb6020a2ee107aa064ae5c042b3096b",
+          "passed": true,
+          "path": "forest/animal-forest-010/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-forest-011",
+      "name": "小熊猫",
+      "categoryId": "forest",
+      "displayNumber": 36,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-012",
+      "name": "浣熊",
+      "categoryId": "forest",
+      "displayNumber": 37,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-013",
+      "name": "獾",
+      "categoryId": "forest",
+      "displayNumber": 38,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-014",
+      "name": "猞猁",
+      "categoryId": "forest",
+      "displayNumber": 39,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-015",
+      "name": "东北虎",
+      "categoryId": "forest",
+      "displayNumber": 40,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-016",
+      "name": "金丝猴",
+      "categoryId": "forest",
+      "displayNumber": 41,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-017",
+      "name": "树懒",
+      "categoryId": "forest",
+      "displayNumber": 42,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-018",
+      "name": "考拉",
+      "categoryId": "forest",
+      "displayNumber": 43,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-019",
+      "name": "红毛猩猩",
+      "categoryId": "forest",
+      "displayNumber": 44,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-020",
+      "name": "猫头鹰",
+      "categoryId": "forest",
+      "displayNumber": 45,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-021",
+      "name": "啄木鸟",
+      "categoryId": "forest",
+      "displayNumber": 46,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-022",
+      "name": "犀鸟",
+      "categoryId": "forest",
+      "displayNumber": 47,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-023",
+      "name": "变色龙",
+      "categoryId": "forest",
+      "displayNumber": 48,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-024",
+      "name": "穿山甲",
+      "categoryId": "forest",
+      "displayNumber": 49,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-forest-025",
+      "name": "貘",
+      "categoryId": "forest",
+      "displayNumber": 50,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "name": "狮子",
+      "categoryId": "grassland",
+      "displayNumber": 51,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 348,
+          "transparentPixels": 136,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 99,
+              "percentage": 28.448275862068964
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 27,
+              "percentage": 7.758620689655173
+            },
+            {
+              "hex": "#8174D7",
+              "count": 60,
+              "percentage": 17.24137931034483
+            },
+            {
+              "hex": "#E58116",
+              "count": 56,
+              "percentage": 16.091954022988507
+            },
+            {
+              "hex": "#F93665",
+              "count": 33,
+              "percentage": 9.482758620689655
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 73,
+              "percentage": 20.977011494252874
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "c0528f4c9d8096e894d247a314b35339f958fdd21a856bf85b8d9cd8da49a873",
+          "decodedPixelSha256": "2f0821d06a87acf2872201c74937d4b1662a36046eb370f1d1006326dd7307b7",
+          "alphaSha256": "2fc42b6099af769e5a56d6f5588d0c89f37a86ccd464b6e0a3ca8c21d2c3ca45",
+          "passed": true,
+          "path": "grassland/animal-grassland-001/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 484,
+          "transparentPixels": 192,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 123,
+              "percentage": 25.41322314049587
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 39,
+              "percentage": 8.057851239669422
+            },
+            {
+              "hex": "#8174D7",
+              "count": 104,
+              "percentage": 21.487603305785125
+            },
+            {
+              "hex": "#E58116",
+              "count": 91,
+              "percentage": 18.801652892561982
+            },
+            {
+              "hex": "#F93665",
+              "count": 47,
+              "percentage": 9.710743801652892
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 80,
+              "percentage": 16.52892561983471
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "f9f17552308e9a3d7184cb21225c6267bf0f9b9bbf053478203cd2585398aacc",
+          "decodedPixelSha256": "2b3b6f4c184cad449a7a965fb0ab8f3540e38816b3027dd042bb3dc121674ccb",
+          "alphaSha256": "97d38d27bee5b701173f7d7e977ce1e97ba666dbfad2b30115b23b28f94b6434",
+          "passed": true,
+          "path": "grassland/animal-grassland-001/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 574,
+          "transparentPixels": 210,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 134,
+              "percentage": 23.34494773519164
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 44,
+              "percentage": 7.665505226480836
+            },
+            {
+              "hex": "#8174D7",
+              "count": 126,
+              "percentage": 21.951219512195124
+            },
+            {
+              "hex": "#E58116",
+              "count": 117,
+              "percentage": 20.38327526132404
+            },
+            {
+              "hex": "#F93665",
+              "count": 53,
+              "percentage": 9.233449477351916
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 100,
+              "percentage": 17.421602787456447
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "451008c0c4815e117935357d7a4516e681c9bef400b03956aaba7a6c9a12bc60",
+          "decodedPixelSha256": "6c33bfa40bd6ba89e9919d264be57216686f68ca2eeee3a4f57a2b692474ff2e",
+          "alphaSha256": "10045340b4b9c5425111ba29e17fc0a1e44211f75619e589a555c44861aa0c51",
+          "passed": true,
+          "path": "grassland/animal-grassland-001/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 146944,
+          "transparentPixels": 115200,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 34304,
+              "percentage": 23.34494773519164
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 11264,
+              "percentage": 7.665505226480836
+            },
+            {
+              "hex": "#8174D7",
+              "count": 32256,
+              "percentage": 21.951219512195124
+            },
+            {
+              "hex": "#E58116",
+              "count": 29952,
+              "percentage": 20.38327526132404
+            },
+            {
+              "hex": "#F93665",
+              "count": 13568,
+              "percentage": 9.233449477351916
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 25600,
+              "percentage": 17.421602787456447
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "96c2e2db24b93b4b473fd335e86f1c30d78adf0d48028ef8b3734f1ca5eeb232",
+          "decodedPixelSha256": "9e31e1e49465af1e833f9dd341d026d146af472379b3e7c9368e2f014466ba07",
+          "alphaSha256": "dade7d4eb3bfc4fcc2253e5d21fe48dc378161a81d8672347c5cf8258a93febd",
+          "passed": true,
+          "path": "grassland/animal-grassland-001/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 146944,
+          "transparentPixels": 115200,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 146944,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "cb256d0626d7996710ca6c7a0b4e7b4ac05cc7135e8e4bc7322339b06c3acf0c",
+          "decodedPixelSha256": "01e9ebd023b0b125f24738f62ce1eaf853ba6236ab1aec5307fd764c240b61ab",
+          "alphaSha256": "dade7d4eb3bfc4fcc2253e5d21fe48dc378161a81d8672347c5cf8258a93febd",
+          "passed": true,
+          "path": "grassland/animal-grassland-001/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-grassland-002",
+      "name": "非洲象",
+      "categoryId": "grassland",
+      "displayNumber": 52,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "name": "长颈鹿",
+      "categoryId": "grassland",
+      "displayNumber": 53,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 341,
+          "transparentPixels": 143,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 111,
+              "percentage": 32.551319648093845
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 40,
+              "percentage": 11.730205278592376
+            },
+            {
+              "hex": "#8174D7",
+              "count": 65,
+              "percentage": 19.06158357771261
+            },
+            {
+              "hex": "#E58116",
+              "count": 83,
+              "percentage": 24.34017595307918
+            },
+            {
+              "hex": "#F93665",
+              "count": 16,
+              "percentage": 4.69208211143695
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 26,
+              "percentage": 7.624633431085044
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "2ad796a0615f3931117d819e891fa450ad5c279e1cb375659b39adce81080151",
+          "decodedPixelSha256": "60526b0f2fa2ea22a75d99e9800dd69a20d74b92c897141b8416518b235dacce",
+          "alphaSha256": "466f6016ce5e67f92eba97a5268a0622f5b43a00a09e0f2a2cc3bd83bf5118a4",
+          "passed": true,
+          "path": "grassland/animal-grassland-003/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 448,
+          "transparentPixels": 228,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 137,
+              "percentage": 30.580357142857142
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 56,
+              "percentage": 12.5
+            },
+            {
+              "hex": "#8174D7",
+              "count": 66,
+              "percentage": 14.732142857142858
+            },
+            {
+              "hex": "#E58116",
+              "count": 133,
+              "percentage": 29.6875
+            },
+            {
+              "hex": "#F93665",
+              "count": 27,
+              "percentage": 6.026785714285714
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 29,
+              "percentage": 6.473214285714286
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "fca099d5312d6537300812574851b3b966736d30873cd03659f65b1c532ce27b",
+          "decodedPixelSha256": "685eab2a4a2c460adb21d0b77052889e73b18029ff5e7df6be451e3b98906499",
+          "alphaSha256": "5c2f751dd93b95ace70c25e0868ebb7fcd89fedc7a9a103018db5c06ff4c0967",
+          "passed": true,
+          "path": "grassland/animal-grassland-003/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 525,
+          "transparentPixels": 259,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 152,
+              "percentage": 28.952380952380953
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 65,
+              "percentage": 12.380952380952381
+            },
+            {
+              "hex": "#8174D7",
+              "count": 70,
+              "percentage": 13.333333333333334
+            },
+            {
+              "hex": "#E58116",
+              "count": 177,
+              "percentage": 33.714285714285715
+            },
+            {
+              "hex": "#F93665",
+              "count": 32,
+              "percentage": 6.095238095238095
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 29,
+              "percentage": 5.523809523809524
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "93097b4deb7410eed07731fb69fc39e15d7cb7f7df3c14ae1a9fe38a661a87b4",
+          "decodedPixelSha256": "955b5fb61392e539172ba02deaf62e16fc44f23003386b2abf644c5a53b8bb5b",
+          "alphaSha256": "9777a25746bf82f7e3e444786418f6c12cb98b2c9b27d61fe645f361332b1d9f",
+          "passed": true,
+          "path": "grassland/animal-grassland-003/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 134400,
+          "transparentPixels": 127744,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 38912,
+              "percentage": 28.952380952380953
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 16640,
+              "percentage": 12.380952380952381
+            },
+            {
+              "hex": "#8174D7",
+              "count": 17920,
+              "percentage": 13.333333333333334
+            },
+            {
+              "hex": "#E58116",
+              "count": 45312,
+              "percentage": 33.714285714285715
+            },
+            {
+              "hex": "#F93665",
+              "count": 8192,
+              "percentage": 6.095238095238095
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 7424,
+              "percentage": 5.523809523809524
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "e749d39e47263b940a10a9f0a37cfa753689a3d3d6c52afdda25b31489a7209b",
+          "decodedPixelSha256": "b4c70221e953972a42a91754a84bb3f013b7f9a110f6158f5783b5da3e749bbd",
+          "alphaSha256": "9d4d6ed6741d1096f9d56da40654719947c41d467f4e99170684d900ab3afa61",
+          "passed": true,
+          "path": "grassland/animal-grassland-003/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 134400,
+          "transparentPixels": 127744,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 134400,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "6b8916d34c3fc71af2f9f755fc07b0a06d795a27b29cd8b65bc40e47327294e9",
+          "decodedPixelSha256": "e079d8203e8e32f7d0b6d4cc7e0e08d2e3dfee67c2feb9aec2185f4039f39b35",
+          "alphaSha256": "9d4d6ed6741d1096f9d56da40654719947c41d467f4e99170684d900ab3afa61",
+          "passed": true,
+          "path": "grassland/animal-grassland-003/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-grassland-004",
+      "name": "斑马",
+      "categoryId": "grassland",
+      "displayNumber": 54,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-005",
+      "name": "白犀牛",
+      "categoryId": "grassland",
+      "displayNumber": 55,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-006",
+      "name": "猎豹",
+      "categoryId": "grassland",
+      "displayNumber": 56,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-007",
+      "name": "河马",
+      "categoryId": "grassland",
+      "displayNumber": 57,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-008",
+      "name": "非洲水牛",
+      "categoryId": "grassland",
+      "displayNumber": 58,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-009",
+      "name": "角马",
+      "categoryId": "grassland",
+      "displayNumber": 59,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-010",
+      "name": "瞪羚",
+      "categoryId": "grassland",
+      "displayNumber": 60,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-011",
+      "name": "黑斑羚",
+      "categoryId": "grassland",
+      "displayNumber": 61,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-012",
+      "name": "跳羚",
+      "categoryId": "grassland",
+      "displayNumber": 62,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-013",
+      "name": "斑鬣狗",
+      "categoryId": "grassland",
+      "displayNumber": 63,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-014",
+      "name": "胡狼",
+      "categoryId": "grassland",
+      "displayNumber": 64,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-015",
+      "name": "狐獴",
+      "categoryId": "grassland",
+      "displayNumber": 65,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-016",
+      "name": "疣猪",
+      "categoryId": "grassland",
+      "displayNumber": 66,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-017",
+      "name": "鸵鸟",
+      "categoryId": "grassland",
+      "displayNumber": 67,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-018",
+      "name": "秘书鸟",
+      "categoryId": "grassland",
+      "displayNumber": 68,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-019",
+      "name": "秃鹫",
+      "categoryId": "grassland",
+      "displayNumber": 69,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-020",
+      "name": "火烈鸟",
+      "categoryId": "grassland",
+      "displayNumber": 70,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-021",
+      "name": "袋鼠",
+      "categoryId": "grassland",
+      "displayNumber": 71,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-022",
+      "name": "草原犬鼠",
+      "categoryId": "grassland",
+      "displayNumber": 72,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-023",
+      "name": "土豚",
+      "categoryId": "grassland",
+      "displayNumber": 73,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-024",
+      "name": "野马",
+      "categoryId": "grassland",
+      "displayNumber": 74,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-grassland-025",
+      "name": "赛加羚羊",
+      "categoryId": "grassland",
+      "displayNumber": 75,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "name": "海豚",
+      "categoryId": "ocean",
+      "displayNumber": 76,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 305,
+          "transparentPixels": 179,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 94,
+              "percentage": 30.81967213114754
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 17,
+              "percentage": 5.573770491803279
+            },
+            {
+              "hex": "#8174D7",
+              "count": 84,
+              "percentage": 27.540983606557376
+            },
+            {
+              "hex": "#E58116",
+              "count": 41,
+              "percentage": 13.442622950819672
+            },
+            {
+              "hex": "#F93665",
+              "count": 18,
+              "percentage": 5.901639344262295
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 51,
+              "percentage": 16.721311475409838
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "e4bb40b38f9bd1e90fb1123a6e1ee41b9c55954530298a4595ca005fd8b67544",
+          "decodedPixelSha256": "8947b0e16cb4def1c895ce0535a252b1e9961c7a9134d843b1d81c67ae20af13",
+          "alphaSha256": "e038f9eab74006f5eea6c6bbcc7dfc77b2acf7dba8f387198d30ba4e76d53681",
+          "passed": true,
+          "path": "ocean/animal-ocean-001/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 421,
+          "transparentPixels": 255,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 114,
+              "percentage": 27.078384798099762
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 15,
+              "percentage": 3.5629453681710213
+            },
+            {
+              "hex": "#8174D7",
+              "count": 118,
+              "percentage": 28.028503562945367
+            },
+            {
+              "hex": "#E58116",
+              "count": 60,
+              "percentage": 14.251781472684085
+            },
+            {
+              "hex": "#F93665",
+              "count": 29,
+              "percentage": 6.888361045130641
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 85,
+              "percentage": 20.19002375296912
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "841333faabf111645bc73eeb59e34b7437934cec4506451b9488812bf8fc55d6",
+          "decodedPixelSha256": "e8192c38c1c6a29ea3a95831d2267eab46f6e0b12699d700e4cd4a28bbff7d9f",
+          "alphaSha256": "0f8ac4d7d78d5f6fd19e615168f387d17802a364f3afe5e4bd241329d5b2110c",
+          "passed": true,
+          "path": "ocean/animal-ocean-001/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 512,
+          "transparentPixels": 272,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 123,
+              "percentage": 24.0234375
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 17,
+              "percentage": 3.3203125
+            },
+            {
+              "hex": "#8174D7",
+              "count": 145,
+              "percentage": 28.3203125
+            },
+            {
+              "hex": "#E58116",
+              "count": 83,
+              "percentage": 16.2109375
+            },
+            {
+              "hex": "#F93665",
+              "count": 30,
+              "percentage": 5.859375
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 114,
+              "percentage": 22.265625
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "2196bad8735369546d0ab47c9f1e4f1e02a8ae724ea2601ad91fbbd83b3f8afc",
+          "decodedPixelSha256": "dae40a938fc3bd42202525fcd6d1055bc30045a5d304da1f43f32578d819a074",
+          "alphaSha256": "cd67cae7e17c65bb9bdf04f0831bdba98131c7a868aa6bae11b1962d6ecba221",
+          "passed": true,
+          "path": "ocean/animal-ocean-001/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 131072,
+          "transparentPixels": 131072,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 31488,
+              "percentage": 24.0234375
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 4352,
+              "percentage": 3.3203125
+            },
+            {
+              "hex": "#8174D7",
+              "count": 37120,
+              "percentage": 28.3203125
+            },
+            {
+              "hex": "#E58116",
+              "count": 21248,
+              "percentage": 16.2109375
+            },
+            {
+              "hex": "#F93665",
+              "count": 7680,
+              "percentage": 5.859375
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 29184,
+              "percentage": 22.265625
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "720476347b46d1b71e5b534d9795ce43bccc9e4a2656f0886ecb61f33de104fa",
+          "decodedPixelSha256": "9614f1b2347b3c1998342a75a70f560134a61c083a10f3b7d67d6e3081014183",
+          "alphaSha256": "a715653e1a1ba04c25ef5669b9bdf70ac20e400d907944767f94c600307022f3",
+          "passed": true,
+          "path": "ocean/animal-ocean-001/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 131072,
+          "transparentPixels": 131072,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 131072,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "62c1a3394c230f7430b8b8bb018c5041556858ab0c0f337958799d24e49ff24c",
+          "decodedPixelSha256": "1b52ff178c906e076dc239677637792de93b9e1086d6e87815143a06419a36b9",
+          "alphaSha256": "a715653e1a1ba04c25ef5669b9bdf70ac20e400d907944767f94c600307022f3",
+          "passed": true,
+          "path": "ocean/animal-ocean-001/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-ocean-002",
+      "name": "蓝鲸",
+      "categoryId": "ocean",
+      "displayNumber": 77,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-003",
+      "name": "虎鲸",
+      "categoryId": "ocean",
+      "displayNumber": 78,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-004",
+      "name": "座头鲸",
+      "categoryId": "ocean",
+      "displayNumber": 79,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-005",
+      "name": "抹香鲸",
+      "categoryId": "ocean",
+      "displayNumber": 80,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-006",
+      "name": "大白鲨",
+      "categoryId": "ocean",
+      "displayNumber": 81,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-007",
+      "name": "鲸鲨",
+      "categoryId": "ocean",
+      "displayNumber": 82,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-008",
+      "name": "锤头鲨",
+      "categoryId": "ocean",
+      "displayNumber": 83,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-009",
+      "name": "海龟",
+      "categoryId": "ocean",
+      "displayNumber": 84,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-010",
+      "name": "章鱼",
+      "categoryId": "ocean",
+      "displayNumber": 85,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-011",
+      "name": "乌贼",
+      "categoryId": "ocean",
+      "displayNumber": 86,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-012",
+      "name": "鱿鱼",
+      "categoryId": "ocean",
+      "displayNumber": 87,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-013",
+      "name": "海马",
+      "categoryId": "ocean",
+      "displayNumber": 88,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "name": "小丑鱼",
+      "categoryId": "ocean",
+      "displayNumber": 89,
+      "status": "ready",
+      "errors": [],
+      "warnings": [],
+      "variants": {
+        "small": {
+          "errors": [],
+          "warnings": [],
+          "width": 22,
+          "height": 22,
+          "effectivePixels": 350,
+          "transparentPixels": 134,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 137,
+              "percentage": 39.142857142857146
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 52,
+              "percentage": 14.857142857142858
+            },
+            {
+              "hex": "#8174D7",
+              "count": 16,
+              "percentage": 4.571428571428571
+            },
+            {
+              "hex": "#E58116",
+              "count": 48,
+              "percentage": 13.714285714285714
+            },
+            {
+              "hex": "#F93665",
+              "count": 30,
+              "percentage": 8.571428571428571
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 67,
+              "percentage": 19.142857142857142
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "eef53b90499d2215529abf962fb83e748fe5344a039cf2477ae40d97f6e9ae5b",
+          "decodedPixelSha256": "7f16da8689db5d79768074f70a18a8faeef56a27023bb23e5c990ceeb2782373",
+          "alphaSha256": "c589bf172f07baced28597f02aac6315d1e8ccc0b5b76c7b65e5d7bd6e808ca3",
+          "passed": true,
+          "path": "ocean/animal-ocean-014/small.png"
+        },
+        "medium": {
+          "errors": [],
+          "warnings": [],
+          "width": 26,
+          "height": 26,
+          "effectivePixels": 495,
+          "transparentPixels": 181,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 170,
+              "percentage": 34.343434343434346
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 71,
+              "percentage": 14.343434343434344
+            },
+            {
+              "hex": "#8174D7",
+              "count": 26,
+              "percentage": 5.252525252525253
+            },
+            {
+              "hex": "#E58116",
+              "count": 84,
+              "percentage": 16.96969696969697
+            },
+            {
+              "hex": "#F93665",
+              "count": 36,
+              "percentage": 7.2727272727272725
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 108,
+              "percentage": 21.818181818181817
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "e13ce8b355b364d15c72e937ab7f2965595a3ba33ed7c6caba5303bc20aaac59",
+          "decodedPixelSha256": "f70b56d51091cf52d139ccdc12bf2638127267e3cbde1b13e74a021b8a805d5c",
+          "alphaSha256": "0251cf9ed9bb692995ec8a1a9991d6e9085b0cd6c9df2760f8c9614cee41e365",
+          "passed": true,
+          "path": "ocean/animal-ocean-014/medium.png"
+        },
+        "large": {
+          "errors": [],
+          "warnings": [],
+          "width": 28,
+          "height": 28,
+          "effectivePixels": 586,
+          "transparentPixels": 198,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 188,
+              "percentage": 32.081911262798634
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 86,
+              "percentage": 14.675767918088738
+            },
+            {
+              "hex": "#8174D7",
+              "count": 28,
+              "percentage": 4.778156996587031
+            },
+            {
+              "hex": "#E58116",
+              "count": 119,
+              "percentage": 20.30716723549488
+            },
+            {
+              "hex": "#F93665",
+              "count": 23,
+              "percentage": 3.9249146757679183
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 142,
+              "percentage": 24.2320819112628
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "21105445c158c4be17a5b1abb3a2f9b73c7654311e62515d378f49bce691796f",
+          "decodedPixelSha256": "42077265b3c402566063ec4578321a5af339453bc02798b89706fd13a31d4993",
+          "alphaSha256": "39ef16a167ed9249c96f41bed68a35678c70dcc165c004621d841ef47c6eb841",
+          "passed": true,
+          "path": "ocean/animal-ocean-014/large.png"
+        },
+        "collection": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 150016,
+          "transparentPixels": 112128,
+          "semiTransparentPixels": 0,
+          "colorCount": 6,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 48128,
+              "percentage": 32.081911262798634
+            },
+            {
+              "hex": "#1CC3AD",
+              "count": 22016,
+              "percentage": 14.675767918088738
+            },
+            {
+              "hex": "#8174D7",
+              "count": 7168,
+              "percentage": 4.778156996587031
+            },
+            {
+              "hex": "#E58116",
+              "count": 30464,
+              "percentage": 20.30716723549488
+            },
+            {
+              "hex": "#F93665",
+              "count": 5888,
+              "percentage": 3.9249146757679183
+            },
+            {
+              "hex": "#FFF5E1",
+              "count": 36352,
+              "percentage": 24.2320819112628
+            }
+          ],
+          "minDeltaE00": 31.163030618420326,
+          "pairwiseDeltaE00": [
+            {
+              "a": "#101E36",
+              "b": "#1CC3AD",
+              "deltaE00": 60.482703846323204
+            },
+            {
+              "a": "#101E36",
+              "b": "#8174D7",
+              "deltaE00": 36.02703445054341
+            },
+            {
+              "a": "#101E36",
+              "b": "#E58116",
+              "deltaE00": 59.45167166027331
+            },
+            {
+              "a": "#101E36",
+              "b": "#F93665",
+              "deltaE00": 49.95966028190648
+            },
+            {
+              "a": "#101E36",
+              "b": "#FFF5E1",
+              "deltaE00": 85.15854414196008
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#8174D7",
+              "deltaE00": 42.30397818874717
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#E58116",
+              "deltaE00": 49.5136274318822
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#F93665",
+              "deltaE00": 72.47715648503831
+            },
+            {
+              "a": "#1CC3AD",
+              "b": "#FFF5E1",
+              "deltaE00": 31.163030618420326
+            },
+            {
+              "a": "#8174D7",
+              "b": "#E58116",
+              "deltaE00": 51.54328170425729
+            },
+            {
+              "a": "#8174D7",
+              "b": "#F93665",
+              "deltaE00": 34.138993929302096
+            },
+            {
+              "a": "#8174D7",
+              "b": "#FFF5E1",
+              "deltaE00": 47.80206310595328
+            },
+            {
+              "a": "#E58116",
+              "b": "#F93665",
+              "deltaE00": 34.61037764358867
+            },
+            {
+              "a": "#E58116",
+              "b": "#FFF5E1",
+              "deltaE00": 32.82208846859077
+            },
+            {
+              "a": "#F93665",
+              "b": "#FFF5E1",
+              "deltaE00": 44.224502048008475
+            }
+          ],
+          "meetsStretch30": true,
+          "sha256": "9f3622ee5407a0ae4360533347aa7e8f1e520473d6c94cfe025d7b7b0d5f7ee6",
+          "decodedPixelSha256": "747d5d8b658d7221db5cd6f2755bb4ff9dc5e6099db80f87ab53fbf42f739c37",
+          "alphaSha256": "1897483cff5e31fcdf5b75a06fb3ca8293041b99c8251936f0f91f4876400128",
+          "passed": true,
+          "path": "ocean/animal-ocean-014/collection.png"
+        },
+        "silhouette": {
+          "errors": [],
+          "warnings": [],
+          "width": 512,
+          "height": 512,
+          "effectivePixels": 150016,
+          "transparentPixels": 112128,
+          "semiTransparentPixels": 0,
+          "colorCount": 1,
+          "palette": [
+            {
+              "hex": "#101E36",
+              "count": 150016,
+              "percentage": 100.0
+            }
+          ],
+          "minDeltaE00": null,
+          "pairwiseDeltaE00": [],
+          "meetsStretch30": false,
+          "sha256": "2ba87ccea9671c53bb672602a6840daa564c7373c2b5941eff46c0eee6eec89c",
+          "decodedPixelSha256": "7baf2ba8d116a160bf4fa2a28a60cad7b0a25171ee54f28e67c62df25a375dd1",
+          "alphaSha256": "1897483cff5e31fcdf5b75a06fb3ca8293041b99c8251936f0f91f4876400128",
+          "passed": true,
+          "path": "ocean/animal-ocean-014/silhouette.png"
+        }
+      },
+      "passed": true
+    },
+    {
+      "animalId": "animal-ocean-015",
+      "name": "蓝倒吊",
+      "categoryId": "ocean",
+      "displayNumber": 90,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-016",
+      "name": "蝠鲼",
+      "categoryId": "ocean",
+      "displayNumber": 91,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-017",
+      "name": "河豚",
+      "categoryId": "ocean",
+      "displayNumber": 92,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-018",
+      "name": "水母",
+      "categoryId": "ocean",
+      "displayNumber": 93,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-019",
+      "name": "海星",
+      "categoryId": "ocean",
+      "displayNumber": 94,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-020",
+      "name": "螃蟹",
+      "categoryId": "ocean",
+      "displayNumber": 95,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-021",
+      "name": "龙虾",
+      "categoryId": "ocean",
+      "displayNumber": 96,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-022",
+      "name": "海豹",
+      "categoryId": "ocean",
+      "displayNumber": 97,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-023",
+      "name": "海狮",
+      "categoryId": "ocean",
+      "displayNumber": 98,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-024",
+      "name": "海象",
+      "categoryId": "ocean",
+      "displayNumber": 99,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    },
+    {
+      "animalId": "animal-ocean-025",
+      "name": "帝企鹅",
+      "categoryId": "ocean",
+      "displayNumber": 100,
+      "status": "pending",
+      "errors": [],
+      "warnings": [],
+      "variants": {},
+      "note": "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+    }
+  ],
+  "manualReviewRequired": [
+    "Animal recognizability and anatomical features",
+    "Independent S/M/L contour optimization",
+    "No meaningless filler, background fill, or dithering",
+    "Single whole animal and art consistency",
+    "Actual editor import compatibility",
+    "CVD/grayscale visual review; simulation is not a guarantee"
+  ],
+  "summary": {
+    "databaseAnimals": 100,
+    "manifestAnimals": 100,
+    "readyAnimals": 8,
+    "pendingAnimals": 92,
+    "decodedPngFiles": 40,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  }
+}

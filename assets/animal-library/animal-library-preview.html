@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="动物捕捉器第一阶段像素美术样例审阅。原生像素、六色色差及图鉴素材，独立只读预览。">
+  <title>动物素材审阅库 · 第一阶段</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="manifest-data.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="animal-library-preview.html" aria-label="动物素材审阅库首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>动物捕捉器<span class="brand-sub">ANIMAL ART LIBRARY</span></span></a>
+    <div class="header-meta"><span class="pill">阶段 01 · 风格待确认</span><span>V0.23.7.1</span></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">六种颜色，每一格都清晰。</p><h1>动物素材审阅库</h1><p class="intro-description">检查原生轮廓、颜色区分度与图鉴表现。第一阶段仅制作 8 种动物，确认美术风格后再继续其余 92 种。</p></div>
+      <div class="summary" aria-label="生产进度"><div><strong id="ready-count">—</strong><span>已制作 / 100 种</span></div><div><strong id="image-count">—</strong><span>核心 PNG 素材</span></div><div><strong id="pending-count">—</strong><span>等待后续生产</span></div></div>
+    </section>
+    <div id="load-error" class="notice error" hidden role="alert">素材索引尚未加载。请将本页面与 manifest-data.js、preview.css、preview.js 及素材目录保存在同一文件夹，再重新打开。本页不会使用占位动物冒充已完成素材。</div>
+    <section class="library" aria-label="素材浏览">
+      <aside class="sidebar">
+        <div class="sidebar-top"><h2>动物目录</h2><span id="result-count" class="muted">—</span></div>
+        <label class="search"><span>搜索动物名称、编号或 ID</span><input id="search" type="search" placeholder="例如：小猪、007" autocomplete="off"></label>
+        <div id="categories" class="categories" role="group" aria-label="动物分类"></div>
+        <label class="filter-label" for="status-filter">素材状态</label><select id="status-filter"><option value="all">全部动物</option><option value="ready">已制作的 8 种样例</option><option value="issues">检测不合格</option><option value="pending">尚未生产</option></select>
+        <div id="animal-list" class="animal-list" aria-label="动物列表"></div>
+        <p class="sidebar-note">目录保留全部动物 ID 及图鉴编号。未制作动物只显示目录信息。</p>
+      </aside>
+      <section id="detail" class="detail" aria-label="选中动物详情" aria-live="polite"></section>
+    </section>
+    <footer><span>原创美术 · 六色原生 PNG · 独立只读审阅</span><span>素材合格不代表关卡可解；仍需策划编排捕捉球并求解验证。</span></footer>
+  </main>
+  <noscript><p class="notice error">请启用 JavaScript，以查看本地素材索引、检测数据与筛选工具。</p></noscript>
+</body>
+</html>

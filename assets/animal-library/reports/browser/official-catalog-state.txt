@@ -1,0 +1,63 @@
+Browser tab: 14, Title: "关卡工作台 · 动物捕捉器 V0.23.7", URL: "http://127.0.0.1:5198/editor/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 256-257, 268, 272-276, 278-312, 314-358
+~			255 text LOCAL COLLECTION · V0.23.7
++			256 heading 正式关卡与动物资料, Value: 1
++				257 text 正式关卡与动物资料
+~			258 text 先保存工作目录，再发布到当前浏览器。草稿与已发布版本始终分开。
+~			259 link Description: 打开正式游戏, Value: 127.0.0.1:5198/game/
+~			260 text 工作目录 r0 · 已发布 r0 · 正式开放 0 关
+~			261 button 发布到本地正式游戏
+~			262 button 导出完整发布包
+~			263 button 导入关卡 / 目录 / 发布包
+~			264 button 导出正式目录
+~			265 button 刷新目录
+~			266 container
+~				267 button 正式关卡管理
++				268 button 动物资料库 · 100
+~			269 text field (settable) 运营资料搜索
+~			270 pop up button (collapsed, settable) Description: 运营分类筛选, Value: 全部分类, Secondary Actions: Expand
+~				271 menu
++					272 (disabled) 全部分类
++					273 (disabled) 家养动物
++					274 (disabled) 森林动物
++					275 (disabled) 草原动物
++					276 (disabled) 海洋动物
+~			277 container
++				278 text 来源草稿
++				279 pop up button (collapsed, settable) Description: 正式关卡来源草稿, Value: #54 素材验收-小丑鱼-large, Secondary Actions: Expand
++					280 menu
++						281 (disabled) 请选择草稿
++						282 (disabled) #51 素材验收-海豚-large
++						283 (disabled) #52 素材验收-小丑鱼-small
++						284 (disabled) #32 素材验收-奶牛-medium
++						285 (disabled) #44 素材验收-狮子-medium
++						286 (disabled) #43 素材验收-狮子-small
++						287 (disabled) #40 素材验收-大熊猫-small
++						288 (disabled) #42 素材验收-大熊猫-large
++						289 (disabled) #35 素材验收-小猪-medium
++						290 (disabled) #33 素材验收-奶牛-large
++						291 (disabled) #49 素材验收-海豚-small
++						292 (disabled) #48 素材验收-长颈鹿-large
++						293 (disabled) #54 素材验收-小丑鱼-large
++						294 (disabled) #46 素材验收-长颈鹿-small
++						295 (disabled) #37 素材验收-赤狐-small
++						296 (disabled) #50 素材验收-海豚-medium
++						297 (disabled) #39 素材验收-赤狐-large
++						298 (disabled) #45 素材验收-狮子-large
++						299 (disabled) #53 素材验收-小丑鱼-medium
++						300 (disabled) #31 素材验收-奶牛-S
++						301 (disabled) #47 素材验收-长颈鹿-medium
++						302 (disabled) #36 素材验收-小猪-large
++						303 (disabled) #38 素材验收-赤狐-medium
++						304 (disabled) #41 素材验收-大熊猫-medium
++						305 (disabled) #34 素材验收-小猪-small
++			306 button 从草稿创建正式关卡
++			307 pop up button (collapsed, settable) Description: 关卡状态筛选, Value: 全部状态, Secondary Actions: Expand
++				308 menu
++					309 (disabled) 全部状态
++					310 (disabled) 已启用
++					311 (disabled) 未启用
++					312 (disabled) 已归档
+~			313 text 正式关卡目录为空。历史30关和开发样例不会自动发布。
+The focused UI element is 5 button 正式关卡管理

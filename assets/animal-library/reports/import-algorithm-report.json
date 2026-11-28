@@ -1,0 +1,1694 @@
+{
+  "format": "animal-library-import-algorithm-report",
+  "version": 1,
+  "executedAt": "2026-11-28T14:51:37.068Z",
+  "testKind": "actual PNG decode + existing TypeScript conversion/application + shared generator; not browser acceptance",
+  "nodeVersion": "v24.22.0",
+  "typescriptVersion": "5.9.3",
+  "animalsTested": 8,
+  "pngsTested": 24,
+  "passed": 24,
+  "failed": 0,
+  "editorSourceHashes": {
+    "image-conversion.ts": "79950542fb2f6215528cccc2db7ce76ded00600f89a9f92f815c45cd3f291560",
+    "image-geometry.ts": "98d88a653b8aeda0fb7f5d0ed836afd3f9e1000b1d27ec010ef91aa87b6f0930",
+    "image-workflow.ts": "5cd4b58e0603dbc2af5e5476c195172331bc5b96ae898cc7b496bbf528a83f8a",
+    "ImageImporter.vue": "c9351c54f9d63ebc743aef92f158216b4d208158d902d93b0c810161f8662cb5"
+  },
+  "recommendedUiSettings": {
+    "size": "match native PNG: small=22, medium=26, large=28",
+    "fit": "contain",
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "zoomPercent": 100,
+    "centerXPercent": 50,
+    "centerYPercent": 50,
+    "background": "alpha",
+    "alphaThreshold": 80,
+    "paletteMode": "extract",
+    "manualPalette": null,
+    "targetPixels": {
+      "small": {
+        "size": 22,
+        "min": 300,
+        "max": 400
+      },
+      "medium": {
+        "size": 26,
+        "min": 400,
+        "max": 500
+      },
+      "large": {
+        "size": 28,
+        "min": 500,
+        "max": 600
+      }
+    }
+  },
+  "limitations": [
+    "Browser decode, Canvas sampling, UI controls, secondary edits and persistence are checked separately by actual browser acceptance.",
+    "ImageImporter enables smooth resampling. Non-native target size, zoom or fractional cropping can mix colors; preserve full image at the exact native size for lossless import.",
+    "Automatic extraction may reorder palette indices. Exact RGB reconstructed at each opaque pixel is the compatibility requirement.",
+    "Using a different current-draft palette or manual replacement intentionally changes colors. Existing-palette mode is lossless only if the current six colors match the PNG.",
+    "Queue generation and capacity conservation do not prove that a level is solvable. No playable level or official publication is created by this script.",
+    "This audit decoder accepts non-interlaced 8-bit PNG. Full asset quality validation uses Pillow independently."
+  ],
+  "records": [
+    {
+      "animalId": "animal-domestic-004",
+      "name": "奶牛",
+      "categoryId": "domestic",
+      "displayNumber": 4,
+      "variant": "small",
+      "file": "domestic/animal-domestic-004/small.png",
+      "status": "passed",
+      "sourceSha256": "d9d8dd9a5ab647a3af09e6637232c091cb53d52398ea3c6dd0947cf7808a98ba",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 339,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 170
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 32
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 69
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 32
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 18
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 18
+        }
+      ],
+      "resultCount": 339,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 37,
+      "generatedColorCapacity": [
+        170,
+        69,
+        18,
+        18,
+        32,
+        32
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-004",
+      "name": "奶牛",
+      "categoryId": "domestic",
+      "displayNumber": 4,
+      "variant": "medium",
+      "file": "domestic/animal-domestic-004/medium.png",
+      "status": "passed",
+      "sourceSha256": "8918a55d1315755f6ca625317ef0ec8e700cfdaecb11d0db89addce861ea5111",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 467,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 227
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 46
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 92
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 45
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 33
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 24
+        }
+      ],
+      "resultCount": 467,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 48,
+      "generatedColorCapacity": [
+        227,
+        92,
+        33,
+        24,
+        46,
+        45
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-004",
+      "name": "奶牛",
+      "categoryId": "domestic",
+      "displayNumber": 4,
+      "variant": "large",
+      "file": "domestic/animal-domestic-004/large.png",
+      "status": "passed",
+      "sourceSha256": "f52917359e374c452b321a85fb831598d2da925e71aa8901d45cb7140b901de8",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 549,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 269
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 49
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 102
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 63
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 42
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 24
+        }
+      ],
+      "resultCount": 549,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 53,
+      "generatedColorCapacity": [
+        269,
+        102,
+        42,
+        24,
+        49,
+        63
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "name": "小猪",
+      "categoryId": "domestic",
+      "displayNumber": 7,
+      "variant": "small",
+      "file": "domestic/animal-domestic-007/small.png",
+      "status": "passed",
+      "sourceSha256": "a80f681b18f5adc18908d3afda5fa154ce3dcc81159aff3ba4482b8011e62f48",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 393,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 123
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 29
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 135
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 35
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 52
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 19
+        }
+      ],
+      "resultCount": 393,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 40,
+      "generatedColorCapacity": [
+        123,
+        135,
+        29,
+        35,
+        52,
+        19
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "name": "小猪",
+      "categoryId": "domestic",
+      "displayNumber": 7,
+      "variant": "medium",
+      "file": "domestic/animal-domestic-007/medium.png",
+      "status": "passed",
+      "sourceSha256": "b46a59facb010714d6774e8854fdc267cacaaf5a386a84d9325300e425388e7b",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 500,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 145
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 168
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 43
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 45
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 72
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 27
+        }
+      ],
+      "resultCount": 500,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 52,
+      "generatedColorCapacity": [
+        145,
+        168,
+        43,
+        45,
+        72,
+        27
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "name": "小猪",
+      "categoryId": "domestic",
+      "displayNumber": 7,
+      "variant": "large",
+      "file": "domestic/animal-domestic-007/large.png",
+      "status": "passed",
+      "sourceSha256": "d684fe7adb2a9346607634a33c1f35aaa26248b5596bf9fe07612c6f52cf0dbc",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 588,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 154
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 206
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 51
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 47
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 97
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 33
+        }
+      ],
+      "resultCount": 588,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 59,
+      "generatedColorCapacity": [
+        154,
+        206,
+        51,
+        47,
+        97,
+        33
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-forest-001",
+      "name": "赤狐",
+      "categoryId": "forest",
+      "displayNumber": 26,
+      "variant": "small",
+      "file": "forest/animal-forest-001/small.png",
+      "status": "passed",
+      "sourceSha256": "60acaa2db9a2b851cc37380d027164dd7eccaba8889776a44fc5af9daa7e7f0d",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 373,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 134
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 20
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 66
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 49
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 72
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 32
+        }
+      ],
+      "resultCount": 373,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 40,
+      "generatedColorCapacity": [
+        134,
+        72,
+        66,
+        32,
+        49,
+        20
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-forest-001",
+      "name": "赤狐",
+      "categoryId": "forest",
+      "displayNumber": 26,
+      "variant": "medium",
+      "file": "forest/animal-forest-001/medium.png",
+      "status": "passed",
+      "sourceSha256": "813c53f21468fb5b8b820b04cff41e733646c586e34a1f6f746495dce8e49ea8",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 494,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 159
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 25
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 95
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 78
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 89
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 48
+        }
+      ],
+      "resultCount": 494,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 47,
+      "generatedColorCapacity": [
+        159,
+        89,
+        95,
+        48,
+        78,
+        25
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-forest-001",
+      "name": "赤狐",
+      "categoryId": "forest",
+      "displayNumber": 26,
+      "variant": "large",
+      "file": "forest/animal-forest-001/large.png",
+      "status": "passed",
+      "sourceSha256": "646cd56a315ae932dc4ba66cb06ed7094a67f39da78d300e94044cc0cdf2ceaf",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 597,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 173
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 28
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 101
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 111
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 134
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 50
+        }
+      ],
+      "resultCount": 597,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 61,
+      "generatedColorCapacity": [
+        173,
+        134,
+        101,
+        50,
+        111,
+        28
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-forest-010",
+      "name": "大熊猫",
+      "categoryId": "forest",
+      "displayNumber": 35,
+      "variant": "small",
+      "file": "forest/animal-forest-010/small.png",
+      "status": "passed",
+      "sourceSha256": "6d441e03a81bf3d1dd1c047101970985dc3d35dba7abaf2027c8580fb9e80556",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 354,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 186
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 85
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 24
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 16
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 28
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 15
+        }
+      ],
+      "resultCount": 354,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 42,
+      "generatedColorCapacity": [
+        186,
+        85,
+        28,
+        15,
+        16,
+        24
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-forest-010",
+      "name": "大熊猫",
+      "categoryId": "forest",
+      "displayNumber": 35,
+      "variant": "medium",
+      "file": "forest/animal-forest-010/medium.png",
+      "status": "passed",
+      "sourceSha256": "3d4416e01314eccbfbcc2fc526b2929daabb5545d59ed7728e968fcd1e341fbd",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 496,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 237
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 149
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 24
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 24
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 30
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 32
+        }
+      ],
+      "resultCount": 496,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 45,
+      "generatedColorCapacity": [
+        237,
+        149,
+        30,
+        32,
+        24,
+        24
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-forest-010",
+      "name": "大熊猫",
+      "categoryId": "forest",
+      "displayNumber": 35,
+      "variant": "large",
+      "file": "forest/animal-forest-010/large.png",
+      "status": "passed",
+      "sourceSha256": "87649fadd58db8cb4d54ac45c6be345c076bd3c86209cbd664ee29153a60adbb",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 588,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 259
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 200
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 24
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 28
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 28
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 49
+        }
+      ],
+      "resultCount": 588,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 56,
+      "generatedColorCapacity": [
+        259,
+        200,
+        28,
+        49,
+        28,
+        24
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "name": "狮子",
+      "categoryId": "grassland",
+      "displayNumber": 51,
+      "variant": "small",
+      "file": "grassland/animal-grassland-001/small.png",
+      "status": "passed",
+      "sourceSha256": "c0528f4c9d8096e894d247a314b35339f958fdd21a856bf85b8d9cd8da49a873",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 348,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 99
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 56
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 73
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 33
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 27
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 60
+        }
+      ],
+      "resultCount": 348,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 38,
+      "generatedColorCapacity": [
+        99,
+        73,
+        56,
+        27,
+        60,
+        33
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "name": "狮子",
+      "categoryId": "grassland",
+      "displayNumber": 51,
+      "variant": "medium",
+      "file": "grassland/animal-grassland-001/medium.png",
+      "status": "passed",
+      "sourceSha256": "f9f17552308e9a3d7184cb21225c6267bf0f9b9bbf053478203cd2585398aacc",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 484,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 123
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 91
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 80
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 47
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 39
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 104
+        }
+      ],
+      "resultCount": 484,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 51,
+      "generatedColorCapacity": [
+        123,
+        80,
+        91,
+        39,
+        104,
+        47
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "name": "狮子",
+      "categoryId": "grassland",
+      "displayNumber": 51,
+      "variant": "large",
+      "file": "grassland/animal-grassland-001/large.png",
+      "status": "passed",
+      "sourceSha256": "451008c0c4815e117935357d7a4516e681c9bef400b03956aaba7a6c9a12bc60",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 574,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 134
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 117
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 100
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 53
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 44
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 126
+        }
+      ],
+      "resultCount": 574,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 55,
+      "generatedColorCapacity": [
+        134,
+        100,
+        117,
+        44,
+        126,
+        53
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "name": "长颈鹿",
+      "categoryId": "grassland",
+      "displayNumber": 53,
+      "variant": "small",
+      "file": "grassland/animal-grassland-003/small.png",
+      "status": "passed",
+      "sourceSha256": "2ad796a0615f3931117d819e891fa450ad5c279e1cb375659b39adce81080151",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 341,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 111
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 65
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 83
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 26
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 16
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 40
+        }
+      ],
+      "resultCount": 341,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 39,
+      "generatedColorCapacity": [
+        111,
+        26,
+        83,
+        40,
+        65,
+        16
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "name": "长颈鹿",
+      "categoryId": "grassland",
+      "displayNumber": 53,
+      "variant": "medium",
+      "file": "grassland/animal-grassland-003/medium.png",
+      "status": "passed",
+      "sourceSha256": "fca099d5312d6537300812574851b3b966736d30873cd03659f65b1c532ce27b",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 448,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 137
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 66
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 133
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 29
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 27
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 56
+        }
+      ],
+      "resultCount": 448,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 46,
+      "generatedColorCapacity": [
+        137,
+        29,
+        133,
+        56,
+        66,
+        27
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "name": "长颈鹿",
+      "categoryId": "grassland",
+      "displayNumber": 53,
+      "variant": "large",
+      "file": "grassland/animal-grassland-003/large.png",
+      "status": "passed",
+      "sourceSha256": "93097b4deb7410eed07731fb69fc39e15d7cb7f7df3c14ae1a9fe38a661a87b4",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 525,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 152
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 70
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 177
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 29
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 32
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 65
+        }
+      ],
+      "resultCount": 525,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 56,
+      "generatedColorCapacity": [
+        152,
+        29,
+        177,
+        65,
+        70,
+        32
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "name": "海豚",
+      "categoryId": "ocean",
+      "displayNumber": 76,
+      "variant": "small",
+      "file": "ocean/animal-ocean-001/small.png",
+      "status": "passed",
+      "sourceSha256": "e4bb40b38f9bd1e90fb1123a6e1ee41b9c55954530298a4595ca005fd8b67544",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 305,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 94
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 17
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 84
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 41
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 51
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 18
+        }
+      ],
+      "resultCount": 305,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 34,
+      "generatedColorCapacity": [
+        94,
+        51,
+        41,
+        17,
+        84,
+        18
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "name": "海豚",
+      "categoryId": "ocean",
+      "displayNumber": 76,
+      "variant": "medium",
+      "file": "ocean/animal-ocean-001/medium.png",
+      "status": "passed",
+      "sourceSha256": "841333faabf111645bc73eeb59e34b7437934cec4506451b9488812bf8fc55d6",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 421,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 114
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 15
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 118
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 60
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 85
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 29
+        }
+      ],
+      "resultCount": 421,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 43,
+      "generatedColorCapacity": [
+        114,
+        85,
+        60,
+        15,
+        118,
+        29
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "name": "海豚",
+      "categoryId": "ocean",
+      "displayNumber": 76,
+      "variant": "large",
+      "file": "ocean/animal-ocean-001/large.png",
+      "status": "passed",
+      "sourceSha256": "2196bad8735369546d0ab47c9f1e4f1e02a8ae724ea2601ad91fbbd83b3f8afc",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 512,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 123
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 17
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 145
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 83
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 114
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 30
+        }
+      ],
+      "resultCount": 512,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 52,
+      "generatedColorCapacity": [
+        123,
+        114,
+        83,
+        17,
+        145,
+        30
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "name": "小丑鱼",
+      "categoryId": "ocean",
+      "displayNumber": 89,
+      "variant": "small",
+      "file": "ocean/animal-ocean-014/small.png",
+      "status": "passed",
+      "sourceSha256": "eef53b90499d2215529abf962fb83e748fe5344a039cf2477ae40d97f6e9ae5b",
+      "width": 22,
+      "height": 22,
+      "sourceCount": 350,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 137
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 16
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 67
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 48
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 52
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 30
+        }
+      ],
+      "resultCount": 350,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 40,
+      "generatedColorCapacity": [
+        137,
+        67,
+        48,
+        52,
+        16,
+        30
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "name": "小丑鱼",
+      "categoryId": "ocean",
+      "displayNumber": 89,
+      "variant": "medium",
+      "file": "ocean/animal-ocean-014/medium.png",
+      "status": "passed",
+      "sourceSha256": "e13ce8b355b364d15c72e937ab7f2965595a3ba33ed7c6caba5303bc20aaac59",
+      "width": 26,
+      "height": 26,
+      "sourceCount": 495,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 170
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 26
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 108
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 84
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 71
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 36
+        }
+      ],
+      "resultCount": 495,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 48,
+      "generatedColorCapacity": [
+        170,
+        108,
+        84,
+        71,
+        26,
+        36
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "name": "小丑鱼",
+      "categoryId": "ocean",
+      "displayNumber": 89,
+      "variant": "large",
+      "file": "ocean/animal-ocean-014/large.png",
+      "status": "passed",
+      "sourceSha256": "21105445c158c4be17a5b1abb3a2f9b73c7654311e62515d378f49bce691796f",
+      "width": 28,
+      "height": 28,
+      "sourceCount": 586,
+      "sourcePalette": [
+        {
+          "hex": "#101e36",
+          "pixels": 188
+        },
+        {
+          "hex": "#8174d7",
+          "pixels": 28
+        },
+        {
+          "hex": "#fff5e1",
+          "pixels": 142
+        },
+        {
+          "hex": "#e58116",
+          "pixels": 119
+        },
+        {
+          "hex": "#1cc3ad",
+          "pixels": 86
+        },
+        {
+          "hex": "#f93665",
+          "pixels": 23
+        }
+      ],
+      "resultCount": 586,
+      "resultPalette": [
+        "#101e36",
+        "#fff5e1",
+        "#e58116",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "generatedBallCount": 56,
+      "generatedColorCapacity": [
+        188,
+        142,
+        119,
+        86,
+        28,
+        23
+      ],
+      "checks": {
+        "nativeDimensions": true,
+        "transparentMask": true,
+        "sixExactSourceColors": true,
+        "pixelPositionsAndColors": true,
+        "reproducible": true,
+        "draftApplication": true,
+        "sourceUnchanged": true,
+        "existingPaletteWhenIdentical": true,
+        "generatorCapacityConservation": true
+      }
+    }
+  ]
+}
