@@ -1,0 +1,233 @@
+{
+  "species": "flamingo",
+  "nativeSize": 26,
+  "method": "native integer anatomy primitives; no bitmap resampling",
+  "palette": [
+    "#101E36",
+    "#FFF5E1",
+    "#E58116",
+    "#8174D7",
+    "#1CC3AD",
+    "#F93665"
+  ],
+  "bodyAdjustment": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "operations": [
+    {
+      "anatomyShape": "ellipse",
+      "nativeCoordinates": [
+        6,
+        9,
+        25,
+        21
+      ],
+      "color": "#F93665",
+      "bodyAdjustment": true
+    },
+    {
+      "anatomyShape": "line",
+      "nativeCoordinates": [
+        [
+          12,
+          16
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "color": "#F93665",
+      "bodyAdjustment": false
+    },
+    {
+      "anatomyShape": "ellipse",
+      "nativeCoordinates": [
+        6,
+        0,
+        19,
+        9
+      ],
+      "color": "#F93665",
+      "bodyAdjustment": false
+    },
+    {
+      "anatomyShape": "polygon",
+      "nativeCoordinates": [
+        [
+          15,
+          4
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          16,
+          10
+        ]
+      ],
+      "color": "#FFF5E1",
+      "bodyAdjustment": false
+    },
+    {
+      "anatomyPaint": "polygon",
+      "nativeCoordinates": [
+        [
+          19,
+          7
+        ],
+        [
+          22,
+          8
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          19,
+          12
+        ]
+      ],
+      "color": "#101E36"
+    },
+    {
+      "anatomyShape": "rectangle",
+      "nativeCoordinates": [
+        10,
+        19,
+        14,
+        25
+      ],
+      "color": "#E58116",
+      "bodyAdjustment": false
+    },
+    {
+      "anatomyShape": "line",
+      "nativeCoordinates": [
+        [
+          19,
+          19
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          17,
+          23
+        ]
+      ],
+      "color": "#E58116",
+      "bodyAdjustment": false
+    },
+    {
+      "anatomyPaint": "rectangle",
+      "nativeCoordinates": [
+        8,
+        23,
+        15,
+        25
+      ],
+      "color": "#1CC3AD"
+    },
+    {
+      "anatomyPaint": "ellipse",
+      "nativeCoordinates": [
+        12,
+        11,
+        24,
+        19
+      ],
+      "color": "#8174D7"
+    },
+    {
+      "anatomyPaint": "polygon",
+      "nativeCoordinates": [
+        [
+          15,
+          12
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          23,
+          16
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "color": "#FFF5E1"
+    },
+    {
+      "anatomyPaint": "polygon",
+      "nativeCoordinates": [
+        [
+          6,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          6,
+          17
+        ]
+      ],
+      "color": "#1CC3AD"
+    },
+    {
+      "anatomyPaint": "rectangle",
+      "nativeCoordinates": [
+        13,
+        3,
+        14,
+        4
+      ],
+      "color": "#101E36"
+    }
+  ],
+  "styleReference": "approved original cow concept",
+  "conceptReference": "art-tools/batches/grassland/concepts/animal-grassland-020.png"
+}

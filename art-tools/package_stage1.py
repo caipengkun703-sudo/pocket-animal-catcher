@@ -5,6 +5,9 @@ import hashlib, json, zipfile
 PROJECT=Path(__file__).resolve().parent.parent
 OUT=PROJECT.parent/'animal-catcher-animal-library-v1-stage1.zip'
 ROOT=PROJECT/'assets'/'animal-library'
+stage_manifest=json.loads((ROOT/'manifest.json').read_text(encoding='utf8'))
+if stage_manifest.get('stage') != 1 or len(stage_manifest.get('producedAnimalIds',[])) != 8:
+    raise SystemExit('Refusing to package a full library as stage 1. Use package_full_library.py; the historical stage-one ZIP is preserved.')
 EXCLUDED={'__pycache__','review','domestic-review'}
 files=[]
 for folder in [PROJECT/'assets',PROJECT/'art-tools']:

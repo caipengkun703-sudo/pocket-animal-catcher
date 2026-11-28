@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "assetVersion": "1.0.0-stage1",
-  "stage": 1,
+  "assetVersion": "1.0.0",
+  "stage": 2,
   "expectedAnimals": 100,
-  "productionStatus": "8 sample animals; awaiting planner style approval",
+  "styleApproved": true,
   "sourceDatabaseSha256": "418f8222d0b97f09cb0c76d44ffb11ee0f891fe7cfb20170c3dfc13315e3d2ee",
   "categories": [
     {
@@ -28,14 +28,106 @@
     }
   ],
   "producedAnimalIds": [
+    "animal-domestic-001",
+    "animal-domestic-002",
+    "animal-domestic-003",
     "animal-domestic-004",
+    "animal-domestic-005",
+    "animal-domestic-006",
     "animal-domestic-007",
+    "animal-domestic-008",
+    "animal-domestic-009",
+    "animal-domestic-010",
+    "animal-domestic-011",
+    "animal-domestic-012",
+    "animal-domestic-013",
+    "animal-domestic-014",
+    "animal-domestic-015",
+    "animal-domestic-016",
+    "animal-domestic-017",
+    "animal-domestic-018",
+    "animal-domestic-019",
+    "animal-domestic-020",
+    "animal-domestic-021",
+    "animal-domestic-022",
+    "animal-domestic-023",
+    "animal-domestic-024",
+    "animal-domestic-025",
     "animal-forest-001",
+    "animal-forest-002",
+    "animal-forest-003",
+    "animal-forest-004",
+    "animal-forest-005",
+    "animal-forest-006",
+    "animal-forest-007",
+    "animal-forest-008",
+    "animal-forest-009",
     "animal-forest-010",
+    "animal-forest-011",
+    "animal-forest-012",
+    "animal-forest-013",
+    "animal-forest-014",
+    "animal-forest-015",
+    "animal-forest-016",
+    "animal-forest-017",
+    "animal-forest-018",
+    "animal-forest-019",
+    "animal-forest-020",
+    "animal-forest-021",
+    "animal-forest-022",
+    "animal-forest-023",
+    "animal-forest-024",
+    "animal-forest-025",
     "animal-grassland-001",
+    "animal-grassland-002",
     "animal-grassland-003",
+    "animal-grassland-004",
+    "animal-grassland-005",
+    "animal-grassland-006",
+    "animal-grassland-007",
+    "animal-grassland-008",
+    "animal-grassland-009",
+    "animal-grassland-010",
+    "animal-grassland-011",
+    "animal-grassland-012",
+    "animal-grassland-013",
+    "animal-grassland-014",
+    "animal-grassland-015",
+    "animal-grassland-016",
+    "animal-grassland-017",
+    "animal-grassland-018",
+    "animal-grassland-019",
+    "animal-grassland-020",
+    "animal-grassland-021",
+    "animal-grassland-022",
+    "animal-grassland-023",
+    "animal-grassland-024",
+    "animal-grassland-025",
     "animal-ocean-001",
-    "animal-ocean-014"
+    "animal-ocean-002",
+    "animal-ocean-003",
+    "animal-ocean-004",
+    "animal-ocean-005",
+    "animal-ocean-006",
+    "animal-ocean-007",
+    "animal-ocean-008",
+    "animal-ocean-009",
+    "animal-ocean-010",
+    "animal-ocean-011",
+    "animal-ocean-012",
+    "animal-ocean-013",
+    "animal-ocean-014",
+    "animal-ocean-015",
+    "animal-ocean-016",
+    "animal-ocean-017",
+    "animal-ocean-018",
+    "animal-ocean-019",
+    "animal-ocean-020",
+    "animal-ocean-021",
+    "animal-ocean-022",
+    "animal-ocean-023",
+    "animal-ocean-024",
+    "animal-ocean-025"
   ],
   "animals": [
     {
@@ -43,35 +135,59 @@
       "name": "小鸡",
       "categoryId": "domestic",
       "displayNumber": 1,
-      "status": "pending",
       "directory": "domestic/animal-domestic-001",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-001/small.png",
+        "medium": "domestic/animal-domestic-001/medium.png",
+        "large": "domestic/animal-domestic-001/large.png",
+        "collection": "domestic/animal-domestic-001/collection.png",
+        "silhouette": "domestic/animal-domestic-001/silhouette.png",
+        "palette": "domestic/animal-domestic-001/palette.json",
+        "metadata": "domestic/animal-domestic-001/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-002",
       "name": "小猫",
       "categoryId": "domestic",
       "displayNumber": 2,
-      "status": "pending",
       "directory": "domestic/animal-domestic-002",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-002/small.png",
+        "medium": "domestic/animal-domestic-002/medium.png",
+        "large": "domestic/animal-domestic-002/large.png",
+        "collection": "domestic/animal-domestic-002/collection.png",
+        "silhouette": "domestic/animal-domestic-002/silhouette.png",
+        "palette": "domestic/animal-domestic-002/palette.json",
+        "metadata": "domestic/animal-domestic-002/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-003",
       "name": "狗",
       "categoryId": "domestic",
       "displayNumber": 3,
-      "status": "pending",
       "directory": "domestic/animal-domestic-003",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-003/small.png",
+        "medium": "domestic/animal-domestic-003/medium.png",
+        "large": "domestic/animal-domestic-003/large.png",
+        "collection": "domestic/animal-domestic-003/collection.png",
+        "silhouette": "domestic/animal-domestic-003/silhouette.png",
+        "palette": "domestic/animal-domestic-003/palette.json",
+        "metadata": "domestic/animal-domestic-003/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-004",
       "name": "奶牛",
       "categoryId": "domestic",
       "displayNumber": 4,
-      "status": "ready",
       "directory": "domestic/animal-domestic-004",
+      "status": "ready",
       "files": {
         "small": "domestic/animal-domestic-004/small.png",
         "medium": "domestic/animal-domestic-004/medium.png",
@@ -87,26 +203,42 @@
       "name": "水牛",
       "categoryId": "domestic",
       "displayNumber": 5,
-      "status": "pending",
       "directory": "domestic/animal-domestic-005",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-005/small.png",
+        "medium": "domestic/animal-domestic-005/medium.png",
+        "large": "domestic/animal-domestic-005/large.png",
+        "collection": "domestic/animal-domestic-005/collection.png",
+        "silhouette": "domestic/animal-domestic-005/silhouette.png",
+        "palette": "domestic/animal-domestic-005/palette.json",
+        "metadata": "domestic/animal-domestic-005/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-006",
       "name": "黄牛",
       "categoryId": "domestic",
       "displayNumber": 6,
-      "status": "pending",
       "directory": "domestic/animal-domestic-006",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-006/small.png",
+        "medium": "domestic/animal-domestic-006/medium.png",
+        "large": "domestic/animal-domestic-006/large.png",
+        "collection": "domestic/animal-domestic-006/collection.png",
+        "silhouette": "domestic/animal-domestic-006/silhouette.png",
+        "palette": "domestic/animal-domestic-006/palette.json",
+        "metadata": "domestic/animal-domestic-006/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-007",
       "name": "小猪",
       "categoryId": "domestic",
       "displayNumber": 7,
-      "status": "ready",
       "directory": "domestic/animal-domestic-007",
+      "status": "ready",
       "files": {
         "small": "domestic/animal-domestic-007/small.png",
         "medium": "domestic/animal-domestic-007/medium.png",
@@ -122,170 +254,314 @@
       "name": "绵羊",
       "categoryId": "domestic",
       "displayNumber": 8,
-      "status": "pending",
       "directory": "domestic/animal-domestic-008",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-008/small.png",
+        "medium": "domestic/animal-domestic-008/medium.png",
+        "large": "domestic/animal-domestic-008/large.png",
+        "collection": "domestic/animal-domestic-008/collection.png",
+        "silhouette": "domestic/animal-domestic-008/silhouette.png",
+        "palette": "domestic/animal-domestic-008/palette.json",
+        "metadata": "domestic/animal-domestic-008/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-009",
       "name": "山羊",
       "categoryId": "domestic",
       "displayNumber": 9,
-      "status": "pending",
       "directory": "domestic/animal-domestic-009",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-009/small.png",
+        "medium": "domestic/animal-domestic-009/medium.png",
+        "large": "domestic/animal-domestic-009/large.png",
+        "collection": "domestic/animal-domestic-009/collection.png",
+        "silhouette": "domestic/animal-domestic-009/silhouette.png",
+        "palette": "domestic/animal-domestic-009/palette.json",
+        "metadata": "domestic/animal-domestic-009/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-010",
       "name": "马",
       "categoryId": "domestic",
       "displayNumber": 10,
-      "status": "pending",
       "directory": "domestic/animal-domestic-010",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-010/small.png",
+        "medium": "domestic/animal-domestic-010/medium.png",
+        "large": "domestic/animal-domestic-010/large.png",
+        "collection": "domestic/animal-domestic-010/collection.png",
+        "silhouette": "domestic/animal-domestic-010/silhouette.png",
+        "palette": "domestic/animal-domestic-010/palette.json",
+        "metadata": "domestic/animal-domestic-010/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-011",
       "name": "驴",
       "categoryId": "domestic",
       "displayNumber": 11,
-      "status": "pending",
       "directory": "domestic/animal-domestic-011",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-011/small.png",
+        "medium": "domestic/animal-domestic-011/medium.png",
+        "large": "domestic/animal-domestic-011/large.png",
+        "collection": "domestic/animal-domestic-011/collection.png",
+        "silhouette": "domestic/animal-domestic-011/silhouette.png",
+        "palette": "domestic/animal-domestic-011/palette.json",
+        "metadata": "domestic/animal-domestic-011/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-012",
       "name": "骆驼",
       "categoryId": "domestic",
       "displayNumber": 12,
-      "status": "pending",
       "directory": "domestic/animal-domestic-012",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-012/small.png",
+        "medium": "domestic/animal-domestic-012/medium.png",
+        "large": "domestic/animal-domestic-012/large.png",
+        "collection": "domestic/animal-domestic-012/collection.png",
+        "silhouette": "domestic/animal-domestic-012/silhouette.png",
+        "palette": "domestic/animal-domestic-012/palette.json",
+        "metadata": "domestic/animal-domestic-012/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-013",
       "name": "羊驼",
       "categoryId": "domestic",
       "displayNumber": 13,
-      "status": "pending",
       "directory": "domestic/animal-domestic-013",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-013/small.png",
+        "medium": "domestic/animal-domestic-013/medium.png",
+        "large": "domestic/animal-domestic-013/large.png",
+        "collection": "domestic/animal-domestic-013/collection.png",
+        "silhouette": "domestic/animal-domestic-013/silhouette.png",
+        "palette": "domestic/animal-domestic-013/palette.json",
+        "metadata": "domestic/animal-domestic-013/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-014",
       "name": "家兔",
       "categoryId": "domestic",
       "displayNumber": 14,
-      "status": "pending",
       "directory": "domestic/animal-domestic-014",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-014/small.png",
+        "medium": "domestic/animal-domestic-014/medium.png",
+        "large": "domestic/animal-domestic-014/large.png",
+        "collection": "domestic/animal-domestic-014/collection.png",
+        "silhouette": "domestic/animal-domestic-014/silhouette.png",
+        "palette": "domestic/animal-domestic-014/palette.json",
+        "metadata": "domestic/animal-domestic-014/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-015",
       "name": "公鸡",
       "categoryId": "domestic",
       "displayNumber": 15,
-      "status": "pending",
       "directory": "domestic/animal-domestic-015",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-015/small.png",
+        "medium": "domestic/animal-domestic-015/medium.png",
+        "large": "domestic/animal-domestic-015/large.png",
+        "collection": "domestic/animal-domestic-015/collection.png",
+        "silhouette": "domestic/animal-domestic-015/silhouette.png",
+        "palette": "domestic/animal-domestic-015/palette.json",
+        "metadata": "domestic/animal-domestic-015/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-016",
       "name": "母鸡",
       "categoryId": "domestic",
       "displayNumber": 16,
-      "status": "pending",
       "directory": "domestic/animal-domestic-016",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-016/small.png",
+        "medium": "domestic/animal-domestic-016/medium.png",
+        "large": "domestic/animal-domestic-016/large.png",
+        "collection": "domestic/animal-domestic-016/collection.png",
+        "silhouette": "domestic/animal-domestic-016/silhouette.png",
+        "palette": "domestic/animal-domestic-016/palette.json",
+        "metadata": "domestic/animal-domestic-016/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-017",
       "name": "鸭子",
       "categoryId": "domestic",
       "displayNumber": 17,
-      "status": "pending",
       "directory": "domestic/animal-domestic-017",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-017/small.png",
+        "medium": "domestic/animal-domestic-017/medium.png",
+        "large": "domestic/animal-domestic-017/large.png",
+        "collection": "domestic/animal-domestic-017/collection.png",
+        "silhouette": "domestic/animal-domestic-017/silhouette.png",
+        "palette": "domestic/animal-domestic-017/palette.json",
+        "metadata": "domestic/animal-domestic-017/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-018",
       "name": "大鹅",
       "categoryId": "domestic",
       "displayNumber": 18,
-      "status": "pending",
       "directory": "domestic/animal-domestic-018",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-018/small.png",
+        "medium": "domestic/animal-domestic-018/medium.png",
+        "large": "domestic/animal-domestic-018/large.png",
+        "collection": "domestic/animal-domestic-018/collection.png",
+        "silhouette": "domestic/animal-domestic-018/silhouette.png",
+        "palette": "domestic/animal-domestic-018/palette.json",
+        "metadata": "domestic/animal-domestic-018/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-019",
       "name": "火鸡",
       "categoryId": "domestic",
       "displayNumber": 19,
-      "status": "pending",
       "directory": "domestic/animal-domestic-019",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-019/small.png",
+        "medium": "domestic/animal-domestic-019/medium.png",
+        "large": "domestic/animal-domestic-019/large.png",
+        "collection": "domestic/animal-domestic-019/collection.png",
+        "silhouette": "domestic/animal-domestic-019/silhouette.png",
+        "palette": "domestic/animal-domestic-019/palette.json",
+        "metadata": "domestic/animal-domestic-019/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-020",
       "name": "鸽子",
       "categoryId": "domestic",
       "displayNumber": 20,
-      "status": "pending",
       "directory": "domestic/animal-domestic-020",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-020/small.png",
+        "medium": "domestic/animal-domestic-020/medium.png",
+        "large": "domestic/animal-domestic-020/large.png",
+        "collection": "domestic/animal-domestic-020/collection.png",
+        "silhouette": "domestic/animal-domestic-020/silhouette.png",
+        "palette": "domestic/animal-domestic-020/palette.json",
+        "metadata": "domestic/animal-domestic-020/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-021",
       "name": "鹌鹑",
       "categoryId": "domestic",
       "displayNumber": 21,
-      "status": "pending",
       "directory": "domestic/animal-domestic-021",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-021/small.png",
+        "medium": "domestic/animal-domestic-021/medium.png",
+        "large": "domestic/animal-domestic-021/large.png",
+        "collection": "domestic/animal-domestic-021/collection.png",
+        "silhouette": "domestic/animal-domestic-021/silhouette.png",
+        "palette": "domestic/animal-domestic-021/palette.json",
+        "metadata": "domestic/animal-domestic-021/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-022",
       "name": "仓鼠",
       "categoryId": "domestic",
       "displayNumber": 22,
-      "status": "pending",
       "directory": "domestic/animal-domestic-022",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-022/small.png",
+        "medium": "domestic/animal-domestic-022/medium.png",
+        "large": "domestic/animal-domestic-022/large.png",
+        "collection": "domestic/animal-domestic-022/collection.png",
+        "silhouette": "domestic/animal-domestic-022/silhouette.png",
+        "palette": "domestic/animal-domestic-022/palette.json",
+        "metadata": "domestic/animal-domestic-022/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-023",
       "name": "豚鼠",
       "categoryId": "domestic",
       "displayNumber": 23,
-      "status": "pending",
       "directory": "domestic/animal-domestic-023",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-023/small.png",
+        "medium": "domestic/animal-domestic-023/medium.png",
+        "large": "domestic/animal-domestic-023/large.png",
+        "collection": "domestic/animal-domestic-023/collection.png",
+        "silhouette": "domestic/animal-domestic-023/silhouette.png",
+        "palette": "domestic/animal-domestic-023/palette.json",
+        "metadata": "domestic/animal-domestic-023/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-024",
       "name": "金鱼",
       "categoryId": "domestic",
       "displayNumber": 24,
-      "status": "pending",
       "directory": "domestic/animal-domestic-024",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-024/small.png",
+        "medium": "domestic/animal-domestic-024/medium.png",
+        "large": "domestic/animal-domestic-024/large.png",
+        "collection": "domestic/animal-domestic-024/collection.png",
+        "silhouette": "domestic/animal-domestic-024/silhouette.png",
+        "palette": "domestic/animal-domestic-024/palette.json",
+        "metadata": "domestic/animal-domestic-024/metadata.json"
+      }
     },
     {
       "animalId": "animal-domestic-025",
       "name": "锦鲤",
       "categoryId": "domestic",
       "displayNumber": 25,
-      "status": "pending",
       "directory": "domestic/animal-domestic-025",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "domestic/animal-domestic-025/small.png",
+        "medium": "domestic/animal-domestic-025/medium.png",
+        "large": "domestic/animal-domestic-025/large.png",
+        "collection": "domestic/animal-domestic-025/collection.png",
+        "silhouette": "domestic/animal-domestic-025/silhouette.png",
+        "palette": "domestic/animal-domestic-025/palette.json",
+        "metadata": "domestic/animal-domestic-025/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-001",
       "name": "赤狐",
       "categoryId": "forest",
       "displayNumber": 26,
-      "status": "ready",
       "directory": "forest/animal-forest-001",
+      "status": "ready",
       "files": {
         "small": "forest/animal-forest-001/small.png",
         "medium": "forest/animal-forest-001/medium.png",
@@ -301,80 +577,144 @@
       "name": "棕熊",
       "categoryId": "forest",
       "displayNumber": 27,
-      "status": "pending",
       "directory": "forest/animal-forest-002",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-002/small.png",
+        "medium": "forest/animal-forest-002/medium.png",
+        "large": "forest/animal-forest-002/large.png",
+        "collection": "forest/animal-forest-002/collection.png",
+        "silhouette": "forest/animal-forest-002/silhouette.png",
+        "palette": "forest/animal-forest-002/palette.json",
+        "metadata": "forest/animal-forest-002/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-003",
       "name": "黑熊",
       "categoryId": "forest",
       "displayNumber": 28,
-      "status": "pending",
       "directory": "forest/animal-forest-003",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-003/small.png",
+        "medium": "forest/animal-forest-003/medium.png",
+        "large": "forest/animal-forest-003/large.png",
+        "collection": "forest/animal-forest-003/collection.png",
+        "silhouette": "forest/animal-forest-003/silhouette.png",
+        "palette": "forest/animal-forest-003/palette.json",
+        "metadata": "forest/animal-forest-003/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-004",
       "name": "灰狼",
       "categoryId": "forest",
       "displayNumber": 29,
-      "status": "pending",
       "directory": "forest/animal-forest-004",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-004/small.png",
+        "medium": "forest/animal-forest-004/medium.png",
+        "large": "forest/animal-forest-004/large.png",
+        "collection": "forest/animal-forest-004/collection.png",
+        "silhouette": "forest/animal-forest-004/silhouette.png",
+        "palette": "forest/animal-forest-004/palette.json",
+        "metadata": "forest/animal-forest-004/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-005",
       "name": "梅花鹿",
       "categoryId": "forest",
       "displayNumber": 30,
-      "status": "pending",
       "directory": "forest/animal-forest-005",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-005/small.png",
+        "medium": "forest/animal-forest-005/medium.png",
+        "large": "forest/animal-forest-005/large.png",
+        "collection": "forest/animal-forest-005/collection.png",
+        "silhouette": "forest/animal-forest-005/silhouette.png",
+        "palette": "forest/animal-forest-005/palette.json",
+        "metadata": "forest/animal-forest-005/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-006",
       "name": "驼鹿",
       "categoryId": "forest",
       "displayNumber": 31,
-      "status": "pending",
       "directory": "forest/animal-forest-006",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-006/small.png",
+        "medium": "forest/animal-forest-006/medium.png",
+        "large": "forest/animal-forest-006/large.png",
+        "collection": "forest/animal-forest-006/collection.png",
+        "silhouette": "forest/animal-forest-006/silhouette.png",
+        "palette": "forest/animal-forest-006/palette.json",
+        "metadata": "forest/animal-forest-006/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-007",
       "name": "松鼠",
       "categoryId": "forest",
       "displayNumber": 32,
-      "status": "pending",
       "directory": "forest/animal-forest-007",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-007/small.png",
+        "medium": "forest/animal-forest-007/medium.png",
+        "large": "forest/animal-forest-007/large.png",
+        "collection": "forest/animal-forest-007/collection.png",
+        "silhouette": "forest/animal-forest-007/silhouette.png",
+        "palette": "forest/animal-forest-007/palette.json",
+        "metadata": "forest/animal-forest-007/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-008",
       "name": "刺猬",
       "categoryId": "forest",
       "displayNumber": 33,
-      "status": "pending",
       "directory": "forest/animal-forest-008",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-008/small.png",
+        "medium": "forest/animal-forest-008/medium.png",
+        "large": "forest/animal-forest-008/large.png",
+        "collection": "forest/animal-forest-008/collection.png",
+        "silhouette": "forest/animal-forest-008/silhouette.png",
+        "palette": "forest/animal-forest-008/palette.json",
+        "metadata": "forest/animal-forest-008/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-009",
       "name": "野猪",
       "categoryId": "forest",
       "displayNumber": 34,
-      "status": "pending",
       "directory": "forest/animal-forest-009",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-009/small.png",
+        "medium": "forest/animal-forest-009/medium.png",
+        "large": "forest/animal-forest-009/large.png",
+        "collection": "forest/animal-forest-009/collection.png",
+        "silhouette": "forest/animal-forest-009/silhouette.png",
+        "palette": "forest/animal-forest-009/palette.json",
+        "metadata": "forest/animal-forest-009/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-010",
       "name": "大熊猫",
       "categoryId": "forest",
       "displayNumber": 35,
-      "status": "ready",
       "directory": "forest/animal-forest-010",
+      "status": "ready",
       "files": {
         "small": "forest/animal-forest-010/small.png",
         "medium": "forest/animal-forest-010/medium.png",
@@ -390,143 +730,263 @@
       "name": "小熊猫",
       "categoryId": "forest",
       "displayNumber": 36,
-      "status": "pending",
       "directory": "forest/animal-forest-011",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-011/small.png",
+        "medium": "forest/animal-forest-011/medium.png",
+        "large": "forest/animal-forest-011/large.png",
+        "collection": "forest/animal-forest-011/collection.png",
+        "silhouette": "forest/animal-forest-011/silhouette.png",
+        "palette": "forest/animal-forest-011/palette.json",
+        "metadata": "forest/animal-forest-011/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-012",
       "name": "浣熊",
       "categoryId": "forest",
       "displayNumber": 37,
-      "status": "pending",
       "directory": "forest/animal-forest-012",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-012/small.png",
+        "medium": "forest/animal-forest-012/medium.png",
+        "large": "forest/animal-forest-012/large.png",
+        "collection": "forest/animal-forest-012/collection.png",
+        "silhouette": "forest/animal-forest-012/silhouette.png",
+        "palette": "forest/animal-forest-012/palette.json",
+        "metadata": "forest/animal-forest-012/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-013",
       "name": "獾",
       "categoryId": "forest",
       "displayNumber": 38,
-      "status": "pending",
       "directory": "forest/animal-forest-013",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-013/small.png",
+        "medium": "forest/animal-forest-013/medium.png",
+        "large": "forest/animal-forest-013/large.png",
+        "collection": "forest/animal-forest-013/collection.png",
+        "silhouette": "forest/animal-forest-013/silhouette.png",
+        "palette": "forest/animal-forest-013/palette.json",
+        "metadata": "forest/animal-forest-013/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-014",
       "name": "猞猁",
       "categoryId": "forest",
       "displayNumber": 39,
-      "status": "pending",
       "directory": "forest/animal-forest-014",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-014/small.png",
+        "medium": "forest/animal-forest-014/medium.png",
+        "large": "forest/animal-forest-014/large.png",
+        "collection": "forest/animal-forest-014/collection.png",
+        "silhouette": "forest/animal-forest-014/silhouette.png",
+        "palette": "forest/animal-forest-014/palette.json",
+        "metadata": "forest/animal-forest-014/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-015",
       "name": "东北虎",
       "categoryId": "forest",
       "displayNumber": 40,
-      "status": "pending",
       "directory": "forest/animal-forest-015",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-015/small.png",
+        "medium": "forest/animal-forest-015/medium.png",
+        "large": "forest/animal-forest-015/large.png",
+        "collection": "forest/animal-forest-015/collection.png",
+        "silhouette": "forest/animal-forest-015/silhouette.png",
+        "palette": "forest/animal-forest-015/palette.json",
+        "metadata": "forest/animal-forest-015/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-016",
       "name": "金丝猴",
       "categoryId": "forest",
       "displayNumber": 41,
-      "status": "pending",
       "directory": "forest/animal-forest-016",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-016/small.png",
+        "medium": "forest/animal-forest-016/medium.png",
+        "large": "forest/animal-forest-016/large.png",
+        "collection": "forest/animal-forest-016/collection.png",
+        "silhouette": "forest/animal-forest-016/silhouette.png",
+        "palette": "forest/animal-forest-016/palette.json",
+        "metadata": "forest/animal-forest-016/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-017",
       "name": "树懒",
       "categoryId": "forest",
       "displayNumber": 42,
-      "status": "pending",
       "directory": "forest/animal-forest-017",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-017/small.png",
+        "medium": "forest/animal-forest-017/medium.png",
+        "large": "forest/animal-forest-017/large.png",
+        "collection": "forest/animal-forest-017/collection.png",
+        "silhouette": "forest/animal-forest-017/silhouette.png",
+        "palette": "forest/animal-forest-017/palette.json",
+        "metadata": "forest/animal-forest-017/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-018",
       "name": "考拉",
       "categoryId": "forest",
       "displayNumber": 43,
-      "status": "pending",
       "directory": "forest/animal-forest-018",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-018/small.png",
+        "medium": "forest/animal-forest-018/medium.png",
+        "large": "forest/animal-forest-018/large.png",
+        "collection": "forest/animal-forest-018/collection.png",
+        "silhouette": "forest/animal-forest-018/silhouette.png",
+        "palette": "forest/animal-forest-018/palette.json",
+        "metadata": "forest/animal-forest-018/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-019",
       "name": "红毛猩猩",
       "categoryId": "forest",
       "displayNumber": 44,
-      "status": "pending",
       "directory": "forest/animal-forest-019",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-019/small.png",
+        "medium": "forest/animal-forest-019/medium.png",
+        "large": "forest/animal-forest-019/large.png",
+        "collection": "forest/animal-forest-019/collection.png",
+        "silhouette": "forest/animal-forest-019/silhouette.png",
+        "palette": "forest/animal-forest-019/palette.json",
+        "metadata": "forest/animal-forest-019/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-020",
       "name": "猫头鹰",
       "categoryId": "forest",
       "displayNumber": 45,
-      "status": "pending",
       "directory": "forest/animal-forest-020",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-020/small.png",
+        "medium": "forest/animal-forest-020/medium.png",
+        "large": "forest/animal-forest-020/large.png",
+        "collection": "forest/animal-forest-020/collection.png",
+        "silhouette": "forest/animal-forest-020/silhouette.png",
+        "palette": "forest/animal-forest-020/palette.json",
+        "metadata": "forest/animal-forest-020/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-021",
       "name": "啄木鸟",
       "categoryId": "forest",
       "displayNumber": 46,
-      "status": "pending",
       "directory": "forest/animal-forest-021",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-021/small.png",
+        "medium": "forest/animal-forest-021/medium.png",
+        "large": "forest/animal-forest-021/large.png",
+        "collection": "forest/animal-forest-021/collection.png",
+        "silhouette": "forest/animal-forest-021/silhouette.png",
+        "palette": "forest/animal-forest-021/palette.json",
+        "metadata": "forest/animal-forest-021/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-022",
       "name": "犀鸟",
       "categoryId": "forest",
       "displayNumber": 47,
-      "status": "pending",
       "directory": "forest/animal-forest-022",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-022/small.png",
+        "medium": "forest/animal-forest-022/medium.png",
+        "large": "forest/animal-forest-022/large.png",
+        "collection": "forest/animal-forest-022/collection.png",
+        "silhouette": "forest/animal-forest-022/silhouette.png",
+        "palette": "forest/animal-forest-022/palette.json",
+        "metadata": "forest/animal-forest-022/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-023",
       "name": "变色龙",
       "categoryId": "forest",
       "displayNumber": 48,
-      "status": "pending",
       "directory": "forest/animal-forest-023",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-023/small.png",
+        "medium": "forest/animal-forest-023/medium.png",
+        "large": "forest/animal-forest-023/large.png",
+        "collection": "forest/animal-forest-023/collection.png",
+        "silhouette": "forest/animal-forest-023/silhouette.png",
+        "palette": "forest/animal-forest-023/palette.json",
+        "metadata": "forest/animal-forest-023/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-024",
       "name": "穿山甲",
       "categoryId": "forest",
       "displayNumber": 49,
-      "status": "pending",
       "directory": "forest/animal-forest-024",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-024/small.png",
+        "medium": "forest/animal-forest-024/medium.png",
+        "large": "forest/animal-forest-024/large.png",
+        "collection": "forest/animal-forest-024/collection.png",
+        "silhouette": "forest/animal-forest-024/silhouette.png",
+        "palette": "forest/animal-forest-024/palette.json",
+        "metadata": "forest/animal-forest-024/metadata.json"
+      }
     },
     {
       "animalId": "animal-forest-025",
       "name": "貘",
       "categoryId": "forest",
       "displayNumber": 50,
-      "status": "pending",
       "directory": "forest/animal-forest-025",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "forest/animal-forest-025/small.png",
+        "medium": "forest/animal-forest-025/medium.png",
+        "large": "forest/animal-forest-025/large.png",
+        "collection": "forest/animal-forest-025/collection.png",
+        "silhouette": "forest/animal-forest-025/silhouette.png",
+        "palette": "forest/animal-forest-025/palette.json",
+        "metadata": "forest/animal-forest-025/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-001",
       "name": "狮子",
       "categoryId": "grassland",
       "displayNumber": 51,
-      "status": "ready",
       "directory": "grassland/animal-grassland-001",
+      "status": "ready",
       "files": {
         "small": "grassland/animal-grassland-001/small.png",
         "medium": "grassland/animal-grassland-001/medium.png",
@@ -542,17 +1002,25 @@
       "name": "非洲象",
       "categoryId": "grassland",
       "displayNumber": 52,
-      "status": "pending",
       "directory": "grassland/animal-grassland-002",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-002/small.png",
+        "medium": "grassland/animal-grassland-002/medium.png",
+        "large": "grassland/animal-grassland-002/large.png",
+        "collection": "grassland/animal-grassland-002/collection.png",
+        "silhouette": "grassland/animal-grassland-002/silhouette.png",
+        "palette": "grassland/animal-grassland-002/palette.json",
+        "metadata": "grassland/animal-grassland-002/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-003",
       "name": "长颈鹿",
       "categoryId": "grassland",
       "displayNumber": 53,
-      "status": "ready",
       "directory": "grassland/animal-grassland-003",
+      "status": "ready",
       "files": {
         "small": "grassland/animal-grassland-003/small.png",
         "medium": "grassland/animal-grassland-003/medium.png",
@@ -568,206 +1036,382 @@
       "name": "斑马",
       "categoryId": "grassland",
       "displayNumber": 54,
-      "status": "pending",
       "directory": "grassland/animal-grassland-004",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-004/small.png",
+        "medium": "grassland/animal-grassland-004/medium.png",
+        "large": "grassland/animal-grassland-004/large.png",
+        "collection": "grassland/animal-grassland-004/collection.png",
+        "silhouette": "grassland/animal-grassland-004/silhouette.png",
+        "palette": "grassland/animal-grassland-004/palette.json",
+        "metadata": "grassland/animal-grassland-004/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-005",
       "name": "白犀牛",
       "categoryId": "grassland",
       "displayNumber": 55,
-      "status": "pending",
       "directory": "grassland/animal-grassland-005",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-005/small.png",
+        "medium": "grassland/animal-grassland-005/medium.png",
+        "large": "grassland/animal-grassland-005/large.png",
+        "collection": "grassland/animal-grassland-005/collection.png",
+        "silhouette": "grassland/animal-grassland-005/silhouette.png",
+        "palette": "grassland/animal-grassland-005/palette.json",
+        "metadata": "grassland/animal-grassland-005/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-006",
       "name": "猎豹",
       "categoryId": "grassland",
       "displayNumber": 56,
-      "status": "pending",
       "directory": "grassland/animal-grassland-006",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-006/small.png",
+        "medium": "grassland/animal-grassland-006/medium.png",
+        "large": "grassland/animal-grassland-006/large.png",
+        "collection": "grassland/animal-grassland-006/collection.png",
+        "silhouette": "grassland/animal-grassland-006/silhouette.png",
+        "palette": "grassland/animal-grassland-006/palette.json",
+        "metadata": "grassland/animal-grassland-006/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-007",
       "name": "河马",
       "categoryId": "grassland",
       "displayNumber": 57,
-      "status": "pending",
       "directory": "grassland/animal-grassland-007",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-007/small.png",
+        "medium": "grassland/animal-grassland-007/medium.png",
+        "large": "grassland/animal-grassland-007/large.png",
+        "collection": "grassland/animal-grassland-007/collection.png",
+        "silhouette": "grassland/animal-grassland-007/silhouette.png",
+        "palette": "grassland/animal-grassland-007/palette.json",
+        "metadata": "grassland/animal-grassland-007/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-008",
       "name": "非洲水牛",
       "categoryId": "grassland",
       "displayNumber": 58,
-      "status": "pending",
       "directory": "grassland/animal-grassland-008",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-008/small.png",
+        "medium": "grassland/animal-grassland-008/medium.png",
+        "large": "grassland/animal-grassland-008/large.png",
+        "collection": "grassland/animal-grassland-008/collection.png",
+        "silhouette": "grassland/animal-grassland-008/silhouette.png",
+        "palette": "grassland/animal-grassland-008/palette.json",
+        "metadata": "grassland/animal-grassland-008/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-009",
       "name": "角马",
       "categoryId": "grassland",
       "displayNumber": 59,
-      "status": "pending",
       "directory": "grassland/animal-grassland-009",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-009/small.png",
+        "medium": "grassland/animal-grassland-009/medium.png",
+        "large": "grassland/animal-grassland-009/large.png",
+        "collection": "grassland/animal-grassland-009/collection.png",
+        "silhouette": "grassland/animal-grassland-009/silhouette.png",
+        "palette": "grassland/animal-grassland-009/palette.json",
+        "metadata": "grassland/animal-grassland-009/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-010",
       "name": "瞪羚",
       "categoryId": "grassland",
       "displayNumber": 60,
-      "status": "pending",
       "directory": "grassland/animal-grassland-010",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-010/small.png",
+        "medium": "grassland/animal-grassland-010/medium.png",
+        "large": "grassland/animal-grassland-010/large.png",
+        "collection": "grassland/animal-grassland-010/collection.png",
+        "silhouette": "grassland/animal-grassland-010/silhouette.png",
+        "palette": "grassland/animal-grassland-010/palette.json",
+        "metadata": "grassland/animal-grassland-010/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-011",
       "name": "黑斑羚",
       "categoryId": "grassland",
       "displayNumber": 61,
-      "status": "pending",
       "directory": "grassland/animal-grassland-011",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-011/small.png",
+        "medium": "grassland/animal-grassland-011/medium.png",
+        "large": "grassland/animal-grassland-011/large.png",
+        "collection": "grassland/animal-grassland-011/collection.png",
+        "silhouette": "grassland/animal-grassland-011/silhouette.png",
+        "palette": "grassland/animal-grassland-011/palette.json",
+        "metadata": "grassland/animal-grassland-011/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-012",
       "name": "跳羚",
       "categoryId": "grassland",
       "displayNumber": 62,
-      "status": "pending",
       "directory": "grassland/animal-grassland-012",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-012/small.png",
+        "medium": "grassland/animal-grassland-012/medium.png",
+        "large": "grassland/animal-grassland-012/large.png",
+        "collection": "grassland/animal-grassland-012/collection.png",
+        "silhouette": "grassland/animal-grassland-012/silhouette.png",
+        "palette": "grassland/animal-grassland-012/palette.json",
+        "metadata": "grassland/animal-grassland-012/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-013",
       "name": "斑鬣狗",
       "categoryId": "grassland",
       "displayNumber": 63,
-      "status": "pending",
       "directory": "grassland/animal-grassland-013",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-013/small.png",
+        "medium": "grassland/animal-grassland-013/medium.png",
+        "large": "grassland/animal-grassland-013/large.png",
+        "collection": "grassland/animal-grassland-013/collection.png",
+        "silhouette": "grassland/animal-grassland-013/silhouette.png",
+        "palette": "grassland/animal-grassland-013/palette.json",
+        "metadata": "grassland/animal-grassland-013/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-014",
       "name": "胡狼",
       "categoryId": "grassland",
       "displayNumber": 64,
-      "status": "pending",
       "directory": "grassland/animal-grassland-014",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-014/small.png",
+        "medium": "grassland/animal-grassland-014/medium.png",
+        "large": "grassland/animal-grassland-014/large.png",
+        "collection": "grassland/animal-grassland-014/collection.png",
+        "silhouette": "grassland/animal-grassland-014/silhouette.png",
+        "palette": "grassland/animal-grassland-014/palette.json",
+        "metadata": "grassland/animal-grassland-014/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-015",
       "name": "狐獴",
       "categoryId": "grassland",
       "displayNumber": 65,
-      "status": "pending",
       "directory": "grassland/animal-grassland-015",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-015/small.png",
+        "medium": "grassland/animal-grassland-015/medium.png",
+        "large": "grassland/animal-grassland-015/large.png",
+        "collection": "grassland/animal-grassland-015/collection.png",
+        "silhouette": "grassland/animal-grassland-015/silhouette.png",
+        "palette": "grassland/animal-grassland-015/palette.json",
+        "metadata": "grassland/animal-grassland-015/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-016",
       "name": "疣猪",
       "categoryId": "grassland",
       "displayNumber": 66,
-      "status": "pending",
       "directory": "grassland/animal-grassland-016",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-016/small.png",
+        "medium": "grassland/animal-grassland-016/medium.png",
+        "large": "grassland/animal-grassland-016/large.png",
+        "collection": "grassland/animal-grassland-016/collection.png",
+        "silhouette": "grassland/animal-grassland-016/silhouette.png",
+        "palette": "grassland/animal-grassland-016/palette.json",
+        "metadata": "grassland/animal-grassland-016/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-017",
       "name": "鸵鸟",
       "categoryId": "grassland",
       "displayNumber": 67,
-      "status": "pending",
       "directory": "grassland/animal-grassland-017",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-017/small.png",
+        "medium": "grassland/animal-grassland-017/medium.png",
+        "large": "grassland/animal-grassland-017/large.png",
+        "collection": "grassland/animal-grassland-017/collection.png",
+        "silhouette": "grassland/animal-grassland-017/silhouette.png",
+        "palette": "grassland/animal-grassland-017/palette.json",
+        "metadata": "grassland/animal-grassland-017/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-018",
       "name": "秘书鸟",
       "categoryId": "grassland",
       "displayNumber": 68,
-      "status": "pending",
       "directory": "grassland/animal-grassland-018",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-018/small.png",
+        "medium": "grassland/animal-grassland-018/medium.png",
+        "large": "grassland/animal-grassland-018/large.png",
+        "collection": "grassland/animal-grassland-018/collection.png",
+        "silhouette": "grassland/animal-grassland-018/silhouette.png",
+        "palette": "grassland/animal-grassland-018/palette.json",
+        "metadata": "grassland/animal-grassland-018/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-019",
       "name": "秃鹫",
       "categoryId": "grassland",
       "displayNumber": 69,
-      "status": "pending",
       "directory": "grassland/animal-grassland-019",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-019/small.png",
+        "medium": "grassland/animal-grassland-019/medium.png",
+        "large": "grassland/animal-grassland-019/large.png",
+        "collection": "grassland/animal-grassland-019/collection.png",
+        "silhouette": "grassland/animal-grassland-019/silhouette.png",
+        "palette": "grassland/animal-grassland-019/palette.json",
+        "metadata": "grassland/animal-grassland-019/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-020",
       "name": "火烈鸟",
       "categoryId": "grassland",
       "displayNumber": 70,
-      "status": "pending",
       "directory": "grassland/animal-grassland-020",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-020/small.png",
+        "medium": "grassland/animal-grassland-020/medium.png",
+        "large": "grassland/animal-grassland-020/large.png",
+        "collection": "grassland/animal-grassland-020/collection.png",
+        "silhouette": "grassland/animal-grassland-020/silhouette.png",
+        "palette": "grassland/animal-grassland-020/palette.json",
+        "metadata": "grassland/animal-grassland-020/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-021",
       "name": "袋鼠",
       "categoryId": "grassland",
       "displayNumber": 71,
-      "status": "pending",
       "directory": "grassland/animal-grassland-021",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-021/small.png",
+        "medium": "grassland/animal-grassland-021/medium.png",
+        "large": "grassland/animal-grassland-021/large.png",
+        "collection": "grassland/animal-grassland-021/collection.png",
+        "silhouette": "grassland/animal-grassland-021/silhouette.png",
+        "palette": "grassland/animal-grassland-021/palette.json",
+        "metadata": "grassland/animal-grassland-021/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-022",
       "name": "草原犬鼠",
       "categoryId": "grassland",
       "displayNumber": 72,
-      "status": "pending",
       "directory": "grassland/animal-grassland-022",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-022/small.png",
+        "medium": "grassland/animal-grassland-022/medium.png",
+        "large": "grassland/animal-grassland-022/large.png",
+        "collection": "grassland/animal-grassland-022/collection.png",
+        "silhouette": "grassland/animal-grassland-022/silhouette.png",
+        "palette": "grassland/animal-grassland-022/palette.json",
+        "metadata": "grassland/animal-grassland-022/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-023",
       "name": "土豚",
       "categoryId": "grassland",
       "displayNumber": 73,
-      "status": "pending",
       "directory": "grassland/animal-grassland-023",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-023/small.png",
+        "medium": "grassland/animal-grassland-023/medium.png",
+        "large": "grassland/animal-grassland-023/large.png",
+        "collection": "grassland/animal-grassland-023/collection.png",
+        "silhouette": "grassland/animal-grassland-023/silhouette.png",
+        "palette": "grassland/animal-grassland-023/palette.json",
+        "metadata": "grassland/animal-grassland-023/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-024",
       "name": "野马",
       "categoryId": "grassland",
       "displayNumber": 74,
-      "status": "pending",
       "directory": "grassland/animal-grassland-024",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-024/small.png",
+        "medium": "grassland/animal-grassland-024/medium.png",
+        "large": "grassland/animal-grassland-024/large.png",
+        "collection": "grassland/animal-grassland-024/collection.png",
+        "silhouette": "grassland/animal-grassland-024/silhouette.png",
+        "palette": "grassland/animal-grassland-024/palette.json",
+        "metadata": "grassland/animal-grassland-024/metadata.json"
+      }
     },
     {
       "animalId": "animal-grassland-025",
       "name": "赛加羚羊",
       "categoryId": "grassland",
       "displayNumber": 75,
-      "status": "pending",
       "directory": "grassland/animal-grassland-025",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "grassland/animal-grassland-025/small.png",
+        "medium": "grassland/animal-grassland-025/medium.png",
+        "large": "grassland/animal-grassland-025/large.png",
+        "collection": "grassland/animal-grassland-025/collection.png",
+        "silhouette": "grassland/animal-grassland-025/silhouette.png",
+        "palette": "grassland/animal-grassland-025/palette.json",
+        "metadata": "grassland/animal-grassland-025/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-001",
       "name": "海豚",
       "categoryId": "ocean",
       "displayNumber": 76,
-      "status": "ready",
       "directory": "ocean/animal-ocean-001",
+      "status": "ready",
       "files": {
         "small": "ocean/animal-ocean-001/small.png",
         "medium": "ocean/animal-ocean-001/medium.png",
@@ -783,116 +1427,212 @@
       "name": "蓝鲸",
       "categoryId": "ocean",
       "displayNumber": 77,
-      "status": "pending",
       "directory": "ocean/animal-ocean-002",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-002/small.png",
+        "medium": "ocean/animal-ocean-002/medium.png",
+        "large": "ocean/animal-ocean-002/large.png",
+        "collection": "ocean/animal-ocean-002/collection.png",
+        "silhouette": "ocean/animal-ocean-002/silhouette.png",
+        "palette": "ocean/animal-ocean-002/palette.json",
+        "metadata": "ocean/animal-ocean-002/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-003",
       "name": "虎鲸",
       "categoryId": "ocean",
       "displayNumber": 78,
-      "status": "pending",
       "directory": "ocean/animal-ocean-003",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-003/small.png",
+        "medium": "ocean/animal-ocean-003/medium.png",
+        "large": "ocean/animal-ocean-003/large.png",
+        "collection": "ocean/animal-ocean-003/collection.png",
+        "silhouette": "ocean/animal-ocean-003/silhouette.png",
+        "palette": "ocean/animal-ocean-003/palette.json",
+        "metadata": "ocean/animal-ocean-003/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-004",
       "name": "座头鲸",
       "categoryId": "ocean",
       "displayNumber": 79,
-      "status": "pending",
       "directory": "ocean/animal-ocean-004",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-004/small.png",
+        "medium": "ocean/animal-ocean-004/medium.png",
+        "large": "ocean/animal-ocean-004/large.png",
+        "collection": "ocean/animal-ocean-004/collection.png",
+        "silhouette": "ocean/animal-ocean-004/silhouette.png",
+        "palette": "ocean/animal-ocean-004/palette.json",
+        "metadata": "ocean/animal-ocean-004/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-005",
       "name": "抹香鲸",
       "categoryId": "ocean",
       "displayNumber": 80,
-      "status": "pending",
       "directory": "ocean/animal-ocean-005",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-005/small.png",
+        "medium": "ocean/animal-ocean-005/medium.png",
+        "large": "ocean/animal-ocean-005/large.png",
+        "collection": "ocean/animal-ocean-005/collection.png",
+        "silhouette": "ocean/animal-ocean-005/silhouette.png",
+        "palette": "ocean/animal-ocean-005/palette.json",
+        "metadata": "ocean/animal-ocean-005/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-006",
       "name": "大白鲨",
       "categoryId": "ocean",
       "displayNumber": 81,
-      "status": "pending",
       "directory": "ocean/animal-ocean-006",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-006/small.png",
+        "medium": "ocean/animal-ocean-006/medium.png",
+        "large": "ocean/animal-ocean-006/large.png",
+        "collection": "ocean/animal-ocean-006/collection.png",
+        "silhouette": "ocean/animal-ocean-006/silhouette.png",
+        "palette": "ocean/animal-ocean-006/palette.json",
+        "metadata": "ocean/animal-ocean-006/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-007",
       "name": "鲸鲨",
       "categoryId": "ocean",
       "displayNumber": 82,
-      "status": "pending",
       "directory": "ocean/animal-ocean-007",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-007/small.png",
+        "medium": "ocean/animal-ocean-007/medium.png",
+        "large": "ocean/animal-ocean-007/large.png",
+        "collection": "ocean/animal-ocean-007/collection.png",
+        "silhouette": "ocean/animal-ocean-007/silhouette.png",
+        "palette": "ocean/animal-ocean-007/palette.json",
+        "metadata": "ocean/animal-ocean-007/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-008",
       "name": "锤头鲨",
       "categoryId": "ocean",
       "displayNumber": 83,
-      "status": "pending",
       "directory": "ocean/animal-ocean-008",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-008/small.png",
+        "medium": "ocean/animal-ocean-008/medium.png",
+        "large": "ocean/animal-ocean-008/large.png",
+        "collection": "ocean/animal-ocean-008/collection.png",
+        "silhouette": "ocean/animal-ocean-008/silhouette.png",
+        "palette": "ocean/animal-ocean-008/palette.json",
+        "metadata": "ocean/animal-ocean-008/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-009",
       "name": "海龟",
       "categoryId": "ocean",
       "displayNumber": 84,
-      "status": "pending",
       "directory": "ocean/animal-ocean-009",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-009/small.png",
+        "medium": "ocean/animal-ocean-009/medium.png",
+        "large": "ocean/animal-ocean-009/large.png",
+        "collection": "ocean/animal-ocean-009/collection.png",
+        "silhouette": "ocean/animal-ocean-009/silhouette.png",
+        "palette": "ocean/animal-ocean-009/palette.json",
+        "metadata": "ocean/animal-ocean-009/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-010",
       "name": "章鱼",
       "categoryId": "ocean",
       "displayNumber": 85,
-      "status": "pending",
       "directory": "ocean/animal-ocean-010",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-010/small.png",
+        "medium": "ocean/animal-ocean-010/medium.png",
+        "large": "ocean/animal-ocean-010/large.png",
+        "collection": "ocean/animal-ocean-010/collection.png",
+        "silhouette": "ocean/animal-ocean-010/silhouette.png",
+        "palette": "ocean/animal-ocean-010/palette.json",
+        "metadata": "ocean/animal-ocean-010/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-011",
       "name": "乌贼",
       "categoryId": "ocean",
       "displayNumber": 86,
-      "status": "pending",
       "directory": "ocean/animal-ocean-011",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-011/small.png",
+        "medium": "ocean/animal-ocean-011/medium.png",
+        "large": "ocean/animal-ocean-011/large.png",
+        "collection": "ocean/animal-ocean-011/collection.png",
+        "silhouette": "ocean/animal-ocean-011/silhouette.png",
+        "palette": "ocean/animal-ocean-011/palette.json",
+        "metadata": "ocean/animal-ocean-011/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-012",
       "name": "鱿鱼",
       "categoryId": "ocean",
       "displayNumber": 87,
-      "status": "pending",
       "directory": "ocean/animal-ocean-012",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-012/small.png",
+        "medium": "ocean/animal-ocean-012/medium.png",
+        "large": "ocean/animal-ocean-012/large.png",
+        "collection": "ocean/animal-ocean-012/collection.png",
+        "silhouette": "ocean/animal-ocean-012/silhouette.png",
+        "palette": "ocean/animal-ocean-012/palette.json",
+        "metadata": "ocean/animal-ocean-012/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-013",
       "name": "海马",
       "categoryId": "ocean",
       "displayNumber": 88,
-      "status": "pending",
       "directory": "ocean/animal-ocean-013",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-013/small.png",
+        "medium": "ocean/animal-ocean-013/medium.png",
+        "large": "ocean/animal-ocean-013/large.png",
+        "collection": "ocean/animal-ocean-013/collection.png",
+        "silhouette": "ocean/animal-ocean-013/silhouette.png",
+        "palette": "ocean/animal-ocean-013/palette.json",
+        "metadata": "ocean/animal-ocean-013/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-014",
       "name": "小丑鱼",
       "categoryId": "ocean",
       "displayNumber": 89,
-      "status": "ready",
       "directory": "ocean/animal-ocean-014",
+      "status": "ready",
       "files": {
         "small": "ocean/animal-ocean-014/small.png",
         "medium": "ocean/animal-ocean-014/medium.png",
@@ -908,99 +1648,189 @@
       "name": "蓝倒吊",
       "categoryId": "ocean",
       "displayNumber": 90,
-      "status": "pending",
       "directory": "ocean/animal-ocean-015",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-015/small.png",
+        "medium": "ocean/animal-ocean-015/medium.png",
+        "large": "ocean/animal-ocean-015/large.png",
+        "collection": "ocean/animal-ocean-015/collection.png",
+        "silhouette": "ocean/animal-ocean-015/silhouette.png",
+        "palette": "ocean/animal-ocean-015/palette.json",
+        "metadata": "ocean/animal-ocean-015/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-016",
       "name": "蝠鲼",
       "categoryId": "ocean",
       "displayNumber": 91,
-      "status": "pending",
       "directory": "ocean/animal-ocean-016",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-016/small.png",
+        "medium": "ocean/animal-ocean-016/medium.png",
+        "large": "ocean/animal-ocean-016/large.png",
+        "collection": "ocean/animal-ocean-016/collection.png",
+        "silhouette": "ocean/animal-ocean-016/silhouette.png",
+        "palette": "ocean/animal-ocean-016/palette.json",
+        "metadata": "ocean/animal-ocean-016/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-017",
       "name": "河豚",
       "categoryId": "ocean",
       "displayNumber": 92,
-      "status": "pending",
       "directory": "ocean/animal-ocean-017",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-017/small.png",
+        "medium": "ocean/animal-ocean-017/medium.png",
+        "large": "ocean/animal-ocean-017/large.png",
+        "collection": "ocean/animal-ocean-017/collection.png",
+        "silhouette": "ocean/animal-ocean-017/silhouette.png",
+        "palette": "ocean/animal-ocean-017/palette.json",
+        "metadata": "ocean/animal-ocean-017/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-018",
       "name": "水母",
       "categoryId": "ocean",
       "displayNumber": 93,
-      "status": "pending",
       "directory": "ocean/animal-ocean-018",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-018/small.png",
+        "medium": "ocean/animal-ocean-018/medium.png",
+        "large": "ocean/animal-ocean-018/large.png",
+        "collection": "ocean/animal-ocean-018/collection.png",
+        "silhouette": "ocean/animal-ocean-018/silhouette.png",
+        "palette": "ocean/animal-ocean-018/palette.json",
+        "metadata": "ocean/animal-ocean-018/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-019",
       "name": "海星",
       "categoryId": "ocean",
       "displayNumber": 94,
-      "status": "pending",
       "directory": "ocean/animal-ocean-019",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-019/small.png",
+        "medium": "ocean/animal-ocean-019/medium.png",
+        "large": "ocean/animal-ocean-019/large.png",
+        "collection": "ocean/animal-ocean-019/collection.png",
+        "silhouette": "ocean/animal-ocean-019/silhouette.png",
+        "palette": "ocean/animal-ocean-019/palette.json",
+        "metadata": "ocean/animal-ocean-019/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-020",
       "name": "螃蟹",
       "categoryId": "ocean",
       "displayNumber": 95,
-      "status": "pending",
       "directory": "ocean/animal-ocean-020",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-020/small.png",
+        "medium": "ocean/animal-ocean-020/medium.png",
+        "large": "ocean/animal-ocean-020/large.png",
+        "collection": "ocean/animal-ocean-020/collection.png",
+        "silhouette": "ocean/animal-ocean-020/silhouette.png",
+        "palette": "ocean/animal-ocean-020/palette.json",
+        "metadata": "ocean/animal-ocean-020/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-021",
       "name": "龙虾",
       "categoryId": "ocean",
       "displayNumber": 96,
-      "status": "pending",
       "directory": "ocean/animal-ocean-021",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-021/small.png",
+        "medium": "ocean/animal-ocean-021/medium.png",
+        "large": "ocean/animal-ocean-021/large.png",
+        "collection": "ocean/animal-ocean-021/collection.png",
+        "silhouette": "ocean/animal-ocean-021/silhouette.png",
+        "palette": "ocean/animal-ocean-021/palette.json",
+        "metadata": "ocean/animal-ocean-021/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-022",
       "name": "海豹",
       "categoryId": "ocean",
       "displayNumber": 97,
-      "status": "pending",
       "directory": "ocean/animal-ocean-022",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-022/small.png",
+        "medium": "ocean/animal-ocean-022/medium.png",
+        "large": "ocean/animal-ocean-022/large.png",
+        "collection": "ocean/animal-ocean-022/collection.png",
+        "silhouette": "ocean/animal-ocean-022/silhouette.png",
+        "palette": "ocean/animal-ocean-022/palette.json",
+        "metadata": "ocean/animal-ocean-022/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-023",
       "name": "海狮",
       "categoryId": "ocean",
       "displayNumber": 98,
-      "status": "pending",
       "directory": "ocean/animal-ocean-023",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-023/small.png",
+        "medium": "ocean/animal-ocean-023/medium.png",
+        "large": "ocean/animal-ocean-023/large.png",
+        "collection": "ocean/animal-ocean-023/collection.png",
+        "silhouette": "ocean/animal-ocean-023/silhouette.png",
+        "palette": "ocean/animal-ocean-023/palette.json",
+        "metadata": "ocean/animal-ocean-023/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-024",
       "name": "海象",
       "categoryId": "ocean",
       "displayNumber": 99,
-      "status": "pending",
       "directory": "ocean/animal-ocean-024",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-024/small.png",
+        "medium": "ocean/animal-ocean-024/medium.png",
+        "large": "ocean/animal-ocean-024/large.png",
+        "collection": "ocean/animal-ocean-024/collection.png",
+        "silhouette": "ocean/animal-ocean-024/silhouette.png",
+        "palette": "ocean/animal-ocean-024/palette.json",
+        "metadata": "ocean/animal-ocean-024/metadata.json"
+      }
     },
     {
       "animalId": "animal-ocean-025",
       "name": "帝企鹅",
       "categoryId": "ocean",
       "displayNumber": 100,
-      "status": "pending",
       "directory": "ocean/animal-ocean-025",
-      "files": null
+      "status": "ready",
+      "files": {
+        "small": "ocean/animal-ocean-025/small.png",
+        "medium": "ocean/animal-ocean-025/medium.png",
+        "large": "ocean/animal-ocean-025/large.png",
+        "collection": "ocean/animal-ocean-025/collection.png",
+        "silhouette": "ocean/animal-ocean-025/silhouette.png",
+        "palette": "ocean/animal-ocean-025/palette.json",
+        "metadata": "ocean/animal-ocean-025/metadata.json"
+      }
     }
-  ]
+  ],
+  "productionStatus": "complete",
+  "expectedReadyAnimals": 100
 }

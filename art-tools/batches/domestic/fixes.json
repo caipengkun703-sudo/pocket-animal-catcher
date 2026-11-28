@@ -1,0 +1,11 @@
+{
+  "batch": "domestic",
+  "fixes": [
+    {"issue": "部分M档超出500像素上限", "change": "修改相关动物躯干、耳部、驼峰、面颊和扇尾几何参数，保留完整身体"},
+    {"issue": "公鸡M档超出目标上限", "change": "收窄原生身体和尾部轮廓，保留鸡冠及弯尾"},
+    {"issue": "金鱼S档珊瑚色占比不足3%", "change": "按解剖部位重新设计连续腹鳍，保留身体轮廓"}
+  ],
+  "randomPaddingUsed": false,
+  "finalEvidence": "batch-validation.json",
+  "unresolvedNumericalIssues": []
+}

@@ -1,0 +1,155 @@
+{
+  "recordedAt": "2026-11-28T16:04:06.300578+00:00",
+  "scope": "23 grassland animals / 69 native PNGs",
+  "randomPixelPadding": false,
+  "randomPixelRemoval": false,
+  "backgroundFill": false,
+  "fixes": [
+    {
+      "issue": "部分大体量动物M/L超出有效像素上限",
+      "animals": [
+        "002",
+        "006",
+        "007",
+        "013",
+        "015",
+        "016",
+        "022"
+      ],
+      "change": "按各原生尺寸收紧躯干、头耳及前臂比例；不补背景、不随机删点",
+      "examples": {
+        "elephantM": [
+          538,
+          489
+        ],
+        "elephantL": [
+          623,
+          579
+        ],
+        "cheetahM": [
+          524,
+          500
+        ],
+        "hippoL": [
+          619,
+          590
+        ],
+        "prairieDogM": [
+          563,
+          499
+        ],
+        "prairieDogL": [
+          657,
+          589
+        ]
+      },
+      "status": "fixed-and-checked"
+    },
+    {
+      "issue": "瞪羚L轮廓有效像素低于500",
+      "animals": [
+        "010"
+      ],
+      "change": "调整躯干顶边与后躯比例",
+      "beforeAfter": [
+        491,
+        501
+      ],
+      "status": "fixed-and-checked"
+    },
+    {
+      "issue": "鸵鸟及秘书鸟腿部不够清晰且个别规格像素不足",
+      "animals": [
+        "017",
+        "018"
+      ],
+      "change": "上身下缘及翅下缘上提；外露腿自y17延伸至27；分别调整躯干轮廓",
+      "finalPixels": {
+        "ostrich": [
+          323,
+          459,
+          515
+        ],
+        "secretaryBird": [
+          310,
+          444,
+          513
+        ]
+      },
+      "status": "fixed-and-checked"
+    },
+    {
+      "issue": "秃鹫S/M紫色羽区不足3%",
+      "animals": [
+        "019"
+      ],
+      "change": "沿折翼外缘扩大连续次级羽色区，alpha不变",
+      "finalMinimumColorPercent": [
+        8.6567164179,
+        8.245243129,
+        8.9928057554
+      ],
+      "status": "fixed-and-checked"
+    },
+    {
+      "issue": "火烈鸟S/L有效像素不足",
+      "animals": [
+        "020"
+      ],
+      "change": "调整躯干前沿和背部弧线，保留弯颈及折腿",
+      "beforePixels": [
+        295,
+        412,
+        489
+      ],
+      "afterPixels": [
+        305,
+        412,
+        500
+      ],
+      "status": "fixed-and-checked"
+    },
+    {
+      "issue": "斑马侧躯条纹不明显",
+      "animals": [
+        "004"
+      ],
+      "change": "奶白侧躯+三条粗深色纵纹；粉色区域移至颈侧，保留六色占比",
+      "alphaComparedWithPrechangeIntegratedFiles": [
+        true,
+        true,
+        true
+      ],
+      "finalPixels": [
+        306,
+        430,
+        502
+      ],
+      "status": "fixed-and-viewed"
+    },
+    {
+      "issue": "猎豹斑点过细",
+      "animals": [
+        "006"
+      ],
+      "change": "侧腹连续粗斑、尾部粗斑，不改变alpha轮廓",
+      "alphaComparedWithPrechangeIntegratedFiles": [
+        true,
+        true,
+        true
+      ],
+      "finalPixels": [
+        378,
+        500,
+        593
+      ],
+      "status": "fixed-and-viewed"
+    }
+  ],
+  "unresolvedTechnicalFailures": [],
+  "manualReviewLimitations": [
+    "Small-grid species identification is not a blind user test",
+    "Compact long-legged birds remain stylized",
+    "CVD accessibility is not certified"
+  ]
+}

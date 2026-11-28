@@ -37,10 +37,20 @@ test_sharma_reference_34 (test_quality.ColorScienceTests.test_sharma_reference_3
 test_simulation_keeps_black_and_white_neutral (test_quality.ColorScienceTests.test_simulation_keeps_black_and_white_neutral) ... ok
 test_symmetry_identity_and_finite_validation (test_quality.ColorScienceTests.test_symmetry_identity_and_finite_validation) ... ok
 test_vision_previews_preserve_alpha_and_dimensions (test_quality.ColorScienceTests.test_vision_previews_preserve_alpha_and_dimensions) ... ok
+test_complete_label_cannot_hide_unproduced_animals (test_quality.PNGValidationTests.test_complete_label_cannot_hide_unproduced_animals) ... ok
+test_duplicate_or_changed_animal_identity_rejected (test_quality.PNGValidationTests.test_duplicate_or_changed_animal_identity_rejected) ... ok
 test_fake_png_and_truncated_png_rejected (test_quality.PNGValidationTests.test_fake_png_and_truncated_png_rejected) ... ok
 test_fifth_or_seventh_color_rejected (test_quality.PNGValidationTests.test_fifth_or_seventh_color_rejected) ... ok
+test_in_progress_batch_is_explicitly_incomplete (test_quality.PNGValidationTests.test_in_progress_batch_is_explicitly_incomplete) ... ok
 test_invisible_rgb_does_not_evade_duplicate_hash (test_quality.PNGValidationTests.test_invisible_rgb_does_not_evade_duplicate_hash) ... ok
+test_offline_quality_carries_duplicate_animal_failure_above_valid_variant (test_quality.PNGValidationTests.test_offline_quality_carries_duplicate_animal_failure_above_valid_variant) ... ok
+test_offline_quality_contains_measured_counts_without_pairwise_payload (test_quality.PNGValidationTests.test_offline_quality_contains_measured_counts_without_pairwise_payload) ... ok
+test_offline_quality_exposes_real_corrupt_png_even_with_old_passing_metadata (test_quality.PNGValidationTests.test_offline_quality_exposes_real_corrupt_png_even_with_old_passing_metadata) ... ok
+test_offline_quality_pending_assets_are_not_declared_checked (test_quality.PNGValidationTests.test_offline_quality_pending_assets_are_not_declared_checked) ... ok
+test_offline_quality_retains_global_incomplete_stage_failure (test_quality.PNGValidationTests.test_offline_quality_retains_global_incomplete_stage_failure) ... ok
 test_path_traversal_rejected (test_quality.PNGValidationTests.test_path_traversal_rejected) ... ok
+test_phase_two_requires_recorded_style_approval (test_quality.PNGValidationTests.test_phase_two_requires_recorded_style_approval) ... ok
+test_ready_count_cannot_be_fabricated (test_quality.PNGValidationTests.test_ready_count_cannot_be_fabricated) ... ok
 test_semtransparent_edge_rejected (test_quality.PNGValidationTests.test_semtransparent_edge_rejected) ... ok
 test_similar_colors_rejected (test_quality.PNGValidationTests.test_similar_colors_rejected) ... ok
 test_small_color_region_is_warning_only (test_quality.PNGValidationTests.test_small_color_region_is_warning_only) ... ok
@@ -49,6 +59,6 @@ test_valid_six_color_png (test_quality.PNGValidationTests.test_valid_six_color_p
 test_wrong_size_and_count_rejected (test_quality.PNGValidationTests.test_wrong_size_and_count_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 49 tests in 0.108s
+Ran 59 tests in 1.260s
 
 OK

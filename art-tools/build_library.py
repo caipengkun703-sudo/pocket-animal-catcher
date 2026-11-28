@@ -136,5 +136,7 @@ def contact_sheets(manifest,metadata):
         simsheet.save(out/f'stage1-{mode}.png')
 
 if __name__=='__main__':
+    if (ROOT/'manifest.json').exists() and json.loads((ROOT/'manifest.json').read_text(encoding='utf8')).get('stage') == 2:
+        raise SystemExit('Phase 2 library detected. Refusing to replace its 100-animal index with phase 1. Use build_full_library.py.')
     manifest,metadata=make_library(); contact_sheets(manifest,metadata)
     print(json.dumps({e['name']:{v:metadata[e['animalId']]['variants'][v]['effectivePixels'] for v in ['small','medium','large']} for e in manifest['animals'] if e['status']=='ready'},ensure_ascii=False))

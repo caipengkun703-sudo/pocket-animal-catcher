@@ -103,6 +103,7 @@ def validate(root: Path, database_path: Path) -> dict:
     report = {"schemaVersion": "1.0", "assetVersion": manifest.get("assetVersion"),
               "checkedAt": datetime.now(timezone.utc).isoformat(),
               "stage": manifest.get("stage"), "databaseSha256": hashlib.sha256(database_path.read_bytes()).hexdigest(),
+              "manifestSha256": hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest(),
               "measurement": {"colorSpace": "sRGB / CIELAB D65", "formula": "CIEDE2000 kL=kC=kH=1",
                               "mandatoryMinimumDeltaE00": 20, "optionalTargetDeltaE00": 30,
                               "suggestedMinimumColorPercentage": 3},
@@ -129,6 +130,17 @@ def validate(root: Path, database_path: Path) -> dict:
         required_ids = {animal["animalId"] for animal in expected.values() if animal["name"] in SAMPLE_NAMES}
         if ready_ids != required_ids:
             report["errors"].append("STAGE1: ready animals must be exactly the eight requested samples")
+    elif manifest.get("stage") == 2:
+        if manifest.get("styleApproved") is not True:
+            report["errors"].append("STAGE2: style approval is required before batch production")
+        if manifest.get("expectedReadyAnimals") != len(ready_ids):
+            report["errors"].append("STAGE2: declared ready count differs from actual files")
+        if manifest.get("productionStatus") not in ("complete", "in-progress"):
+            report["errors"].append("STAGE2: invalid production status")
+        if manifest.get("productionStatus") == "complete" and ready_ids != set(expected):
+            report["errors"].append("STAGE2: a complete library must contain all 100 ready animals")
+    else:
+        report["errors"].append("STAGE: expected 1 or 2")
     image_hashes, shape_hashes = {}, {}
     for entry in entries:
         aid = entry.get("animalId")
@@ -143,7 +155,7 @@ def validate(root: Path, database_path: Path) -> dict:
         if entry.get("status") not in ("ready", "pending"):
             item["errors"].append("STATUS: must be ready or pending")
         if entry.get("status") != "ready":
-            item["note"] = "Not produced in phase 1; awaiting art approval. This is not a missing-file failure."
+            item["note"] = "Not produced yet; pending catalog entry with no artwork."
             continue
         files = entry.get("files", {})
         decoded = {}
@@ -209,8 +221,29 @@ def compare_metadata(metadata: dict, item: dict) -> None:
                 item["errors"].append(f"METADATA: {variant}.palette counts differ from measured values")
 
 
+def preview_quality_data(report: dict) -> dict:
+    """Small offline view of the latest measured report, not authoring metadata.
+
+    Keep measurement/error fields needed by the reviewer; omit pairwise colour
+    matrices, duplicate digests, source authoring details and any pixel arrays.
+    """
+    payload = {key: report.get(key) for key in ("schemaVersion", "assetVersion", "stage", "checkedAt", "databaseSha256", "manifestSha256", "summary")}
+    payload.update({"errors": report.get("errors", []), "warnings": report.get("warnings", []), "animalsById": {}})
+    fields = ("path", "width", "height", "effectivePixels", "colorCount", "semiTransparentPixels", "palette", "minDeltaE00", "sha256")
+    for animal in report.get("animals", []):
+        item = {"status": animal.get("status"), "passed": animal.get("passed") is True,
+                "errors": animal.get("errors", []), "warnings": animal.get("warnings", []), "variants": {}}
+        for name, stats in animal.get("variants", {}).items():
+            measured = {key: stats[key] for key in fields if key in stats}
+            measured.update({"passed": stats.get("passed") is True, "errors": stats.get("errors", []), "warnings": stats.get("warnings", [])})
+            item["variants"][name] = measured
+        payload["animalsById"][animal.get("animalId")] = item
+    return payload
+
+
 def write_report(report: dict, root: Path) -> None:
     (root / "quality-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    (root / "quality-data.js").write_text("window.ANIMAL_LIBRARY_QUALITY = " + json.dumps(preview_quality_data(report), ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     columns = ["animalId", "name", "categoryId", "displayNumber", "status", "variant", "path", "width", "height",
                "effectivePixels", "colorCount", "minDeltaE00", "passed", "palette", "errors", "warnings"]
     with (root / "quality-report.csv").open("w", encoding="utf-8-sig", newline="") as handle:

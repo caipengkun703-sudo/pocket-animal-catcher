@@ -1,0 +1,18 @@
+{
+  "batch": "forest",
+  "reviewType": "agent-visual-and-png-measurement",
+  "thirdPartyApproval": false,
+  "filesChanged": ["art-tools/draw_forest_batch.py"],
+  "fixes": [
+    {"issue":"Some medium and large silhouettes exceeded occupied-pixel limits","beforeExamples":{"animal-forest-003":{"medium":570,"large":664},"animal-forest-007":{"medium":552,"large":642},"animal-forest-018":{"medium":568,"large":661}},"action":"Adjusted native right/lower composition measurements separately for each affected size, preserving anatomical components; no bitmap resize or random deletion","afterExamples":{"animal-forest-003":{"medium":488,"large":579},"animal-forest-007":{"medium":473,"large":556},"animal-forest-018":{"medium":492,"large":577}}},
+    {"issue":"Outlined feet left too little visible turquoise","beforeExamples":{"animal-forest-002":{"smallTurquoisePixels":6,"mediumTurquoisePixels":9,"largeTurquoisePixels":9}},"action":"Redrew foot anatomy with three visible interior rows inside the existing legs; preserved dark foot outline","result":"All final images use turquoise in at least 3 percent of opaque pixels"},
+    {"issue":"Squirrel and golden-monkey forearm color was obscured by enlarged feet","action":"Moved and extended the anatomically placed forearm regions, preserving both forepaws and belly","animals":["animal-forest-007","animal-forest-016"]},
+    {"issue":"Sloth pink regions were covered by foot redraw","action":"Placed continuous cheek regions within the face before eye details","animals":["animal-forest-017"]},
+    {"issue":"Koala small native chest had too little orange after overlapping arms","action":"Repositioned the chest region between the arms using each native grid","animals":["animal-forest-018"]},
+    {"issue":"Cervid and tiger near/far feet could be covered by later markings","action":"Restored foot drawing order so feet remain in front of flank markings","animals":["animal-forest-005","animal-forest-006","animal-forest-015"]}
+  ],
+  "finalNativePngCount":69,
+  "finalQualityReport":"native-report.json",
+  "manualReview":"manual-review.md",
+  "limitations":["Agent visual review is not third-party or planner approval","Original concept exploration is not claimed to be the direct quantization source","No playable level or browser compatibility acceptance is claimed here"]
+}

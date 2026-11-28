@@ -1,0 +1,193 @@
+{
+  "checkedAt": "2026-11-28T16:09:33.760105+00:00",
+  "status": "passed",
+  "animals": 100,
+  "corePngFiles": 500,
+  "nativePngFiles": 300,
+  "auxiliarySimulationPngFiles": 400,
+  "quality": {
+    "databaseAnimals": 100,
+    "manifestAnimals": 100,
+    "readyAnimals": 100,
+    "pendingAnimals": 0,
+    "decodedPngFiles": 500,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  "minimumDeltaE00": 31.163030618420326,
+  "minimumColorPercentage": 3.0575539568345325,
+  "artTests": {
+    "executedAt": "2026-11-28T16:03:49.809860+00:00",
+    "command": "python art-tools/run_quality_tests.py",
+    "pythonVersion": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "testsRun": 59,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "durationSeconds": 1.2598211000004085,
+    "failureDetails": [],
+    "errorDetails": []
+  },
+  "gameTests": {
+    "tests": 490,
+    "pass": 490,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "previewChecks": {
+    "catalogAnimals": 100,
+    "readyAnimals": 100,
+    "pendingAnimals": 0,
+    "primaryPngFiles": 500,
+    "simulationPngFiles": 400,
+    "checks": 1005
+  },
+  "algorithmImportCases": 300,
+  "actualBrowserImportCases": {
+    "phase1": 24,
+    "phase2": 12
+  },
+  "sourceConcepts": 100,
+  "preservation": {
+    "checkedAt": "2026-11-28T15:59:24.640160+00:00",
+    "gameBaseline": "f9a337b21d97e3103abb72189e6765096fc5a71c",
+    "sampleArtBaseline": "8a36eef1f28e960661700ce91c10d429ec8e2aed",
+    "originalAnimalCount": 8,
+    "originalCorePngCount": 40,
+    "originalFilesCompared": 88,
+    "allOriginalFilesUnchanged": true,
+    "changedGameFiles": [],
+    "protectedFilesUnchanged": 39,
+    "passed": true
+  },
+  "regressionCommands": [
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:46:59.275157+00:00",
+      "completedAt": "2026-11-28T15:47:04.389915+00:00",
+      "durationSeconds": 5.115260200000193,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "test.stdout.txt",
+      "stderrFile": "test.stderr.txt",
+      "stdoutSha256": "9c31f103f7425405be01d3f69c9979b3bea18422a4bf4d75750e9d68b65b3f08",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:47:04.397915+00:00",
+      "completedAt": "2026-11-28T15:47:08.511383+00:00",
+      "durationSeconds": 4.113060599993332,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "build.stdout.txt",
+      "stderrFile": "build.stderr.txt",
+      "stdoutSha256": "68f10cea6c301b411f885642aaea6e54570e5793eb2e2045f91ba19e3fd812b8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:protected"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:47:08.517888+00:00",
+      "completedAt": "2026-11-28T15:47:08.946310+00:00",
+      "durationSeconds": 0.4282033000054071,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-protected.stdout.txt",
+      "stderrFile": "verify-protected.stderr.txt",
+      "stdoutSha256": "b1c3bb462a94dc9e453ab9fb7bb5e90580aa909edd20505fa53d1355ea1ee9cc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:levels"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:47:08.948310+00:00",
+      "completedAt": "2026-11-28T15:47:10.054717+00:00",
+      "durationSeconds": 1.1073168000002624,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-levels.stdout.txt",
+      "stderrFile": "verify-levels.stderr.txt",
+      "stdoutSha256": "42f0e9d3a806839b40e4df036923d9222493c52fe51bfa4f60c273ce7a5c33a7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:manual"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:47:10.056717+00:00",
+      "completedAt": "2026-11-28T15:47:10.608263+00:00",
+      "durationSeconds": 0.5513014000025578,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-manual.stdout.txt",
+      "stderrFile": "verify-manual.stderr.txt",
+      "stdoutSha256": "c21320e5f7d30bfdab81cd2f27c3dbf132053392dc21d6070d3309873c7d8087",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:bonds"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:47:10.610668+00:00",
+      "completedAt": "2026-11-28T15:47:11.293431+00:00",
+      "durationSeconds": 0.6824737999995705,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-bonds.stdout.txt",
+      "stderrFile": "verify-bonds.stderr.txt",
+      "stdoutSha256": "962f35ec6929d094d0e5db4fd7d8168dad137587f3348da9e691acda3ed2816f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:analysis"
+      ],
+      "cwd": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-catcher-v0237.1-art",
+      "startedAt": "2026-11-28T15:47:11.295431+00:00",
+      "completedAt": "2026-11-28T15:47:23.118095+00:00",
+      "durationSeconds": 11.82270779999817,
+      "exitCode": 0,
+      "passed": true,
+      "stdoutFile": "verify-analysis.stdout.txt",
+      "stderrFile": "verify-analysis.stderr.txt",
+      "stdoutSha256": "1ad2924c3b7832a5832439163262d88366abcda43e6f7d5d4bb990535401e928",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "formalLevelsCreated": 0,
+  "knownLimits": [
+    "Native-size complete-range import only guarantees pixel identity.",
+    "CVD simulation does not inherit ordinary-vision delta-E thresholds.",
+    "Assistant visual inspection is not a planner sign-off for every animal."
+  ]
+}

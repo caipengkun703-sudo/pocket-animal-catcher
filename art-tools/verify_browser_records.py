@@ -73,6 +73,12 @@ def main():
     record_file = evidence_dir / 'import-records.json'
     refresh_file = evidence_dir / 'refresh-record.json'
     manifest = read_json(library / 'manifest.json')
+    # This verifier audits the immutable 24-case phase-one browser evidence.
+    # Later production batches are covered by separate reports; do not expand
+    # the expected browser coverage merely because the current catalog grew.
+    if manifest.get('stage') == 2:
+        manifest = read_json(library / 'reports' / 'stage1' / 'manifest.json')
+        check(manifest.get('stage') == 1, 'Historical browser evidence requires the archived phase-one manifest')
     records = read_json(record_file)
     refresh = read_json(refresh_file)
     initial_evidence = {p.name: digest(p) for p in sorted(evidence_dir.iterdir()) if p.is_file()}

@@ -1,0 +1,24 @@
+{
+  "method": "Actual iterative native geometry and color-area refinement; no random pixel insertion/deletion and no background filling",
+  "firstRunPassed": 48,
+  "firstRunCases": 69,
+  "finalRunPassed": 69,
+  "finalRunCases": 69,
+  "fixes": [
+    {"animalId":"animal-ocean-002","change":"Full tail flukes and broader head/back/belly contour","beforeSML":[285,400,462],"afterSML":[347,475,555]},
+    {"animalId":"animal-ocean-003","change":"Recognizable complete tail flukes","beforeSML":[300,411,483],"afterSML":[320,444,517]},
+    {"animalId":"animal-ocean-006","change":"Two complete pectoral fins; draw orange fin after belly so its true area remains visible","beforeSML":[303,417,476],"afterSML":[318,437,501]},
+    {"animalId":"animal-ocean-007","change":"Independent broader flat head and thicker whale-shark body","beforeSML":[303,417,476],"afterSML":[329,450,523]},
+    {"animalId":"animal-ocean-010","change":"Refine mantle width while preserving complete curled arm groups","beforeSML":[380,517,601],"afterSML":[362,491,583]},
+    {"animalId":"animal-ocean-011","change":"Refine outer mantle/fin and tentacle spread","beforeSML":[393,538,625],"afterSML":[354,491,571]},
+    {"animalId":"animal-ocean-015","change":"Native M torso width refinement","beforeSML":[361,504,596],"afterSML":[361,495,596]},
+    {"animalId":"animal-ocean-018","change":"Native M bell width refinement","beforeSML":[384,514,598],"afterSML":[384,492,598]},
+    {"animalId":"animal-ocean-019","change":"Broaden continuous lower arm junction without adding loose pixels","beforeSML":[311,423,496],"afterSML":[318,423,507]},
+    {"animalId":"animal-ocean-020","change":"Separate four pairs of walking legs and optimize native M spacing","beforeSML":[385,523,615],"afterSML":[383,491,591]},
+    {"animalId":"animal-ocean-021","change":"Four distinct walking-leg pairs and proportionate tail fan","beforeSML":[396,549,641],"afterSML":[363,480,562]},
+    {"animalId":"animal-ocean-022","change":"Continuous turquoise rear-flipper root increased S share above 3%","beforeMinimumSPercent":2.5788,"afterCountsCheckedIn":"native-statistics.json"},
+    {"animalId":"animal-ocean-023","change":"Complete sitting-body contour refinement","beforeSML":[318,417,498],"afterSML":[324,425,506]},
+    {"animalId":"animal-ocean-025","change":"Native M torso width refinement","beforeSML":[378,507,593],"afterSML":[378,494,593]}
+  ],
+  "conceptGenerationRecovery": "A batch provenance shell write exceeded the Windows command length limit after 16 successful image calls. Existing outputs were retained and copied; provenance writing switched to apply_patch and per-file copy commands. No successful reference was replaced or misreported."
+}

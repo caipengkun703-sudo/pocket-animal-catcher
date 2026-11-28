@@ -7,6 +7,8 @@
   const animals = [...data.animals].sort((a, b) => a.displayNumber - b.displayNumber);
   const categories = Array.isArray(data.categories) ? data.categories : [];
   const metadata = data.metadataById || {};
+  const quality = window.ANIMAL_LIBRARY_QUALITY;
+  const qualityMatchesCatalog = quality?.assetVersion === data.assetVersion && quality?.stage === data.stage && quality?.databaseSha256 === data.sourceDatabaseSha256;
   const sizes = {small: {label: 'S', side: 22, range: '300–400'}, medium: {label: 'M', side: 26, range: '400–500'}, large: {label: 'L', side: 28, range: '500–600'}};
   let selected = animals.find(a => a.status === 'ready')?.animalId || animals[0]?.animalId;
   let size = 'large', category = 'all', query = '', status = 'all';
@@ -14,17 +16,26 @@
   $('ready-count').textContent = readyCount;
   $('image-count').textContent = readyCount * 5;
   $('pending-count').textContent = animals.length - readyCount;
-  $('status-filter').options[1].textContent = `已制作的 ${readyCount} 种样例`;
+  $('status-filter').options[1].textContent = `已制作的 ${readyCount} 种动物`;
   function node(tag, className, text) { const n = document.createElement(tag); if(className) n.className=className; if(text !== undefined) n.textContent=text; return n; }
   function append(parent, ...children) { children.filter(Boolean).forEach(child => parent.append(child)); return parent; }
   function path(value) { if(typeof value !== 'string' || !value || /^(?:[a-z]+:|\/|\\)/i.test(value) || value.split(/[\\/]/).includes('..')) return null; return value.replaceAll('\\','/'); }
   function number(value, decimals=0) { return Number.isFinite(Number(value)) && value !== null && value !== '' ? Number(value).toFixed(decimals) : '待检测'; }
   function metaFor(animal) { return metadata[animal.animalId] || animal.metadata || {}; }
-  function variantFor(animal, key=size) { const m=metaFor(animal); return m.variants?.[key] || m.sizes?.[key] || {}; }
-  function errorList(animal, key) { const m=metaFor(animal); return [...(Array.isArray(m.errors)?m.errors:[]), ...(key?(variantFor(animal,key).errors || []): Object.values(m.variants || {}).flatMap(v => v.errors || []))]; }
+  function qualityFor(animal) { return qualityMatchesCatalog ? quality.animalsById?.[animal.animalId] : null; }
+  function hasQualityRecord(animal, key) {
+    const q=qualityFor(animal);
+    return q?.status==='ready' && (key?[key]:['small','medium','large','collection','silhouette']).every(k=>q.variants?.[k]?.path===animal.files?.[k] && typeof q.variants?.[k]?.passed==='boolean');
+  }
+  function variantFor(animal, key=size) { const m=metaFor(animal); return hasQualityRecord(animal,key)?qualityFor(animal).variants[key]:(m.variants?.[key] || m.sizes?.[key] || {}); }
+  function errorList(animal, key) {
+    const m=metaFor(animal), q=qualityFor(animal);
+    return [...new Set([...(m.errors || []),...(key?(m.variants?.[key]?.errors || []):Object.values(m.variants || {}).flatMap(v=>v.errors || [])),...(qualityMatchesCatalog?(quality.errors || []):[]),...(q?.errors || []),...(key?(q?.variants?.[key]?.errors || []):Object.values(q?.variants || {}).flatMap(v=>v.errors || []))])];
+  }
+  function warningList(animal,key) { const m=metaFor(animal),q=qualityFor(animal);return [...new Set([...(m.warnings || []),...(m.variants?.[key]?.warnings || []),...(q?.warnings || []),...(q?.variants?.[key]?.warnings || []),...(qualityMatchesCatalog?(quality.warnings || []):[])])]; }
   function categoryName(id) { return categories.find(c => (c.categoryId || c.id) === id)?.name || id; }
   function padded(animal) { return String(animal.displayNumber).padStart(3,'0'); }
-  function checked(animal,key=size) { const v=variantFor(animal,key); return Number.isFinite(v.effectivePixels) && Number.isFinite(v.minDeltaE00) && Array.isArray(v.errors); }
+  function checked(animal,key=size) { const q=qualityFor(animal);return hasQualityRecord(animal,key) && q.passed===true && q.variants[key].passed===true && errorList(animal,key).length===0; }
   function image(src, alt, className) {
     const img=node('img',className); img.alt=alt; img.loading='lazy'; const safe=path(src);
     if(safe) img.src=safe;
@@ -46,7 +57,7 @@
   function renderList() {
     const filtered=animals.filter(a=> {
       const searchText=`${a.name} ${a.animalId} ${a.displayNumber} ${padded(a)} ${categoryName(a.categoryId)}`.toLowerCase();
-      return (category==='all'||a.categoryId===category) && (!query||searchText.includes(query)) && (status==='all'||(status==='issues'?a.status==='ready'&&errorList(a).length>0:a.status===status));
+      return (category==='all'||a.categoryId===category) && (!query||searchText.includes(query)) && (status==='all'||(status==='issues'?a.status==='ready'&&errorList(a).length>0:status==='unchecked'?a.status==='ready'&&!hasQualityRecord(a):a.status===status));
     });
     $('result-count').textContent=`${filtered.length} / ${animals.length}`;
     if(filtered.length && !filtered.some(a=>a.animalId===selected)) {
@@ -66,16 +77,18 @@
     const wrap=node('div','empty-detail'), inner=node('div','empty-detail-inner');
     append(inner,node('span','pill neutral','尚未生产'),node('h2','',animal.name),node('p','',`${categoryName(animal.categoryId)} · 图鉴编号 ${padded(animal)}`));
     const placeholder=node('div','pending-box'); append(placeholder,node('strong','',padded(animal)),node('p','','此处保留原资料库映射，不放置临时动物图片。')); inner.append(placeholder);
-    append(inner,node('p','pending-identity',animal.animalId),node('p','','本阶段仅制作 8 种样例。待策划确认整体美术风格后，再分批制作其余动物。'));
+    append(inner,node('p','pending-identity',animal.animalId),node('p','',`当前已制作 ${readyCount} 种动物，此动物尚未完成。请以文件及检测报告为准。`));
     const b=node('button','','查看已制作样例'); b.style.marginTop='20px'; b.onclick=()=>{status='ready';category='all';query='';$('search').value='';$('status-filter').value=status;selected=animals.find(a=>a.status==='ready')?.animalId;renderCategories();renderList();renderDetail();}; inner.append(b); wrap.append(inner); return wrap;
   }
   function renderDetail() {
     const area=$('detail'); area.replaceChildren(); const animal=animals.find(a=>a.animalId===selected); if(!animal) return;
     if(animal.status!=='ready') {area.append(renderPending(animal)); return;}
-    const meta=metaFor(animal), variant=variantFor(animal), config=sizes[size], errors=errorList(animal,size), warnings=[...(meta.warnings || []),...(variant.warnings || [])];
+    const meta=metaFor(animal), variant=variantFor(animal), config=sizes[size], errors=errorList(animal,size), warnings=warningList(animal,size);
     const header=node('div','detail-head'), identity=node('div'), title=node('div','detail-title');
     append(title,node('span','catalog-number',`#${padded(animal)}`),node('h2','',animal.name),node('span',`pill ${errors.length?'error':checked(animal)?'success':'neutral'}`,errors.length?'需修复':checked(animal)?'数值检测通过':'待检测'));
     append(identity,title,node('p','animal-id',animal.animalId),node('span','category-name',categoryName(animal.categoryId))); append(header,identity,download(animal.files?.[size],`下载 ${config.label} 版 PNG`,true)); area.append(header);
+    if(!hasQualityRecord(animal,size)) area.append(node('p','notice','尚无与当前目录及文件路径匹配的检测记录。旧制作元数据仅供参考，请运行 art-tools/validate_library.py 并刷新本页后复核。'));
+    else area.append(node('p','color-footnote',`最近检测：${quality.checkedAt || '时间未记录'}。本页展示该次实际检测；修改 PNG 后须重新运行质量检查并刷新。`));
     const workspace=node('div','workspace'), canvasPanel=node('div','canvas-panel'), toolbar=node('div','panel-top'), segment=node('div','segment'); segment.setAttribute('role','group');segment.setAttribute('aria-label','素材尺寸');
     Object.entries(sizes).forEach(([key,cfg])=> { const b=node('button','',`${cfg.label} · ${cfg.side}×${cfg.side}`); b.type='button'; b.setAttribute('aria-pressed',String(size===key)); b.onclick=()=>{size=key;renderDetail();}; segment.append(b); });
     append(toolbar,segment,node('span','canvas-caption','最近邻像素预览')); canvasPanel.append(toolbar);

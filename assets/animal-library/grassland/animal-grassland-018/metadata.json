@@ -1,0 +1,1348 @@
+{
+  "animalId": "animal-grassland-018",
+  "name": "秘书鸟",
+  "categoryId": "grassland",
+  "displayNumber": 68,
+  "assetVersion": "1.0.0",
+  "artApproval": "style-reference-approved; per-animal assistant visual review",
+  "variants": {
+    "small": {
+      "errors": [],
+      "warnings": [],
+      "width": 22,
+      "height": 22,
+      "effectivePixels": 310,
+      "transparentPixels": 174,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 117,
+          "percentage": 37.74193548387097
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 24,
+          "percentage": 7.741935483870968
+        },
+        {
+          "hex": "#8174D7",
+          "count": 33,
+          "percentage": 10.64516129032258
+        },
+        {
+          "hex": "#E58116",
+          "count": 19,
+          "percentage": 6.129032258064516
+        },
+        {
+          "hex": "#F93665",
+          "count": 31,
+          "percentage": 10.0
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 86,
+          "percentage": 27.741935483870968
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "a2c467da87798023beab8520dcb75efd64f5ae265dfa7cb7fa3d7af4314084c6",
+      "decodedPixelSha256": "78ebeef6f17320b2942ee285e0273c88726a1febcdce4d84dee049c025aa200c",
+      "alphaSha256": "e2f768b756112de4e4e18dde43a650c6951b43b437d7bbf522c6867090c3eb03",
+      "passed": true,
+      "anatomyParameters": {
+        "species": "secretary-bird",
+        "nativeSize": 22,
+        "method": "native integer anatomy primitives; no bitmap resampling",
+        "palette": [
+          "#101E36",
+          "#FFF5E1",
+          "#E58116",
+          "#8174D7",
+          "#1CC3AD",
+          "#F93665"
+        ],
+        "bodyAdjustment": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                4,
+                5
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                9,
+                5
+              ]
+            ],
+            "color": "#101E36",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "ellipse",
+            "nativeCoordinates": [
+              1,
+              2,
+              12,
+              9
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                5,
+                6
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                9,
+                16
+              ],
+              [
+                5,
+                12
+              ]
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "ellipse",
+            "nativeCoordinates": [
+              0,
+              4,
+              21,
+              16
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": true
+          },
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                2,
+                5
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "color": "#E58116",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "rectangle",
+            "nativeCoordinates": [
+              10,
+              13,
+              13,
+              21
+            ],
+            "color": "#F93665",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "rectangle",
+            "nativeCoordinates": [
+              17,
+              13,
+              20,
+              21
+            ],
+            "color": "#F93665",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              9,
+              19,
+              14,
+              21
+            ],
+            "color": "#E58116"
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              16,
+              19,
+              21,
+              21
+            ],
+            "color": "#E58116"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                12,
+                6
+              ],
+              [
+                19,
+                7
+              ],
+              [
+                20,
+                14
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                10,
+                14
+              ]
+            ],
+            "color": "#8174D7"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                13,
+                8
+              ],
+              [
+                18,
+                9
+              ],
+              [
+                19,
+                12
+              ],
+              [
+                16,
+                14
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            "color": "#101E36"
+          },
+          {
+            "anatomyPaint": "ellipse",
+            "nativeCoordinates": [
+              5,
+              4,
+              9,
+              7
+            ],
+            "color": "#F93665"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                8,
+                9
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                10,
+                15
+              ]
+            ],
+            "color": "#1CC3AD"
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              5,
+              5,
+              6,
+              5
+            ],
+            "color": "#101E36"
+          }
+        ],
+        "styleReference": "approved original cow concept",
+        "conceptReference": "art-tools/batches/grassland/concepts/animal-grassland-018.png"
+      }
+    },
+    "medium": {
+      "errors": [],
+      "warnings": [],
+      "width": 26,
+      "height": 26,
+      "effectivePixels": 444,
+      "transparentPixels": 232,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 145,
+          "percentage": 32.65765765765766
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 38,
+          "percentage": 8.558558558558559
+        },
+        {
+          "hex": "#8174D7",
+          "count": 48,
+          "percentage": 10.81081081081081
+        },
+        {
+          "hex": "#E58116",
+          "count": 25,
+          "percentage": 5.63063063063063
+        },
+        {
+          "hex": "#F93665",
+          "count": 45,
+          "percentage": 10.135135135135135
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 143,
+          "percentage": 32.207207207207205
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "05c7e8b49200785b571b71130dea7db4136c2ed599d84c34c6ab2b0f0c66738a",
+      "decodedPixelSha256": "ad13633ab7ce6f6c4c0322cd456df35783f455ade7e99ca48fea1479a379680b",
+      "alphaSha256": "db7ddc789908be12ac6b4547b745931670e477c1c856d567e464395852018428",
+      "passed": true,
+      "anatomyParameters": {
+        "species": "secretary-bird",
+        "nativeSize": 26,
+        "method": "native integer anatomy primitives; no bitmap resampling",
+        "palette": [
+          "#101E36",
+          "#FFF5E1",
+          "#E58116",
+          "#8174D7",
+          "#1CC3AD",
+          "#F93665"
+        ],
+        "bodyAdjustment": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                5,
+                6
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                6
+              ]
+            ],
+            "color": "#101E36",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "ellipse",
+            "nativeCoordinates": [
+              1,
+              2,
+              15,
+              11
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                6,
+                7
+              ],
+              [
+                12,
+                8
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                11,
+                19
+              ],
+              [
+                6,
+                15
+              ]
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "ellipse",
+            "nativeCoordinates": [
+              0,
+              5,
+              25,
+              19
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": true
+          },
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                6,
+                8
+              ]
+            ],
+            "color": "#E58116",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "rectangle",
+            "nativeCoordinates": [
+              12,
+              16,
+              16,
+              25
+            ],
+            "color": "#F93665",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "rectangle",
+            "nativeCoordinates": [
+              20,
+              16,
+              24,
+              25
+            ],
+            "color": "#F93665",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              11,
+              23,
+              17,
+              25
+            ],
+            "color": "#E58116"
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              19,
+              23,
+              25,
+              25
+            ],
+            "color": "#E58116"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                15,
+                7
+              ],
+              [
+                23,
+                8
+              ],
+              [
+                24,
+                17
+              ],
+              [
+                19,
+                19
+              ],
+              [
+                12,
+                17
+              ]
+            ],
+            "color": "#8174D7"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                16,
+                9
+              ],
+              [
+                21,
+                10
+              ],
+              [
+                22,
+                15
+              ],
+              [
+                19,
+                17
+              ],
+              [
+                15,
+                15
+              ]
+            ],
+            "color": "#101E36"
+          },
+          {
+            "anatomyPaint": "ellipse",
+            "nativeCoordinates": [
+              6,
+              5,
+              10,
+              8
+            ],
+            "color": "#F93665"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                9,
+                11
+              ],
+              [
+                13,
+                10
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                12,
+                18
+              ]
+            ],
+            "color": "#1CC3AD"
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              6,
+              6,
+              7,
+              6
+            ],
+            "color": "#101E36"
+          }
+        ],
+        "styleReference": "approved original cow concept",
+        "conceptReference": "art-tools/batches/grassland/concepts/animal-grassland-018.png"
+      }
+    },
+    "large": {
+      "errors": [],
+      "warnings": [],
+      "width": 28,
+      "height": 28,
+      "effectivePixels": 513,
+      "transparentPixels": 271,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 164,
+          "percentage": 31.968810916179336
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 38,
+          "percentage": 7.407407407407407
+        },
+        {
+          "hex": "#8174D7",
+          "count": 54,
+          "percentage": 10.526315789473685
+        },
+        {
+          "hex": "#E58116",
+          "count": 32,
+          "percentage": 6.237816764132553
+        },
+        {
+          "hex": "#F93665",
+          "count": 57,
+          "percentage": 11.11111111111111
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 168,
+          "percentage": 32.748538011695906
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "37dde06e9717316afb72809348d3270dd3a334213d625712c5f33a1e9e43059e",
+      "decodedPixelSha256": "f178199567e86df99f4100b14f659ea758f1e7976af9e5a8f4de0fe8b4d8b1d0",
+      "alphaSha256": "fdb0a46db205c11dd03d2fce215da4b1cbc7d46842b35311553ce12217fcd9b0",
+      "passed": true,
+      "anatomyParameters": {
+        "species": "secretary-bird",
+        "nativeSize": 28,
+        "method": "native integer anatomy primitives; no bitmap resampling",
+        "palette": [
+          "#101E36",
+          "#FFF5E1",
+          "#E58116",
+          "#8174D7",
+          "#1CC3AD",
+          "#F93665"
+        ],
+        "bodyAdjustment": [
+          0,
+          -1,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                5,
+                7
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                11,
+                0
+              ],
+              [
+                12,
+                6
+              ]
+            ],
+            "color": "#101E36",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "ellipse",
+            "nativeCoordinates": [
+              1,
+              2,
+              16,
+              12
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                7,
+                8
+              ],
+              [
+                13,
+                9
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                12,
+                21
+              ],
+              [
+                6,
+                16
+              ]
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "ellipse",
+            "nativeCoordinates": [
+              0,
+              4,
+              27,
+              20
+            ],
+            "color": "#FFF5E1",
+            "bodyAdjustment": true
+          },
+          {
+            "anatomyShape": "polygon",
+            "nativeCoordinates": [
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                7
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "color": "#E58116",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "rectangle",
+            "nativeCoordinates": [
+              13,
+              17,
+              17,
+              27
+            ],
+            "color": "#F93665",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyShape": "rectangle",
+            "nativeCoordinates": [
+              22,
+              17,
+              26,
+              27
+            ],
+            "color": "#F93665",
+            "bodyAdjustment": false
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              12,
+              25,
+              18,
+              27
+            ],
+            "color": "#E58116"
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              21,
+              25,
+              27,
+              27
+            ],
+            "color": "#E58116"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                16,
+                8
+              ],
+              [
+                25,
+                9
+              ],
+              [
+                26,
+                18
+              ],
+              [
+                20,
+                21
+              ],
+              [
+                13,
+                18
+              ]
+            ],
+            "color": "#8174D7"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                17,
+                10
+              ],
+              [
+                23,
+                11
+              ],
+              [
+                24,
+                16
+              ],
+              [
+                20,
+                18
+              ],
+              [
+                16,
+                16
+              ]
+            ],
+            "color": "#101E36"
+          },
+          {
+            "anatomyPaint": "ellipse",
+            "nativeCoordinates": [
+              6,
+              5,
+              11,
+              9
+            ],
+            "color": "#F93665"
+          },
+          {
+            "anatomyPaint": "polygon",
+            "nativeCoordinates": [
+              [
+                10,
+                12
+              ],
+              [
+                14,
+                11
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                13,
+                19
+              ]
+            ],
+            "color": "#1CC3AD"
+          },
+          {
+            "anatomyPaint": "rectangle",
+            "nativeCoordinates": [
+              7,
+              6,
+              8,
+              7
+            ],
+            "color": "#101E36"
+          }
+        ],
+        "styleReference": "approved original cow concept",
+        "conceptReference": "art-tools/batches/grassland/concepts/animal-grassland-018.png"
+      }
+    },
+    "collection": {
+      "errors": [],
+      "warnings": [],
+      "width": 512,
+      "height": 512,
+      "effectivePixels": 131328,
+      "transparentPixels": 130816,
+      "semiTransparentPixels": 0,
+      "colorCount": 6,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 41984,
+          "percentage": 31.968810916179336
+        },
+        {
+          "hex": "#1CC3AD",
+          "count": 9728,
+          "percentage": 7.407407407407407
+        },
+        {
+          "hex": "#8174D7",
+          "count": 13824,
+          "percentage": 10.526315789473685
+        },
+        {
+          "hex": "#E58116",
+          "count": 8192,
+          "percentage": 6.237816764132553
+        },
+        {
+          "hex": "#F93665",
+          "count": 14592,
+          "percentage": 11.11111111111111
+        },
+        {
+          "hex": "#FFF5E1",
+          "count": 43008,
+          "percentage": 32.748538011695906
+        }
+      ],
+      "minDeltaE00": 31.163030618420326,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101E36",
+          "b": "#1CC3AD",
+          "deltaE00": 60.482703846323204
+        },
+        {
+          "a": "#101E36",
+          "b": "#8174D7",
+          "deltaE00": 36.02703445054341
+        },
+        {
+          "a": "#101E36",
+          "b": "#E58116",
+          "deltaE00": 59.45167166027331
+        },
+        {
+          "a": "#101E36",
+          "b": "#F93665",
+          "deltaE00": 49.95966028190648
+        },
+        {
+          "a": "#101E36",
+          "b": "#FFF5E1",
+          "deltaE00": 85.15854414196008
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#8174D7",
+          "deltaE00": 42.30397818874717
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#E58116",
+          "deltaE00": 49.5136274318822
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#F93665",
+          "deltaE00": 72.47715648503831
+        },
+        {
+          "a": "#1CC3AD",
+          "b": "#FFF5E1",
+          "deltaE00": 31.163030618420326
+        },
+        {
+          "a": "#8174D7",
+          "b": "#E58116",
+          "deltaE00": 51.54328170425729
+        },
+        {
+          "a": "#8174D7",
+          "b": "#F93665",
+          "deltaE00": 34.138993929302096
+        },
+        {
+          "a": "#8174D7",
+          "b": "#FFF5E1",
+          "deltaE00": 47.80206310595328
+        },
+        {
+          "a": "#E58116",
+          "b": "#F93665",
+          "deltaE00": 34.61037764358867
+        },
+        {
+          "a": "#E58116",
+          "b": "#FFF5E1",
+          "deltaE00": 32.82208846859077
+        },
+        {
+          "a": "#F93665",
+          "b": "#FFF5E1",
+          "deltaE00": 44.224502048008475
+        }
+      ],
+      "meetsStretch30": true,
+      "sha256": "6c82fefe06db032e4ea738878bcf2a4608b67b479c0ff2310a1f6915e10f44d7",
+      "decodedPixelSha256": "04e058c611bf15b20c4e02898987ec49c66d8a4b66329ca37f92996f07f4c597",
+      "alphaSha256": "1cd1a5a1d8fdd54d0fdc13ea77a96f54f4ac3cb78aefcd40e3d2f7a314355af9",
+      "passed": true
+    },
+    "silhouette": {
+      "errors": [],
+      "warnings": [],
+      "width": 512,
+      "height": 512,
+      "effectivePixels": 131328,
+      "transparentPixels": 130816,
+      "semiTransparentPixels": 0,
+      "colorCount": 1,
+      "palette": [
+        {
+          "hex": "#101E36",
+          "count": 131328,
+          "percentage": 100.0
+        }
+      ],
+      "minDeltaE00": null,
+      "pairwiseDeltaE00": [],
+      "meetsStretch30": false,
+      "sha256": "4dfd77465209d2617c15e3aef9715c6da9a71885d5806f83e73e099519720fd5",
+      "decodedPixelSha256": "19a5718a97716719824de0397e697913c0d1a2533b1731c01b2e09ea9eb73d8d",
+      "alphaSha256": "1cd1a5a1d8fdd54d0fdc13ea77a96f54f4ac3cb78aefcd40e3d2f7a314355af9",
+      "passed": true
+    }
+  },
+  "previews": {
+    "grayscale": "grassland/animal-grassland-018/previews/large-grayscale.png",
+    "protanopia": "grassland/animal-grassland-018/previews/large-protanopia.png",
+    "deuteranopia": "grassland/animal-grassland-018/previews/large-deuteranopia.png",
+    "tritanopia": "grassland/animal-grassland-018/previews/large-tritanopia.png"
+  },
+  "errors": [],
+  "warnings": [],
+  "production": {
+    "styleReference": "Original cow concept explicitly approved by user: 风格可以",
+    "nativeMethod": "Species-specific anatomy primitives drawn directly at each native grid; not bitmap resizing",
+    "conceptProcess": "Built-in image_gen original concept exploration in parallel with independent native drawing; not a direct conversion of those concept pixels",
+    "conceptDirectory": "art-tools/batches/grassland/concepts/",
+    "collectionMethod": "16x nearest-neighbour enlargement of L, centered at (32,32) on 512x512",
+    "randomPixelPadding": false
+  }
+}

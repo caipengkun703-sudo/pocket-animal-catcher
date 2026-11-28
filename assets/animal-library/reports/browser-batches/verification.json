@@ -1,0 +1,1060 @@
+{
+  "format": "animal-library-batch-browser-record-audit",
+  "version": 1,
+  "executedAt": "2026-11-28T15:57:34.715387+00:00",
+  "status": "passed",
+  "pythonVersion": "3.12.0",
+  "pillowVersion": "12.1.1",
+  "method": "Independent read-only audit of actual CUA browser observations; Pillow source decode, per-cell reconstruction and metadata comparison. This script does not itself operate a browser.",
+  "scope": {
+    "importAnimals": [
+      "animal-domestic-002",
+      "animal-forest-020",
+      "animal-grassland-002",
+      "animal-ocean-009"
+    ],
+    "importCases": 12,
+    "paintingUndoRedoCases": 1,
+    "paintingCase": "animal-domestic-002/small",
+    "refreshCases": 1,
+    "refreshCase": "animal-ocean-009/large",
+    "previewScenarios": 10,
+    "browserCoverageIsNotAll100Animals": true
+  },
+  "importPassed": 12,
+  "previewPassed": 10,
+  "globalChecks": {
+    "exactFourAnimalsTwelveVariants": true,
+    "explicitActualBrowserImportFlags": true,
+    "twelveUniqueDraftIds": true,
+    "onePaintingUndoRedoCase": true,
+    "refreshActuallyRecorded": true,
+    "refreshDeepEqualLastTurtleLarge": true,
+    "manifest100AndFourCategoriesOf25": true,
+    "previewActualBrowserFlag": true,
+    "tenDistinctPreviewScenarios": true,
+    "downloadNameMatchesEvidence": true,
+    "downloadBytesExactlyEqualTurtleLarge": true,
+    "sourceEvidenceUnmodified": true
+  },
+  "globalErrors": [],
+  "imports": [
+    {
+      "animalId": "animal-domestic-002",
+      "variant": "small",
+      "status": "passed",
+      "name": "小猫",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 364,
+        "colorPixels": [
+          84,
+          94,
+          102,
+          13,
+          32,
+          39
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "5d5336747c34a03573a77293c103ea3b08cd65a9d078d58150572ea2e2b5562c"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 364,
+        "colorPixels": [
+          84,
+          94,
+          102,
+          13,
+          32,
+          39
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "5d5336747c34a03573a77293c103ea3b08cd65a9d078d58150572ea2e2b5562c"
+      },
+      "draftId": "draft-b0f4a924-659a-4a34-885a-c7e2310f3b18",
+      "order": 55,
+      "sourceSha256": "68c3283abcb305e06c16bc68b578068866eab51e6103be3c8431243423b578af",
+      "queueBalls": 41,
+      "colorCapacity": [
+        84,
+        94,
+        102,
+        13,
+        32,
+        39
+      ],
+      "paintUndoRedoObserved": true,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-002",
+      "variant": "medium",
+      "status": "passed",
+      "name": "小猫",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 493,
+        "colorPixels": [
+          98,
+          140,
+          144,
+          26,
+          44,
+          41
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "29d467ff9e9a51cb642deffb2fd70c401d2014a4acabf561a17a59ee0aa1a16b"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 493,
+        "colorPixels": [
+          98,
+          140,
+          144,
+          26,
+          44,
+          41
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "29d467ff9e9a51cb642deffb2fd70c401d2014a4acabf561a17a59ee0aa1a16b"
+      },
+      "draftId": "draft-f383664b-28cb-4127-a7a3-573cfd1133e9",
+      "order": 56,
+      "sourceSha256": "338acf94a45fe080a1a51bc983327d748080948f6c1dfa82d4438235394a769b",
+      "queueBalls": 53,
+      "colorCapacity": [
+        98,
+        140,
+        144,
+        26,
+        44,
+        41
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-domestic-002",
+      "variant": "large",
+      "status": "passed",
+      "name": "小猫",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 592,
+        "colorPixels": [
+          110,
+          162,
+          180,
+          32,
+          56,
+          52
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "8263b02f6dd4075b4e42ffd77390f5b8cf2219e86c2084c497e6bffab624ba7d"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 592,
+        "colorPixels": [
+          110,
+          162,
+          180,
+          32,
+          56,
+          52
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "8263b02f6dd4075b4e42ffd77390f5b8cf2219e86c2084c497e6bffab624ba7d"
+      },
+      "draftId": "draft-921fec63-6c0c-4cb2-b565-8425ce78792e",
+      "order": 57,
+      "sourceSha256": "58be57552c4f4e657d39633a0a08e92a9b6e2a9d42c1b1dba433532a33c44cd3",
+      "queueBalls": 59,
+      "colorCapacity": [
+        110,
+        162,
+        180,
+        32,
+        56,
+        52
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-forest-020",
+      "variant": "small",
+      "status": "passed",
+      "name": "猫头鹰",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 378,
+        "colorPixels": [
+          227,
+          41,
+          24,
+          26,
+          28,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6f1c343acc33f0831a6ea1074ace8cb2a41594361350a97afb9de25f3150bd83"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 378,
+        "colorPixels": [
+          227,
+          41,
+          24,
+          26,
+          28,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6f1c343acc33f0831a6ea1074ace8cb2a41594361350a97afb9de25f3150bd83"
+      },
+      "draftId": "draft-08e279e3-c5ca-4144-982a-0bcdfcf6c6f8",
+      "order": 58,
+      "sourceSha256": "08888d67c1cd586828a76d88a2504b80b8a41b2181362c6ca24c1caa813a3511",
+      "queueBalls": 42,
+      "colorCapacity": [
+        227,
+        41,
+        24,
+        26,
+        28,
+        32
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-forest-020",
+      "variant": "medium",
+      "status": "passed",
+      "name": "猫头鹰",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 462,
+        "colorPixels": [
+          292,
+          47,
+          26,
+          30,
+          35,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "4fedbf334511fab81b2fac2dc69e2b3bdb0ee7d8fba28ba6d60fb9f873414fc2"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 462,
+        "colorPixels": [
+          292,
+          47,
+          26,
+          30,
+          35,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "4fedbf334511fab81b2fac2dc69e2b3bdb0ee7d8fba28ba6d60fb9f873414fc2"
+      },
+      "draftId": "draft-2ced91db-1802-4fb7-b03c-bcfeec7d59d1",
+      "order": 59,
+      "sourceSha256": "a087c32dcc617f9f88b7cde94bf34ae009f969146a6fe1b27b57e2acb4b1393c",
+      "queueBalls": 53,
+      "colorCapacity": [
+        292,
+        47,
+        26,
+        30,
+        35,
+        32
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-forest-020",
+      "variant": "large",
+      "status": "passed",
+      "name": "猫头鹰",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 550,
+        "colorPixels": [
+          334,
+          67,
+          41,
+          36,
+          40,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "4797ca99fa11d27693e5298c27055b4cb91a819e731a03a13fc84d22b5fe9156"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 550,
+        "colorPixels": [
+          334,
+          67,
+          41,
+          36,
+          40,
+          32
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "4797ca99fa11d27693e5298c27055b4cb91a819e731a03a13fc84d22b5fe9156"
+      },
+      "draftId": "draft-1379dcb2-370a-4e95-ab14-b32d520cb82d",
+      "order": 60,
+      "sourceSha256": "9d5c164473e7aab70d5564003ec1d4d5a0fbcc27bf874936e08ee6c07529af18",
+      "queueBalls": 58,
+      "colorCapacity": [
+        334,
+        67,
+        41,
+        36,
+        40,
+        32
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-002",
+      "variant": "small",
+      "status": "passed",
+      "name": "非洲象",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 385,
+        "colorPixels": [
+          71,
+          59,
+          25,
+          68,
+          108,
+          54
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "cdb9d3094e819b5fe4b199d82c5af576d1d9dc0b5d0f48ff7700e32ed5bb3702"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 385,
+        "colorPixels": [
+          71,
+          59,
+          25,
+          68,
+          108,
+          54
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "cdb9d3094e819b5fe4b199d82c5af576d1d9dc0b5d0f48ff7700e32ed5bb3702"
+      },
+      "draftId": "draft-ce69c944-a5a7-44db-812c-0ac981fc2050",
+      "order": 61,
+      "sourceSha256": "501c900914e8da61b02bb5e19932a6828871f1d66a57a601ca6929e5bf483052",
+      "queueBalls": 43,
+      "colorCapacity": [
+        71,
+        59,
+        25,
+        68,
+        108,
+        54
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-002",
+      "variant": "medium",
+      "status": "passed",
+      "name": "非洲象",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 489,
+        "colorPixels": [
+          92,
+          65,
+          31,
+          99,
+          151,
+          51
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "d4a1601ffef0f33d8a66e5775c7dfbcdb293b91541474d09005d313c29c5964f"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 489,
+        "colorPixels": [
+          92,
+          65,
+          31,
+          99,
+          151,
+          51
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "d4a1601ffef0f33d8a66e5775c7dfbcdb293b91541474d09005d313c29c5964f"
+      },
+      "draftId": "draft-5690801a-1395-486c-9bc7-04e559292f24",
+      "order": 62,
+      "sourceSha256": "5db24fe9cd3c48113a7022bf65266e36388b477df4700b7d74a3c93f29ced2fa",
+      "queueBalls": 62,
+      "colorCapacity": [
+        92,
+        65,
+        31,
+        99,
+        151,
+        51
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-grassland-002",
+      "variant": "large",
+      "status": "passed",
+      "name": "非洲象",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 579,
+        "colorPixels": [
+          103,
+          86,
+          39,
+          106,
+          185,
+          60
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "878baa5bfe64096d5689e5299e253b0130fc7e0bf15ee2c93da24387cd08ccc2"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 579,
+        "colorPixels": [
+          103,
+          86,
+          39,
+          106,
+          185,
+          60
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "878baa5bfe64096d5689e5299e253b0130fc7e0bf15ee2c93da24387cd08ccc2"
+      },
+      "draftId": "draft-83817496-f268-4a04-803c-b03511cfdb6b",
+      "order": 63,
+      "sourceSha256": "76b804843166bf6308603b1045256ab868f5d111edeb293a74a1536706316b6a",
+      "queueBalls": 68,
+      "colorCapacity": [
+        103,
+        86,
+        39,
+        106,
+        185,
+        60
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-009",
+      "variant": "small",
+      "status": "passed",
+      "name": "海龟",
+      "imported": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 348,
+        "colorPixels": [
+          125,
+          52,
+          60,
+          28,
+          59,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "9f8a38f9e9a4d13d9dcd33398c78f2a5ce8a3ac1fe84b503ae904f11c93cd325"
+      },
+      "generated": {
+        "width": 22,
+        "height": 22,
+        "effectivePixels": 348,
+        "colorPixels": [
+          125,
+          52,
+          60,
+          28,
+          59,
+          24
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "9f8a38f9e9a4d13d9dcd33398c78f2a5ce8a3ac1fe84b503ae904f11c93cd325"
+      },
+      "draftId": "draft-b646efc7-8f7a-46a1-9886-1b775eccbdcc",
+      "order": 64,
+      "sourceSha256": "44595dac3b25e598ee5f7611ae16a2724c14aefd63454ff16b8787e0935a88e3",
+      "queueBalls": 38,
+      "colorCapacity": [
+        125,
+        52,
+        60,
+        28,
+        59,
+        24
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-009",
+      "variant": "medium",
+      "status": "passed",
+      "name": "海龟",
+      "imported": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 494,
+        "colorPixels": [
+          159,
+          63,
+          92,
+          64,
+          86,
+          30
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "75297ffb287c657ee2d85b46be89410b40ceb32a1edb187d22b2c8c7958272d0"
+      },
+      "generated": {
+        "width": 26,
+        "height": 26,
+        "effectivePixels": 494,
+        "colorPixels": [
+          159,
+          63,
+          92,
+          64,
+          86,
+          30
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "75297ffb287c657ee2d85b46be89410b40ceb32a1edb187d22b2c8c7958272d0"
+      },
+      "draftId": "draft-2379e49e-5238-45a1-8e80-1b6d989e7aba",
+      "order": 65,
+      "sourceSha256": "7d6df0fe2bb27bf951f074f229a6fdb42e3adef55fdfe9fe62f1e732ff202b25",
+      "queueBalls": 54,
+      "colorCapacity": [
+        159,
+        63,
+        92,
+        64,
+        86,
+        30
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    },
+    {
+      "animalId": "animal-ocean-009",
+      "variant": "large",
+      "status": "passed",
+      "name": "海龟",
+      "imported": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 564,
+        "colorPixels": [
+          169,
+          74,
+          97,
+          77,
+          108,
+          39
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6d74fbeb65ef4a616b7edc93cce5eeb792fc6f3a72a4a90104d6af3499cadc04"
+      },
+      "generated": {
+        "width": 28,
+        "height": 28,
+        "effectivePixels": 564,
+        "colorPixels": [
+          169,
+          74,
+          97,
+          77,
+          108,
+          39
+        ],
+        "palette": [
+          "#101e36",
+          "#fff5e1",
+          "#e58116",
+          "#1cc3ad",
+          "#8174d7",
+          "#f93665"
+        ],
+        "canonicalRgbaSha256": "6d74fbeb65ef4a616b7edc93cce5eeb792fc6f3a72a4a90104d6af3499cadc04"
+      },
+      "draftId": "draft-81f8eff3-03e3-4736-8ed5-8fcb96348b31",
+      "order": 66,
+      "sourceSha256": "3b7f3865c3520190d3ab804b1b5187bb36264d351f80d4390a7acab871e508d7",
+      "queueBalls": 54,
+      "colorCapacity": [
+        169,
+        74,
+        97,
+        77,
+        108,
+        39
+      ],
+      "paintUndoRedoObserved": false,
+      "checks": {
+        "nativeSize": true,
+        "sourceTransparency": true,
+        "sixExactColors": true,
+        "importedEveryPixelEqualsSource": true,
+        "generatedEveryPixelEqualsSource": true,
+        "perColorCapacityConserved": true,
+        "draftIdentityPreserved": true
+      }
+    }
+  ],
+  "preview": [
+    {
+      "label": "all 100 animals",
+      "status": "passed",
+      "selectedAnimalId": "animal-domestic-001",
+      "variant": "large",
+      "resultCount": 100,
+      "pixels": 566,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "domestic filter",
+      "status": "passed",
+      "selectedAnimalId": "animal-domestic-001",
+      "variant": "large",
+      "resultCount": 25,
+      "pixels": 566,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "forest filter",
+      "status": "passed",
+      "selectedAnimalId": "animal-forest-001",
+      "variant": "large",
+      "resultCount": 25,
+      "pixels": 597,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "grassland filter",
+      "status": "passed",
+      "selectedAnimalId": "animal-grassland-001",
+      "variant": "large",
+      "resultCount": 25,
+      "pixels": 574,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "ocean filter",
+      "status": "passed",
+      "selectedAnimalId": "animal-ocean-001",
+      "variant": "large",
+      "resultCount": 25,
+      "pixels": 512,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "name search turtle",
+      "status": "passed",
+      "selectedAnimalId": "animal-ocean-009",
+      "variant": "large",
+      "resultCount": 1,
+      "pixels": 564,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "S · 22×22",
+      "status": "passed",
+      "selectedAnimalId": "animal-ocean-009",
+      "variant": "small",
+      "resultCount": 1,
+      "pixels": 348,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "M · 26×26",
+      "status": "passed",
+      "selectedAnimalId": "animal-ocean-009",
+      "variant": "medium",
+      "resultCount": 1,
+      "pixels": 494,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "L · 28×28",
+      "status": "passed",
+      "selectedAnimalId": "animal-ocean-009",
+      "variant": "large",
+      "resultCount": 1,
+      "pixels": 564,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    },
+    {
+      "label": "issues filter zero",
+      "status": "passed",
+      "selectedAnimalId": "animal-ocean-009",
+      "variant": "large",
+      "resultCount": 0,
+      "pixels": 564,
+      "minDeltaE00Shown": "31.16",
+      "loadedImages": 8
+    }
+  ],
+  "download": {
+    "file": "download-turtle-large.png",
+    "sha256": "3b7f3865c3520190d3ab804b1b5187bb36264d351f80d4390a7acab871e508d7",
+    "sourceSha256": "3b7f3865c3520190d3ab804b1b5187bb36264d351f80d4390a7acab871e508d7"
+  },
+  "screenshots": [
+    {
+      "file": "owl-large-editor.jpg",
+      "sha256": "1d4403084d4f899c4ce0f102be65abbed7a2ab37a22c4d92e7c77c3976543881"
+    },
+    {
+      "file": "preview-100-cow.jpg",
+      "sha256": "ce71fbb968ae97e47f4bbd77e5f6b7efbe48281c306024523aa5023390e6db3c"
+    },
+    {
+      "file": "preview-turtle.jpg",
+      "sha256": "fecbcf203453b3d50478193bd612ea2d83c60a979328d8483af9d09d26d8f6b7"
+    },
+    {
+      "file": "turtle-large-editor.jpg",
+      "sha256": "94fef2563ec19c82f36118553b725ed19598b0ea82754823680556b3ef525faf"
+    }
+  ],
+  "sourceEvidenceHashes": {
+    "animal-domestic-002-large-preview.txt": "581ee764f49cf2bbc1da144bb1c229143034f0ef6d8066354b8bd67b7dd6c3d8",
+    "animal-domestic-002-medium-preview.txt": "887f6fa8dd052b77c65b38647f83217462c68bccb6b002f75c418676bb0b4bf0",
+    "animal-forest-020-large-preview.txt": "24372d8d4b0a18e2a99d557911a1a6887a5bed690ad8805a18823553bb1138cf",
+    "animal-forest-020-medium-preview.txt": "9473d943c35c8b842fdf0958f35a1d6de9f9d673f8be4dae0df96e34c72cb83c",
+    "animal-forest-020-small-preview.txt": "7ed0ec29a41d9dd35cb687f43890680839057c2553d27173ed59e08714c00210",
+    "animal-grassland-002-large-preview.txt": "60d89ef20f3379e8c2093714363cd116ec31a93b25e677cd30d86ecd4621dfae",
+    "animal-grassland-002-medium-preview.txt": "1d310b2f25d53adcf43dbffa3b41707afecb3c2487d911d9b9f9baf41c48efd0",
+    "animal-grassland-002-small-preview.txt": "986c0e3a1deee39a23f6bf95a23e5ad7b755e408cc9422f9686c47cc8ade1b1f",
+    "animal-ocean-009-large-preview.txt": "b9a56adff1c788721782a83121fc4713fdce4884147e90e912737804d89eb229",
+    "animal-ocean-009-medium-preview.txt": "3e80a4e60b6cf8c8656ac016bdf6c08f5a01b914530e6f8d5034bf17d1862cb8",
+    "animal-ocean-009-small-preview.txt": "b9e013ead832dc077cfcce0bbc2d34eee45b0c4879257e31b738e1912c1b674f",
+    "download-turtle-large.png": "3b7f3865c3520190d3ab804b1b5187bb36264d351f80d4390a7acab871e508d7",
+    "import-records.json": "003f158c07befaa9bc945ca0ff158263a65344b27291d53a8c91f3bad4e44ee4",
+    "owl-large-editor.jpg": "1d4403084d4f899c4ce0f102be65abbed7a2ab37a22c4d92e7c77c3976543881",
+    "preview-100-cow.jpg": "ce71fbb968ae97e47f4bbd77e5f6b7efbe48281c306024523aa5023390e6db3c",
+    "preview-records.json": "c6d9e3c838b69d59fffeac06441fb0b4e8f8276c039caa200ebb1602762657c6",
+    "preview-turtle.jpg": "fecbcf203453b3d50478193bd612ea2d83c60a979328d8483af9d09d26d8f6b7",
+    "refresh-record.json": "93ff6684c7dcc3b660bc60e1388be88ed94fcb1fbeedd4a907f7397d1d2af1c4",
+    "turtle-large-editor.jpg": "94fef2563ec19c82f36118553b725ed19598b0ea82754823680556b3ef525faf"
+  },
+  "limitations": [
+    "This batch imports four named animals at S/M/L, not all 100 animals. The separate algorithm audit covers other PNGs.",
+    "Drawing/undo/redo is observed only for small cat. False flags for the other eleven cases mean not performed, not a failed or passed drawing test.",
+    "Refresh recovery is observed only for the final large turtle draft.",
+    "The 100-animal preview counts and category filters are UI catalog checks, not 100 distinct image import operations.",
+    "Exact pixels and capacity conservation do not prove a solvable level; no level publication is claimed."
+  ]
+}

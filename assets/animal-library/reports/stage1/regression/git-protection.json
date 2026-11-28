@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-11-28T15:08:22.772209+00:00",
+  "head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "f9a337b21d97e3103abb72189e6765096fc5a71c\n",
+    "stderr": ""
+  },
+  "branch": {
+    "command": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exitCode": 0,
+    "stdout": "art/v0237.1-library\n",
+    "stderr": ""
+  },
+  "trackedDiff": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exitCode": 0,
+    "stdout": "?? art-tools/\n?? assets/\n",
+    "stderr": ""
+  },
+  "testFiles": {
+    "command": [
+      "git",
+      "ls-files",
+      "tests"
+    ],
+    "exitCode": 0,
+    "stdout": "tests/analysis-engine.test.mjs\ntests/analysis-fixtures.mjs\ntests/analysis-readonly.test.mjs\ntests/analysis-score-session.test.mjs\ntests/bond-acceptance.test.mjs\ntests/bond-persistence.test.mjs\ntests/bond-rules.test.mjs\ntests/client-session.test.mjs\ntests/draft-storage.test.mjs\ntests/economy-audit.test.mjs\ntests/economy-ui-integration.test.mjs\ntests/economy.test.mjs\ntests/editor-model.test.mjs\ntests/format-storage.test.mjs\ntests/game-session-start.test.mjs\ntests/image-acceptance.test.mjs\ntests/image-conversion.test.mjs\ntests/image-geometry.test.mjs\ntests/image-regressions.test.mjs\ntests/image-workflow.test.mjs\ntests/legacy-oracle.mjs\ntests/load-typescript.mjs\ntests/operations-fixtures.mjs\ntests/operations.test.mjs\ntests/parallel-animation.test.mjs\ntests/queue-acceptance.test.mjs\ntests/queue-edit.test.mjs\ntests/regression.test.mjs\ntests/rescue-boundaries.test.mjs\ntests/rescue-runtime.test.mjs\ntests/safe-image.test.mjs\ntests/worker-errors.test.mjs\n",
+    "stderr": ""
+  }
+}
