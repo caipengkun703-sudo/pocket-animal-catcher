@@ -24,7 +24,7 @@
 
 ## 逐文件列表
 
-本次收尾快照共192个路径，完整提交记录以最终Git报告为准。
+相对V0.23.6基线共195个修改或新增路径。生成的dist、Git历史bundle和MANIFEST另随交付打包，不列为源代码提交。
 
 ```text
 README.md
@@ -122,6 +122,7 @@ docs/acceptance-v0237/browser/53-restored-default-config.json
 docs/acceptance-v0237/browser/54-mobile-layout.jpg
 docs/acceptance-v0237/browser/54-mobile-layout.json
 docs/acceptance-v0237/changed-files.md
+docs/acceptance-v0237/core-changes.md
 docs/acceptance-v0237/development/01-tests.log
 docs/acceptance-v0237/development/02-tests.log
 docs/acceptance-v0237/development/03-build.log
@@ -157,6 +158,7 @@ docs/acceptance-v0237/final/historical-tests-sha256.json
 docs/acceptance-v0237/final/installation-attempts.json
 docs/acceptance-v0237/final/protected-sha256.json
 docs/acceptance-v0237/final/verification-summary.json
+docs/acceptance-v0237/git-record.md
 docs/acceptance-v0237/known-issues.md
 docs/acceptance-v0237/operations-config.md
 docs/acceptance-v0237/player-save.md
@@ -210,6 +212,7 @@ packages/economy/store.mjs
 packages/operations/store.mjs
 packages/runtime-rescue/index.d.mts
 packages/runtime-rescue/index.mjs
+scripts/package-v0237.py
 scripts/verify-browser-economy.mjs
 tests/client-session.test.mjs
 tests/economy-audit.test.mjs
@@ -220,5 +223,3 @@ tests/rescue-boundaries.test.mjs
 tests/rescue-runtime.test.mjs
 tests/worker-errors.test.mjs
 ```
-
-`final/16-build-final.log`、`17-test-release.log`、`18-browser-evidence.log`和`19-protected-release.log`为最后一轮执行记录；早期失败/中间复测日志保留，不覆盖或伪造。

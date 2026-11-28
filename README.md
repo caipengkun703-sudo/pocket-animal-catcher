@@ -97,6 +97,6 @@ npm.cmd run preview
 - `docs/acceptance-v0237/baseline/`：开发前386项测试、构建、保护文件和历史回归日志。
 - `docs/acceptance-v0237/browser/`：本版本实际浏览器截图与操作证据；不得用历史截图冒充。
 - [V0.23.6 35项主任务＋14项并行动画验收](docs/acceptance-v0236/acceptance.md)及[真实浏览器报告](docs/acceptance-v0236/browser-report.md)完整保留。
-- V0.23.6 基线提交：`cffc42df3d9311a97743352205c5ebbc805d4c42`。V0.23.7 前置复测与已批准提案提交：`9357c94`。最终提交记录和打包状态待最终交付填写。
+- V0.23.6 基线提交：`cffc42df3d9311a97743352205c5ebbc805d4c42`。V0.23.7 前置复测提交：`9357c94`；功能与验收提交：`7752794`。见 [Git及交付记录](docs/acceptance-v0237/git-record.md)。ZIP包含生产构建、完整历史bundle和SHA-256清单，不包含node_modules。
 
 本阶段仅完成 V0.23.7；不开发服务器、账号、云存档、真实广告SDK、付费、排行榜、社交分享、微信适配或下一版本内容。
