@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "revision": 3,
+  "energy": {
+    "enabled": true,
+    "initial": 5,
+    "maximum": 5,
+    "intervalMinutes": 20,
+    "protectedLevels": 5,
+    "adAmount": 2,
+    "adDailyLimit": 5
+  },
+  "initialTools": {
+    "undo": 3,
+    "extra": 3,
+    "grab": 3,
+    "net": 3
+  },
+  "reviveLimit": 1,
+  "simulatedAds": true,
+  "signIn": [
+    {
+      "energy": 2
+    },
+    {
+      "tools": {
+        "undo": 1
+      }
+    },
+    {
+      "tools": {
+        "net": 1
+      }
+    },
+    {
+      "energy": 3
+    },
+    {
+      "tools": {
+        "grab": 1
+      }
+    },
+    {
+      "tools": {
+        "extra": 1
+      }
+    },
+    {
+      "tools": {
+        "undo": 1,
+        "extra": 1,
+        "grab": 1,
+        "net": 1
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "count": 5,
+      "reward": {
+        "tools": {
+          "undo": 1
+        }
+      }
+    },
+    {
+      "count": 10,
+      "reward": {
+        "tools": {
+          "net": 1
+        }
+      }
+    },
+    {
+      "count": 15,
+      "reward": {
+        "tools": {
+          "grab": 1
+        }
+      }
+    },
+    {
+      "count": 20,
+      "reward": {
+        "tools": {
+          "extra": 1
+        }
+      }
+    },
+    {
+      "count": 25,
+      "reward": {
+        "badge": true,
+        "tools": {
+          "undo": 1,
+          "extra": 1,
+          "grab": 1,
+          "net": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "purpose": "Temporary acceptance fixture. Shared-engine and economy execution only; browser operation evidence must be recorded separately.",
+  "levelId": "economy-repeat-failure",
+  "pixels": 16,
+  "balls": 16,
+  "basicFiveSlotProof": {
+    "path": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "visits": 16,
+    "probeVisits": 0,
+    "status": "solved",
+    "verified": true,
+    "bondEvents": []
+  },
+  "basicFiveSlotReplay": {
+    "valid": true,
+    "reason": "win",
+    "steps": 16
+  },
+  "basePathColumnsOneBased": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "firstFailurePathColumnsOneBased": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rescuePairIds": [
+    1,
+    2
+  ],
+  "beforeRescue": {
+    "grid": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "queue": [
+      [
+        {
+          "id": 6,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 7,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 8,
+          "c": 1,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 9,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 10,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 11,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 12,
+          "c": 3,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 13,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 14,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 15,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 16,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      []
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 1,
+        "serial": 1,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 2,
+        "c": 0,
+        "n": 1,
+        "serial": 2,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 3,
+        "c": 0,
+        "n": 1,
+        "serial": 3,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 4,
+        "c": 0,
+        "n": 1,
+        "serial": 4,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 5,
+        "c": 1,
+        "n": 1,
+        "serial": 5,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "rescueSlots": [
+      null,
+      null
+    ],
+    "completed": [],
+    "extraMode": 0,
+    "bondsActivated": 0,
+    "bondTrySignature": "",
+    "serial": 5
+  },
+  "afterRescue": {
+    "grid": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "queue": [
+      [
+        {
+          "id": 6,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 7,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 8,
+          "c": 1,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 9,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 10,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 11,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 12,
+          "c": 3,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 13,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 14,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 15,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 16,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      []
+    ],
+    "slots": [
+      null,
+      null,
+      {
+        "id": 3,
+        "c": 0,
+        "n": 1,
+        "serial": 3,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 4,
+        "c": 0,
+        "n": 1,
+        "serial": 4,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 5,
+        "c": 1,
+        "n": 1,
+        "serial": 5,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "rescueSlots": [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 1,
+        "serial": 1,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 2,
+        "c": 0,
+        "n": 1,
+        "serial": 2,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "completed": [],
+    "extraMode": 0,
+    "bondsActivated": 0,
+    "bondTrySignature": "",
+    "serial": 5
+  },
+  "secondFailurePathColumnsOneBased": [
+    1,
+    1
+  ],
+  "afterSecondFailure": {
+    "grid": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "queue": [
+      [
+        {
+          "id": 8,
+          "c": 1,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 9,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 10,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 11,
+          "c": 3,
+          "n": 1
+        },
+        {
+          "id": 12,
+          "c": 3,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 13,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 14,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 15,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 16,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      []
+    ],
+    "slots": [
+      {
+        "id": 6,
+        "c": 1,
+        "n": 1,
+        "serial": 6,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 7,
+        "c": 1,
+        "n": 1,
+        "serial": 7,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 3,
+        "c": 0,
+        "n": 1,
+        "serial": 3,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 4,
+        "c": 0,
+        "n": 1,
+        "serial": 4,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 5,
+        "c": 1,
+        "n": 1,
+        "serial": 5,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "rescueSlots": [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 1,
+        "serial": 1,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 2,
+        "c": 0,
+        "n": 1,
+        "serial": 2,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "completed": [],
+    "extraMode": 0,
+    "bondsActivated": 0,
+    "bondTrySignature": "",
+    "serial": 7
+  },
+  "captureEvents": [],
+  "economyResult": {
+    "firstFailureEnergy": 5,
+    "revives": 1,
+    "status": "lost",
+    "finalEnergy": 4,
+    "energyCharged": 1,
+    "settlementRows": 1
+  },
+  "package": {
+    "entries": 10,
+    "displayPosition": 8,
+    "sortOrder": 7,
+    "existingNineEntriesUnchanged": true
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "purpose": "Temporary browser acceptance only; not a production default",
+  "levelId": "economy-binding-rescue",
+  "basicFiveSlotProof": {
+    "path": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "visits": 9,
+    "probeVisits": 0,
+    "status": "solved",
+    "verified": true,
+    "bondEvents": []
+  },
+  "basePathColumnsOneBased": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+  ],
+  "failurePathColumnsOneBased": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "rescuePairIds": [
+    1,
+    2
+  ],
+  "beforeRescue": {
+    "grid": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "queue": [
+      [
+        {
+          "id": 6,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 7,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 8,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 9,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      [],
+      []
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 1,
+        "bond": 2,
+        "serial": 1,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 2,
+        "c": 0,
+        "n": 1,
+        "bond": 1,
+        "serial": 2,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 3,
+        "c": 0,
+        "n": 1,
+        "serial": 3,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 4,
+        "c": 1,
+        "n": 1,
+        "serial": 4,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 5,
+        "c": 1,
+        "n": 1,
+        "serial": 5,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "rescueSlots": [
+      null,
+      null
+    ],
+    "completed": [],
+    "extraMode": 0,
+    "bondsActivated": 0,
+    "bondTrySignature": "",
+    "serial": 5
+  },
+  "afterRescue": {
+    "grid": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "queue": [
+      [
+        {
+          "id": 6,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 7,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 8,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 9,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      [],
+      []
+    ],
+    "slots": [
+      null,
+      null,
+      {
+        "id": 3,
+        "c": 0,
+        "n": 1,
+        "serial": 3,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 4,
+        "c": 1,
+        "n": 1,
+        "serial": 4,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 5,
+        "c": 1,
+        "n": 1,
+        "serial": 5,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "rescueSlots": [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 1,
+        "bond": 2,
+        "serial": 1,
+        "ready": true,
+        "running": false,
+        "display": 1
+      },
+      {
+        "id": 2,
+        "c": 0,
+        "n": 1,
+        "bond": 1,
+        "serial": 2,
+        "ready": true,
+        "running": false,
+        "display": 1
+      }
+    ],
+    "completed": [],
+    "extraMode": 0,
+    "bondsActivated": 0,
+    "bondTrySignature": "",
+    "serial": 5
+  },
+  "postRescuePathColumnsOneBased": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "captureEvents": [
+    {
+      "ballId": 6,
+      "slot": 0,
+      "color": 2,
+      "pixel": 6,
+      "remaining": 0,
+      "zone": "normal"
+    },
+    {
+      "ballId": 4,
+      "slot": 3,
+      "color": 1,
+      "pixel": 3,
+      "remaining": 0,
+      "zone": "normal"
+    },
+    {
+      "ballId": 1,
+      "slot": 0,
+      "color": 0,
+      "pixel": 0,
+      "remaining": 0,
+      "zone": "rescue"
+    },
+    {
+      "ballId": 8,
+      "slot": 1,
+      "color": 2,
+      "pixel": 7,
+      "remaining": 0,
+      "zone": "normal"
+    },
+    {
+      "ballId": 5,
+      "slot": 4,
+      "color": 1,
+      "pixel": 4,
+      "remaining": 0,
+      "zone": "normal"
+    },
+    {
+      "ballId": 2,
+      "slot": 1,
+      "color": 0,
+      "pixel": 1,
+      "remaining": 0,
+      "zone": "rescue"
+    },
+    {
+      "ballId": 9,
+      "slot": 1,
+      "color": 2,
+      "pixel": 8,
+      "remaining": 0,
+      "zone": "normal"
+    },
+    {
+      "ballId": 7,
+      "slot": 0,
+      "color": 1,
+      "pixel": 5,
+      "remaining": 0,
+      "zone": "normal"
+    },
+    {
+      "ballId": 3,
+      "slot": 2,
+      "color": 0,
+      "pixel": 2,
+      "remaining": 0,
+      "zone": "normal"
+    }
+  ],
+  "finalRuntime": {
+    "grid": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "queue": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "slots": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "rescueSlots": [
+      null,
+      null
+    ],
+    "completed": [
+      6,
+      4,
+      1,
+      8,
+      5,
+      2,
+      7,
+      9,
+      3
+    ],
+    "extraMode": 0,
+    "bondsActivated": 0,
+    "bondTrySignature": "",
+    "serial": 9
+  },
+  "outcome": "win"
+}

@@ -73,7 +73,7 @@ export async function loadCampaign(){
     const legacy=element('button','备份历史存档（不迁移）','front-button');legacy.onclick=()=>{const values={};for(const k of ['animal-catcher-v018-progress','animalCatcherToolsV019','captureSound','captureHomeMusic'])values[k]=rawStorage.getItem(k);download({format:'animal-catcher-save-v1',values},'animal-catcher-legacy-save.json');};
     box.append(backup,legacy);
   }
-  return {library,entries,front,win,firstCapture,settings,reset:()=>{firstPanel.hidden=true;},get player(){return player;},
+  return {library,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
     access:index=>!!levelAccess(library,player)[index]?.accessible,
     nextIndex:()=>Math.max(0,levelAccess(library,player).findIndex(e=>e.accessible&&!e.completed)),
     close:()=>store.close()};

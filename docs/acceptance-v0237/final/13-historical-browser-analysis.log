@@ -1,0 +1,15 @@
+
+> animal-catcher-editor@0.23.7 verify:browser-analysis
+> node scripts/verify-browser-analysis.mjs
+
+PASS actual browser export reproduced: C-browser
+PASS actual browser export reproduced: C-custom-weights
+PASS actual browser export reproduced: C-budget-exhausted
+PASS actual browser export reproduced: C-branch-budget
+PASS actual browser export reproduced: C-quick
+PASS actual browser export reproduced: C-10-trials
+PASS actual browser export reproduced: C-100-trials
+PASS actual browser export reproduced: C-restored-deep
+PASS actual browser export reproduced: A-browser
+PASS actual browser export reproduced: B-browser
+PASS: 58 browser UI frames; queue/slots; 10 exact worker report reproductions; cancellation; draft and player-save isolation.

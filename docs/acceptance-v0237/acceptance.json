@@ -1,0 +1,775 @@
+{
+  "version": "0.23.7",
+  "date": "2026-11-28",
+  "finalized": true,
+  "baselineTests": 386,
+  "finalTestCount": 490,
+  "finalBuild": "passed",
+  "protectedFiles": 39,
+  "defaultOperatingCatalog": "empty",
+  "notes": [
+    "2026-11-28 Windows实际执行：490项通过，0失败、0取消、0跳过；包含原386项及新增104项。",
+    "40项结论使用实际自动化与浏览器证据组合；七日循环、日期回拨、每日广告额度、重复回调等边界由可控时钟/事务测试验证，不冒充浏览器连续跨日操作。",
+    "浏览器为Codex内嵌Chromium，实际390×844响应式验收，不宣称实体手机、Safari、微信或真实广告平台验收。",
+    "临时测试目录收尾时0个启用关卡；默认工程正式目录为空，100动物/4分类和39保护文件保持。",
+    "用户已批准独立救援规则扩展及救援占用期间延后新动态绑定策略。"
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "requirement": "新玩家初始体力正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/03-initial-energy.jpg",
+        "browser/06-protected-win.json"
+      ],
+      "notes": "新玩家页面为5/5；自动化检查初次初始化及重复读取。"
+    },
+    {
+      "id": 2,
+      "requirement": "成功通关不扣除体力",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/06-protected-win.json",
+        "browser/09-tool-win.json",
+        "browser/15-rescue-win.json"
+      ],
+      "notes": "正式通关、使用道具通关和救援后通关均不扣体力。"
+    },
+    {
+      "id": 3,
+      "requirement": "最终失败只扣除一次体力",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/27-chargeable-pending.json",
+        "browser/28-chargeable-failure.json",
+        "browser/42-revived-final-failure.json",
+        "browser/43-final-failure-refreshed.jpg"
+      ],
+      "notes": "待救援时体力1，放弃后0；再次失败和刷新保持一次结算。重复回调、并发连接用自动化验证。"
+    },
+    {
+      "id": 4,
+      "requirement": "体力自然恢复正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/22-test-config.jpg",
+        "browser/31-offline-before.jpg",
+        "browser/32-offline-recovered.jpg"
+      ],
+      "notes": "默认20分钟规则由可控时钟测试；浏览器临时改为1分钟，真实经过周期后恢复，未改系统时间。"
+    },
+    {
+      "id": 5,
+      "requirement": "离线恢复正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/31-offline-before.jpg",
+        "browser/32-offline-recovered.jpg"
+      ],
+      "notes": "关闭标签页超过配置的1分钟后重开，体力0→1；长时间离线及时间回拨边界另用自动化时钟验证。"
+    },
+    {
+      "id": 6,
+      "requirement": "体力上限正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/05-sign-in.jpg",
+        "browser/32-offline-recovered.jpg"
+      ],
+      "notes": "自然、广告、签到恢复均有上限测试；浏览器恢复至测试上限1，签到时5/5未溢出。"
+    },
+    {
+      "id": 7,
+      "requirement": "零体力限制正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/28-zero-energy.jpg",
+        "browser/29-zero-energy-block.jpg",
+        "browser/30-zero-free-replay.json"
+      ],
+      "notes": "零体力受限制关卡显示补充弹窗，免费重玩仍可进入。"
+    },
+    {
+      "id": 8,
+      "requirement": "前5关新手保护正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/06-protected-win.json",
+        "browser/09-tool-win.json"
+      ],
+      "notes": "自动化覆盖前5个启用关卡及第6关边界；代理浏览器独立操作第4、5关。前3关用户手动试玩不计作代理独立验收。"
+    },
+    {
+      "id": 9,
+      "requirement": "已通关关卡免费重玩",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/26-free-replay-failed.json",
+        "browser/30-zero-free-replay.json"
+      ],
+      "notes": "已通关关卡在零体力可进入，重玩失败不扣体力。"
+    },
+    {
+      "id": 10,
+      "requirement": "体力系统可以关闭",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/34-zero-disabled-entry.json",
+        "browser/35-disabled-energy-win.json",
+        "browser/53-restored-default-config.json"
+      ],
+      "notes": "编辑器关闭开关后，零体力可新建挑战并通关；最终恢复默认开启。"
+    },
+    {
+      "id": 11,
+      "requirement": "道具初始赠送不重复",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/04-initial-inventory.jpg",
+        "browser/20-stock-refreshed.jpg"
+      ],
+      "notes": "首次四种道具各3；刷新不重发。迁移已有库存与配置页不提前初始化另有IndexedDB专项。"
+    },
+    {
+      "id": 12,
+      "requirement": "道具使用成功后正确扣减",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/07-tool-undo.json",
+        "browser/08-tools-used.json",
+        "browser/09-tool-win.json"
+      ],
+      "notes": "四种道具成功使用，库存由各3降为各2，通关仍解锁动物。"
+    },
+    {
+      "id": 13,
+      "requirement": "无效道具操作不扣减",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/07-tool-undo.jpg",
+        "browser/08-tools-used.json"
+      ],
+      "notes": "浏览器随手拿预选后取消不扣库存；自动化验证无效操作及失败事务不扣库存。"
+    },
+    {
+      "id": 14,
+      "requirement": "库存刷新后恢复",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/19-ad-completed.json",
+        "browser/20-stock-refreshed.jpg"
+      ],
+      "notes": "奖励后刷新仍保留撤销库存4；IndexedDB关闭重开和并发领取测试通过。"
+    },
+    {
+      "id": 15,
+      "requirement": "广告完整观看后正确发放奖励",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/12-revived-two-slots.json",
+        "browser/19-ad-completed.json",
+        "browser/36-energy-ad-plus-two.jpg"
+      ],
+      "notes": "完整观看测试广告后撤销3→4、体力0→2，复活广告转移两球。"
+    },
+    {
+      "id": 16,
+      "requirement": "广告提前关闭不发放奖励",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/16-ad-closed.json",
+        "browser/25-revive-ad-cancelled.json"
+      ],
+      "notes": "提前关闭道具或复活广告不奖励；复活广告关闭仍保留待救援选择。"
+    },
+    {
+      "id": 17,
+      "requirement": "广告失败不发放奖励",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/17-ad-load-failure.json",
+        "browser/18-ad-play-failure.json"
+      ],
+      "notes": "加载失败、播放失败均未领取奖励，库存不增加。"
+    },
+    {
+      "id": 18,
+      "requirement": "重复广告回调不重复发放",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/19-ad-completed.json",
+        "browser/20-stock-refreshed.jpg"
+      ],
+      "notes": "重复playing/completed/领取回调和跨连接竞争由实际自动化测试验证；浏览器记录完整观看单次奖励及刷新保持。"
+    },
+    {
+      "id": 19,
+      "requirement": "失败后正确展示救援界面",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/11-rescue-pending.jpg",
+        "browser/11-rescue-pending.json",
+        "browser/24-mobile-rescue-offer.jpg"
+      ],
+      "notes": "共享运行状态失败后显示待救援界面，体力暂不扣除；移动尺寸也实际操作。"
+    },
+    {
+      "id": 20,
+      "requirement": "复活后正确释放两个普通槽位",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/12-revived-two-slots.json",
+        "browser/13-rescue-refreshed.json"
+      ],
+      "notes": "完整观看后普通槽5→3、救援槽0→2，刷新完整恢复。"
+    },
+    {
+      "id": 21,
+      "requirement": "救援区精灵球可以继续吸附",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/14-mixed-rescue-progress.json",
+        "browser/15-rescue-win.json"
+      ],
+      "notes": "救援区球继续捕捉并完成；通关时两区均清空。"
+    },
+    {
+      "id": 22,
+      "requirement": "救援区与普通捕捉区可以同时吸附",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/15-rescue-win.json",
+        "browser/40-bound-rescue-win.json",
+        "browser/40-mobile-bound-win.jpg"
+      ],
+      "notes": "实际通关动画审计包含normal/rescue事件，峰值同时6球和6粒子；移动绑定救援局再次通关。"
+    },
+    {
+      "id": 23,
+      "requirement": "同色球不得重复吸附同一像素",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/15-rescue-win.json",
+        "browser/40-bound-rescue-win.json"
+      ],
+      "notes": "实际动画审计重复像素为0；同色跨两区归属、像素唯一性和原到达顺序另有专项测试。"
+    },
+    {
+      "id": 24,
+      "requirement": "复活后容量守恒",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/12-revived-two-slots.json",
+        "browser/13-rescue-refreshed.json",
+        "browser/15-rescue-win.json",
+        "browser/42-revived-final-failure.json"
+      ],
+      "notes": "转移、刷新、逐步消除至通关容量一致；再次失败夹具仍为16像素、普通5球及救援2球。"
+    },
+    {
+      "id": 25,
+      "requirement": "绑定球救援符合规则",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/38-bound-pair-rescued.json",
+        "browser/39-mobile-bound-rescue.jpg",
+        "browser/40-bound-rescue-win.json"
+      ],
+      "notes": "#1和#2整对转入救援区、双向bond保留，移动尺寸刷新后继续通关；非法引用及已完成伙伴边界由自动化验证。"
+    },
+    {
+      "id": 26,
+      "requirement": "每局复活次数限制正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/41-repeat-rescue-before.json",
+        "browser/42-revived-final-failure.json"
+      ],
+      "notes": "复活次数为1，再次失败直接最终lost，不再次提供奖励；重复复活请求由自动化验证。"
+    },
+    {
+      "id": 27,
+      "requirement": "放弃复活正确扣除体力",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/27-chargeable-pending.json",
+        "browser/28-chargeable-failure.json",
+        "browser/26-free-replay-failed.json"
+      ],
+      "notes": "第7关放弃救援体力1→0，重复结算不再扣；免费重玩放弃不收费。"
+    },
+    {
+      "id": 28,
+      "requirement": "复活后再次失败正确结算",
+      "status": "passed",
+      "automatedSources": [
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/41-repeat-rescue-before.json",
+        "browser/42-revived-final-failure.json",
+        "browser/43-final-failure-refreshed.jpg"
+      ],
+      "notes": "可解的专用4×4夹具通过实际UI第一次失败→复活→再次失败；revives=1、仅扣1次，刷新不重扣。"
+    },
+    {
+      "id": 29,
+      "requirement": "图鉴奖励领取条件正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/10-milestone-claimed.jpg",
+        "browser/11-rescue-pending.json"
+      ],
+      "notes": "家养5种唯一收藏后可领撤销1，未达成档位不可领；多分类和25档礼包条件由自动化验证。"
+    },
+    {
+      "id": 30,
+      "requirement": "图鉴奖励不得重复领取",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/10-milestone-claimed.jpg",
+        "browser/11-rescue-pending.json"
+      ],
+      "notes": "领取后按钮为已领取且有唯一流水，重复领取和重复动物ID由自动化验证。"
+    },
+    {
+      "id": 31,
+      "requirement": "每日签到正常领取",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/05-sign-in.jpg",
+        "browser/06-protected-win.json"
+      ],
+      "notes": "浏览器领取第1日奖励并记录累计1；奖励按配置和体力上限发放。"
+    },
+    {
+      "id": 32,
+      "requirement": "同日签到不得重复领取",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/21-signin-once.jpg"
+      ],
+      "notes": "同日再次打开签到显示已领取；日期回拨和重复提交由自动化验证。"
+    },
+    {
+      "id": 33,
+      "requirement": "七日签到周期正确",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [],
+      "notes": "实际自动化使用可控本地日期验证七日循环、中断不重置及第8次新周期；未声称浏览器连续经过七天。"
+    },
+    {
+      "id": 34,
+      "requirement": "编辑器试玩不影响正式玩家数据",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs",
+        "tests/game-session-start.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/46-official-before-preview.json",
+        "browser/47-preview-win.json",
+        "browser/48-official-after-preview.json"
+      ],
+      "notes": "编辑器试玩使用增加槽位并通关。前后正式player及库存、会话、奖励流水完全一致，只有读取引起clock/revision变化。"
+    },
+    {
+      "id": 35,
+      "requirement": "历史玩家收藏及通关数据不丢失",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/46-official-before-preview.json",
+        "browser/48-official-after-preview.json",
+        "browser/52-restored-empty-catalog.jpg"
+      ],
+      "notes": "版本1数据库迁移保留player、published和原始库存来源；浏览器试玩前后收藏/通关不变，归档后已有收藏保留。"
+    },
+    {
+      "id": 36,
+      "requirement": "运营参数配置生效",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [
+        "browser/22-test-config.jpg",
+        "browser/32-offline-recovered.jpg",
+        "browser/34-zero-disabled-entry.json",
+        "browser/53-restored-default-config.json"
+      ],
+      "notes": "恢复周期1分钟、上限1及体力关闭均通过页面生效；最终导出参数恢复默认。表单无效配置与并发保存由自动化验证。"
+    },
+    {
+      "id": 37,
+      "requirement": "原有关卡求解及难度分析回归通过",
+      "status": "passed",
+      "automatedSources": [
+        "scripts/verify-levels.mjs",
+        "scripts/verify-manual-sample.mjs",
+        "scripts/verify-bond-samples.mjs",
+        "scripts/verify-analysis.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log",
+        "final/04-run-verify-levels.log",
+        "final/05-run-verify-manual.log",
+        "final/06-run-verify-bonds.log",
+        "final/07-run-verify-analysis.log"
+      ],
+      "browserEvidence": [
+        "browser/37-base-five-slot-win.json",
+        "browser/44-browser-analysis-report.json",
+        "browser/44-analysis-regression.jpg",
+        "browser/45-analysis-replay-win.jpg"
+      ],
+      "notes": "原30关、原31关和A/B/C求解重放通过；34份分析的1652帧、3619可解分支和1500模拟路径复核通过。新增浏览器绑定夹具8步证明及分析回放win。"
+    },
+    {
+      "id": 38,
+      "requirement": "原有自动化测试保留并通过",
+      "status": "passed",
+      "automatedSources": [
+        "npm test",
+        "git diff cffc42d -- tests/"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log",
+        "final/historical-tests-sha256.json",
+        "final/19-protected-release.log",
+        "final/protected-sha256.json"
+      ],
+      "browserEvidence": [],
+      "notes": "最终490/490，失败/取消/跳过均0；原386项保留，24个原测试及辅助文件SHA-256未变。"
+    },
+    {
+      "id": 39,
+      "requirement": "新增运营系统专项自动化测试",
+      "status": "passed",
+      "automatedSources": [
+        "tests/economy.test.mjs",
+        "tests/economy-audit.test.mjs",
+        "tests/economy-ui-integration.test.mjs",
+        "tests/rescue-runtime.test.mjs",
+        "tests/rescue-boundaries.test.mjs",
+        "tests/client-session.test.mjs",
+        "tests/game-session-start.test.mjs",
+        "tests/worker-errors.test.mjs"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log"
+      ],
+      "browserEvidence": [],
+      "notes": "新增104项，覆盖运营规则、IndexedDB、广告幂等、救援边界、异步会话、预览初始化及Worker诊断。"
+    },
+    {
+      "id": 40,
+      "requirement": "生产构建及实际浏览器验收通过",
+      "status": "passed",
+      "automatedSources": [
+        "npm run build",
+        "docs/acceptance-v0237/browser/"
+      ],
+      "automatedEvidence": [
+        "final/17-test-release.log",
+        "final/01-ci.log",
+        "final/16-build-final.log",
+        "browser-verification.json",
+        "final/18-browser-evidence.log"
+      ],
+      "browserEvidence": [
+        "browser/23-mobile-inventory.jpg",
+        "browser/40-mobile-bound-win.jpg",
+        "browser/49-cross-tab-rejected.json",
+        "browser/50-cross-tab-restored.json",
+        "browser/51-cross-tab-win.json",
+        "browser/52-archived-test-release.json",
+        "browser/53-restored-default-config.json",
+        "browser/54-mobile-layout.jpg",
+        "browser/54-mobile-layout.json"
+      ],
+      "notes": "Windows完整依赖安装及vue-tsc/Vite生产构建成功；本版实际浏览器54组编号证据，含390×844响应式操作、通关、跨页冲突恢复、默认空目录及默认参数恢复。 最终小屏内容宽375=scrollWidth375，无横向溢出。"
+    }
+  ],
+  "newTestCount": 104,
+  "acceptancePassed": 40
+}

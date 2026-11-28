@@ -1,0 +1,535 @@
+{
+  "format": "animal-catcher-browser-evidence-verification",
+  "version": 1,
+  "verifiedAt": "2026-11-28T13:57:40.815Z",
+  "status": "passed",
+  "method": "Independent assertions over existing actual browser JSON observations, screenshots and executed test log; this command does not drive or rerun a browser.",
+  "sourceEvidenceModified": false,
+  "checks": [
+    {
+      "id": "recorded-state-validity",
+      "status": "passed",
+      "evidence": [
+        "06-protected-win.json",
+        "07-tool-undo.json",
+        "08-tools-used.json",
+        "09-tool-win.json",
+        "11-rescue-pending.json",
+        "12-revived-two-slots.json",
+        "13-rescue-refreshed.json",
+        "14-mixed-rescue-progress.json",
+        "15-rescue-win.json",
+        "16-ad-closed.json",
+        "17-ad-load-failure.json",
+        "18-ad-play-failure.json",
+        "19-ad-completed.json",
+        "25-revive-ad-cancelled.json",
+        "26-free-replay-failed.json",
+        "27-chargeable-pending.json",
+        "28-chargeable-failure.json",
+        "30-zero-free-replay.json",
+        "33-active-exit.json",
+        "34-zero-disabled-entry.json",
+        "35-disabled-energy-win.json",
+        "37-base-five-slot-win.json",
+        "38-bound-pair-rescued.json",
+        "40-bound-rescue-win.json",
+        "41-repeat-rescue-before.json",
+        "42-revived-final-failure.json",
+        "47-preview-win.json",
+        "49-cross-tab-rejected.json",
+        "50-cross-tab-restored.json",
+        "51-cross-tab-win.json"
+      ],
+      "details": {
+        "snapshotCount": 30,
+        "duplicatePixelCounters": 0,
+        "scope": "Snapshots include intentional stale loaded session in record 49; it is checked separately.",
+        "presentationDifferences": [
+          {
+            "file": "33-active-exit.json",
+            "path": "slots[0].ready",
+            "visible": false,
+            "persisted": true,
+            "reason": "Exit cancels visual arrival after saving the stable runtime; all other ball fields are identical."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-use-decrements-after-success",
+      "status": "passed",
+      "evidence": [
+        "06-protected-win.json",
+        "07-tool-undo.json",
+        "08-tools-used.json",
+        "09-tool-win.json"
+      ],
+      "details": {
+        "initial": {
+          "undo": 3,
+          "extra": 3,
+          "grab": 3,
+          "net": 3
+        },
+        "afterFourSuccessfulTools": {
+          "undo": 2,
+          "extra": 2,
+          "grab": 2,
+          "net": 2
+        },
+        "distinctUsageRecords": 4
+      }
+    },
+    {
+      "id": "advert-failure-cancellation-and-one-reward",
+      "status": "passed",
+      "evidence": [
+        "15-rescue-win.json",
+        "16-ad-closed.json",
+        "17-ad-load-failure.json",
+        "18-ad-play-failure.json",
+        "19-ad-completed.json"
+      ],
+      "details": [
+        {
+          "receiptId": "ad-b94111df-c7af-4c4c-998a-867d07091890",
+          "state": "closed",
+          "claimed": false,
+          "rewardRows": 0
+        },
+        {
+          "receiptId": "ad-9f41a73a-30cf-4dfa-bcc5-16ffb807f9a3",
+          "state": "load-failed",
+          "claimed": false,
+          "rewardRows": 0
+        },
+        {
+          "receiptId": "ad-fef64fda-0aa1-4f83-a272-cc4463ca8eb5",
+          "state": "play-failed",
+          "claimed": false,
+          "rewardRows": 0
+        },
+        {
+          "receiptId": "ad-5abfae88-f4e2-4d60-a68d-e301ee00b1c0",
+          "state": "completed",
+          "claimed": true,
+          "rewardRows": 1
+        }
+      ]
+    },
+    {
+      "id": "two-rescue-slots-refresh-and-parallel-zones",
+      "status": "passed",
+      "evidence": [
+        "11-rescue-pending.json",
+        "12-revived-two-slots.json",
+        "13-rescue-refreshed.json",
+        "14-mixed-rescue-progress.json",
+        "15-rescue-win.json"
+      ],
+      "details": {
+        "normalOccupiedBefore": 5,
+        "normalOccupiedAfter": 3,
+        "rescueOccupiedAfter": 2,
+        "firstMixedBurstBalls": 3,
+        "wholeRunPeakBalls": 6,
+        "remainingPixels": 0
+      }
+    },
+    {
+      "id": "bound-pair-keeps-references-through-rescue",
+      "status": "passed",
+      "evidence": [
+        "38-bound-pair-rescued.json",
+        "40-bound-rescue-win.json"
+      ],
+      "details": {
+        "rescuedIds": [
+          1,
+          2
+        ],
+        "bidirectionalBinding": true,
+        "peakConcurrentBalls": 6,
+        "engineOutcome": "win"
+      }
+    },
+    {
+      "id": "second-failure-finalizes-once-after-revive",
+      "status": "passed",
+      "evidence": [
+        "41-repeat-rescue-before.json",
+        "42-revived-final-failure.json"
+      ],
+      "details": {
+        "energyBefore": 2,
+        "energyAfter": 1,
+        "reviveRewards": 1,
+        "finalSettlements": 1
+      }
+    },
+    {
+      "id": "preview-cannot-change-official-player",
+      "status": "passed",
+      "evidence": [
+        "46-official-before-preview.json",
+        "47-preview-win.json",
+        "48-official-after-preview.json"
+      ],
+      "details": {
+        "officialInventoryUnchanged": true,
+        "playerUnchanged": true,
+        "sessionsUnchanged": true,
+        "ledgerUnchanged": true,
+        "expectedReadMetadataDifferences": [
+          "clock",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "stale-board-rejected-then-refresh-restores-progress",
+      "status": "passed",
+      "evidence": [
+        "49-cross-tab-rejected.json",
+        "50-cross-tab-restored.json",
+        "51-cross-tab-win.json"
+      ],
+      "details": {
+        "oldLoadedRevision": 1,
+        "persistedRevision": 2,
+        "restoredRevision": 2,
+        "finalOutcome": "win"
+      }
+    },
+    {
+      "id": "temporary-catalog-restored-to-no-active-levels",
+      "status": "passed",
+      "evidence": [
+        "52-archived-test-release.json"
+      ],
+      "details": {
+        "activeLevels": 0,
+        "archivedLevels": 9,
+        "disabledLevels": 10,
+        "animals": 100,
+        "categories": 4
+      }
+    },
+    {
+      "id": "default-operations-parameters-restored",
+      "status": "passed",
+      "evidence": [
+        "53-restored-default-config.json"
+      ],
+      "details": {
+        "parametersMatchDefaults": true,
+        "expectedRevisionDifference": {
+          "actual": 3,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "recorded-full-test-log-complete",
+      "status": "passed",
+      "evidence": [
+        "../final/11-test-final.log",
+        "../final/11-test-final.command.json"
+      ],
+      "details": {
+        "tests": 490,
+        "pass": 490,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "individualPassedTestLines": 490
+      }
+    },
+    {
+      "id": "supporting-screenshots-present",
+      "status": "passed",
+      "evidence": [
+        "07-tool-undo.jpg",
+        "12-revived-two-slots.jpg",
+        "14-mixed-rescue-progress.jpg",
+        "23-mobile-inventory.jpg",
+        "38-bound-pair-rescued.jpg",
+        "39-mobile-bound-rescue.jpg",
+        "40-mobile-bound-win.jpg",
+        "42-revived-final-failure.jpg",
+        "47-preview-win.jpg",
+        "49-cross-tab-rejected.jpg",
+        "52-restored-empty-catalog.jpg",
+        "53-operations-config.jpg"
+      ],
+      "details": {
+        "screenshots": 12,
+        "visualAppearanceNotReinterpreted": true
+      }
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "recordedBrowserSnapshots": 30
+  },
+  "inputs": [
+    {
+      "path": "docs/acceptance-v0237/browser/06-protected-win.json",
+      "bytes": 17497,
+      "sha256": "b2c54adbc00a3c8f5ce47668dbe4040d4d870828c6959e8dcf4b417eb7b8fbc7"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/07-tool-undo.jpg",
+      "bytes": 47592,
+      "sha256": "172a9927203b5ddef6613955980b50bcc519ec7ef6d39390a2b6585501fa4961"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/07-tool-undo.json",
+      "bytes": 17580,
+      "sha256": "4f870a2378c1fd482ffb51952deec5e79dacd61a848cc3f98925a880f0085d80"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/08-tools-used.json",
+      "bytes": 19225,
+      "sha256": "08a67c76aa0fc7712f792fe1b9253db744b57956f8c82407ab89694f13131b6e"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/09-tool-win.json",
+      "bytes": 20238,
+      "sha256": "55d7c516c2bc50343b5162e59603b68537e5ba8d5e628bc2d090107a903c8248"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/11-rescue-pending.json",
+      "bytes": 25959,
+      "sha256": "6ffef38c5e7c426f08122c6b10ea86833c4a5ec69dfcadfcc18972390bcd7137"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/12-revived-two-slots.jpg",
+      "bytes": 64097,
+      "sha256": "a03dd22dc9c3944586fe78e69c4da12e2bb89f20cb19041ddc9ea74f28febcb3"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/12-revived-two-slots.json",
+      "bytes": 26370,
+      "sha256": "339d7ef0084f0bc5510b8aa7ca69bca575359588051cdc537fe832e9c3636ab4"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/13-rescue-refreshed.json",
+      "bytes": 26369,
+      "sha256": "436b64a27b3a22b28e5b215ff1e838624539bf4f96f59429612413b9d6e4b8cb"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/14-mixed-rescue-progress.jpg",
+      "bytes": 59482,
+      "sha256": "8ee41a29a956bd378b70ecac17ce7fddc48de16a7631967b8e82b0e52a7f93ce"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/14-mixed-rescue-progress.json",
+      "bytes": 29022,
+      "sha256": "6e29dd7c9e1a6b60a5b93b2b9d0ee7e7ec8b8bb4600543116da03bc363dbb660"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/15-rescue-win.json",
+      "bytes": 31264,
+      "sha256": "809fc0fa767220fb072db6d6f5b2c62ad35ac75bac1270f1beda6983ebafb921"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/16-ad-closed.json",
+      "bytes": 31477,
+      "sha256": "b7e48f785b1b0d77c8d8abaa4d8f3dc668ddffb43c5ae84f6534ad9ac73a2cd5"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/17-ad-load-failure.json",
+      "bytes": 31695,
+      "sha256": "593976cf815293aa4148b629c80aebbd28aa0dd956cd85474794d536ef7e468b"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/18-ad-play-failure.json",
+      "bytes": 31913,
+      "sha256": "1c4230fc815e16ecec4e0c177d53fd05d240c001b416eb7eeba26b5acbd711dc"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/19-ad-completed.json",
+      "bytes": 32282,
+      "sha256": "0d5bdda6602dd43988d3c88506ebef1c8cf8ccb20619c1886c2f1a6b77a0978a"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/23-mobile-inventory.jpg",
+      "bytes": 28563,
+      "sha256": "cca7cc16af77ce63d5c1fc5efba2506b471ad87d824f1b62269046b2f8e577f6"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/25-revive-ad-cancelled.json",
+      "bytes": 35409,
+      "sha256": "374523c91904aefe13eeb386e96bfe5689fd45c8c63bf632155be17c879020d0"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/26-free-replay-failed.json",
+      "bytes": 35621,
+      "sha256": "b55327b4d0b40cca77a1aa6d27db766098136d6adaff333f5e145b02bcf7ee05"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/27-chargeable-pending.json",
+      "bytes": 39837,
+      "sha256": "880c20f96b341d27020f37ff849093bc90f2883a5c368e5b4aff49c5014a7a78"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/28-chargeable-failure.json",
+      "bytes": 40050,
+      "sha256": "c8707db8839ca35585873e182f197ba5ec6f13eb2a2fce7205af07e53ce18a28"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/30-zero-free-replay.json",
+      "bytes": 37949,
+      "sha256": "ac6ea4f24c7c26d6946a3cc00e47871804d45bb8577d09e5ea84e25da4c8d7d4"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/33-active-exit.json",
+      "bytes": 41213,
+      "sha256": "03e5f87f1a67215dd9cc1fc3aca15ba1846b170e4af86be6b73cbaea0841f0e0"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/34-zero-disabled-entry.json",
+      "bytes": 42173,
+      "sha256": "8fecc9e2f4d830b76008a12981a7c2f3fbd23a5beae4c8dc114f99768ad89be1"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/35-disabled-energy-win.json",
+      "bytes": 53117,
+      "sha256": "3ea65bf9e2e72bf35d3591ed7c43d072269c9fd6fa2a6dde0cf1dd7b76f301ae"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/37-base-five-slot-win.json",
+      "bytes": 57665,
+      "sha256": "2b8fd4281635c3a8b018aebf3bc2167e90432c077cfca3ea87dce656f8733d35"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/38-bound-pair-rescued.jpg",
+      "bytes": 64498,
+      "sha256": "05f701a53f0ff02f330377473c4aa8b7e3adbc8634403f653168d05fd97469ed"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/38-bound-pair-rescued.json",
+      "bytes": 60049,
+      "sha256": "5e1892734a72918e8e5b990ff32203af3599e06200c4d5f98dd97c9f3fc54efb"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/39-mobile-bound-rescue.jpg",
+      "bytes": 52814,
+      "sha256": "9da901616e7b43b087644b9a4ac2b46b4ed8b82fa8e9870e59a33b6d4bc64b66"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/40-bound-rescue-win.json",
+      "bytes": 65020,
+      "sha256": "7eedb92abaa2b30e5e6331b9fb1bc59fc588c35fa50a2521d113cefc4d310bb6"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/40-mobile-bound-win.jpg",
+      "bytes": 27395,
+      "sha256": "535533f7573f564a6f061dc3678a7834f39310c779e403f20ecd8c6d6e85b8b2"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/41-repeat-rescue-before.json",
+      "bytes": 69767,
+      "sha256": "fc8c8673b5f3870176acedc99f62db399296f19521d0d747a4e699afcabb3331"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/42-revived-final-failure.jpg",
+      "bytes": 34428,
+      "sha256": "b227c79ef5a76a854fe89aa9321cd3e50f46f9fd9b33bb3de3861b3085c575c5"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/42-revived-final-failure.json",
+      "bytes": 73553,
+      "sha256": "3ee005347df9b4acccaebeb6dfc0bcbb5bbe6bcd4c4643d33d3e163b8bb939bf"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/44-browser-analysis-report.json",
+      "bytes": 74465,
+      "sha256": "35d8a64b48056a9b5166393ba8e09f218f1b63bd6b7d21a0ea1cc267cdcbc92b"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/46-official-before-preview.json",
+      "bytes": 210639,
+      "sha256": "43a197a10a4036aaef07c6587e40ee3d91555e36a395a8c94777ef7b2824dc90"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/47-preview-win.jpg",
+      "bytes": 23087,
+      "sha256": "dd4b71b046558b337fcedf97161c3a7467e933c700d761f5e136518ec24c08d5"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/47-preview-win.json",
+      "bytes": 12319,
+      "sha256": "15d6adb9fab09f7409d2fcf10b3e29aa1284a52e7728ee15fd4cec0c34759f4e"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/48-official-after-preview.json",
+      "bytes": 210639,
+      "sha256": "524be4cff08d6222da5343b3aad16d3ae9d8570c63b3a8acf742ace6c0d5382c"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/49-cross-tab-rejected.jpg",
+      "bytes": 47130,
+      "sha256": "89d6996c57876a1235440b74f057e4c4cbf9d509ccd1c6aef768b95eba4da647"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/49-cross-tab-rejected.json",
+      "bytes": 69547,
+      "sha256": "f5c07db485f4a7d715c372ef782c3c328c61a3b629d42c1bd5386258734ecf20"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/50-cross-tab-restored.json",
+      "bytes": 69413,
+      "sha256": "58382465ef91c59066b128339fb3c3bc14bb2fd92559aacde9a54f4c13d599e0"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/51-cross-tab-win.json",
+      "bytes": 70418,
+      "sha256": "94826330b3edbb4f1f5593ae47a9ee1adb48f09e519448f0cb74dc40d94d8518"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/52-archived-test-release.json",
+      "bytes": 73671,
+      "sha256": "2811c8e4a715b9781cf498d50da3c46490c8753339698d24cbff170edc05d898"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/52-restored-empty-catalog.jpg",
+      "bytes": 48014,
+      "sha256": "0320be0eecf2793b322ec84bce77dd7e91226f3f82723e439d4c50c4f7f8566b"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/53-operations-config.jpg",
+      "bytes": 139305,
+      "sha256": "241d248454dc0cff8c874793f63f0097320ff907e924452b53cc534e58072985"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/53-restored-default-config.json",
+      "bytes": 1392,
+      "sha256": "f74019ada7fe6be4107d1b95b47dccb94ccfc2981f3e9ed35f1bce9168de53dd"
+    },
+    {
+      "path": "docs/acceptance-v0237/browser/54-mobile-layout.json",
+      "bytes": 217,
+      "sha256": "d6c99d7761e5cf7677feb3b7a65a3a6ddf62634065600647c99198921cdcfdc2"
+    },
+    {
+      "path": "docs/acceptance-v0237/final/11-test-final.command.json",
+      "bytes": 158,
+      "sha256": "da1998f2a4b1855511844c3c5674b8dc627a214cb3527e7e507e97b9f0bb28fa"
+    },
+    {
+      "path": "docs/acceptance-v0237/final/11-test-final.log",
+      "bytes": 42628,
+      "sha256": "b1c1598c82dc603c7cee1b7c6825b4bfdb04a63ef8435b557e7669d423bf3b7c"
+    }
+  ],
+  "limitations": [
+    "Screenshot presence and SHA-256 are checked; visual appearance is covered by the recorded human-facing browser workflow, not image recognition here.",
+    "Clock and global save revision may advance during explicit backup reads; protected gameplay, inventory and collection fields are compared exactly.",
+    "This script verifies the recorded 490-test execution log; it does not run npm test or a production build."
+  ]
+}

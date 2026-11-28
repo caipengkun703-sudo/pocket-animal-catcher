@@ -1,0 +1,176 @@
+{
+  "verifiedAt": "2026-11-28T13:49:27.949Z",
+  "platform": "Windows",
+  "node": "v24.22.0",
+  "npm": "11.19.1",
+  "commandResults": [
+    {
+      "command": "npm.cmd ci",
+      "startedAt": "2026-11-28T21:35:45.560452+08:00",
+      "seconds": 2.578,
+      "exitCode": 0,
+      "log": "01-ci.log"
+    },
+    {
+      "command": "npm.cmd test",
+      "startedAt": "2026-11-28T21:36:09.713892+08:00",
+      "seconds": 4.578,
+      "exitCode": 0,
+      "log": "02-test.log"
+    },
+    {
+      "command": "npm.cmd run verify:protected",
+      "startedAt": "2026-11-28T21:36:14.348899+08:00",
+      "seconds": 0.406,
+      "exitCode": 0,
+      "log": "03-run-verify-protected.log"
+    },
+    {
+      "command": "npm.cmd run verify:levels",
+      "startedAt": "2026-11-28T21:36:14.821139+08:00",
+      "seconds": 1.188,
+      "exitCode": 0,
+      "log": "04-run-verify-levels.log"
+    },
+    {
+      "command": "npm.cmd run verify:manual",
+      "startedAt": "2026-11-28T21:36:16.078308+08:00",
+      "seconds": 0.562,
+      "exitCode": 0,
+      "log": "05-run-verify-manual.log"
+    },
+    {
+      "command": "npm.cmd run verify:bonds",
+      "startedAt": "2026-11-28T21:36:16.707979+08:00",
+      "seconds": 0.641,
+      "exitCode": 0,
+      "log": "06-run-verify-bonds.log"
+    },
+    {
+      "command": "npm.cmd run verify:analysis",
+      "startedAt": "2026-11-28T21:36:17.408845+08:00",
+      "seconds": 11.875,
+      "exitCode": 0,
+      "log": "07-run-verify-analysis.log"
+    },
+    {
+      "command": "npm.cmd test",
+      "startedAt": "2026-11-28T13:46:37.7363467Z",
+      "seconds": 4.816,
+      "exitCode": 0,
+      "log": "08-test-after-ui-cas.log"
+    },
+    {
+      "command": "npm.cmd run build",
+      "exitCode": 0,
+      "log": "10-build.log",
+      "reportedBy": "root agent",
+      "logUpdatedAt": "2026-11-28T13:47:56.649Z"
+    },
+    {
+      "command": "npm.cmd test",
+      "startedAt": "2026-11-28T21:48:34.7224752+08:00",
+      "seconds": 5.915,
+      "exitCode": 0,
+      "log": "11-test-final.log"
+    },
+    {
+      "command": "npm.cmd run verify:protected",
+      "startedAt": "2026-11-28T21:48:34.7252116+08:00",
+      "seconds": 0.506,
+      "exitCode": 0,
+      "log": "12-protected-final.log"
+    },
+    {
+      "command": "npm.cmd run verify:browser-analysis",
+      "startedAt": "2026-11-28T21:48:34.7360847+08:00",
+      "seconds": 16.232,
+      "exitCode": 0,
+      "log": "13-historical-browser-analysis.log"
+    },
+    {
+      "command": "node scripts/verify-browser-bonds.mjs",
+      "startedAt": "2026-11-28T21:48:34.7578529+08:00",
+      "seconds": 0.263,
+      "exitCode": 0,
+      "log": "14-historical-browser-bonds.log"
+    },
+    {
+      "command": "npm.cmd run verify:browser-operations",
+      "startedAt": "2026-11-28T13:49:01.876Z",
+      "seconds": 0.916,
+      "exitCode": 0,
+      "log": "15-historical-browser-operations.log",
+      "scope": "Revalidation of archived V0.23.6 browser observations; not new browser actions",
+      "historicalFile": "docs/acceptance-v0236/browser-verification.json",
+      "restoredHeadSha256": "a4dee3294fd0cd25cd2955a872ef0b5e6bf6bf0a209d3b3aa472c688c4670a78"
+    }
+  ],
+  "tests": {
+    "tests": 490,
+    "pass": 490,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "originalBaselineTests": 386,
+  "unchangedOriginalTestAndHelperFiles": 24,
+  "protectedFiles": 39,
+  "historicalAssetsChangedByVerification": 0,
+  "analysis": {
+    "reports": 34,
+    "verifiedFrames": 1652,
+    "verifiedSolvableVariants": 3619,
+    "verifiedTrialPaths": 1500
+  },
+  "build": {
+    "status": "passed",
+    "typeCheck": true,
+    "productionBundle": true,
+    "log": "10-build.log",
+    "exitCode": 0
+  },
+  "installationNote": "Initial npm ci failed with Windows EPERM while esbuild.exe was held by an active Vite process. After the owned server stopped, npm ci was rerun and succeeded. Both attempts are preserved in installation-attempts.json.",
+  "historicalBrowserEvidenceRevalidation": {
+    "status": "passed",
+    "newBrowserActions": false,
+    "analysis": {
+      "log": "13-historical-browser-analysis.log",
+      "archivedFrames": 58,
+      "exactReports": 10
+    },
+    "bonds": {
+      "log": "14-historical-browser-bonds.log",
+      "archivedSteps": 57,
+      "archivedBoardStates": 58
+    },
+    "operations": {
+      "log": "15-historical-browser-operations.log",
+      "newVerificationOutput": "historical-browser-operations-verification.json"
+    },
+    "historicalFilesRestoredToHEAD": true
+  },
+  "releaseTests": {
+    "tests": 490,
+    "pass": 490,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "log": "17-test-release.log"
+  },
+  "releaseBuild": {
+    "status": "passed",
+    "log": "16-build-final.log"
+  },
+  "browserEvidence": {
+    "status": "passed",
+    "groups": 12,
+    "log": "18-browser-evidence.log",
+    "report": "../browser-verification.json"
+  },
+  "releaseProtected": {
+    "passed": 39,
+    "log": "19-protected-release.log"
+  }
+}

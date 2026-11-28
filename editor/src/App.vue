@@ -2,10 +2,12 @@
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
 import QueueEditor from './QueueEditor.vue';
 import OperationsWorkspace from './OperationsWorkspace.vue';
+import EconomyConfig from './EconomyConfig.vue';
 import AnalysisWorkspace from './AnalysisWorkspace.vue';
 import RuleEditor from './RuleEditor.vue';
 import {editRules,type RulePatch} from './rule-edit.mjs';
 import {createWorkerSession,queueGenerationRequest,exportVerifiedLevel} from './editor-jobs.mjs';
+import {workerErrorMessage} from './worker-error.mjs';
 import {editLevelQueue,type QueueAction} from './queue-edit.mjs';
 import PixelCanvas from './PixelCanvas.vue';
 import ImageImporter from './ImageImporter.vue';
@@ -18,7 +20,7 @@ import {assertDraft,assertDraftLevel,changeDraft,clone,createDraft,createHistory
 import type {Draft,History} from '../../packages/editor-model/index.js';
 import {createSaveCoordinator,openDraftStore} from '../../packages/draft-storage/index.js';
 import type {DraftStore,SaveCoordinator,SaveState} from '../../packages/draft-storage/index.js';
-const workspaceMode=ref<'editor'|'operations'>('editor');
+const workspaceMode=ref<'editor'|'operations'|'economy'>('editor');
 function copyOperatingLevel(l:Level){if(!allowedNavigation())return;addDraft(createDraft({order:nextOrder(orders()),level:l,name:`${l.name} 草稿`.slice(0,80),source:{kind:'import',id:l.id,name:l.name,order:l.order}}));workspaceMode.value='editor';}
 const official=ref<Level[]>([]),drafts=ref<Draft[]>([]),selected=ref(''),loading=ref(true),error=ref(''),message=ref(''),storageError=ref('');
 const saveStates=ref<Record<string,SaveState>>({}),search=ref(''),listFilter=ref('all');
@@ -113,9 +115,11 @@ async function importFile(event:Event){const input=event.target as HTMLInputElem
 function runWorker(kind:'solve'|'queue'){
  if(painting.value||jsonDirty.value||!level.value)return;const l=kind==='solve'?runtimeLevel():clone(level.value);if(!l)return;
  if(kind==='queue'&&!l.board.cells.some(v=>v>=0)){error.value='请先绘制像素，再生成捕捉球队列。';return;}if(kind==='queue')ensureDraft();
- stopWorker();solverResult.value=null;workerKind.value=kind;const token=revisionKey.value,started=performance.now();
+ stopWorker();solverResult.value=null;error.value='';workerKind.value=kind;const token=revisionKey.value,started=performance.now();
+ try{
  const current=kind==='solve'?new Worker(new URL('./solver.worker.ts',import.meta.url),{type:'module'}):new Worker(new URL('./queue.worker.ts',import.meta.url),{type:'module'});
- jobs.start(current,data=>{stopWorker();if(data.type==='error'){error.value=data.message;return;}if(kind==='solve'){solverResult.value=data.result;solverRevision.value=token;elapsed.value=Math.round(performance.now()-started);invalidated.value=false;}else if(level.value){const next={...clone(level.value),queue:data.queue as Ball[][]};edit({level:next,queueBasis:ruleFingerprint(next)});message.value='已按原核心规则生成捕捉球队列，请重新求解验证。';}},message=>{error.value=message;stopWorker();});current.postMessage({level:clone(level.value),budget:Math.min(50000,Math.max(100,Number(budget.value)||5000))});
+ jobs.start(current,data=>{stopWorker();if(data.type==='error'){error.value=workerErrorMessage(data);return;}if(kind==='solve'){solverResult.value=data.result;solverRevision.value=token;elapsed.value=Math.round(performance.now()-started);invalidated.value=false;}else if(level.value){const next={...clone(level.value),queue:data.queue as Ball[][]};edit({level:next,queueBasis:ruleFingerprint(next)});message.value='已按原核心规则生成捕捉球队列，请重新求解验证。';}},message=>{error.value=message;stopWorker();});current.postMessage({level:clone(level.value),budget:Math.min(50000,Math.max(100,Number(budget.value)||5000))});
+ }catch(e){stopWorker();error.value=workerErrorMessage(e);}
 }
 async function connectStorage(){if(saver)return;try{store=await openDraftStore();const rows=await store.list();saver=createSaveCoordinator(store,(id,status)=>{saveStates.value[id]=status;});for(const row of rows){if(!drafts.value.some(d=>d.id===row.draft.id)){updateList(row.draft);saver.register(row.draft,row.version);}}for(const d of drafts.value)if(!saver.state(d.id))saver.changed(d);storageError.value='';if(!selected.value&&drafts.value.length)selected.value=[...drafts.value].sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0].id;}catch(e){storageError.value='本地草稿存储不可用：'+(e as Error).message;}}
 function beforeUnload(e:BeforeUnloadEvent){if(saver?.hasUnsaved||(!saver&&drafts.value.length)){void saver?.flushAll().catch(()=>{});e.preventDefault();e.returnValue='';}}
@@ -129,7 +133,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
  <div class="workspace">
   <aside class="sidebar">
    <div class="brand"><span class="brand-mark">✦</span><div>动物捕捉器<small>像素关卡工作台</small></div></div>
-   <nav class="filter-tabs"><button :class="{active:workspaceMode==='editor'}" @click="workspaceMode='editor'">关卡制作</button><button :class="{active:workspaceMode==='operations'}" @click="allowedNavigation()&&(workspaceMode='operations')">正式关卡管理</button></nav>
+   <nav class="filter-tabs"><button :class="{active:workspaceMode==='editor'}" @click="workspaceMode='editor'">关卡制作</button><button :class="{active:workspaceMode==='operations'}" @click="allowedNavigation()&&(workspaceMode='operations')">正式关卡管理</button><button :class="{active:workspaceMode==='economy'}" @click="allowedNavigation()&amp;&amp;(workspaceMode='economy')">运营参数</button></nav>
    <label class="search"><span>⌕</span><input v-model="search" aria-label="搜索编号、名称或状态" placeholder="编号、名称或状态" /></label>
    <div class="filter-tabs"><button :class="{active:listFilter==='all'}" @click="listFilter='all'">全部</button><button :class="{active:listFilter==='official'}" @click="listFilter='official'">历史</button><button :class="{active:listFilter==='draft'}" @click="listFilter='draft'">草稿</button></div>
    <div class="library-scroll">
@@ -137,8 +141,9 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
     <section v-if="listFilter!=='draft'" class="library-group"><h2>历史关卡 <span>{{ official.length }} · 只读</span></h2><button v-for="l in officialList" :key="l.id" class="level-item" :class="{selected:selected===l.id}" @click="select(l.id)"><span class="level-emoji">{{ l.emoji }}</span><span class="level-name">{{ l.name }}<small>#{{ String(l.order).padStart(2,'0') }} · 历史</small></span></button></section>
    </div>
    <section class="drawing-tools"><h2>绘制工具</h2><div class="tool-grid"><button v-for="item in toolItems" :key="item.id" :class="{active:tool===item.id}" :aria-pressed="tool===item.id" @click="tool=item.id"><span>{{ item.icon }}</span>{{ item.name }}<kbd>{{ item.key }}</kbd></button></div><label class="mirror-toggle"><input v-model="mirror" type="checkbox" />左右镜像绘制</label></section>
-   <div class="sidebar-footer"><span class="version-tag">V0.23.6</span><span>本地 IndexedDB 草稿</span></div>
+   <div class="sidebar-footer"><span class="version-tag">V0.23.7</span><span>本地 IndexedDB 草稿</span></div>
   </aside>
+  <EconomyConfig v-if="workspaceMode==='economy'"/>
   <OperationsWorkspace v-if="workspaceMode==='operations'" :drafts="drafts" :current-draft-id="activeDraft?.id??''" @copy-draft="copyOperatingLevel"/>
   <main v-show="workspaceMode==='editor'" class="main-workspace">
    <header class="topbar"><div class="topbar-title">像素画布 <span>/</span> {{ activeDraft?'草稿编辑':'历史关卡' }}</div><div class="top-actions"><button class="button primary" :disabled="loading" @click="openNew">新建</button><button class="button" :disabled="!level||jsonDirty" @click="duplicate">复制</button><button class="button" :disabled="!activeDraft||painting" @click="save">保存</button><button class="button" :disabled="loading" @click="importInput?.click()">导入</button><button class="button" :disabled="!level" @click="exportDraft">导出草稿</button><button class="button" :disabled="!canRun||!proofValid" title="需要通过正式协议及无道具求解" @click="exportLevel">导出关卡</button><button class="button play" :disabled="!canRun" @click="previewGame">{{proofValid?'已验证试玩':'调试试玩（未验证）'}}</button></div></header>
@@ -171,7 +176,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
        <section v-if="activeDraft" class="draft-meta"><p>创建 {{ new Date(activeDraft.createdAt).toLocaleString('zh-CN') }}</p><p>修改 {{ new Date(activeDraft.updatedAt).toLocaleString('zh-CN') }}</p><p>来源：{{ activeDraft.source?`#${activeDraft.source.order} ${activeDraft.source.name}`:'新建空白画布' }}</p><details><summary>草稿唯一 ID</summary><code>{{ activeDraft.id }}</code></details><button class="button danger-quiet full" @click="deleteDraft">删除草稿</button></section>
       </aside>
      </div>
-     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.6 · 自动保存 / Ctrl+S 手动保存</span></footer>
+     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.7 · 自动保存 / Ctrl+S 手动保存</span></footer>
     </template>
    </div>
   </main>

@@ -1,0 +1,3477 @@
+{
+  "format": "animal-catcher-analysis",
+  "analysisVersion": "1.0.0",
+  "scoreVersion": "1.0.0",
+  "level": {
+    "id": "draft-287d05e6-7027-4992-a061-e09cabb2c82a",
+    "order": 39,
+    "name": "第9关 · 绑定双球救援验收",
+    "emoji": "🦊",
+    "dataFingerprint": "6dcc08b8acef9010e405f819f80a6689bc61e58cb13c60af664dc0dc17a570cd",
+    "ruleFingerprint": "[{\"width\":3,\"height\":3,\"cells\":[0,0,0,1,1,1,2,2,2]},{\"ruleset\":\"animal-catcher-v0229\",\"slotCapacity\":5,\"queueColumns\":4,\"visibleRows\":3,\"legacyLevelIndex\":3,\"bondMilestones\":[]},{\"algorithm\":\"legacy-v0229\",\"seed\":20261124,\"difficulty\":2}]",
+    "size": 3,
+    "palette": [
+      "#78331e",
+      "#d65b20",
+      "#ffad36",
+      "#ffe2a2",
+      "#fff8df",
+      "#211b1a"
+    ],
+    "pixels": 9,
+    "balls": 9
+  },
+  "config": {
+    "mode": "quick",
+    "branchBudget": 200,
+    "totalBudget": 20000,
+    "runs": 10,
+    "seed": 20261126,
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "proofSource": "current-proof",
+  "status": "complete",
+  "progress": {
+    "phase": "complete",
+    "done": 30,
+    "total": 30
+  },
+  "replay": {
+    "path": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "frames": [
+      {
+        "step": 0,
+        "state": {
+          "a": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 9,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 9,
+        "visibleQueue": [
+          [
+            {
+              "id": 1,
+              "c": 0,
+              "n": 1,
+              "bond": 2
+            },
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1
+            },
+            {
+              "id": 4,
+              "c": 1,
+              "n": 1
+            }
+          ],
+          [
+            {
+              "id": 2,
+              "c": 0,
+              "n": 1,
+              "bond": 1
+            },
+            {
+              "id": 7,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 8,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "selected": [],
+        "removed": 0,
+        "events": [],
+        "pressure": {
+          "before": 0,
+          "after": 0,
+          "required": 0,
+          "freeBefore": 5,
+          "freeAfter": 5,
+          "legalChoices": 1,
+          "allocationOccupancy": 0,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 1,
+        "state": {
+          "a": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 9,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 1,
+              "c": 0,
+              "n": 1,
+              "bond": 2,
+              "serial": 1,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 2,
+              "c": 0,
+              "n": 1,
+              "bond": 1,
+              "serial": 2,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 9,
+        "visibleQueue": [
+          [
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1
+            },
+            {
+              "id": 4,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1
+            }
+          ],
+          [
+            {
+              "id": 7,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 8,
+              "c": 2,
+              "n": 1
+            },
+            {
+              "id": 9,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 0,
+        "selected": [
+          {
+            "id": 1,
+            "c": 0,
+            "n": 1,
+            "bond": 2,
+            "column": 0,
+            "color": 0,
+            "capacity": 1
+          },
+          {
+            "id": 2,
+            "c": 0,
+            "n": 1,
+            "bond": 1,
+            "column": 1,
+            "color": 0,
+            "capacity": 1
+          }
+        ],
+        "removed": 0,
+        "events": [],
+        "pressure": {
+          "before": 0,
+          "after": 2,
+          "required": 2,
+          "freeBefore": 5,
+          "freeAfter": 3,
+          "legalChoices": 1,
+          "allocationOccupancy": 2,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 2,
+        "state": {
+          "a": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 9,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 1,
+              "c": 0,
+              "n": 1,
+              "bond": 2,
+              "serial": 1,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 2,
+              "c": 0,
+              "n": 1,
+              "bond": 1,
+              "serial": 2,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1,
+              "serial": 3,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 9,
+        "visibleQueue": [
+          [
+            {
+              "id": 4,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 6,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [
+            {
+              "id": 7,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 8,
+              "c": 2,
+              "n": 1
+            },
+            {
+              "id": 9,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 0,
+        "selected": [
+          {
+            "id": 3,
+            "c": 0,
+            "n": 1,
+            "column": 0,
+            "color": 0,
+            "capacity": 1
+          }
+        ],
+        "removed": 0,
+        "events": [],
+        "pressure": {
+          "before": 2,
+          "after": 3,
+          "required": 1,
+          "freeBefore": 3,
+          "freeAfter": 2,
+          "legalChoices": 2,
+          "allocationOccupancy": 3,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 3,
+        "state": {
+          "a": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 9,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 1,
+              "c": 0,
+              "n": 1,
+              "bond": 2,
+              "serial": 1,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 2,
+              "c": 0,
+              "n": 1,
+              "bond": 1,
+              "serial": 2,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1,
+              "serial": 3,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 7,
+              "c": 1,
+              "n": 1,
+              "serial": 4,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 9,
+        "visibleQueue": [
+          [
+            {
+              "id": 4,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 6,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [
+            {
+              "id": 8,
+              "c": 2,
+              "n": 1
+            },
+            {
+              "id": 9,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 1,
+        "selected": [
+          {
+            "id": 7,
+            "c": 1,
+            "n": 1,
+            "column": 1,
+            "color": 1,
+            "capacity": 1
+          }
+        ],
+        "removed": 0,
+        "events": [],
+        "pressure": {
+          "before": 3,
+          "after": 4,
+          "required": 1,
+          "freeBefore": 2,
+          "freeAfter": 1,
+          "legalChoices": 2,
+          "allocationOccupancy": 4,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 4,
+        "state": {
+          "a": [
+            -1,
+            0,
+            0,
+            -1,
+            1,
+            1,
+            -1,
+            2,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [
+              {
+                "id": 9,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 2,
+              "c": 0,
+              "n": 1,
+              "bond": 1,
+              "serial": 2,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1,
+              "serial": 3,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 6,
+        "visibleQueue": [
+          [
+            {
+              "id": 4,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 6,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [
+            {
+              "id": 9,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 1,
+        "selected": [
+          {
+            "id": 8,
+            "c": 2,
+            "n": 1,
+            "column": 1,
+            "color": 2,
+            "capacity": 1
+          }
+        ],
+        "removed": 3,
+        "events": [],
+        "pressure": {
+          "before": 4,
+          "after": 2,
+          "required": 1,
+          "freeBefore": 1,
+          "freeAfter": 3,
+          "legalChoices": 2,
+          "allocationOccupancy": 5,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 5,
+        "state": {
+          "a": [
+            -1,
+            0,
+            0,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 2,
+              "c": 0,
+              "n": 1,
+              "bond": 1,
+              "serial": 2,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1,
+              "serial": 3,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 5,
+        "visibleQueue": [
+          [
+            {
+              "id": 4,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 6,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 1,
+        "selected": [
+          {
+            "id": 9,
+            "c": 2,
+            "n": 1,
+            "column": 1,
+            "color": 2,
+            "capacity": 1
+          }
+        ],
+        "removed": 1,
+        "events": [],
+        "pressure": {
+          "before": 2,
+          "after": 2,
+          "required": 1,
+          "freeBefore": 3,
+          "freeAfter": 3,
+          "legalChoices": 2,
+          "allocationOccupancy": 3,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 6,
+        "state": {
+          "a": [
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1,
+              "serial": 3,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 3,
+        "visibleQueue": [
+          [
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1
+            },
+            {
+              "id": 6,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 0,
+        "selected": [
+          {
+            "id": 4,
+            "c": 1,
+            "n": 1,
+            "column": 0,
+            "color": 1,
+            "capacity": 1
+          }
+        ],
+        "removed": 2,
+        "events": [],
+        "pressure": {
+          "before": 2,
+          "after": 1,
+          "required": 1,
+          "freeBefore": 3,
+          "freeAfter": 4,
+          "legalChoices": 1,
+          "allocationOccupancy": 3,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 7,
+        "state": {
+          "a": [
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            2
+          ],
+          "q": [
+            [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "ss": [
+            {
+              "id": 3,
+              "c": 0,
+              "n": 1,
+              "serial": 3,
+              "ready": true,
+              "running": false
+            },
+            {
+              "id": 5,
+              "c": 1,
+              "n": 1,
+              "serial": 4,
+              "ready": true,
+              "running": false
+            }
+          ],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 3,
+        "visibleQueue": [
+          [
+            {
+              "id": 6,
+              "c": 2,
+              "n": 1
+            }
+          ],
+          [],
+          [],
+          []
+        ],
+        "status": "play",
+        "column": 0,
+        "selected": [
+          {
+            "id": 5,
+            "c": 1,
+            "n": 1,
+            "column": 0,
+            "color": 1,
+            "capacity": 1
+          }
+        ],
+        "removed": 0,
+        "events": [],
+        "pressure": {
+          "before": 1,
+          "after": 2,
+          "required": 1,
+          "freeBefore": 4,
+          "freeAfter": 3,
+          "legalChoices": 1,
+          "allocationOccupancy": 2,
+          "instantaneousPeak": null
+        }
+      },
+      {
+        "step": 8,
+        "state": {
+          "a": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "q": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "ss": [],
+          "bondsActivated": 0,
+          "bondTrySignature": ""
+        },
+        "remainingPixels": 0,
+        "visibleQueue": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "status": "win",
+        "column": 0,
+        "selected": [
+          {
+            "id": 6,
+            "c": 2,
+            "n": 1,
+            "column": 0,
+            "color": 2,
+            "capacity": 1
+          }
+        ],
+        "removed": 3,
+        "events": [],
+        "pressure": {
+          "before": 2,
+          "after": 0,
+          "required": 1,
+          "freeBefore": 3,
+          "freeAfter": 5,
+          "legalChoices": 1,
+          "allocationOccupancy": 3,
+          "instantaneousPeak": null
+        }
+      }
+    ],
+    "probeVisits": 0
+  },
+  "pressure": {
+    "steps": 8,
+    "averageOccupancy": 0.4,
+    "peakOccupancy": 0.8,
+    "highPressureSteps": 1,
+    "highPressureRatio": 0.125,
+    "longestHighPressureRun": 1,
+    "highPressureIntervals": [
+      {
+        "start": 3,
+        "end": 3,
+        "length": 1
+      }
+    ],
+    "doubleSlotChoices": 1,
+    "doubleSlotLoad": 0.05,
+    "allocationPeak": 5,
+    "instantaneousPeak": null
+  },
+  "decisions": [
+    {
+      "step": 0,
+      "operations": [
+        {
+          "key": "1+2",
+          "columns": [
+            0,
+            1
+          ],
+          "ids": [
+            1,
+            2
+          ],
+          "initiators": [
+            0,
+            1
+          ],
+          "requiredSlots": 2,
+          "bound": true,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 2,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 8,
+              "probeVisits": 0,
+              "path": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            },
+            {
+              "column": 1,
+              "removed": 0,
+              "occupiedAfter": 2,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 8,
+              "probeVisits": 0,
+              "path": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 1,
+      "uniqueCorrect": false,
+      "forced": true
+    },
+    {
+      "step": 1,
+      "operations": [
+        {
+          "key": "3",
+          "columns": [
+            0
+          ],
+          "ids": [
+            3
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 3,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 7,
+              "probeVisits": 0,
+              "path": [
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        },
+        {
+          "key": "7",
+          "columns": [
+            1
+          ],
+          "ids": [
+            7
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 0,
+              "occupiedAfter": 3,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 6,
+              "probeVisits": 0,
+              "path": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 2,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 2,
+      "uniqueCorrect": false,
+      "forced": false
+    },
+    {
+      "step": 2,
+      "operations": [
+        {
+          "key": "4",
+          "columns": [
+            0
+          ],
+          "ids": [
+            4
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "unsolvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 4,
+              "status": "unsolvable",
+              "reason": "unsolved",
+              "budget": 200,
+              "visits": 1,
+              "probeVisits": 0,
+              "path": null,
+              "cached": false
+            }
+          ]
+        },
+        {
+          "key": "7",
+          "columns": [
+            1
+          ],
+          "ids": [
+            7
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 0,
+              "occupiedAfter": 4,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 5,
+              "probeVisits": 0,
+              "path": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 1,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 2,
+      "uniqueCorrect": true,
+      "forced": false
+    },
+    {
+      "step": 3,
+      "operations": [
+        {
+          "key": "4",
+          "columns": [
+            0
+          ],
+          "ids": [
+            4
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "failure",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 5,
+              "status": "failure",
+              "visits": 0,
+              "probeVisits": 0
+            }
+          ]
+        },
+        {
+          "key": "8",
+          "columns": [
+            1
+          ],
+          "ids": [
+            8
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 3,
+              "occupiedAfter": 2,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 4,
+              "probeVisits": 0,
+              "path": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 0,
+        "failure": 1,
+        "unknown": 0
+      },
+      "legalCount": 2,
+      "uniqueCorrect": true,
+      "forced": false
+    },
+    {
+      "step": 4,
+      "operations": [
+        {
+          "key": "4",
+          "columns": [
+            0
+          ],
+          "ids": [
+            4
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 3,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 3,
+              "probeVisits": 0,
+              "path": [
+                1,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        },
+        {
+          "key": "9",
+          "columns": [
+            1
+          ],
+          "ids": [
+            9
+          ],
+          "initiators": [
+            1
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 1,
+              "removed": 1,
+              "occupiedAfter": 2,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 3,
+              "probeVisits": 0,
+              "path": [
+                0,
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 2,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 2,
+      "uniqueCorrect": false,
+      "forced": false
+    },
+    {
+      "step": 5,
+      "operations": [
+        {
+          "key": "4",
+          "columns": [
+            0
+          ],
+          "ids": [
+            4
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 2,
+              "occupiedAfter": 1,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 2,
+              "probeVisits": 0,
+              "path": [
+                0,
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 1,
+      "uniqueCorrect": false,
+      "forced": true
+    },
+    {
+      "step": 6,
+      "operations": [
+        {
+          "key": "5",
+          "columns": [
+            0
+          ],
+          "ids": [
+            5
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 0,
+              "occupiedAfter": 2,
+              "status": "solvable",
+              "reason": "solved",
+              "budget": 200,
+              "visits": 1,
+              "probeVisits": 0,
+              "path": [
+                0
+              ],
+              "cached": false
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 1,
+      "uniqueCorrect": false,
+      "forced": true
+    },
+    {
+      "step": 7,
+      "operations": [
+        {
+          "key": "6",
+          "columns": [
+            0
+          ],
+          "ids": [
+            6
+          ],
+          "initiators": [
+            0
+          ],
+          "requiredSlots": 1,
+          "bound": false,
+          "status": "solvable",
+          "variants": [
+            {
+              "column": 0,
+              "removed": 3,
+              "occupiedAfter": 0,
+              "status": "solvable",
+              "path": [],
+              "visits": 0,
+              "probeVisits": 0
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "solvable": 1,
+        "unsolvable": 0,
+        "failure": 0,
+        "unknown": 0
+      },
+      "legalCount": 1,
+      "uniqueCorrect": false,
+      "forced": true
+    }
+  ],
+  "branches": {
+    "legalOperations": 12,
+    "knownOperations": 12,
+    "solvableOperations": 10,
+    "wrongOperations": 2,
+    "unknownOperations": 0,
+    "coverage": 1,
+    "provenWrongRatio": 0.16666666666666666,
+    "wrongRatioLower": 0.16666666666666666,
+    "wrongRatioUpper": 0.16666666666666666,
+    "uniqueCorrectNodes": 2,
+    "decisionStates": 8,
+    "uncertainStates": 0
+  },
+  "simulations": [
+    {
+      "strategy": "random",
+      "label": "算法策略表现，不是真实玩家通关率",
+      "requested": 10,
+      "completed": 10,
+      "unknown": 0,
+      "winRate": 0.4,
+      "averageProgress": 0.4,
+      "averageFailureSteps": 4,
+      "averageOperations": 5.6,
+      "commonFailures": [
+        {
+          "count": 2,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        }
+      ],
+      "trials": [
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 626552110
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 3280987871
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 1640456336
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 4294892097
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 2654360562
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 1013829027
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 3668264788
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 2027733253
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "failure": null,
+          "seed": 387201718
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 3041637479
+        }
+      ]
+    },
+    {
+      "strategy": "release-slots",
+      "label": "算法策略表现，不是真实玩家通关率",
+      "requested": 10,
+      "completed": 10,
+      "unknown": 0,
+      "winRate": 0.7,
+      "averageProgress": 0.7,
+      "averageFailureSteps": 4,
+      "averageOperations": 6.8,
+      "commonFailures": [
+        {
+          "count": 3,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        }
+      ],
+      "trials": [
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 2873374629
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 1232843094
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 3887278855
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 2246747320
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 606215785
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 3260651546
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 1620120011
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 4274555772
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 2634024237
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 993492702
+        }
+      ]
+    },
+    {
+      "strategy": "remove-pixels",
+      "label": "算法策略表现，不是真实玩家通关率",
+      "requested": 10,
+      "completed": 10,
+      "unknown": 0,
+      "winRate": 0.7,
+      "averageProgress": 0.7,
+      "averageFailureSteps": 4,
+      "averageOperations": 6.8,
+      "commonFailures": [
+        {
+          "count": 2,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "state": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          }
+        }
+      ],
+      "trials": [
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 825229852
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1
+              },
+              {
+                "id": 8,
+                "c": 2,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 3479665613
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 1839134078
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 198602543
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 2853038304
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 1212506769
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 3866942530
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 2226410995
+        },
+        {
+          "status": "lose",
+          "steps": 4,
+          "progress": 0,
+          "path": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "failure": {
+            "remaining": 9,
+            "occupied": 5,
+            "top": [
+              {
+                "id": 6,
+                "c": 2,
+                "n": 1
+              },
+              {
+                "id": 7,
+                "c": 1,
+                "n": 1
+              },
+              null,
+              null
+            ],
+            "slots": [
+              {
+                "id": 2,
+                "c": 0,
+                "n": 1,
+                "bond": 1,
+                "serial": 1,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 1,
+                "c": 0,
+                "n": 1,
+                "bond": 2,
+                "serial": 2,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 3,
+                "c": 0,
+                "n": 1,
+                "serial": 3,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 4,
+                "c": 1,
+                "n": 1,
+                "serial": 4,
+                "ready": true,
+                "running": false
+              },
+              {
+                "id": 5,
+                "c": 1,
+                "n": 1,
+                "serial": 5,
+                "ready": true,
+                "running": false
+              }
+            ]
+          },
+          "seed": 585879460
+        },
+        {
+          "status": "win",
+          "steps": 8,
+          "progress": 1,
+          "path": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure": null,
+          "seed": 3240315221
+        }
+      ]
+    }
+  ],
+  "score": {
+    "version": "1.0.0",
+    "value": 25,
+    "rating": "简单",
+    "confidence": "完整覆盖",
+    "coverage": 1,
+    "range": [
+      25,
+      26
+    ],
+    "components": [
+      {
+        "key": "pressure",
+        "weight": 30,
+        "normalized": 0.465,
+        "points": 13.950000000000001,
+        "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+      },
+      {
+        "key": "risk",
+        "weight": 30,
+        "normalized": 0.16666666666666666,
+        "points": 5,
+        "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+      },
+      {
+        "key": "decisions",
+        "weight": 20,
+        "normalized": 0.25,
+        "points": 5,
+        "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+      },
+      {
+        "key": "binding",
+        "weight": 10,
+        "normalized": 0.05,
+        "points": 0.5,
+        "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+      },
+      {
+        "key": "length",
+        "weight": 10,
+        "normalized": 0.08,
+        "points": 0.8,
+        "explanation": "min(通关步数/100, 1)"
+      }
+    ],
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "budget": {
+    "limit": 20000,
+    "used": 344,
+    "mainVisits": 48,
+    "probeVisits": 0,
+    "transitionUnits": 296,
+    "cacheHits": 0,
+    "overrun": 0,
+    "replayProbeVisits": 0
+  },
+  "limitations": [
+    "回放为真实引擎稳定状态，不含动画帧。瞬时峰值接口未公开；入槽占用是原子选取的槽位需求，不是动画采样。",
+    "总预算计主搜索节点、绑定探测节点和转换次数。必要证明回放先完整验证；其成本及原引擎不可切片的单次调用可能超额，随后不再启动分支或模拟工作。Worker可立即终止。",
+    "绑定联合操作只计一次；双方发起次序分别检查，详情保留各自结果。",
+    "评分基于所选通关路径及相邻合法选择，不覆盖全部可达状态；初始权重尚未用真实玩家数据校准。",
+    "评分和模拟仅解释算法表现，不等同真实玩家体验，不影响正式关卡导出。"
+  ]
+}

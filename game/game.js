@@ -1,4 +1,6 @@
 import './operations.css';
+import {createEconomyUI} from './economy-ui.mjs';
+import {confirmRuntime,planRescue,settleRuntime} from '../packages/runtime-rescue/index.mjs';
 import {campaignStorage} from './scoped-storage.mjs';
 import {loadCampaign} from './campaign.mjs';
 import {confirmCaptures,createCaptureAnimator} from './capture-animation.mjs';
@@ -8,8 +10,9 @@ import {loadLegacyStorage,saveProgress as persistProgress,saveInventory as persi
 const isPreview=new URLSearchParams(location.search).get('preview')==='1';
 const isHistory=new URLSearchParams(location.search).get('history')==='1',isOfficial=!isPreview&&!isHistory;
 let campaign=null,usedTools=false;
+let economy=null,operationPending=false,rescueSlots=[null,null],completedBalls=[];
 const inspection=new URLSearchParams(location.search).get('diagnostics')==='1';let animationAudit={peakBalls:0,peakParticles:0,duplicatePixels:0,events:[],observations:[]};
-function inspectRuntime(){if(!inspection||!grid)return;let out=document.getElementById('runtimeInspection');if(!out){const details=document.createElement('details');details.append(Object.assign(document.createElement('summary'),{textContent:'运行状态（验收）'}));out=document.createElement('pre');out.id='runtimeInspection';details.append(out);document.querySelector('main').append(details);}out.textContent=JSON.stringify({scope:isOfficial?'official':isPreview?'preview':'history',levelId:levelData[level].id,epoch,grid,queue,slots,active,arrivals,done,bondsActivated,animationAudit});}
+function inspectRuntime(){if(!inspection||!grid)return;let out=document.getElementById('runtimeInspection');if(!out){const details=document.createElement('details');details.append(Object.assign(document.createElement('summary'),{textContent:'运行状态（验收）'}));out=document.createElement('pre');out.id='runtimeInspection';details.append(out);document.querySelector('main').append(details);}out.textContent=JSON.stringify({scope:isOfficial?'official':isPreview?'preview':'history',levelId:levelData[level].id,epoch,grid,queue,slots,rescueSlots,active,arrivals,done,bondsActivated,animationAudit,session:economy?.session,economy:economy?.view.state});}
 const memory=new Map();
 const fallbackStorage={getItem:key=>memory.get(key)??null,setItem:(key,value)=>memory.set(key,String(value)),removeItem:key=>memory.delete(key)};
 let legacyStorage;try{legacyStorage=window.localStorage;}catch{legacyStorage=fallbackStorage;}
@@ -77,9 +80,12 @@ syncCampaignProgress();
 function saveInventory(){persistInventory(gameStorage,inventory);}
 let undoHistory=[],extraMode=0,pendingAd=null,grabMode=false,netBusy=false;
 function stable(){return active===0&&arrivals===0&&!netBusy;}
-function snapshot(){return {grid:grid.slice(),queue:queue.map(q=>q.map(b=>({...b}))),slots:slots.map(b=>b&&b.n>0?({...b,running:false,display:b.n}):null),extraMode,done,bondsActivated};}
-function clearMotion(){epoch++;captureAnimator.cancel();document.querySelectorAll('.flight,.pixel-flight,.suction-ray,.net-effect,#slots .crate,#board .pixel').forEach(node=>node.getAnimations().forEach(a=>a.cancel()));document.querySelectorAll('.flight,.pixel-flight,.suction-ray,.net-effect').forEach(x=>x.remove());active=0;arrivals=0;netBusy=false;}
-function restoreState(state){grabMode=false;clearMotion();grid=state.grid.slice();queue=state.queue.map(q=>q.map(b=>({...b})));slots=state.slots.map(b=>b?({...b,ready:true,running:false,display:b.n}):null);extraMode=state.extraMode;bondsActivated=state.bondsActivated??0;bondTrySignature='';freshBondIds.clear();done=false;highlight=false;hintIndex=-1;pressureLevel=0;$('endOverlay').hidden=true;render();pump();}
+function snapshot(){return {grid:grid.slice(),queue:queue.map(q=>q.map(b=>({...b}))),slots:slots.map(b=>b&&b.n>0?({...b,running:false,display:b.n}):null),rescueSlots:rescueSlots.map(b=>b&&b.n>0?({...b,running:false,display:b.n}):null),completed:[...new Set([...completedBalls,...[...slots,...rescueSlots].filter(b=>b&&b.n===0).map(b=>b.id)])],serial:capturePriorityCounter,extraMode,done,bondsActivated,bondTrySignature};}
+function clearMotion(){epoch++;captureAnimator.cancel();document.querySelectorAll('.flight,.pixel-flight,.suction-ray,.net-effect,#slots .crate,#rescueSlots .crate,#board .pixel').forEach(node=>node.getAnimations().forEach(a=>a.cancel()));document.querySelectorAll('.flight,.pixel-flight,.suction-ray,.net-effect').forEach(x=>x.remove());active=0;arrivals=0;netBusy=false;}
+function restoreState(state,pumpNow=true){grabMode=false;clearMotion();grid=state.grid.slice();queue=state.queue.map(q=>q.map(b=>({...b})));slots=state.slots.map(b=>b?({...b,ready:true,running:false,display:b.n}):null);rescueSlots=(state.rescueSlots??[null,null]).map(b=>b?({...b,ready:true,running:false,display:b.n}):null);completedBalls=[...(state.completed??[])];capturePriorityCounter=state.serial??Math.max(0,...[...slots,...rescueSlots].filter(Boolean).map(b=>b.serial??0));extraMode=state.extraMode;bondsActivated=state.bondsActivated??0;bondTrySignature=state.bondTrySignature??'';freshBondIds.clear();done=false;highlight=false;hintIndex=-1;pressureLevel=0;$('endOverlay').hidden=true;render();if(pumpNow)pump();}
+async function checkpoint(tool,started=false,runtime=snapshot()){if(!economy?.session)return;await economy.checkpoint(runtime,undoHistory,tool,started);usedTools=economy.session.usedTools;}
+function ballLocation(id){for(const [zone,list,elementId] of [['normal',slots,'slots'],['rescue',rescueSlots,'rescueSlots']]){const index=list.findIndex(b=>b?.id===id);if(index>=0)return {zone,list,index,ball:list[index],node:$(elementId).children[index]};}return null;}
+function renderRescue(){let box=$('rescueZone');if(!box){box=document.createElement('section');box.id='rescueZone';box.className='rescue-zone';const title=document.createElement('h3');title.textContent='独立救援区 · 空槽不接收新球';const list=document.createElement('div');list.id='rescueSlots';list.className='rescue-slots';const note=document.createElement('small');note.textContent='救援球继续吸附；清空后恢复动态绑定触发。';box.append(title,list,note);$('slots').after(box);}box.hidden=!(economy?.session?.revives||rescueSlots.some(Boolean));$('rescueSlots').replaceChildren(...rescueSlots.map(b=>{const n=document.createElement('div');n.className=b?'crate':'slot';if(b){ballFace(n,b.n);n.style.setProperty('--ball',palettes[level][b.c]);n.title=b.bond?'绑定伙伴 #'+b.bond:'';}else n.textContent='+';return n;}));}
 function updateTools(){
  if(!grid)return;
  $('undoStock').textContent=`库存 ${inventory.undo} · ${undoHistory.length?'可撤回':'暂无记录'}`;
@@ -88,17 +94,17 @@ function updateTools(){
  $('netStock').textContent=`库存 ${inventory.net}`;
  $('toolGrab').classList.toggle('armed',grabMode);
  $('toolGrab').setAttribute('aria-pressed',String(grabMode));
- $('toolUndo').disabled=(!stable()&&!done)||(!undoHistory.length&&inventory.undo>0);
+ $('toolUndo').disabled=done||!stable()||(!undoHistory.length&&inventory.undo>0);
  $('toolExtra').disabled=(!stable()&&!done)||extraMode!==0||done;
  $('toolGrab').disabled=netBusy||done||(!grabMode&&(slots.every(Boolean)||!queue.some(q=>q.length)));
  $('toolNet').disabled=netBusy||!stable()||done||!grid.some((v,k)=>v>=0&&exposed(grid,k));
  $('toolHelp').textContent=grabMode?'👆 随手拿已开启：点击下方3×4任意可见球（包括第二、三排），点击道具可取消。':extraMode===1?'第六槽已开启，直到放入并腾空后自动关闭。':extraMode===2?'第六槽已使用，球离开后将自动关闭。':'撤回上一步、增加第六槽；随手拿能从当前12颗可见球中任选一颗。';
 }
-function openAd(type){if(done){$('endOverlay').hidden=true;done=false;}pendingAd=type;$('adPrompt').hidden=false;$('adClaim').textContent=`模拟广告完成 · 领取${type==='undo'?'撤回':type==='extra'?'扩容':type==='grab'?'随手拿':'捕捉网'} +1`;}
-function useUndo(){if(!stable()&&!done)return;if(!undoHistory.length){$('status').textContent='还没有可撤回的捕捉操作';return;}if(!inventory.undo){openAd('undo');return;}usedTools=true;inventory.undo--;saveInventory();const state=undoHistory.pop();restoreState(state);$('status').textContent='↶ 已撤回上一步，棋盘和捕捉球均已恢复';updateTools();}
-function useExtra(){if(!stable()&&!done||done||extraMode!==0)return;if(!inventory.extra){openAd('extra');return;}usedTools=true;inventory.extra--;saveInventory();extraMode=1;slots.push(null);render();$('status').textContent='▣＋ 已增加第六个槽位，使用后自动收回';updateTools();}
+function openAd(type){void economy?.advert(type);}
+async function useUndo(){if(operationPending||economy?.busy||done||!stable())return;if(!undoHistory.length){$('status').textContent='还没有可撤回的捕捉操作';return;}if(!inventory.undo){openAd('undo');return;}const before=snapshot(),history=structuredClone(undoHistory);operationPending=true;try{const state=undoHistory.pop();restoreState(state,false);await checkpoint('undo',true);$('status').textContent='已撤销并扣除1个撤销道具';}catch(e){undoHistory=history;restoreState(before,false);economy.error(e);}finally{operationPending=false;pump();updateTools();}}
+async function useExtra(){if(operationPending||economy?.busy||!stable()||done||extraMode!==0)return;if(!inventory.extra){openAd('extra');return;}const before=snapshot();operationPending=true;try{extraMode=1;slots.push(null);await checkpoint('extra',true);render();$('status').textContent='已增加第六个普通槽位，使用后自动收回';}catch(e){restoreState(before,false);economy.error(e);}finally{operationPending=false;updateTools();}}
 function useGrab(){
- if(done||netBusy)return;
+ if(operationPending||economy?.busy||done||netBusy)return;
  if(grabMode){grabMode=false;updateQueue();updateTools();$('status').textContent='已取消随手拿，不消耗道具';return;}
  if(slots.every(Boolean)){$('status').textContent='捕捉槽位已满，先腾出一个槽位';return;}
  if(!queue.some(q=>q.slice(0,3).length))return;
@@ -107,9 +113,9 @@ function useGrab(){
 }
 // V0.22.7: A net pixel consumes the same amount of capture-ball capacity.
 // Rebalance on a cloned state first, preserving color totals, undo and bond integrity.
-function findBalancedNetPlan(available){return rules.findBalancedNetPlan(grid,queue,slots,available);}
+function findBalancedNetPlan(available){const hasRescue=rescueSlots.some(Boolean),combined=hasRescue?[...slots,...rescueSlots]:slots;const plan=rules.findBalancedNetPlan(grid,queue,combined,available);if(!plan)return null;return {...plan,rescueSlots:hasRescue?plan.slots.slice(slots.length):[null,null],slots:plan.slots.slice(0,slots.length)};}
 async function useNet(){
- if(done||!stable())return;
+ if(operationPending||economy?.busy||done||!stable())return;
  const available=[...new Set(grid.map((v,k)=>v>=0&&exposed(grid,k)?v:-1).filter(v=>v>=0))];
  if(!available.length)return;
  if(!inventory.net){openAd('net');return;}
@@ -117,7 +123,7 @@ async function useNet(){
  if(!plan||!plan.pixels.length)return;
  grabMode=false;
  undoHistory.push(snapshot());if(undoHistory.length>20)undoHistory.shift();
- usedTools=true;inventory.net--;saveInventory();netBusy=true;unlockAudio();sfx('open');
+ const planned=snapshot();planned.grid=grid.map((v,k)=>plan.pixels.includes(k)?-1:v);planned.queue=plan.queue;planned.slots=plan.slots;planned.rescueSlots=plan.rescueSlots;const remainingIds=new Set([...plan.slots,...plan.rescueSlots].filter(Boolean).map(b=>b.id));planned.completed=[...new Set([...planned.completed,...[...slots,...rescueSlots].filter(b=>b&&!remainingIds.has(b.id)).map(b=>b.id)])];operationPending=true;try{await checkpoint('net',true,planned);}catch(e){undoHistory.pop();economy.error(e);operationPending=false;return;}operationPending=false;netBusy=true;unlockAudio();sfx('open');
  const token=epoch,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const board=$('board'),net=document.createElement('div');net.className='net-effect';net.textContent='🥅';net.setAttribute('aria-hidden','true');
  const rect=board.getBoundingClientRect();
@@ -139,7 +145,7 @@ async function useNet(){
  net.remove();
  if(token!==epoch)return;
  // Commit the corresponding capture-ball reductions in a single atomic step.
- queue=plan.queue;slots=plan.slots;
+ queue=plan.queue;slots=plan.slots;rescueSlots=plan.rescueSlots;completedBalls=planned.completed;
  if(slots.length===6&&extraMode===2&&!slots[5]){slots.pop();extraMode=0;}
  netBusy=false;hintIndex=-1;highlight=false;bondTrySignature='';
  render();pump();
@@ -158,7 +164,7 @@ function updateFront(){
  $('frontSound').textContent=soundOn?'🔊 音效开':'🔇 音效关';
 }
 function showPage(which='home'){document.body.classList.remove('screen-game');$('endOverlay').hidden=true;document.querySelectorAll('.front-page').forEach(e=>e.classList.toggle('active',e.id===which+'Page'));updateFront();playHomeMusic();}
-function enterGame(n){if(!levelData[n]||(campaign&&!campaign.access(n)))return;document.body.classList.add('screen-game');stopHomeMusic();start(n);window.scrollTo(0,0);}
+function enterGame(n){void start(n);}
 let N=22;
 let level=0,grid,slots,queue,total,done=false,highlight=false;
 let capturePriorityCounter=0;
@@ -178,17 +184,61 @@ function generate(...args){return rules.generate(...args);}
 // Each candidate must be solvable from the current board and occupied slots.
 let bondsActivated=0,bondTrySignature='',freshBondIds=new Set();
 function activateBondsIfReady(){
+ if(rescueSlots.some(b=>b&&b.n>0))return false;
  const result=rules.activateBonds({grid,queue,slots,total,bondsActivated,bondTrySignature,done,active,arrivals,netBusy});
  bondsActivated=result.bondsActivated;bondTrySignature=result.bondTrySignature;
  for(const id of result.freshBondIds)freshBondIds.add(id);
  return result.activated;
 }
-let seed=20261124,difficulty=2,report,hintIndex=-1;let busy=false,epoch=0;const pause=ms=>new Promise(r=>setTimeout(r,ms));function start(l){if(!levelData[l]||(campaign&&!campaign.access(l)))return;usedTools=false;animationAudit={peakBalls:0,peakParticles:0,duplicatePixels:0,events:[],observations:[]};campaign?.reset();if(isOfficial)seed=20261124;$('endOverlay').hidden=true;clearMotion();busy=false;document.querySelectorAll(".flight,.pixel-flight,.suction-ray,.net-effect").forEach(x=>x.remove());document.querySelector("main").classList.remove("busy");level=l;capturePriorityCounter=0;const data=levelData[l];N=data.board.width;
-rules=createRules({size:N,levelIndex:data.rules.legacyLevelIndex,seed:(data.generation.seed+seed-20261124)>>>0,bondMilestones:data.rules.bondMilestones});
-grid=art(l);total=grid.filter(v=>v>=0).length;
-report=seed===20261124?{q:structuredClone(data.queue)}:generate(grid,(data.generation.seed+seed-20261124+data.rules.legacyLevelIndex)>>>0,difficulty);
+let seed=20261124,difficulty=2,report,hintIndex=-1;let busy=false,epoch=0;const pause=ms=>new Promise(r=>setTimeout(r,ms));function startBase(l,frozenLevel=null){if(!levelData[l]||(!frozenLevel&&campaign&&!campaign.access(l)))return;usedTools=false;animationAudit={peakBalls:0,peakParticles:0,duplicatePixels:0,events:[],observations:[]};campaign?.reset();if(isOfficial)seed=20261124;$('endOverlay').hidden=true;clearMotion();busy=false;document.querySelectorAll(".flight,.pixel-flight,.suction-ray,.net-effect").forEach(x=>x.remove());document.querySelector("main").classList.remove("busy");level=l;capturePriorityCounter=0;const data=frozenLevel??levelData[l];N=data.board.width;palettes[l]=data.palette;
+rules=createRules({size:N,levelIndex:data.rules.legacyLevelIndex,seed:frozenLevel?data.generation.seed:(data.generation.seed+seed-20261124)>>>0,bondMilestones:data.rules.bondMilestones});
+grid=data.board.cells.slice();total=grid.filter(v=>v>=0).length;
+report=isOfficial||frozenLevel||(seed===20261124&&difficulty===2)?{q:structuredClone(data.queue)}:generate(grid,(data.generation.seed+seed-20261124+data.rules.legacyLevelIndex)>>>0,difficulty);
 bondsActivated=0;bondTrySignature='';freshBondIds.clear();
-queue=report.q.map(col=>col.slice());slots=Array(5).fill(null);extraMode=0;grabMode=false;netBusy=false;undoHistory=[];pendingAd=null;if($('adPrompt'))$('adPrompt').hidden=true;active=0;arrivals=0;pressureLevel=0;done=false;highlight=false;hintIndex=-1;render();}function ballFace(node,n){node.replaceChildren();for(const cls of ["ball-light","ball-top","ball-bottom","ball-num"]){let el=document.createElement("span");el.className=cls;if(cls==="ball-num")el.textContent=n;else el.setAttribute("aria-hidden","true");node.append(el);}}
+queue=report.q.map(col=>col.slice());slots=Array(5).fill(null);rescueSlots=[null,null];completedBalls=[];extraMode=0;grabMode=false;netBusy=false;undoHistory=[];pendingAd=null;if($('adPrompt'))$('adPrompt').hidden=true;active=0;arrivals=0;pressureLevel=0;done=false;highlight=false;hintIndex=-1;render();}function ballFace(node,n){node.replaceChildren();for(const cls of ["ball-light","ball-top","ball-bottom","ball-num"]){let el=document.createElement("span");el.className=cls;if(cls==="ball-num")el.textContent=n;else el.setAttribute("aria-hidden","true");node.append(el);}}
+async function start(l,resuming=null,testOptions={}){
+ if(operationPending||economy?.busy||!economy)return;
+ operationPending=true;
+ try{
+  if(!levelData[l]){
+   if(resuming)throw Error('当前会话关卡已停用或不在本次正式目录中，请在首页点击“放弃未结束挑战”后选择其他关卡');
+   return;
+  }
+  if(!resuming&&economy.session&&!['won','lost','exited'].includes(economy.session.status)){
+   if(!confirm('重新开始会结束当前挑战。已开始操作且不受保护的关卡将扣1体力，是否继续？')){if(!isOfficial)$('difficulty').value=String(difficulty);return;}
+   // Retire old animation callbacks before the asynchronous final transaction.
+   done=true;clearMotion();await economy.finish('exited');
+  }
+  if(!isOfficial&&!resuming){
+   if(testOptions.seed!==undefined)seed=testOptions.seed;
+   if(testOptions.difficulty!==undefined)difficulty=testOptions.difficulty;
+  }
+  let session=resuming;
+  if(!session&&!isOfficial){
+   startBase(l);
+   // Only the isolated test catalog receives a materialized generated queue.
+   // The original loaded level and all official catalog entries stay unchanged.
+   const testLevel=structuredClone(levelData[l]);
+   testLevel.queue=structuredClone(queue);testLevel.generation.seed=rules.seed;delete testLevel.referenceSolution;
+   session=await economy.begin(l,testLevel);
+  }else{
+   session??=await economy.begin(l);
+   const index=levelData.findIndex(d=>d.id===session.levelId);
+   if(index<0)throw Error('当前会话关卡已停用，请在首页点击“放弃未结束挑战”后选择其他关卡');
+   startBase(index,session.level);
+  }
+  undoHistory=structuredClone(session.history);usedTools=session.usedTools;restoreState(session.runtime,false);
+  document.body.classList.add('screen-game');stopHomeMusic();window.scrollTo(0,0);
+  if(session.status==='rescue-pending'){done=true;economy.showRescue();}else pump();
+ }catch(e){if(e.message.includes('体力不足'))economy.insufficient();else economy.error(e);}
+ finally{operationPending=false;}
+}
+async function leaveGame(){
+ if(operationPending||economy?.busy)return;operationPending=true;const before=grid?snapshot():null,wasNetBusy=netBusy;done=true;clearMotion();
+ try{if(economy?.session&&!['won','lost','exited'].includes(economy.session.status)){if(!wasNetBusy)await checkpoint(undefined,false,before);await economy.finish('exited');}showPage('home');}
+ catch(e){if(before)restoreState(before,false);economy.error(e);}finally{operationPending=false;}
+}
+
 function ballNumber(node,n){node.querySelector(".ball-num").textContent=n;}
 async function flyPixel(k,node,color,token,reduced,onArrival,ballId){if(token!==epoch)return;let cell=$('board').children[k],r=cell.getBoundingClientRect(),ghost=document.createElement('div');ghost.className='pixel-flight';ghost.dataset.ballId=String(ballId);ghost.dataset.pixel=String(k);Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',background:color});if(!reduced)document.body.append(ghost);if(inspection){const live=[...document.querySelectorAll('.pixel-flight')],balls=new Set(live.map(e=>e.dataset.ballId)).size;animationAudit.peakBalls=Math.max(animationAudit.peakBalls,balls);animationAudit.peakParticles=Math.max(animationAudit.peakParticles,live.length);if(new Set(live.map(e=>e.dataset.pixel)).size!==live.length)animationAudit.duplicatePixels++;if(animationAudit.observations.length<200)animationAudit.observations.push({balls,particles:live.length,at:performance.now()});inspectRuntime();}cell.classList.add('captured');let t=node.getBoundingClientRect(),dx=t.left+t.width/2-r.left-r.width/2,dy=t.top+t.height/2-r.top-r.height/2;let ray=document.createElement('div');ray.className='suction-ray';ray.style.setProperty('--ray',color);ghost.style.setProperty('--ray',color);Object.assign(ray.style,{left:r.left+r.width/2+'px',top:r.top+r.height/2-4+'px',width:Math.hypot(dx,dy)+'px',transform:`rotate(${Math.atan2(dy,dx)}rad)`});if(!reduced){document.body.append(ray);ray.animate([{opacity:0},{opacity:.65,offset:.25},{opacity:0}],{duration:380,fill:'forwards'});}try{if(!reduced)await ghost.animate([{transform:'scale(1)',opacity:1},{transform:'translate(0,7px) scale(1.18)',offset:.16},{transform:`translate(${dx*.65}px,${dy*.72}px) scale(.9)`,offset:.72},{transform:`translate(${dx}px,${dy}px) scale(.25)`,opacity:.5}],{duration:380,easing:'cubic-bezier(.35,.05,.65,1)',fill:'forwards'}).finished;}catch(e){}ghost.remove();ray.remove();if(token!==epoch)return;onArrival();node.classList.remove('impact');void node.offsetWidth;node.classList.add('impact');}
 let active=0,arrivals=0,pressureLevel=0;
@@ -284,14 +334,16 @@ function updateQueue(bump=-1){
  drawBondLines();
  $('remaining').textContent=`剩余捕捉球：${queue.reduce((n,c)=>n+c.length,0)} 个`;
 }
-async function showEnd(result){
- const endingEpoch=epoch;campaign?.reset();
+async function showEnd(result,alreadySettled=false){
+ const endingEpoch=epoch,endingSession=economy?.session?.id;
+ if(!alreadySettled&&economy){try{await checkpoint(undefined,false);if(endingEpoch!==epoch||endingSession!==economy?.session?.id)return;if(result==='lose'){const state=await economy.fail();if(state==='pending')return;alreadySettled=true;}}catch(e){economy.error(e);return;}}
+ if(endingEpoch!==epoch||endingSession!==economy?.session?.id)return;campaign?.reset();
  const win=result==='win',occupied=slots.filter(Boolean).length,available=queue.reduce((n,col)=>n+col.length,0);
  $('endDialog').classList.toggle('lose',!win);
  $('endIcon').textContent=win?'🎉':'💔';
  $('endTitle').textContent=win?'救援成功！':'挑战失败！';
  let first=false,saveError='';
- if(win&&campaign){$('status').textContent='通关已确认，正在保存收藏…';try{const record=await campaign.win(level,usedTools);first=record.newAnimal;syncCampaignProgress();}catch(error){saveError='收藏保存失败：'+error.message+'。可重玩此关重试。';}if(endingEpoch!==epoch)return;}
+ if(win&&economy){$('status').textContent='通关已确认，正在保存收藏…';try{const record=await economy.finish('won');first=record.newAnimal&&isOfficial;saveError=record.warning??'';syncCampaignProgress();}catch(error){saveError='收藏保存失败：'+error.message+'。可重玩此关重试。';}if(endingEpoch!==epoch)return;}
  if(win&&!campaign){if(!progress.captured.includes(level))progress.captured.push(level);progress.unlocked=Math.max(progress.unlocked,Math.min(levels.length,level+2));saveProgress();}
  $('endMessage').textContent=saveError||(win?(campaign?`成功完成 ${levels[level]}！${first?'首次收集这只动物。':'收藏记录已保留。'}`:'试玩通关成功，不写入正式收藏'):occupied>=slots.length?`${slots.length} 个捕捉槽位都被占满，剩余捕捉球无法进入，动物像素仍未清空。`:available===0?'捕捉球已全部用完，但动物像素尚未清空。':'当前已无合法操作。');
  $('endRetry').textContent=win&&level<levels.length-1?'下一关':'重新挑战';
@@ -299,23 +351,23 @@ async function showEnd(result){
  $('endSecondary').textContent=win?'再玩一局':'换一局';
  $('endSecondary').onclick=()=>{if(!isOfficial)seed=(seed+1)>>>0;start(level)};
  if(first){$('endTitle').textContent='新动物解锁！';campaign.firstCapture(level);$('endRetry').textContent=level<levels.length-1?'继续挑战':'再次挑战';$('endSecondary').textContent='查看图鉴';$('endSecondary').onclick=()=>{clearMotion();showPage('collection');};}
- $('endOverlay').hidden=false; $('endRescue').hidden=win||(!inventory.undo&&!inventory.extra&&!undoHistory.length);$('endRescue').onclick=()=>{if(undoHistory.length){if(inventory.undo)useUndo();else openAd('undo');}else if(inventory.extra&&extraMode===0){$('endOverlay').hidden=true;done=false;useExtra();}else openAd('undo');};updateTools();
+ $('endOverlay').hidden=false;$('endRescue').hidden=true;updateTools();
 }
-function refresh(){inspectRuntime();updatePressure();let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4),ball=queue[col]?.[row];if(d?.tagName==='BUTTON')d.disabled=done||!(row===0?topPairColumns({q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},col,slots.length):(grabMode&&!ball?.bond&&slots.some(x=>!x)));}if(active||arrivals){$('status').textContent='捕捉中 · 可继续选择';return;}activateBondsIfReady();let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'救援成功！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}
+function refresh(){inspectRuntime();updatePressure();let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4),ball=queue[col]?.[row];if(d?.tagName==='BUTTON')d.disabled=done||!(row===0?topPairColumns({q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},col,slots.length):(grabMode&&!ball?.bond&&slots.some(x=>!x)));}if(active||arrivals){$('status').textContent='捕捉中 · 可继续选择';return;}const activated=activateBondsIfReady();if(activated&&!operationPending)void checkpoint().catch(e=>economy?.error(e));let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'救援成功！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}
 // Engine confirmation is serial; only presentation runs in independent ball lanes.
 function pump(){
  if(done||!grid)return;
- const events=confirmCaptures(rules,grid,slots);
+ const events=confirmRuntime(rules,{grid,slots,rescueSlots});
  if(events.length){if(inspection)animationAudit.events.push(...events);captureAnimator.enqueue(events);}
  for(let j=0;j<slots.length;j++){const b=slots[j];$('slots').children[j]?.classList.toggle('waiting',!!b&&b.ready&&b.n>0&&!b.running);}
  refresh();
 }
 const captureAnimator=createCaptureAnimator({
  limit:12,perBall:2,
- start(id){const j=slots.findIndex(b=>b?.id===id);if(j<0)return;slots[j].running=true;$('slots').children[j].classList.add('open');sfx('open');},
+ start(id){const loc=ballLocation(id);if(!loc)return;loc.ball.running=true;loc.node.classList.add('open');sfx('open');},
  changed(){const previous=active;active=captureAnimator.active;if(previous>0&&!active)queueMicrotask(()=>{if(document.body.classList.contains('screen-game'))pump();});},
  async play(event,signal){
-  const t=slots[event.slot],node=$('slots').children[event.slot],token=epoch;
+  const loc=ballLocation(event.ballId);if(!loc)return;const t=loc.ball,node=loc.node,token=epoch;
   if(!t||t.id!==event.ballId||signal.aborted)return;
   node.classList.add('open');node.classList.remove('waiting');sfx('suck');
   await flyPixel(event.pixel,node,palettes[level][event.color],token,matchMedia('(prefers-reduced-motion: reduce)').matches,()=>{
@@ -325,25 +377,25 @@ const captureAnimator=createCaptureAnimator({
   },event.ballId);
  },
  async finish(id,signal){
-  const j=slots.findIndex(b=>b?.id===id);if(j<0||signal.aborted)return;
-  const t=slots[j],node=$('slots').children[j],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loc=ballLocation(id);if(!loc||signal.aborted)return;const {index:j,list,zone}=loc;
+  const t=loc.ball,node=loc.node,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   node.classList.remove('open','impact');sfx('close');
   if(t.n===0){
    sfx('full');node.classList.add('departing');await pause(reduced?0:180);
-   if(signal.aborted||slots[j]!==t)return;
-   slots[j]=null;node.className='slot';node.textContent='+';node.style.removeProperty('--ball');
-   if(j===5&&extraMode===2){slots.pop();extraMode=0;node.remove();$('slots').classList.remove('expanded');}
+   if(signal.aborted||list[j]!==t)return;
+   list[j]=null;if(!completedBalls.includes(t.id))completedBalls.push(t.id);node.className='slot';node.textContent='+';node.style.removeProperty('--ball');
+   if(zone==='normal'&&j===5&&extraMode===2){slots.pop();extraMode=0;node.remove();$('slots').classList.remove('expanded');}
   }
   t.running=false;updateQueue();updatePressure();
  }
 });
 async function pick(i,row=0){
- if(netBusy||done||row>2||row<0||!queue[i]?.[row])return;
+ if(operationPending||economy?.busy||netBusy||done||row>2||row<0||!queue[i]?.[row])return;
  const selections=rules.selection(queue,slots,i,row,grabMode);
  if(!selections||!selections.length)return; // Invalid bond/one free slot: silently ignore.
  const free=slots.map((v,j)=>v?null:j).filter(v=>v!==null);
  if(free.length<selections.length)return;
- if(grabMode){if(inventory.grab<=0){grabMode=false;updateQueue();updateTools();return;}usedTools=true;inventory.grab--;saveInventory();grabMode=false;}
+ const tool=grabMode?'grab':undefined;if(grabMode&&inventory.grab<=0){grabMode=false;updateQueue();updateTools();return;}const before=snapshot(),oldHistory=structuredClone(undoHistory);grabMode=false;operationPending=true;
  undoHistory.push(snapshot());if(undoHistory.length>20)undoHistory.shift();
  unlockAudio();sfx('click');highlight=false;hintIndex=-1;
  const token=epoch,p=palettes[level],moves=[];
@@ -357,6 +409,7 @@ async function pick(i,row=0){
   target.classList.add('arriving');
   moves.push({box,t,from,to,target});
  }
+ try{await checkpoint(tool,true);}catch(e){undoHistory=oldHistory;restoreState(before,false);operationPending=false;economy.error(e);return;}operationPending=false;
  arrivals+=moves.length;updatePressure();updateQueue(i);updateTools();
  $('hint').disabled=true;$('status').textContent='捕捉中 · 可继续选择';
  await Promise.all(moves.map(async({box,t,from,to,target})=>{
@@ -371,10 +424,11 @@ async function pick(i,row=0){
  }));
  if(token===epoch)pump();
 }
-function render(){$('slots').classList.toggle('expanded',slots.length===6);$('validation').textContent='';let p=palettes[level],left=grid.filter(v=>v>=0).length;$('level').textContent=`第 ${level+1} / ${levels.length} 关 · ${levels[level]}`;$('count').textContent=`${total-left} / ${total} 像素`;$('bar').style.width=(100*(total-left)/total)+'%';let b=$('board');b.style.gridTemplateColumns=`repeat(${N},1fr)`;b.replaceChildren(...grid.map((v,i)=>{let d=document.createElement('div');d.className='pixel '+(v<0?'gone':exposed(grid,i)?'exposed':'');if(v>=0)d.style.background=p[v];return d;}));$('slots').replaceChildren(...Array.from({length:slots.length},(_,i)=>{let d=document.createElement('div'),s=slots[i];d.className=(s?'crate':'slot')+(i===5?' bonus':'');if(s)ballFace(d,s.n);else d.textContent="+";if(s)d.style.setProperty("--ball",p[s.c]);return d;}));updateQueue();updatePressure();$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':level===levels.length-1?'全部动物救援成功！':'救援成功！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);$('hint').disabled=done;$('hint').textContent='提示';updateTools();}
-$('toolUndo').onclick=useUndo;$('toolExtra').onclick=useExtra;$('toolGrab').onclick=useGrab;$('toolNet').onclick=useNet;$('adCancel').onclick=()=>{$('adPrompt').hidden=true;pendingAd=null};$('adClaim').onclick=()=>{if(!pendingAd)return;inventory[pendingAd]++;saveInventory();const t=pendingAd;pendingAd=null;$('adPrompt').hidden=true;updateTools();$('status').textContent=`已领取${t==='undo'?'撤回一步':t==='extra'?'增加槽位':t==='grab'?'随手拿':'捕捉网'}道具 +1（模拟广告）`;if(undoHistory.length&&t==='undo')useUndo();else if(t==='extra'&&extraMode===0)useExtra();else if(t==='grab')useGrab();else if(t==='net')useNet();};$('gameHome').onclick=()=>{clearMotion();showPage('home');};$('endHome').onclick=()=>{clearMotion();showPage('home');};$('frontStart').onclick=()=>enterGame(Math.max(0,Math.min(levels.length-1,progress.unlocked-1)));$('frontLevels').onclick=()=>showPage('levels');$('frontRules').onclick=()=>showPage('rules');$('frontCollection').onclick=()=>showPage('collection');$('frontSettings').onclick=()=>showPage('settings');document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>showPage('home'));$('mascot').onclick=()=>{const m=$('mascot');m.classList.remove('sparkle');void m.offsetWidth;m.classList.add('sparkle');};$('frontSound').onclick=()=>{$('sound').click();updateFront();};$('reset').onclick=()=>start(level);$('next').onclick=()=>start(level+1);$('hint').onclick=()=>{if(active||arrivals||done||grabMode)return;const state={a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0)),bondsActivated,bondTrySignature};const temporary=slots.length===6;const r=temporary?solve(state,12000,6):rules.solveLevel(state,{budget:12000,capacity:5,total,bondsActivated});highlight=!!r.path;hintIndex=r.path?.[0]??-1;render();$('status').textContent=r.path?(temporary?'金框为当前六槽局面建议；临时槽回收后请重新获取提示':'金框球可沿共享规则验证路径通关（每步等待捕捉结束）'):['unknown','budget'].includes(r.status)?'搜索达到上限，暂无法判断':'当前未找到无道具通关路径，可尝试道具或重开';};$('difficulty').onchange=e=>{if(isOfficial)return;difficulty=Number(e.target.value);start(level);};$('random').onclick=()=>{if(isOfficial)return;seed=(seed+1)>>>0;start(level);};showPage('home');
+function render(){renderRescue();$('slots').classList.toggle('expanded',slots.length===6);$('validation').textContent='';let p=palettes[level],left=grid.filter(v=>v>=0).length;$('level').textContent=`第 ${level+1} / ${levels.length} 关 · ${levels[level]}`;$('count').textContent=`${total-left} / ${total} 像素`;$('bar').style.width=(100*(total-left)/total)+'%';let b=$('board');b.style.gridTemplateColumns=`repeat(${N},1fr)`;b.replaceChildren(...grid.map((v,i)=>{let d=document.createElement('div');d.className='pixel '+(v<0?'gone':exposed(grid,i)?'exposed':'');if(v>=0)d.style.background=p[v];return d;}));$('slots').replaceChildren(...Array.from({length:slots.length},(_,i)=>{let d=document.createElement('div'),s=slots[i];d.className=(s?'crate':'slot')+(i===5?' bonus':'');if(s)ballFace(d,s.n);else d.textContent="+";if(s)d.style.setProperty("--ball",p[s.c]);return d;}));updateQueue();updatePressure();$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':level===levels.length-1?'全部动物救援成功！':'救援成功！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);$('hint').disabled=done;$('hint').textContent='提示';updateTools();}
+$('toolUndo').onclick=useUndo;$('toolExtra').onclick=useExtra;$('toolGrab').onclick=useGrab;$('toolNet').onclick=useNet;$('adCancel').onclick=()=>{$('adPrompt').hidden=true;pendingAd=null};$('adClaim').onclick=()=>{if(pendingAd)openAd(pendingAd);};$('gameHome').onclick=leaveGame;$('endHome').onclick=leaveGame;$('frontStart').onclick=()=>enterGame(Math.max(0,Math.min(levels.length-1,progress.unlocked-1)));$('frontLevels').onclick=()=>showPage('levels');$('frontRules').onclick=()=>showPage('rules');$('frontCollection').onclick=()=>showPage('collection');$('frontSettings').onclick=()=>showPage('settings');document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>showPage('home'));$('mascot').onclick=()=>{const m=$('mascot');m.classList.remove('sparkle');void m.offsetWidth;m.classList.add('sparkle');};$('frontSound').onclick=()=>{$('sound').click();updateFront();};$('reset').onclick=()=>start(level);$('next').onclick=()=>start(level+1);$('hint').onclick=()=>{if(operationPending||active||arrivals||done||grabMode)return;if(rescueSlots.some(Boolean)){$('status').textContent='救援区占用时暂停基础五槽提示；清空后可继续使用。';return;}const state={a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0)),bondsActivated,bondTrySignature};const temporary=slots.length===6;const r=temporary?solve(state,12000,6):rules.solveLevel(state,{budget:12000,capacity:5,total,bondsActivated});highlight=!!r.path;hintIndex=r.path?.[0]??-1;render();$('status').textContent=r.path?(temporary?'金框为当前六槽局面建议；临时槽回收后请重新获取提示':'金框球可沿共享规则验证路径通关（每步等待捕捉结束）'):['unknown','budget'].includes(r.status)?'搜索达到上限，暂无法判断':'当前未找到无道具通关路径，可尝试道具或重开';};$('difficulty').onchange=e=>{if(isOfficial)return;void start(level,null,{difficulty:Number(e.target.value)});};$('random').onclick=()=>{if(isOfficial)return;void start(level,null,{seed:(seed+1)>>>0});};showPage('home');
 
 // Campaign progress is separate from historical numeric saves and editor sessions.
 if(campaign)campaign.settings(legacyStorage);
 else {const notice=document.createElement('p');notice.textContent=isPreview?'编辑器试玩 · 临时进度，不写入正式图鉴':'历史关卡测试 · 临时进度，不写入正式图鉴';notice.style.cssText='text-align:center;font-weight:bold;color:#226443';document.querySelector('#front .front-head').after(notice);document.querySelector('#homePage > .front-note').textContent='历史/编辑器独立试玩 · 共 '+levels.length+' 关';}
-window.addEventListener('pagehide',()=>{clearMotion();campaign?.close();});
+try{economy=await createEconomyUI({campaign,levels:levelData,scope:isOfficial?'official':isPreview?'preview':'history',legacyStorage,onResume:s=>start(levelData.findIndex(l=>l.id===s.levelId),s),onRevive:s=>{undoHistory=structuredClone(s.history);restoreState(s.runtime);},onAbandon:()=>showEnd('lose',true),onUpdate:view=>{inventory={...view.state.inventory};updateTools();if(inspection&&grid)inspectRuntime();}});}catch(error){const notice=document.createElement('p');notice.setAttribute('role','alert');notice.className='economy-message';notice.textContent='运营存档加载失败：'+error.message+'。原存档未删除，请备份后修复再刷新。';$('frontStart').before(notice);$('frontStart').disabled=true;}
+window.addEventListener('pagehide',()=>{done=true;clearMotion();economy?.close();campaign?.close();});

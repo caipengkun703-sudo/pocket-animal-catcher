@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "economy-acceptance-5",
+  "order": 5,
+  "name": "新手保护验收 5",
+  "emoji": "🦊",
+  "board": {
+    "width": 3,
+    "height": 3,
+    "cells": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2
+    ]
+  },
+  "palette": [
+    "#78331e",
+    "#d65b20",
+    "#ffad36",
+    "#ffe2a2",
+    "#fff8df",
+    "#211b1a"
+  ],
+  "queue": [
+    [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 3
+      }
+    ],
+    [
+      {
+        "id": 2,
+        "c": 1,
+        "n": 3
+      }
+    ],
+    [
+      {
+        "id": 3,
+        "c": 2,
+        "n": 3
+      }
+    ],
+    []
+  ],
+  "rules": {
+    "ruleset": "animal-catcher-v0229",
+    "slotCapacity": 5,
+    "queueColumns": 4,
+    "visibleRows": 3,
+    "legacyLevelIndex": 0,
+    "bondMilestones": []
+  },
+  "generation": {
+    "algorithm": "legacy-v0229",
+    "seed": 20261124,
+    "difficulty": 2
+  },
+  "referenceSolution": {
+    "scope": "initial-queue-only",
+    "path": [
+      0,
+      1,
+      2
+    ]
+  }
+}

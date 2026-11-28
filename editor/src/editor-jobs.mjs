@@ -1,4 +1,5 @@
 import {playableLevel} from '../../packages/editor-model/index.js';
+import {workerErrorMessage} from './worker-error.mjs';
 
 // Both identity and document revision must match, including late error events.
 export function createWorkerSession(readRevision) {
@@ -10,7 +11,9 @@ export function createWorkerSession(readRevision) {
    stop();const job={worker,revision:readRevision()};active=job;
    const current=()=>active===job&&job.revision===readRevision();
    worker.onmessage=event=>{if(!current())return;stop();onResult(event.data);};
-   worker.onerror=event=>{if(!current())return;stop();onError(event.message);};
+   const failed=event=>{if(!current())return;stop();onError(workerErrorMessage(event));};
+   worker.onerror=failed;
+   worker.onmessageerror=failed;
   }
  };
 }

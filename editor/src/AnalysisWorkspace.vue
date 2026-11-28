@@ -3,6 +3,7 @@ import {computed,onBeforeUnmount,ref,shallowRef,watch} from 'vue';
 import type {Level} from '../../packages/level-format/index.js';
 import {analysisIdentity,canonical,normalizeConfig,PRESETS,DEFAULT_WEIGHTS,STATUS_LABELS,type AnalysisReport,type Config,type Weights} from '../../packages/analysis/index.mjs';
 import {createAnalysisSession} from './analysis-session.mjs';
+import {workerErrorMessage} from './worker-error.mjs';
 import ReplayBoard from './ReplayBoard.vue';
 const props=defineProps<{level:Level;revisionKey:string;proof:number[]|null;available:boolean;active:boolean;documents:{level:Level;revision:string}[]}>();
 const mode=ref<'quick'|'deep'>('quick'),branchBudget=ref(200),totalBudget=ref(20000),runs=ref<10|50|100>(10),seed=ref(20261126),weights=ref<Weights>({...DEFAULT_WEIGHTS});
@@ -44,7 +45,7 @@ function start(forceProof=false){
   const worker=new Worker(new URL('./analysis.worker.ts',import.meta.url),{type:'module'});
   const token=jobs.start(worker,partial=>{report.value=partial;},result=>{running.value=false;report.value=result;const entry={id:'analysis-'+(++sequence),identity:sourceIdentity,cacheKey:key,report:result};entries.value=[...entries.value.filter(e=>e.cacheKey!==key),entry].slice(-20);if(!chosen.value.includes(entry.id))chosen.value.push(entry.id);notice.value='分析完成。模拟通关率仅代表算法策略表现。';},message=>{running.value=false;error.value=message;});
   worker.postMessage({token,level:JSON.parse(JSON.stringify(props.level)),config:settings,path});
- }catch(e){error.value=(e as Error).message;running.value=false;}
+ }catch(e){jobs.stop();error.value=workerErrorMessage(e);running.value=false;}
 }
 function exportReport(){if(!report.value||stale.value)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report.value,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`analysis-${report.value.level.order}-${report.value.status}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}
 const events=computed(()=>{const r=report.value;if(!r)return [];return [

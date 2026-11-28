@@ -1,0 +1,131 @@
+{
+  "format": "animal-catcher-editor-draft",
+  "draftVersion": 1,
+  "id": "draft-economy-binding-rescue-qa",
+  "createdAt": "2026-11-28T13:45:00.000Z",
+  "updatedAt": "2026-11-28T13:45:00.000Z",
+  "revision": 0,
+  "source": {
+    "kind": "import",
+    "id": "economy-binding-rescue",
+    "name": "第9关 · 绑定双球救援验收",
+    "order": 9
+  },
+  "targetPixels": {
+    "min": 9,
+    "max": 9
+  },
+  "queueBasis": "[{\"width\":3,\"height\":3,\"cells\":[0,0,0,1,1,1,2,2,2]},{\"ruleset\":\"animal-catcher-v0229\",\"slotCapacity\":5,\"queueColumns\":4,\"visibleRows\":3,\"legacyLevelIndex\":3,\"bondMilestones\":[]},{\"algorithm\":\"legacy-v0229\",\"seed\":20261124,\"difficulty\":2}]",
+  "pendingJson": null,
+  "level": {
+    "schemaVersion": "1.0.0",
+    "id": "draft-economy-binding-rescue-qa",
+    "order": 39,
+    "name": "第9关 · 绑定双球救援验收",
+    "emoji": "🦊",
+    "board": {
+      "width": 3,
+      "height": 3,
+      "cells": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "palette": [
+      "#78331e",
+      "#d65b20",
+      "#ffad36",
+      "#ffe2a2",
+      "#fff8df",
+      "#211b1a"
+    ],
+    "queue": [
+      [
+        {
+          "id": 1,
+          "c": 0,
+          "n": 1,
+          "bond": 2
+        },
+        {
+          "id": 3,
+          "c": 0,
+          "n": 1
+        },
+        {
+          "id": 4,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 5,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 6,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      [
+        {
+          "id": 2,
+          "c": 0,
+          "n": 1,
+          "bond": 1
+        },
+        {
+          "id": 7,
+          "c": 1,
+          "n": 1
+        },
+        {
+          "id": 8,
+          "c": 2,
+          "n": 1
+        },
+        {
+          "id": 9,
+          "c": 2,
+          "n": 1
+        }
+      ],
+      [],
+      []
+    ],
+    "rules": {
+      "ruleset": "animal-catcher-v0229",
+      "slotCapacity": 5,
+      "queueColumns": 4,
+      "visibleRows": 3,
+      "legacyLevelIndex": 3,
+      "bondMilestones": []
+    },
+    "generation": {
+      "algorithm": "legacy-v0229",
+      "seed": 20261124,
+      "difficulty": 2
+    },
+    "referenceSolution": {
+      "scope": "initial-queue-only",
+      "path": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

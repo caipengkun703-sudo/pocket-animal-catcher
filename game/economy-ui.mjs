@@ -1,0 +1,110 @@
+import './economy.css';
+import {createSessionCommands,createRuntimeSession,rewardRecoveryMessage} from './session-commands.mjs';
+import {openEconomy} from '../packages/economy/store.mjs';
+import {DEFAULT_CONFIG,TOOLS,TOOL_NAMES,copy,rewardText} from '../packages/economy/config.mjs';
+import {FINAL,reduceEconomy,energyView,dayKey,milestoneView} from '../packages/economy/model.mjs';
+import {createAdService} from '../packages/economy/ad-service.mjs';
+import {emptyLibrary,emptyPlayer} from '../packages/operations/model.mjs';
+import {planRescue,runtimeFor} from '../packages/runtime-rescue/index.mjs';
+import {assertLevel} from '../packages/level-format/index.js';
+const $=id=>document.getElementById(id);
+const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
+const button=(text,fn)=>{const b=el('button',text,'economy-button');b.type='button';b.onclick=fn;return b;};
+function dialog(title){const d=el('dialog','','economy-dialog');d.append(el('h2',title));document.body.append(d);return d;}
+export function simulatedAdAdapter(){return {play({signal,onState}){return new Promise(resolve=>{
+  const d=dialog('测试广告 · 不是真实商业广告'),status=el('p','加载中…'),bar=el('progress');bar.max=4;bar.value=0;
+  let ended=false,timer,loading;
+  const end=value=>{if(ended)return;ended=true;clearTimeout(loading);clearInterval(timer);signal.removeEventListener('abort',abort);d.close();d.remove();resolve(value);};
+  const abort=()=>end('closed');signal.addEventListener('abort',abort,{once:true});d.oncancel=e=>{e.preventDefault();end('closed');};
+  const failure=button('模拟加载失败',()=>end('load-failed')),playFail=button('模拟播放失败',()=>end('play-failed'));playFail.disabled=true;
+  d.append(status,bar,el('p','完整观看4秒后发放奖励。提前关闭或失败没有奖励。'),button('提前关闭',()=>end('closed')),failure,playFail);d.showModal();
+  loading=setTimeout(async()=>{if(ended)return;try{await onState('playing');if(ended)return;failure.disabled=true;playFail.disabled=false;status.textContent='播放中 · 4秒';let n=0;timer=setInterval(()=>{bar.value=++n;status.textContent=`播放中 · ${4-n}秒`;if(n===4)end('completed');},1000);}catch{end('load-failed');}},700);
+});}};}
+export async function createEconomyUI({campaign,levels,scope,legacyStorage,onResume,onRevive,onAbandon,onUpdate}){
+  let store,view,testLibrary,working=false;
+  if(scope==='official'){
+    const legacy=()=>{const raw=legacyStorage.getItem('animal-catcher-operations:animalCatcherToolsV019');if(!raw)return null;try{return JSON.parse(raw);}catch{throw Error('旧版正式道具库存无法解析，请备份后修复');}};
+    store=await openEconomy({legacy});
+  }else{
+    const library=emptyLibrary(),config=copy(DEFAULT_CONFIG);testLibrary=library;config.energy.enabled=false;let state=null,player=emptyPlayer();
+    library.entries=levels.map((level,i)=>({levelId:level.id,version:1,animalId:library.animals[0].animalId,name:level.name,sortOrder:i,enabled:true,archived:false,level}));
+    for(const entry of library.entries)player.completed[entry.levelId]={animalId:entry.animalId,version:1,firstAt:new Date().toISOString()};
+    store={async dispatch(action){const r=reduceEconomy(state,action,{config,library,player});state=r.state;player=r.player;return {...r,config};},read(){return this.dispatch({type:'read'});},close(){}};
+  }
+  view=await store.read();
+  const runtimeSession=createRuntimeSession(view.state.sessions[view.state.activeSessionId]);
+  const ad=createAdService(store,simulatedAdAdapter());
+  const box=el('section','','economy-home'),energy=el('strong'),countdown=el('span'),message=el('p','','economy-message');message.setAttribute('role','status');
+  async function resumeLatest(){
+    if(working)return;
+    try{acceptView(await store.read());const current=view.state.sessions[view.state.activeSessionId];if(!current)throw Error('挑战已在其他页面结束，请选择关卡重新挑战');runtimeSession.load(current);await onResume(session());render();}catch(e){showError(e);}
+  }
+  const resume=button('继续未结束的挑战',resumeLatest),exitSaved=button('放弃未结束挑战',()=>action(async()=>{if(!confirm('放弃当前未结束挑战？已开始操作且不受保护的关卡将扣1点体力。'))return;await command('finish',{status:'exited'});}));
+  box.append(energy,countdown,button('广告补充体力',()=>advert('energy')),button('道具背包',inventoryDialog),button('每日签到',signInDialog),resume,exitSaved,message);$('frontStart').before(box);
+  const rewards=button('图鉴收集奖励',milestoneDialog);$('collectedText').after(rewards);
+  const gameInventory=el('div','','economy-gamebar');gameInventory.append(button('道具背包 / 测试广告',inventoryDialog));$('toolHelp').after(gameInventory);
+  if(scope!=='official')box.prepend(el('p','测试模式 · 临时库存和奖励，不写入正式玩家数据'));
+  const rescueDialog=dialog('挑战受阻 · 失败救援');rescueDialog.oncancel=e=>e.preventDefault();
+  function session(){return runtimeSession.session;}
+  function showError(e){message.textContent=e.message;if($('status'))$('status').textContent=e.message;}
+  function acceptView(next){
+    // A delayed read must not replace a newer completed transaction.
+    if(next.state.revision>=view.state.revision)view=next;
+    const recovery=rewardRecoveryMessage(next.result);if(recovery)message.textContent=recovery;
+    render();return next;
+  }
+  function render(){
+    const e=energyView(view.state,view.config);energy.textContent=e.enabled?`体力 ${e.value} / ${e.maximum}`:'体力系统已关闭';
+    const sec=Math.ceil(e.remainingMs/1000);countdown.textContent=e.enabled?(sec?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} 后恢复1点`:'体力已满'):'免费挑战';
+    resume.hidden=exitSaved.hidden=!view.state.activeSessionId;campaign?.acceptPlayer(view.player);onUpdate?.(view);
+    if(runtimeSession.stale(view.state))showError(Error('挑战已在其他页面更新，请刷新页面后继续未结束的挑战，以恢复最新进度'));
+  }
+  const command=createSessionCommands(session,async a=>{runtimeSession.ensureCurrent(view.state);const next=await store.dispatch(a);runtimeSession.committed(a,next.state);acceptView(next);return next;});
+  async function send(a){return acceptView(await store.dispatch(a));}
+  async function action(fn){if(working)return;working=true;message.textContent='';try{return await fn();}catch(e){showError(e);}finally{working=false;render();}}
+  async function advert(scene){return action(async()=>{
+    const expected=session()?copy(session()):null;
+    if(scene==='revive')runtimeSession.ensureCurrent(view.state);
+    const r=await ad.show(scene,expected);acceptView(await store.read());
+    if(r.status==='rewarded'&&scene==='revive'){
+      const restored=runtimeSession.revived(expected,r.update?.result?.session,view.state);
+      rescueDialog.close();await onRevive(restored);
+    }
+    message.textContent=r.status==='rewarded'?'完整观看，奖励已发放。':'广告未完整观看，不发放奖励。';return r;
+  });}
+  function closeButton(d){return button('关闭',()=>{d.close();d.remove();});}
+  function inventoryDialog(){const d=dialog('道具背包');for(const t of TOOLS){const row=el('div','','economy-row');row.append(el('span',`${TOOL_NAMES[t]} × ${view.state.inventory[t]}`),button('测试广告获取 +1',async()=>{d.close();d.remove();await advert(t);inventoryDialog();}));d.append(row);}const details=el('details'),summary=el('summary','获取与消耗记录（最近30笔）');details.append(summary);for(const r of view.state.ledger.slice(-30).reverse())details.append(el('p',`${new Date(r.at).toLocaleString()} · ${r.kind} · ${r.tool?TOOL_NAMES[r.tool]+' '+r.amount:JSON.stringify(r.tools??{})}`));d.append(details,closeButton(d));d.showModal();}
+  function signInDialog(){const d=dialog('七日累计签到'),next=view.state.signIn.count%7;d.append(el('p',`累计签到 ${view.state.signIn.count} 天 · 中断不重置 · 今天${dayKey(Date.now())<=view.state.signIn.lastDay?'已领取或日期回退':'可领取'}`));view.config.signIn.forEach((r,i)=>d.append(el('p',`第${i+1}天：${rewardText(r)}${i===next?' · 下次领取':''}`)));const b=button('领取今日签到',async()=>{await action(()=>send({type:'sign-in'}));d.close();d.remove();signInDialog();});b.disabled=dayKey(Date.now())<=view.state.signIn.lastDay;d.append(b,closeButton(d));d.showModal();}
+  function milestoneDialog(){const d=dialog('图鉴分类收集奖励'),library=campaign?.library??emptyLibrary();for(const m of milestoneView(view.state,view.config,library,view.player)){const row=el('div','','economy-row');row.append(el('span',`${m.name} ${m.collected}/${m.count} · ${rewardText(m.reward)}`));const b=button(m.status==='claimed'?'已领取':m.status==='locked'?'未达成':'领取奖励',async()=>{await action(()=>send({type:'milestone',id:m.id}));d.close();d.remove();milestoneDialog();});b.disabled=m.status!=='available';row.append(b);d.append(row);}d.append(closeButton(d));d.showModal();}
+  function showRescue(){
+    const s=session();if(!s)return;let reason='观看测试广告，把两颗未完成球移至独立救援区；待救援不会扣体力。';let available=s.status==='rescue-pending'&&s.revives<s.reviveLimit&&view.config.simulatedAds&&!runtimeSession.stale(view.state);
+    if(available)try{planRescue(runtimeFor(s.level),s.runtime);}catch(e){available=false;reason=e.message;}
+    rescueDialog.replaceChildren(el('h2','挑战受阻 · 失败救援'),el('p',reason),el('p',`本局复活 ${s.revives}/${s.reviveLimit} · ${s.chargeable?'放弃后扣1体力':'本关免费，不扣体力'}`));
+    const revive=button('观看测试广告复活',async()=>{if(working)return;revive.disabled=true;const r=await advert('revive');if(r?.status!=='rewarded')showRescue();});revive.disabled=!available;
+    const abandon=button('放弃挑战',()=>action(async()=>{await command('finish',{status:'lost'});rescueDialog.close();onAbandon();}));rescueDialog.append(revive,abandon);
+    if(runtimeSession.stale(view.state))rescueDialog.append(button('恢复最新挑战',async()=>{rescueDialog.close();await resumeLatest();}));
+    if(!rescueDialog.open)rescueDialog.showModal();
+  }
+  const timer=setInterval(render,1000);render();message.textContent=rewardRecoveryMessage(view.result);
+  const backup=button('备份运营存档和奖励记录',async()=>{await action(async()=>{acceptView(await store.read());const url=URL.createObjectURL(new Blob([JSON.stringify({format:'animal-catcher-economy-backup',version:1,state:view.state,player:view.player},null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='animal-catcher-economy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});});document.querySelector('#settingsPage .front-panel').append(backup);
+  return {
+    get view(){return view;},get session(){return session();},get busy(){return working||ad.busy;},
+    async begin(index,testLevel){
+      if(testLevel){
+        if(scope==='official')throw Error('正式挑战不能覆盖已发布关卡');
+        assertLevel(testLevel);
+        if(testLevel.id!==levels[index]?.id)throw Error('测试关卡ID不一致');
+        testLibrary.entries[index].level=copy(testLevel);
+      }
+      const r=await store.dispatch({type:'begin',id:'session-'+crypto.randomUUID(),levelId:levels[index].id});runtimeSession.load(r.result.session);acceptView(r);return session();
+    },
+    async checkpoint(runtime,history,tool,started=false){return command('checkpoint',{runtime,history,tool,started,operationId:tool?'use-'+crypto.randomUUID():undefined});},
+    async finish(status){const r=await command('finish',{status});return r.result;},
+    async fail(){const r=await command('fail');if(session().status==='rescue-pending'){showRescue();return 'pending';}return r.result.status;},
+    showRescue,advert,render,
+    async reload(){acceptView(await store.read());},
+    close(){clearInterval(timer);ad.cancel();store.close();},
+    error:showError,
+    insufficient(){const d=dialog('体力不足');d.append(el('p','需要体力的正式关卡暂不可进入。免费关卡、已通关重玩和编辑器试玩不受限制。'),button('测试广告补充体力',async()=>{d.close();d.remove();await advert('energy');}),closeButton(d));d.showModal();}
+  };
+}

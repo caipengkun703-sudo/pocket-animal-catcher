@@ -1,0 +1,46 @@
+import {DEFAULT_CONFIG,assertConfig,copy,ensure} from './config.mjs';
+import {reduceEconomy} from './model.mjs';
+import {DATABASE} from '../operations/store.mjs';
+import {emptyLibrary,emptyPlayer} from '../operations/model.mjs';
+
+export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,now=()=>Date.now(),legacy=null}={}){
+  return new Promise((resolve,reject)=>{
+    if(!indexedDB){reject(Error('IndexedDB不可用，无法保存玩家运营数据'));return;}
+    const request=indexedDB.open(name,2);let rejected=false;
+    request.onupgradeneeded=()=>{for(const key of ['workspace','published','player','economy','economyConfig'])if(!request.result.objectStoreNames.contains(key))request.result.createObjectStore(key);};
+    request.onerror=()=>{rejected=true;reject(request.error);};request.onblocked=()=>{rejected=true;reject(Error('请关闭旧版编辑器/游戏标签页后重试存档升级'));};
+    request.onsuccess=()=>{
+      const db=request.result;if(rejected){db.close();return;}db.onversionchange=()=>db.close();
+      function transact(action){return new Promise((ok,no)=>{
+        const tx=db.transaction(['economy','economyConfig','published','player'],'readwrite'),values={};let result,failure,remaining=4;
+        const fail=e=>{failure=e;tx.abort();};tx.onabort=()=>no(failure??tx.error??Error('运营数据写入失败，操作已回滚'));tx.onerror=()=>{};tx.oncomplete=()=>ok(result);
+        for(const key of ['economy','economyConfig','published','player']){const r=tx.objectStore(key).get('current');r.onsuccess=()=>{values[key]=r.result;if(--remaining)return;
+          try{
+            const config=values.economyConfig??copy(DEFAULT_CONFIG);assertConfig(config);
+            let legacyValue=null;
+            if(values.economy===undefined)try{legacyValue=typeof legacy==='function'?legacy():legacy;}catch(e){throw Error('旧版正式道具库存无法解析，请备份后修复：'+e.message);}
+            const update=reduceEconomy(values.economy,action,{config,library:values.published??emptyLibrary(),player:values.player??emptyPlayer(),now:now(),legacy:legacyValue});
+            tx.objectStore('economy').put(update.state,'current');
+            if(JSON.stringify(update.player)!==JSON.stringify(values.player??emptyPlayer()))tx.objectStore('player').put(update.player,'current');
+            result={...update,config:copy(config)};
+          }catch(e){fail(e);}
+        };}
+      });}
+      // Configuration editing must never initialize a player or grant rewards.
+      function configuration(patch){return new Promise((ok,no)=>{
+        const tx=db.transaction('economyConfig',patch?'readwrite':'readonly');let result,failure;
+        tx.onabort=()=>no(failure??tx.error??Error('运营配置保存失败'));tx.onerror=()=>{};tx.oncomplete=()=>ok(result);
+        const q=tx.objectStore('economyConfig').get('current');q.onsuccess=()=>{
+          try{
+            const previous=q.result??copy(DEFAULT_CONFIG);assertConfig(previous);
+            if(!patch){result={config:copy(previous)};return;}
+            ensure(previous.revision===patch.expectedRevision,'运营配置已在其他页面更新');
+            const config=copy(assertConfig(patch.value));config.revision=previous.revision+1;assertConfig(config);
+            tx.objectStore('economyConfig').put(config,'current');result={config:copy(config)};
+          }catch(e){failure=e;tx.abort();}
+        };
+      });}
+      resolve({dispatch:transact,read:()=>transact({type:'read'}),readConfig:()=>configuration(),saveConfig:(value,expectedRevision)=>configuration({value,expectedRevision}),close:()=>db.close()});
+    };
+  });
+}

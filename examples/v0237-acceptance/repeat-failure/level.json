@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "economy-repeat-failure",
+  "order": 10,
+  "name": "复活后再次失败验收（临时）",
+  "emoji": "🦊",
+  "board": {
+    "width": 4,
+    "height": 4,
+    "cells": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "palette": [
+    "#78331e",
+    "#d65b20",
+    "#ffad36",
+    "#ffe2a2",
+    "#fff8df",
+    "#211b1a"
+  ],
+  "queue": [
+    [
+      {
+        "id": 1,
+        "c": 0,
+        "n": 1
+      },
+      {
+        "id": 2,
+        "c": 0,
+        "n": 1
+      },
+      {
+        "id": 3,
+        "c": 0,
+        "n": 1
+      },
+      {
+        "id": 4,
+        "c": 0,
+        "n": 1
+      },
+      {
+        "id": 5,
+        "c": 1,
+        "n": 1
+      },
+      {
+        "id": 6,
+        "c": 1,
+        "n": 1
+      },
+      {
+        "id": 7,
+        "c": 1,
+        "n": 1
+      },
+      {
+        "id": 8,
+        "c": 1,
+        "n": 1
+      }
+    ],
+    [
+      {
+        "id": 9,
+        "c": 3,
+        "n": 1
+      },
+      {
+        "id": 10,
+        "c": 3,
+        "n": 1
+      },
+      {
+        "id": 11,
+        "c": 3,
+        "n": 1
+      },
+      {
+        "id": 12,
+        "c": 3,
+        "n": 1
+      }
+    ],
+    [
+      {
+        "id": 13,
+        "c": 2,
+        "n": 1
+      },
+      {
+        "id": 14,
+        "c": 2,
+        "n": 1
+      },
+      {
+        "id": 15,
+        "c": 2,
+        "n": 1
+      },
+      {
+        "id": 16,
+        "c": 2,
+        "n": 1
+      }
+    ],
+    []
+  ],
+  "rules": {
+    "ruleset": "animal-catcher-v0229",
+    "slotCapacity": 5,
+    "queueColumns": 4,
+    "visibleRows": 3,
+    "legacyLevelIndex": 3,
+    "bondMilestones": []
+  },
+  "generation": {
+    "algorithm": "legacy-v0229",
+    "seed": 20261124,
+    "difficulty": 2
+  },
+  "referenceSolution": {
+    "scope": "initial-queue-only",
+    "path": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
