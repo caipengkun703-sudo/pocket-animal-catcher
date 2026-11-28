@@ -1,0 +1,51 @@
+{
+  "scope": "Art-only extracted payload before embedding this standalone report; no game source or node_modules present",
+  "testedArchive": "animal-catcher-animal-library-v1-stage1.zip",
+  "testedArchiveSha256": "7c9ff68efa8c3e8eaa6733020b56777249cfe211993f6d803be000f5a184425d",
+  "extractionDirectory": "C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-library-stage1-check-usob923j",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "art-tools/run_quality_tests.py"
+      ],
+      "exitCode": 0,
+      "stdout": "test_black_and_d65_white (test_quality.ColorScienceTests.test_black_and_d65_white) ... ok\ntest_palette_minimum_comes_from_all_fifteen_pairs (test_quality.ColorScienceTests.test_palette_minimum_comes_from_all_fifteen_pairs) ... ok\ntest_sharma_reference_01 (test_quality.ColorScienceTests.test_sharma_reference_01) ... ok\ntest_sharma_reference_02 (test_quality.ColorScienceTests.test_sharma_reference_02) ... ok\ntest_sharma_reference_03 (test_quality.ColorScienceTests.test_sharma_reference_03) ... ok\ntest_sharma_reference_04 (test_quality.ColorScienceTests.test_sharma_reference_04) ... ok\ntest_sharma_reference_05 (test_quality.ColorScienceTests.test_sharma_reference_05) ... ok\ntest_sharma_reference_06 (test_quality.ColorScienceTests.test_sharma_reference_06) ... ok\ntest_sharma_reference_07 (test_quality.ColorScienceTests.test_sharma_reference_07) ... ok\ntest_sharma_reference_08 (test_quality.ColorScienceTests.test_sharma_reference_08) ... ok\ntest_sharma_reference_09 (test_quality.ColorScienceTests.test_sharma_reference_09) ... ok\ntest_sharma_reference_10 (test_quality.ColorScienceTests.test_sharma_reference_10) ... ok\ntest_sharma_reference_11 (test_quality.ColorScienceTests.test_sharma_reference_11) ... ok\ntest_sharma_reference_12 (test_quality.ColorScienceTests.test_sharma_reference_12) ... ok\ntest_sharma_reference_13 (test_quality.ColorScienceTests.test_sharma_reference_13) ... ok\ntest_sharma_reference_14 (test_quality.ColorScienceTests.test_sharma_reference_14) ... ok\ntest_sharma_reference_15 (test_quality.ColorScienceTests.test_sharma_reference_15) ... ok\ntest_sharma_reference_16 (test_quality.ColorScienceTests.test_sharma_reference_16) ... ok\ntest_sharma_reference_17 (test_quality.ColorScienceTests.test_sharma_reference_17) ... ok\ntest_sharma_reference_18 (test_quality.ColorScienceTests.test_sharma_reference_18) ... ok\ntest_sharma_reference_19 (test_quality.ColorScienceTests.test_sharma_reference_19) ... ok\ntest_sharma_reference_20 (test_quality.ColorScienceTests.test_sharma_reference_20) ... ok\ntest_sharma_reference_21 (test_quality.ColorScienceTests.test_sharma_reference_21) ... ok\ntest_sharma_reference_22 (test_quality.ColorScienceTests.test_sharma_reference_22) ... ok\ntest_sharma_reference_23 (test_quality.ColorScienceTests.test_sharma_reference_23) ... ok\ntest_sharma_reference_24 (test_quality.ColorScienceTests.test_sharma_reference_24) ... ok\ntest_sharma_reference_25 (test_quality.ColorScienceTests.test_sharma_reference_25) ... ok\ntest_sharma_reference_26 (test_quality.ColorScienceTests.test_sharma_reference_26) ... ok\ntest_sharma_reference_27 (test_quality.ColorScienceTests.test_sharma_reference_27) ... ok\ntest_sharma_reference_28 (test_quality.ColorScienceTests.test_sharma_reference_28) ... ok\ntest_sharma_reference_29 (test_quality.ColorScienceTests.test_sharma_reference_29) ... ok\ntest_sharma_reference_30 (test_quality.ColorScienceTests.test_sharma_reference_30) ... ok\ntest_sharma_reference_31 (test_quality.ColorScienceTests.test_sharma_reference_31) ... ok\ntest_sharma_reference_32 (test_quality.ColorScienceTests.test_sharma_reference_32) ... ok\ntest_sharma_reference_33 (test_quality.ColorScienceTests.test_sharma_reference_33) ... ok\ntest_sharma_reference_34 (test_quality.ColorScienceTests.test_sharma_reference_34) ... ok\ntest_simulation_keeps_black_and_white_neutral (test_quality.ColorScienceTests.test_simulation_keeps_black_and_white_neutral) ... ok\ntest_symmetry_identity_and_finite_validation (test_quality.ColorScienceTests.test_symmetry_identity_and_finite_validation) ... ok\ntest_vision_previews_preserve_alpha_and_dimensions (test_quality.ColorScienceTests.test_vision_previews_preserve_alpha_and_dimensions) ... ok\ntest_fake_png_and_truncated_png_rejected (test_quality.PNGValidationTests.test_fake_png_and_truncated_png_rejected) ... ok\ntest_fifth_or_seventh_color_rejected (test_quality.PNGValidationTests.test_fifth_or_seventh_color_rejected) ... ok\ntest_invisible_rgb_does_not_evade_duplicate_hash (test_quality.PNGValidationTests.test_invisible_rgb_does_not_evade_duplicate_hash) ... ok\ntest_path_traversal_rejected (test_quality.PNGValidationTests.test_path_traversal_rejected) ... ok\ntest_semtransparent_edge_rejected (test_quality.PNGValidationTests.test_semtransparent_edge_rejected) ... ok\ntest_similar_colors_rejected (test_quality.PNGValidationTests.test_similar_colors_rejected) ... ok\ntest_small_color_region_is_warning_only (test_quality.PNGValidationTests.test_small_color_region_is_warning_only) ... ok\ntest_stage1_pending_is_not_missing_failure (test_quality.PNGValidationTests.test_stage1_pending_is_not_missing_failure) ... ok\ntest_valid_six_color_png (test_quality.PNGValidationTests.test_valid_six_color_png) ... ok\ntest_wrong_size_and_count_rejected (test_quality.PNGValidationTests.test_wrong_size_and_count_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 49 tests in 0.105s\n\nOK\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "art-tools/validate_library.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"databaseAnimals\": 100, \"manifestAnimals\": 100, \"readyAnimals\": 8, \"pendingAnimals\": 92, \"decodedPngFiles\": 40, \"errors\": 0, \"warnings\": 0, \"passed\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "art-tools/verify_preview_static.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"catalogAnimals\":100,\"readyAnimals\":8,\"pendingAnimals\":92,\"primaryPngFiles\":40,\"simulationPngFiles\":32,\"checks\":84,\"report\":\"assets\\\\animal-library\\\\reports\\\\preview-static-report.json\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "art-tools/verify_browser_records.py"
+      ],
+      "exitCode": 0,
+      "stdout": "PASSED animal-domestic-004 small / 37 balls\nPASSED animal-domestic-004 medium / 47 balls\nPASSED animal-domestic-004 large / 55 balls\nPASSED animal-domestic-007 small / 46 balls\nPASSED animal-domestic-007 medium / 55 balls\nPASSED animal-domestic-007 large / 65 balls\nPASSED animal-forest-001 small / 43 balls\nPASSED animal-forest-001 medium / 50 balls\nPASSED animal-forest-001 large / 60 balls\nPASSED animal-forest-010 small / 39 balls\nPASSED animal-forest-010 medium / 49 balls\nPASSED animal-forest-010 large / 59 balls\nPASSED animal-grassland-001 small / 41 balls\nPASSED animal-grassland-001 medium / 54 balls\nPASSED animal-grassland-001 large / 52 balls\nPASSED animal-grassland-003 small / 41 balls\nPASSED animal-grassland-003 medium / 52 balls\nPASSED animal-grassland-003 large / 56 balls\nPASSED animal-ocean-001 small / 34 balls\nPASSED animal-ocean-001 medium / 46 balls\nPASSED animal-ocean-001 large / 50 balls\nPASSED animal-ocean-014 small / 40 balls\nPASSED animal-ocean-014 medium / 50 balls\nPASSED animal-ocean-014 large / 55 balls\nReport: C:\\Users\\10651\\Documents\\Codex\\2026-11-24\\1-2\\outputs\\animal-library-stage1-check-usob923j\\assets\\animal-library\\reports\\browser-compatibility-report.json\n24/24 cases passed; 6/6 global checks passed\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

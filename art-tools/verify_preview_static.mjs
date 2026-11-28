@@ -8,6 +8,8 @@ import {fileURLToPath} from 'node:url';
 
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const library=path.join(project,'assets','animal-library');
+const projectDatabase=path.join(project,'packages','operations','animals.json');
+const database=existsSync(projectDatabase)?projectDatabase:path.join(project,'art-tools','source-data','animals.json');
 const parse=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const manifest=parse(path.join(library,'manifest.json'));
 const sandbox={window:{}};
@@ -18,7 +20,7 @@ function check(name,fn){fn();report.checks.push({name,passed:true});}
 function resolveAsset(relative){assert.equal(typeof relative,'string');assert.ok(relative.length);assert.ok(!/^(?:[a-z]+:|\/|\\)/i.test(relative));const file=path.resolve(library,relative);assert.ok(file.startsWith(library+path.sep));assert.ok(existsSync(file),`Missing ${relative}`);return file;}
 function pngSize(relative){const bytes=readFileSync(resolveAsset(relative));assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(bytes.toString('ascii',12,16),'IHDR');return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)];}
 check('inline manifest matches JSON manifest',()=>{const {metadataById,...inlineManifest}=data;assert.deepEqual(inlineManifest,manifest);assert.ok(metadataById);});
-check('100 unchanged catalog identities and four categories',()=>{const db=parse(path.join(project,'packages','operations','animals.json'));assert.equal(data.animals.length,100);assert.deepEqual(data.categories,db.categories);assert.equal(data.categories.length,4);for(const a of data.animals){const source=db.animals.find(x=>x.animalId===a.animalId);assert.ok(source);for(const key of ['name','categoryId','displayNumber'])assert.equal(a[key],source[key]);}assert.equal(new Set(data.animals.map(a=>a.animalId)).size,100);});
+check('100 unchanged catalog identities and four categories',()=>{const db=parse(database);assert.equal(data.animals.length,100);assert.deepEqual(data.categories,db.categories);assert.equal(data.categories.length,4);for(const a of data.animals){const source=db.animals.find(x=>x.animalId===a.animalId);assert.ok(source);for(const key of ['name','categoryId','displayNumber'])assert.equal(a[key],source[key]);}assert.equal(new Set(data.animals.map(a=>a.animalId)).size,100);});
 const ready=data.animals.filter(a=>a.status==='ready');
 check('eight real samples and 92 pending catalog entries',()=>{assert.equal(ready.length,8);assert.equal(data.animals.filter(a=>a.status==='pending').length,92);for(const a of data.animals.filter(a=>a.status==='pending'))assert.equal(a.files,null);});
 check('preview HTML local dependencies and JavaScript syntax',()=>{const html=readFileSync(path.join(library,'animal-library-preview.html'),'utf8');for(const file of ['preview.css','preview.js','manifest-data.js']){assert.ok(html.includes(`"${file}"`));resolveAsset(file);}new vm.Script(readFileSync(path.join(library,'preview.js'),'utf8'));assert.ok(!/https?:\/\//i.test(html),'Preview must not depend on network assets');});
