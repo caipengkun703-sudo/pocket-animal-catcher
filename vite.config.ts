@@ -4,7 +4,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 const root = dirname(fileURLToPath(import.meta.url));
-const version = JSON.parse(readFileSync(resolve(root,'package.json'),'utf8')).version;
+const metadata = JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
+const version = metadata.displayVersion ?? metadata.version;
 export default defineConfig({
   plugins: [vue(), {
     name: 'external-level-json',

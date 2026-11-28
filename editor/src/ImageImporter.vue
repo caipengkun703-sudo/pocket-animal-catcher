@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import {computed,nextTick,onBeforeUnmount,ref,watch} from 'vue';
+import {computed,nextTick,onBeforeUnmount,ref,shallowRef,watch} from 'vue';
+import NativePixels from './NativePixels.vue';
+import {decodeNativePng,type NativeRaster} from './native-png';
+import {inspectRaster} from './native-pixels';
 import {convertImageData,maskBackground,recolorResult,type ImageConversionOptions,type ImageConversionResult,type BackgroundMode} from './image-conversion';
 import {boundedTarget,centerCrop,containRect,cropControls,dragCrop,fullCrop,imagePlan,imagePoint,targetRange,zoomCrop,type Crop,type Point} from './image-geometry';
-import {decodeSafely,MAX_DECODE_EDGE} from './safe-image';
+import {decodeSafely,MAX_DECODE_EDGE,MAX_UPLOAD_BYTES,parseImageHeader} from './safe-image';
 import type {ImageApplication} from './image-workflow';
 const props=defineProps<{size:number;targetMin:number;targetMax:number;disabled:boolean;palette:string[];canApplyCurrent:boolean;recommendedOrder:number}>();
 const emit=defineEmits<{create:[result:ImageApplication];apply:[result:ImageApplication];close:[]}>();
@@ -29,9 +32,39 @@ async function uploaded(e:Event){const input=e.target as HTMLInputElement,f=inpu
 function dragOver(e:DragEvent){e.preventDefault();if(!props.disabled&&!loading.value)isDragging.value=true;}
 function dragLeave(e:DragEvent){e.preventDefault();isDragging.value=false;}
 async function drop(e:DragEvent){e.preventDefault();isDragging.value=false;if(props.disabled)return;const f=e.dataTransfer?.files?.[0];if(f)await loadFile(f);}
+type ImportMode='native'|'ordinary';
+const activeMode=ref<ImportMode>('native'),preference=ref<ImportMode|null>(null);
+const nativeSource=shallowRef<NativeRaster|null>(null),currentFile=shallowRef<File|null>(null),detection=ref('');
+async function selectMode(value:ImportMode) {
+ preference.value=value;activeMode.value=value;
+ if(currentFile.value)await loadFile(currentFile.value);
+}
 async function loadFile(f:File){
+ currentFile.value=f;nativeSource.value=null;detection.value='';sourceName.value=f.name;
  const serial=++uploadSerial;cancelFrame();error.value='';loading.value=true;image.value?.close();image.value=null;base.value=preview.value=null;processed=null;processedKey='';
  try{
+  if(f.size>MAX_UPLOAD_BYTES)throw Error('图片不得超过 10 MB');
+  const header=parseImageHeader(new Uint8Array(await f.slice(0,256*1024).arrayBuffer()),f.size);
+  if(serial!==uploadSerial)return;
+  activeMode.value=preference.value??(header.format==='png'?'native':'ordinary');
+  if(header.format==='png'&&header.width*header.height<=1048576){
+   const raw=await decodeNativePng(new Uint8Array(await f.arrayBuffer())).catch(ex=>{
+    if(activeMode.value==='native')throw ex;
+    return null;
+   });
+   if(serial!==uploadSerial)return;
+   if(raw){
+    const info=inspectRaster(raw);
+    nativeSource.value=raw;
+    detection.value=info.problems.length?info.problems.join(' '):'符合原生像素条件，推荐无损导入。';
+    if(activeMode.value==='ordinary'&&info.problems.length)
+     detection.value+=` 原图 ${raw.width} × ${raw.height}，不透明 ${info.opaque}，透明 ${info.transparent}，半透明 ${info.semi}，可见颜色 ${info.colors} 种。`;
+   }
+  }
+  if(activeMode.value==='native'){
+   if(!nativeSource.value)throw Error(header.format==='png'?`原图 ${header.width} × ${header.height}，超出原生检测上限，请使用普通图片转换。`:'无损导入仅接受静态 PNG，请切换普通图片转换。');
+   return;
+  }
   const decoded=await decodeSafely(f);if(serial!==uploadSerial){decoded.bitmap.close();return;}
   image.value=decoded.bitmap;imageInfo.value={width:decoded.originalWidth,height:decoded.originalHeight,sampled:decoded.sampled};
   sourceName.value=f.name;draftName.value=f.name.replace(/\.[^.]+$/,'').slice(0,80)||'图片关卡';manualPalette.value=null;lastCrop.value=null;crop.value=fullCrop();
@@ -93,12 +126,20 @@ onBeforeUnmount(()=>{uploadSerial++;cancelFrame();image.value?.close();});
 </script>
 <template>
  <section class="image-importer" @keydown.esc.prevent="cancelCrop">
-  <div class="import-heading"><div><h2>图片转动物像素</h2><p>在原图上拖动选择矩形范围。所有处理均在浏览器本地完成。</p></div><button class="button" @click="emit('close')">取消转换并返回</button></div>
+  <div class="import-heading"><div><h2>图片转动物像素</h2><p>{{activeMode==='native'?'上传静态 PNG 检查原始尺寸、透明度和颜色。':'在原图上拖动选择矩形范围，调整背景和六色转换。'}}</p></div><button class="button" @click="emit('close')">取消转换并返回</button></div>
+  <div class="image-apply-buttons" aria-label="图片导入方式">
+   <button class="button" :class="{primary:activeMode==='native'}" :aria-pressed="activeMode==='native'" @click="selectMode('native')">原生像素画无损导入</button>
+   <button class="button" :class="{primary:activeMode==='ordinary'}" :aria-pressed="activeMode==='ordinary'" @click="selectMode('ordinary')">普通图片转换</button>
+  </div>
   <div class="import-actions" :class="{'drag-over':isDragging}" @dragenter="dragOver" @dragover="dragOver" @dragleave="dragLeave" @drop="drop">
    <input ref="fileInput" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" aria-label="选择动物图片" @change="uploaded" />
-   <button class="button primary" :disabled="disabled||loading" @click="choose">{{image?'更换图片':'上传动物图片'}}</button><span>{{sourceName||'PNG、JPEG、静态 WebP · 最大 10 MB · 支持拖入'}}</span>
+   <button class="button primary" :disabled="disabled||loading" @click="choose">{{currentFile?'更换图片':'上传动物图片'}}</button><span>{{sourceName||'PNG、JPEG、静态 WebP · 最大 10 MB · 支持拖入'}}</span>
   </div>
   <p v-if="loading" role="status">正在读取并解码图片…</p>
+  <p v-if="detection&&(activeMode==='ordinary'||detection.startsWith('符合'))" class="import-hint">{{detection}}</p>
+  <p v-if="error" class="notice error" role="alert">{{error}}</p>
+  <NativePixels v-if="activeMode==='native'&&nativeSource" :source="nativeSource" :filename="sourceName" :fallback="palette" :disabled="disabled||busy" :can-apply-current="canApplyCurrent" @create="emit('create',$event)" @apply="emit('apply',$event)"/>
+  <template v-if="activeMode==='ordinary'">
   <div v-if="image" class="import-grid">
    <div class="import-image"><h3>原图与裁剪范围</h3><canvas ref="sourceCanvas" aria-label="原图与裁剪范围" role="img" tabindex="0" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="cancelCrop" @lostpointercapture="drawingCrop&&cancelCrop()" /><p>{{imageInfo.width}} × {{imageInfo.height}}{{imageInfo.sampled?` · 已降采样至长边 ${MAX_DECODE_EDGE}`:''}}</p><p>白框：选区。{{fit==='cover'?'金框：填充模式最终取样范围。':'完整保留选区比例，空余区域透明。'}}</p><p class="crop-readout">实际取样：{{cropLabel}}</p><div class="crop-actions"><button class="button" :disabled="!lastCrop&&!drawingCrop" @click="cancelCrop">取消上次裁剪</button><button class="button" @click="resetCrop">恢复原始范围</button></div></div>
    <div class="import-image"><h3>{{size}} × {{size}} 六色像素预览</h3><canvas ref="previewCanvas" class="import-preview" aria-label="六色转换预览" role="img" /><p v-if="preview" class="image-count">{{preview.count}} 有效像素 / {{size*size}} 格</p><p v-if="preview"><strong :class="preview.count>=targetMin&&preview.count<=targetMax?'import-ok':'import-warn'">{{preview.count>=targetMin&&preview.count<=targetMax?'符合目标范围':'尚不符合目标，请调整取样范围或背景参数'}}</strong></p><p v-if="preview?.count===0" class="import-warn">空白结果可预览或存为草稿；无法导出为合法可玩关卡。</p></div>
@@ -121,9 +162,10 @@ onBeforeUnmount(()=>{uploadSerial++;cancelFrame();image.value?.close();});
   <p v-if="pickingBackground" role="status">请点击原图中的不透明背景取色。</p>
   <p v-for="warning in preview?.warnings??[]" :key="warning" class="notice warning" role="status">{{warning}}</p>
   <div v-if="preview" class="import-palette-block"><div class="import-palette-heading"><h3>{{manualPalette?'手动替换颜色':paletteMode==='extract'?'自动提取调色板':'当前关卡调色板'}}</h3><button class="button" @click="restorePalette">恢复自动提取调色板</button></div><p>手动替换只改变颜色，不重新分配像素索引。切换量化模式或转换参数后重置手动替换。</p><div class="import-palette"><label v-for="(hex,i) in preview.palette" :key="i" class="import-color"><input type="color" :value="hex" :aria-label="`替换转换颜色 ${i}`" :disabled="busy" @input="colorEdit(i,($event.target as HTMLInputElement).value)"/><code>{{hex}}</code><small>色 {{i}} · {{counts[i]}} 像素</small></label></div></div>
-  <p v-if="rangeError&&image" class="notice error" role="alert">{{rangeError}}</p><p v-if="error" class="notice error" role="alert">{{error}}</p>
+  <p v-if="rangeError&&image" class="notice error" role="alert">{{rangeError}}</p>
   <div v-if="image" class="image-apply-options"><label>新草稿名称<input v-model="draftName" aria-label="图片新草稿名称" maxlength="80" /></label><p>新草稿推荐编号 #{{recommendedOrder}}。仅调整预览不会修改任何关卡。</p></div>
   <div class="import-footer"><p>新建保留当前草稿；覆盖当前草稿需确认，可完整撤销/重做。两者都会清空旧球队列，应用后请生成并重新求解。</p><div class="image-apply-buttons"><button class="button primary" :disabled="!canApply" @click="apply('create')">创建新关卡草稿</button><button class="button" :disabled="!canApply||!canApplyCurrent" @click="apply('apply')">应用至当前草稿</button></div></div>
   <p v-if="!canApplyCurrent" class="import-hint">当前为正式关卡，只能创建独立草稿，不能覆盖正式关卡。</p>
+  </template>
  </section>
 </template>
