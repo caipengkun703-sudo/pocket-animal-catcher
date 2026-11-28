@@ -1,0 +1,13 @@
+{
+  "purpose": "Interface limitation only; no rescue implementation",
+  "normalSlots": 5,
+  "emptyRescueSlots": 2,
+  "stable": "idle",
+  "normalSelection": null,
+  "naiveSevenSlotSelection": [
+    0
+  ],
+  "normalOutcome": "lose",
+  "naiveSevenSlotOutcome": "play",
+  "requiredBehavior": "The empty rescue slots must not accept queue selections; normal selection stays blocked."
+}
