@@ -1,5 +1,5 @@
 import type {Level} from '../../packages/level-format/index.js';
-export type ImageApplication={cells:number[];palette:string[];count:number;size:number;name:string;sourceName:string;targetPixels:{min:number;max:number}};
+export type ImageApplication={animalId?:string;cells:number[];palette:string[];count:number;size:number;name:string;sourceName:string;targetPixels:{min:number;max:number}};
 export function imageLevel(previous:Level,result:ImageApplication):Level{
  const {size,cells,palette,count,targetPixels}=result;
  if(!Number.isInteger(size)||size<1||size>64||cells.length!==size*size||cells.some(c=>!Number.isInteger(c)||c< -1||c>5))throw Error('图片转换的画布或像素矩阵无效');

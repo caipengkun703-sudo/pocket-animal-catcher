@@ -27,6 +27,7 @@ export function assertDraft(d) {
  if(!obj(d)||d.format!==DRAFT_FORMAT||d.draftVersion!==1)throw Error('不是编辑器草稿文件（需要 animal-catcher-editor-draft / draftVersion 1）');
  if(typeof d.id!=='string'||!/^draft-[a-zA-Z0-9-]{1,64}$/.test(d.id)||d.level?.id!==d.id)throw Error('草稿唯一 ID 与关卡 ID 不一致');
  assertDraftLevel(d.level);
+ if(d.animalId!=null&&(typeof d.animalId!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(d.animalId)))throw Error('草稿关联动物 ID 无效');
  if(!int(d.revision,0,Number.MAX_SAFE_INTEGER)||![d.createdAt,d.updatedAt].every(v=>typeof v==='string'&&Number.isFinite(Date.parse(v)))||Date.parse(d.updatedAt)<Date.parse(d.createdAt))throw Error('草稿时间或修订号无效');
  if(!obj(d.targetPixels)||!int(d.targetPixels.min,0,4096)||!int(d.targetPixels.max,d.targetPixels.min,4096))throw Error('目标像素范围须满足 0 ≤ 最小值 ≤ 最大值 ≤ 4096');
  if(d.source!==null&&(!obj(d.source)||!['official','draft','import'].includes(d.source.kind)||typeof d.source.id!=='string'||typeof d.source.name!=='string'||!int(d.source.order,1,10000)))throw Error('来源关卡记录无效');
@@ -36,10 +37,10 @@ export function assertDraft(d) {
 }
 export function nextOrder(orders){const used=new Set(orders);for(let n=31;n<=10000;n++)if(!used.has(n))return n;throw Error('没有可用的草稿编号');}
 export function ruleFingerprint(l){return JSON.stringify([l.board,l.rules,l.generation]);}
-export function createDraft({order=31,size=28,name=`新动物 ${order}`,level,source=null,id=`draft-${crypto.randomUUID()}`,now=new Date().toISOString()}={}) {
+export function createDraft({order=31,size=28,name=`新动物 ${order}`,level,source=null,animalId=null,id=`draft-${crypto.randomUUID()}`,now=new Date().toISOString()}={}) {
  const content=level?clone(level):{schemaVersion:'1.0.0',id,order,name,emoji:'🐾',board:{width:size,height:size,cells:Array(size*size).fill(-1)},palette:['#264e3b','#538a59','#94b76d','#d1dda2','#fff0cf','#26332a'],queue:[[],[],[],[]],rules:{ruleset:'animal-catcher-v0229',slotCapacity:5,queueColumns:4,visibleRows:3,legacyLevelIndex:order-1,bondMilestones:order<4?[]:order===4?[.25,.5]:[.25,.5,.7]},generation:{algorithm:'legacy-v0229',seed:20261124,difficulty:2}};
  content.id=id;content.order=order;content.name=name;
- return assertDraft({format:DRAFT_FORMAT,draftVersion:1,id,createdAt:now,updatedAt:now,revision:0,source:clone(source),targetPixels:{min:500,max:600},queueBasis:level?ruleFingerprint(content):null,pendingJson:null,level:content});
+ return assertDraft({format:DRAFT_FORMAT,draftVersion:1,id,createdAt:now,updatedAt:now,revision:0,...(animalId==null?{}:{animalId}),source:clone(source),targetPixels:{min:500,max:600},queueBasis:level?ruleFingerprint(content):null,pendingJson:null,level:content});
 }
 export function changeDraft(draft,patch,now=new Date().toISOString()) {
  const next={...clone(draft),...clone(patch),id:draft.id,createdAt:draft.createdAt,revision:draft.revision+1,updatedAt:now};
@@ -52,7 +53,7 @@ export function importAsDraft(value,orders,options={}) {
  const old=value?.format===DRAFT_FORMAT?assertDraft(value):null;
  const level=old?old.level:assertDraftLevel(value);
  const order=orders.includes(level.order)?nextOrder(orders):level.order;
- const d=createDraft({order,level,name:level.name,source:{kind:old?'draft':'import',id:old?.id??level.id,name:level.name,order:level.order},...options});
+ const d=createDraft({order,level,name:level.name,animalId:old?.animalId,source:{kind:old?'draft':'import',id:old?.id??level.id,name:level.name,order:level.order},...options});
  if(old){d.targetPixels=clone(old.targetPixels);d.queueBasis=old.queueBasis;d.pendingJson=old.pendingJson;}
  return assertDraft(d);
 }

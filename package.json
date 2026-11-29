@@ -1,7 +1,7 @@
 {
   "name": "animal-catcher-editor",
-  "version": "0.23.7-2",
-  "displayVersion": "0.23.7.2",
+  "version": "0.23.7-3",
+  "displayVersion": "0.23.7.3",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,7 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
+    "verify:animal-library": "node scripts/verify-library-browser.mjs",
     "verify:native-browser": "node scripts/verify-native-browser.mjs",
     "migrate": "node scripts/migrate-levels.mjs",
     "verify:levels": "node scripts/verify-levels.mjs",

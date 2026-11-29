@@ -14,7 +14,7 @@ export function sha(value:string|Uint8Array):Promise<string>;
 export function createProof(level:Level,path:number[]):Promise<Proof>;
 export function verifyProof(entry:Entry):Promise<boolean>;
 export function gate(w:Library,e:Entry):Promise<boolean>;
-export function createEntry(w:Library,level:Level,options?:{fromDraft?:boolean}):Entry;
+export function createEntry(w:Library,level:Level,options?:{fromDraft?:boolean;animalId?:string|null}):Entry;
 export function replaceFromDraft(e:Entry,draft:Draft):Promise<Entry>;
 export function removeEntry(w:Library,levelId:string,p:Player):Library;
 export function activeEntries(w:Library):Entry[];

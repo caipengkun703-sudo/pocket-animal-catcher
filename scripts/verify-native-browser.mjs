@@ -3,7 +3,7 @@ import {png,excessColors} from '../tests/fixtures/native-png.mjs';
 import {mkdir, readFile, writeFile,copyFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
-const root=resolve('assets/animal-library'),out=resolve('docs/acceptance-v0237.2');
+const root=resolve('assets/animal-library'),out=resolve(process.env.NATIVE_REPORT_DIR||'docs/acceptance-v0237.2');
 const names=['小猪','奶牛','赤狐','大熊猫','狮子','长颈鹿','小丑鱼','海豚'];
 const {animals}=JSON.parse(await readFile(join(root,'manifest.json'),'utf8'));
 const pig=animals.find(a=>a.name===names[0]),pigPath=join(root,pig.files.small);

@@ -22,6 +22,14 @@ export default defineConfig({
       });
     },
     generateBundle() {
+      const artRoot = 'assets/animal-library/';
+      const manifestBytes = readFileSync(resolve(root,artRoot,'manifest.json'));
+      const manifest = JSON.parse(manifestBytes.toString('utf8')) as {animals:{files:Record<string,string>}[]};
+      this.emitFile({type:'asset',fileName:artRoot+'manifest.json',source:manifestBytes});
+      for (const animal of manifest.animals) for (const file of Object.values(animal.files)) {
+        if(!/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z]+\.(png|json)$/.test(file)) throw Error('素材清单路径无效：'+file);
+        this.emitFile({type:'asset',fileName:artRoot+file,source:readFileSync(resolve(root,artRoot,file))});
+      }
       for (const file of readdirSync(resolve(root, 'levels')).filter(f => f.endsWith('.json'))) {
         this.emitFile({ type: 'asset', fileName: 'levels/' + file, source: readFileSync(resolve(root, 'levels', file)) });
       }

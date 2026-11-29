@@ -1,5 +1,5 @@
 import type {Level} from '../level-format/index.js';
-export interface Draft {format:'animal-catcher-editor-draft';draftVersion:1;id:string;createdAt:string;updatedAt:string;revision:number;source:{kind:'official'|'draft'|'import';id:string;name:string;order:number}|null;targetPixels:{min:number;max:number};queueBasis:string|null;pendingJson:string|null;level:Level;}
+export interface Draft {format:'animal-catcher-editor-draft';draftVersion:1;id:string;createdAt:string;updatedAt:string;revision:number;animalId?:string|null;source:{kind:'official'|'draft'|'import';id:string;name:string;order:number}|null;targetPixels:{min:number;max:number};queueBasis:string|null;pendingJson:string|null;level:Level;}
 export type Point={x:number;y:number};
 export const DRAFT_FORMAT:'animal-catcher-editor-draft';
 export function clone<T>(value:T):T;
@@ -8,7 +8,7 @@ export function assertDraftLevel(value:unknown):Level;
 export function assertDraft(value:unknown):Draft;
 export function nextOrder(orders:number[]):number;
 export function ruleFingerprint(level:Level):string;
-export function createDraft(options?:{order?:number;size?:number;name?:string;level?:Level;source?:Draft['source'];id?:string;now?:string}):Draft;
+export function createDraft(options?:{order?:number;size?:number;name?:string;animalId?:string|null;level?:Level;source?:Draft['source'];id?:string;now?:string}):Draft;
 export function changeDraft(draft:Draft,patch:Partial<Draft>,now?:string):Draft;
 export function queueNeedsUpdate(draft:Draft):boolean;
 export function parseDraftJson(draft:Draft,text:string,occupiedOrders?:number[]):Level;
