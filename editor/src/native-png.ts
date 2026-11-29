@@ -31,7 +31,7 @@ function paeth(a:number,b:number,c:number) {
   const p=a+b-c, da=Math.abs(p-a), db=Math.abs(p-b), dc=Math.abs(p-c);
   return da<=db&&da<=dc?a:db<=dc?b:c;
 }
-export async function decodeNativePng(bytes:Uint8Array):Promise<NativeRaster> {
+export async function decodeNativePng(bytes:Uint8Array,maxPixels=1048576):Promise<NativeRaster> {
   check(bytes.length<=10*1024*1024,'图片不能超过 10 MB');
   check([137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n),'无损入口仅接受 PNG');
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
@@ -52,7 +52,7 @@ export async function decodeNativePng(bytes:Uint8Array):Promise<NativeRaster> {
       check(at===8&&n===13,'PNG 尺寸头无效');
       width=view.getUint32(at+8); height=view.getUint32(at+12);
       depth=data[8]; type=data[9]; interlace=data[12];
-      check(width>0&&height>0&&width*height<=1048576,'原生检测最多读取 1048576 像素，请使用普通图片转换');
+      check(width>0&&height>0&&width*height<=maxPixels,'超出当前 PNG 解码像素上限：'+maxPixels);
       check(type in channels && ([0,3].includes(type)?[1,2,4,8,...(type===0?[16]:[])]:[8,16]).includes(depth)
         && data[10]===0&&data[11]===0&&interlace<=1,'不支持的 PNG 编码');
     } else if(tag==='IDAT') parts.push(data.slice());

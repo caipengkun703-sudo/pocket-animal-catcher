@@ -12,6 +12,7 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
+    "verify:hd-browser": "node scripts/verify-hd-browser.mjs",
     "verify:animal-library": "node scripts/verify-library-browser.mjs",
     "verify:native-browser": "node scripts/verify-native-browser.mjs",
     "migrate": "node scripts/migrate-levels.mjs",

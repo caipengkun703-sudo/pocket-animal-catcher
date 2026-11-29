@@ -1,5 +1,5 @@
 /** sRGB/D65, CIEDE2000, standard unit weights. Same white point as the art library. */
-function lab(hex:string) {
+export function lab(hex:string) {
   const [r,g,b]=[1,3,5].map(i=>{
     const u=parseInt(hex.slice(i,i+2),16)/255;
     return u<=0.04045?u/12.92:((u+.055)/1.055)**2.4;

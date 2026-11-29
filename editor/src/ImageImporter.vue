@@ -3,7 +3,9 @@ import {computed,nextTick,onBeforeUnmount,ref,shallowRef,watch} from 'vue';
 import NativePixels from './NativePixels.vue';
 import {decodeNativePng,type NativeRaster} from './native-png';
 import {inspectRaster} from './native-pixels';
-import {convertImageData,maskBackground,recolorResult,type ImageConversionOptions,type ImageConversionResult,type BackgroundMode} from './image-conversion';
+import HdImporter from './HdImporter.vue';
+import {ordinaryMask,ordinarySample} from './ordinary-sampling';
+import {recolorResult,type ImageConversionOptions,type ImageConversionResult,type BackgroundMode} from './image-conversion';
 import {boundedTarget,centerCrop,containRect,cropControls,dragCrop,fullCrop,imagePlan,imagePoint,targetRange,zoomCrop,type Crop,type Point} from './image-geometry';
 import {decodeSafely,MAX_DECODE_EDGE,MAX_UPLOAD_BYTES,parseImageHeader} from './safe-image';
 import type {ImageApplication} from './image-workflow';
@@ -32,7 +34,8 @@ async function uploaded(e:Event){const input=e.target as HTMLInputElement,f=inpu
 function dragOver(e:DragEvent){e.preventDefault();if(!props.disabled&&!loading.value)isDragging.value=true;}
 function dragLeave(e:DragEvent){e.preventDefault();isDragging.value=false;}
 async function drop(e:DragEvent){e.preventDefault();isDragging.value=false;if(props.disabled)return;const f=e.dataTransfer?.files?.[0];if(f)await loadFile(f);}
-type ImportMode='native'|'ordinary';
+type ImportMode='native'|'ordinary'|'hd';
+const hdFile=shallowRef<File|null>(null);
 const activeMode=ref<ImportMode>('native'),preference=ref<ImportMode|null>(null);
 const nativeSource=shallowRef<NativeRaster|null>(null),currentFile=shallowRef<File|null>(null),detection=ref('');
 async function selectMode(value:ImportMode) {
@@ -40,13 +43,14 @@ async function selectMode(value:ImportMode) {
  if(currentFile.value)await loadFile(currentFile.value);
 }
 async function loadFile(f:File){
- currentFile.value=f;nativeSource.value=null;detection.value='';sourceName.value=f.name;
+ currentFile.value=f;hdFile.value=null;nativeSource.value=null;detection.value='';sourceName.value=f.name;
  const serial=++uploadSerial;cancelFrame();error.value='';loading.value=true;image.value?.close();image.value=null;base.value=preview.value=null;processed=null;processedKey='';
  try{
   if(f.size>MAX_UPLOAD_BYTES)throw Error('图片不得超过 10 MB');
   const header=parseImageHeader(new Uint8Array(await f.slice(0,256*1024).arrayBuffer()),f.size);
   if(serial!==uploadSerial)return;
-  activeMode.value=preference.value??(header.format==='png'?'native':'ordinary');
+  activeMode.value=preference.value??(header.format==='png'?(Math.max(header.width,header.height)<=64?'native':'hd'):'ordinary');
+  if(activeMode.value==='hd'){hdFile.value=f;return;}
   if(header.format==='png'&&header.width*header.height<=1048576){
    const raw=await decodeNativePng(new Uint8Array(await f.arrayBuffer())).catch(ex=>{
     if(activeMode.value==='native')throw ex;
@@ -103,12 +107,10 @@ function convertNow(){
   if(!processed||processedKey!==key){
    processed=document.createElement('canvas');processed.width=img.width;processed.height=img.height;
    const ctx=processed.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('浏览器不支持 Canvas');ctx.drawImage(img,0,0);
-   const source=ctx.getImageData(0,0,img.width,img.height),masked=maskBackground(source.data,img.width,img.height,opts);warnings=masked.warnings;
-   for(let i=0;i<masked.mask.length;i++)if(masked.mask[i])source.data[i*4+3]=0;ctx.putImageData(source,0,0);processedKey=key;processed.dataset.warnings=JSON.stringify(warnings);
+   warnings=ordinaryMask(ctx,img.width,img.height,opts);processedKey=key;processed.dataset.warnings=JSON.stringify(warnings);
   }else warnings=JSON.parse(processed.dataset.warnings??'[]');
   const sample=document.createElement('canvas');sample.width=sample.height=n;const ctx=sample.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('浏览器不支持 Canvas');
-  const {source:s,destination:d}=imagePlan(crop.value,img.width,img.height,n,fit.value);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(processed,s.x,s.y,s.w,s.h,d.x,d.y,d.w,d.h);
-  const result=convertImageData(ctx.getImageData(0,0,n,n),{...opts,background:'alpha'});base.value={...result,warnings};preview.value=recolorResult(base.value,manualPalette.value);drawPreview();
+  const result=ordinarySample(ctx,processed,n,imagePlan(crop.value,img.width,img.height,n,fit.value),opts);base.value={...result,warnings};preview.value=recolorResult(base.value,manualPalette.value);drawPreview();
  }catch(e){error.value=(e as Error).message;preview.value=base.value=null;processed=null;processedKey='';}finally{converting.value=false;}
 }
 function drawPreview(){const c=previewCanvas.value,result=preview.value;if(!c||!result)return;c.width=c.height=Number(size.value);const ctx=c.getContext('2d');if(!ctx)return;const out=ctx.createImageData(c.width,c.height);for(let i=0;i<result.cells.length;i++){const k=result.cells[i];if(k<0)continue;const hex=result.palette[k];out.data.set([parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16),255],i*4);}ctx.putImageData(out,0,0);}
@@ -126,8 +128,9 @@ onBeforeUnmount(()=>{uploadSerial++;cancelFrame();image.value?.close();});
 </script>
 <template>
  <section class="image-importer" @keydown.esc.prevent="cancelCrop">
-  <div class="import-heading"><div><h2>图片转动物像素</h2><p>{{activeMode==='native'?'上传静态 PNG 检查原始尺寸、透明度和颜色。':'在原图上拖动选择矩形范围，调整背景和六色转换。'}}</p></div><button class="button" @click="emit('close')">取消转换并返回</button></div>
+  <div class="import-heading"><div><h2>图片转动物像素</h2><p>{{activeMode==='native'?'上传静态 PNG 检查原始尺寸、透明度和颜色。':activeMode==='hd'?'识别原图色块，比较不同的还原方式。':'在原图上拖动选择矩形范围，调整背景和六色转换。'}}</p></div><button class="button" @click="emit('close')">取消转换并返回</button></div>
   <div class="image-apply-buttons" aria-label="图片导入方式">
+   <button class="button" :class="{primary:activeMode==='hd'}" :aria-pressed="activeMode==='hd'" @click="selectMode('hd')">高清像素画还原</button>
    <button class="button" :class="{primary:activeMode==='native'}" :aria-pressed="activeMode==='native'" @click="selectMode('native')">原生像素画无损导入</button>
    <button class="button" :class="{primary:activeMode==='ordinary'}" :aria-pressed="activeMode==='ordinary'" @click="selectMode('ordinary')">普通图片转换</button>
   </div>
@@ -138,6 +141,7 @@ onBeforeUnmount(()=>{uploadSerial++;cancelFrame();image.value?.close();});
   <p v-if="loading" role="status">正在读取并解码图片…</p>
   <p v-if="detection&&(activeMode==='ordinary'||detection.startsWith('符合'))" class="import-hint">{{detection}}</p>
   <p v-if="error" class="notice error" role="alert">{{error}}</p>
+  <HdImporter v-if="activeMode==='hd'&&hdFile" :file="hdFile" :disabled="disabled" :current="canApplyCurrent" @create="emit('create',$event)" @apply="emit('apply',$event)"/>
   <NativePixels v-if="activeMode==='native'&&nativeSource" :source="nativeSource" :filename="sourceName" :fallback="palette" :disabled="disabled||busy" :can-apply-current="canApplyCurrent" @create="emit('create',$event)" @apply="emit('apply',$event)"/>
   <template v-if="activeMode==='ordinary'">
   <div v-if="image" class="import-grid">
