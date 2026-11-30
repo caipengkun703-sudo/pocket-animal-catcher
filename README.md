@@ -4,6 +4,10 @@
 
 [试玩与对照](docs/v0251/README.md) · [逐关可视化](docs/v0251/curve.html) · [20 项验收记录](docs/v0251/checklist.md) · [研发工具](docs/v0251/tool.md)
 
+## 图鉴卡通立绘 · 首批美术评审
+
+打开[八种动物立绘与剪影](assets/cartoon-gallery/preview.html)可切换预览。用 `npm run build:gallery` 构建独立游戏美术预览。构建、试玩和验收记录见[首批交付说明](docs/cartoon-gallery/README.md)。
+
 # 动物捕捉器 V0.25.0 · 网页测试版
 
 [独立静态玩家包](docs/v0250/distribution/animal-catcher-v0250-player-web.zip)包含正式百关、动物图鉴、教学与独立测试模式。解压后在含有 `index.html` 的目录运行 `python -m http.server 8081 --bind 127.0.0.1`，打开[本机游戏](http://127.0.0.1:8081/)。从完整工程重新构建可使用 `npm ci` 和 `npm run build:player`，静态输出位于 `player-dist/`。

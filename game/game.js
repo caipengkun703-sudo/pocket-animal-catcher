@@ -4,6 +4,7 @@ import {mountPlayerSave} from './player-save-ui.mjs';
 import {DATABASE,EXPERT_DATABASE} from '../packages/operations/player-store.mjs';
 import {analyticsFor,installAnalyticsLifecycle} from './analytics.mjs';
 import './polish.css';
+import './cartoon-gallery.css';
 import {confirmSelection,playableSlots} from './capture-turn.mjs';
 import {browserFeedback} from './browser-feedback.mjs';
 import {createFeedback,flightFrames} from './feedback.mjs';
@@ -423,7 +424,7 @@ async function showEnd(result,alreadySettled=false){
  $('endRetry').onclick=()=>start(win&&level<levels.length-1?level+1:level);
  $('endSecondary').textContent=win?'再玩一局':'换一局';
  $('endSecondary').onclick=()=>{if(!isOfficial)seed=(seed+1)>>>0;start(level)};
- if(first){sfx('unlock');$('endTitle').textContent='新动物解锁！';campaign.firstCapture(level);$('endRetry').textContent=level<levels.length-1?'继续挑战':'再次挑战';$('endSecondary').textContent='查看图鉴';$('endSecondary').onclick=()=>{clearMotion();showPage('collection');};}
+ if(first){sfx('unlock');$('endTitle').textContent='新动物解锁！';if(campaign.firstCapture(level)&&!saveError)$('endMessage').textContent='已加入动物图鉴';$('endRetry').textContent=level<levels.length-1?'继续挑战':'再次挑战';$('endSecondary').textContent='查看图鉴';$('endSecondary').onclick=()=>{clearMotion();showPage('collection');campaign.focusCapturedAnimal(level);};}
  $('endOverlay').hidden=false;$('endRescue').hidden=true;updateTools();
 }
 function refresh(){inspectRuntime();updatePressure();const usable=playableSlots(slots,extraMode);let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4),ball=queue[col]?.[row];if(d?.tagName==='BUTTON')d.disabled=done||!(row===0?topPairColumns({q:queue,ss:usable.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},col,usable.length):(grabMode&&!ball?.bond&&usable.some(x=>!x)));}if(active||arrivals||pickWriting){$('status').textContent='捕捉中 · 可继续选择';return;}let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'捕捉完成！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}

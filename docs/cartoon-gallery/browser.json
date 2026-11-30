@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.37",
+  "viewport": [
+    390,
+    844
+  ],
+  "platform": "Windows, simulated touch, Chromium",
+  "checks": [
+    "original R2 win and unchanged IDB collection after R3 same-origin upgrade",
+    "all four categories, 100 cards, eight locked silhouettes and eight details",
+    "first capture after real queue clicks, animated portrait, opt-in detail and category progress",
+    "repeat win stays ordinary, offline reload restores portrait and collection, 320px page fits"
+  ],
+  "errors": [],
+  "albumTiming": {
+    "firstNineImagesAfterLocalInstallMs": [
+      16.6,
+      14.1,
+      13.7,
+      14,
+      13.8,
+      14.1,
+      13.7,
+      13.9,
+      13.8,
+      14
+    ],
+    "medianMs": 14
+  },
+  "stepsPerWin": 62,
+  "accepted": true
+}

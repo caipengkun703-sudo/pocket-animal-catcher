@@ -15,7 +15,7 @@ export function bundleFileSource(base, request=globalThis.fetch) {
     current: () => read(pointerPath),
     manifest: pointer => read(manifestPath(pointer.releaseId)),
     async board(_pointer,row) { return {...row,level:await read(levelPath(row.sha256))}; },
-    image: (_pointer,row) => read(assetPath(row.sha256),true)
+    image: (_pointer,row) => read(assetPath(row.sha256,row.mime),true)
   };
 }
 
@@ -79,6 +79,11 @@ export async function requiresContentSwitch(cache,source,pointer,catalogKey) {
   return false;
 }
 
+function galleryBlob(bytes) {
+  const type = new Uint8Array(bytes)[0] === 0x52 ? 'image/webp' : 'image/png';
+  return new Blob([bytes], {type});
+}
+
 export async function openBundledCampaign(){
   const internalTest=new URLSearchParams(location.search).get('campaign')==='internal';
   const databaseName=internalTest?INTERNAL_DATABASE:EXPERT_DATABASE;
@@ -94,7 +99,7 @@ export async function openBundledCampaign(){
     function supply(id,bytes){
       const entry=pendingImages.get(id);
       if(!entry||entry.dataUrl||released)return;
-      const url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+      const url=URL.createObjectURL(galleryBlob(bytes));
       urls.push(url);entry.dataUrl=url;entry.resolve(url);
     }
     const transfer=openBundledSnapshot(cache,source,{
@@ -115,7 +120,7 @@ export async function openBundledCampaign(){
     if(snapshot.images){
       for(const animal of library.animals)for(const id of [animal.image,animal.silhouette.assetId]){
         if(library.assets[id])continue;
-        const url=URL.createObjectURL(new Blob([snapshot.images.get(id)],{type:'image/png'}));
+        const url=URL.createObjectURL(galleryBlob(snapshot.images.get(id)));
         library.assets[id]={dataUrl:url};urls.push(url);
       }
     }

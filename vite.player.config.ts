@@ -22,7 +22,7 @@ function gameMusic(version: string): Plugin {
   };
 }
 
-function offlinePlayerShell(bundled: boolean, stage: boolean): Plugin {
+function offlinePlayerShell(bundled: boolean, stage: boolean, gallery?: typeof stageContentFiles): Plugin {
   return {
     name: 'offline-public-game-shell',
     enforce: 'post',
@@ -79,17 +79,18 @@ self.addEventListener('fetch', event => {
           );
           writeFileSync(process.env.PLAYER_MODULE_REPORT,JSON.stringify(rows,null,2)+'\n');
         }
-        const files = stage ? await stageContentFiles() : await playerContentFiles();
+        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await playerContentFiles();
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
     }}
   };
 }
-export default defineConfig(({mode}) => ({
+export function createPlayerConfig(mode: string, gallery?: typeof stageContentFiles) { return {
   root: fileURLToPath(new URL('./game/', import.meta.url)),
   base: './',
   publicDir: false,
-  define: { __STAGE_PREVIEW__: JSON.stringify(mode==='stage1'), __PUBLIC_PLAYER__: 'true', __ONLINE_PLAYER__: JSON.stringify(mode==='online') },
-  plugins: [playerRulesPlugin(),gameMusic(mode==='stage1'?'0.25.1 阶段一':GAME_VERSION),offlinePlayerShell(mode!=='online',mode==='stage1')],
-  build: { outDir: fileURLToPath(new URL(mode==='online'?'./online-player-dist/':mode==='stage1'?'./stage1-dist/':'./player-dist/', import.meta.url)), emptyOutDir: true }
-}));
+  define: { __STAGE_PREVIEW__: JSON.stringify(mode==='stage1' || !!gallery), __PUBLIC_PLAYER__: 'true', __ONLINE_PLAYER__: JSON.stringify(mode==='online') },
+  plugins: [playerRulesPlugin(),gameMusic(gallery?'0.25.1 图鉴美术预览':mode==='stage1'?'0.25.1 阶段一':GAME_VERSION),offlinePlayerShell(mode!=='online',mode==='stage1',gallery)],
+  build: { outDir: fileURLToPath(new URL(gallery?'./gallery-dist/':mode==='online'?'./online-player-dist/':mode==='stage1'?'./stage1-dist/':'./player-dist/', import.meta.url)), emptyOutDir: true }
+}; }
+export default defineConfig(({mode})=>createPlayerConfig(mode));

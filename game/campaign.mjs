@@ -10,6 +10,7 @@ function picture(library,animal,locked=false){
   const asset=locked&&animal.silhouette.mode==='asset'?animal.silhouette.assetId:animal.image;
   if(!asset||!library.assets[asset])return element('span','素材待开放','album-placeholder');
   const image=element('img','','album-art'+(locked&&animal.silhouette.mode==='alpha'?' album-silhouette':''));
+  if(animal.galleryArt)image.classList.add('cartoon-art');
   image.decoding='async';image.loading='lazy';
   const art=library.assets[asset];
   if(art.dataUrl)image.src=art.dataUrl;
@@ -33,7 +34,8 @@ export async function loadCampaign(){
   const firstPanel=element('section','','first-capture');firstPanel.hidden=true;$('endMessage').after(firstPanel);
   function detail(animal){
     const content=element('div','','album-detail'),close=element('button','关闭','front-button');close.onclick=()=>dialog.close();
-    content.append(picture(library,animal,animal.status!=='unlocked'),element('h2',`${String(animal.displayNumber).padStart(3,'0')} · ${animal.name}`),element('p',animal.description));
+    content.append(picture(library,animal,animal.status!=='unlocked'),element('h2',`${String(animal.displayNumber).padStart(3,'0')} · ${animal.name}`),element('p',animal.galleryCaption || animal.description));
+    if(animal.galleryArt)content.prepend(element('small',library.categories.find(c=>c.categoryId===animal.categoryId)?.name,'gallery-category'));
     content.append(element('p',animal.status==='unlocked'?'已收集':animal.status==='planned'?'待开放 · 策划尚未发布关联关卡':'通关任一关联关卡即可首次解锁；使用道具同样有效。'));
     for(const entry of animal.levels)content.append(element('p','对应关卡：'+entry.name));
     content.append(close);dialog.replaceChildren(content);dialog.showModal();
@@ -50,6 +52,12 @@ export async function loadCampaign(){
     $('animalCards').replaceChildren(...view.animals.map(a=>{
       const b=element('button','','animal-card album-card '+a.status);b.dataset.animalId=a.animalId;b.dataset.state=a.status;
       b.append(picture(library,a,a.status!=='unlocked'),element('b',`${String(a.displayNumber).padStart(3,'0')} · ${a.name}`),element('small',a.status==='unlocked'?'已解锁':a.status==='locked'?'未解锁':'待开放'));
+      if(a.galleryArt){
+        b.classList.add('cartoon-card');
+        const stateLabel=b.lastElementChild;
+        if(a.status==='locked'){stateLabel.textContent='?';stateLabel.setAttribute('aria-label','未解锁');}
+        if(a.status==='unlocked')stateLabel.hidden=true;
+      }
       b.onclick=()=>detail(a);return b;
     }));
   }
@@ -83,9 +91,27 @@ export async function loadCampaign(){
   }
   function firstCapture(index){
     const entry=entries[index],animal=library.animals.find(a=>a.animalId===entry.animalId),c=collection(library,player).categories.find(c=>c.categoryId===animal.categoryId);
+    firstPanel.classList.toggle('cartoon-capture',Boolean(animal.galleryArt));
+    if(animal.galleryArt){
+      const stage=element('div','','reveal-stage'),art=picture(library,animal);
+      art.loading='eager';
+      stage.append(art);
+      for(let i=0;i<3;i++){const spark=element('i','','reveal-spark');spark.setAttribute('aria-hidden','true');stage.append(spark);}
+      firstPanel.replaceChildren(stage,element('h3',animal.name),element('p',`图鉴 ${String(animal.displayNumber).padStart(3,'0')} · ${c.name} ${c.collected} / ${c.planned}`));
+      firstPanel.hidden=false;
+      return true;
+    }
     const canvas=element('canvas'),board=entry.level.board,ctx=canvas.getContext('2d');canvas.width=canvas.height=280;canvas.setAttribute('aria-label','首次捕捉完整动物像素图');
     board.cells.forEach((color,i)=>{if(color<0)return;ctx.fillStyle=entry.level.palette[color];const unit=280/board.width;ctx.fillRect(i%board.width*unit,Math.floor(i/board.width)*unit,unit+.1,unit+.1);});
     firstPanel.replaceChildren(canvas,element('h3',`${String(animal.displayNumber).padStart(3,'0')} · ${animal.name}`),element('p',`${c.name} · 收集 ${c.collected} / ${c.planned}`),element('p',animal.description));firstPanel.hidden=false;
+  }
+  function focusCapturedAnimal(index){
+    const animal=library.animals.find(a=>a.animalId===entries[index].animalId);
+    if(!animal?.galleryArt)return;
+    category=animal.categoryId;
+    renderAlbum();
+    const card=Array.from($('animalCards').children).find(el=>el.dataset.animalId===animal.animalId);
+    card?.focus({preventScroll:true});card?.scrollIntoView({block:'nearest'});
   }
   function settings(rawStorage){
     if(publicPlayer)return; // The standalone player exposes a single complete save in Settings.
@@ -95,7 +121,7 @@ export async function loadCampaign(){
     const legacy=element('button','备份历史存档（不迁移）','front-button');legacy.onclick=()=>{const values={};for(const k of ['animal-catcher-v018-progress','animalCatcherToolsV019','captureSound','captureHomeMusic'])values[k]=rawStorage.getItem(k);download({format:'animal-catcher-save-v1',values},'animal-catcher-legacy-save.json');};
     if(!internalTest)box.append(backup,legacy);
   }
-  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
+  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled,entries,front,win,firstCapture,focusCapturedAnimal,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
     mountExperience:async storage=>{
       const {mountExperience}=await import('./experience.mjs');
       return mountExperience({storage,internalTest,testStore,testProfile,online:publicPlayer||!!remote,hasLevels:entries.length>0});

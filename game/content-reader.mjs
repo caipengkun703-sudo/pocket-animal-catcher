@@ -43,6 +43,17 @@ export async function checkPng(buffer, row) {
   assert(view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a && view.getUint32(12) === 0x49484452 &&
     view.getUint32(16) === row.width && view.getUint32(20) === row.height && await sha(buffer) === row.sha256, '素材完整性校验失败：' + row.sha256);
 }
+// The gallery exporter writes lossless VP8L with an alpha channel.
+export async function checkGalleryWebp(buffer, row) {
+  assert(buffer instanceof ArrayBuffer && buffer.byteLength === row.bytes && buffer.byteLength >= 25, '图鉴 WebP 字节数不符');
+  const v = new DataView(buffer);
+  assert(v.getUint32(0) === 0x52494646 && v.getUint32(4,true) === buffer.byteLength-8 &&
+    v.getUint32(8) === 0x57454250 && v.getUint32(12) === 0x5650384c && v.getUint8(20) === 0x2f,
+    '图鉴 WebP 文件头无效');
+  const size = v.getUint32(21,true);
+  assert((size & 0x3fff)+1 === row.width && ((size >>> 14) & 0x3fff)+1 === row.height &&
+    await sha(buffer) === row.sha256, '图鉴 WebP 完整性校验失败');
+}
 export const sameRelease = (a,b) => !!a && !!b && a.releaseId === b.releaseId && a.sha256 === b.sha256;
 
 // A pointer is committed only after every referenced board and PNG has been verified.
@@ -68,7 +79,7 @@ export function contentReader(cache, source, keys) {
       while (!failed && next < limit) {
         const i = next++;
         const { row, key, board } = jobs[i];
-        const validate = board ? checkBoard : checkPng;
+        const validate = board ? checkBoard : row.mime === 'image/webp' ? checkGalleryWebp : checkPng;
         try {
           try { await validate(values[i], row); }
           catch (error) {

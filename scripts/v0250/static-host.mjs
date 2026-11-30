@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {resolve,extname,sep,join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 
-const types={'.html':'text/html; charset=utf-8','.png':'image/png','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript','.json':'application/json'};
+const types={'.html':'text/html; charset=utf-8','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript','.json':'application/json'};
 export async function staticHost({directory='player-dist',prefix='/',tls=false,intercept,network}={}){
   let root=await realpath(directory),certFolder;
   const requests=[];let nextByteAt=0;

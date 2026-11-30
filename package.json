@@ -21,6 +21,7 @@
     "content:verify": "node scripts/expert/verify.mjs",
     "content:browser": "node scripts/expert/browser.mjs",
     "dev": "vite --host 127.0.0.1",
+    "build:gallery": "vite build --config vite.gallery.config.ts",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",

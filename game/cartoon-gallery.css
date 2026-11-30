@@ -1,0 +1,16 @@
+body .album-art.cartoon-art {image-rendering:auto; object-fit:contain}
+#animalCards .cartoon-card {position:relative; -webkit-tap-highlight-color:transparent; overflow:hidden; padding:7px; gap:4px; background:linear-gradient(155deg,#fffdf4,#ebf3e9)}
+#animalCards .cartoon-card .cartoon-art {width:100%; height:auto; aspect-ratio:1; max-height:144px; margin:0 auto}
+#animalCards .cartoon-card small:not([hidden]) {position:absolute; top:5px; right:5px; min-width:19px; border-radius:12px; background:#f6faf4; color:#385448; font:bold 13px/20px system-ui}
+.cartoon-card.unlocked {border-color:#9abb93}
+.album-detail:has(.cartoon-art) {text-align:center}
+.album-detail .cartoon-art {display:block; width:min(64vw,260px); max-height:38dvh}
+.gallery-category {display:block; color:#56705b; font-weight:600; font-size:13px}
+.cartoon-capture .reveal-stage {position:relative; isolation:isolate; margin:auto; width:min(56vw,26dvh,210px); aspect-ratio:1; background:radial-gradient(ellipse closest-side,#fce6a6aa,transparent)}
+.cartoon-capture .reveal-stage .cartoon-art {display:block; width:100%; height:100%; animation:gallery-arrive .58s cubic-bezier(.18,.86,.31,1.13) both}
+.reveal-spark {pointer-events:none; position:absolute; width:14px; aspect-ratio:1; background:#e6af3c; clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%); top:16%; left:12%; animation:gallery-glint .85s .12s both}
+.reveal-spark:nth-of-type(2) {top:40%; left:87%; width:11px; animation-delay:.24s}
+.reveal-spark:nth-of-type(3) {top:73%; left:8%; width:8px; animation-delay:.31s}
+@keyframes gallery-arrive {from{opacity:0; transform:scale(.76) translateY(8px)} 70%{transform:scale(1.045)} to{opacity:1; transform:none}}
+@keyframes gallery-glint {0%,100%{opacity:0; transform:scale(.4)} 48%{opacity:1; transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cartoon-capture .reveal-stage .cartoon-art{animation:none}.reveal-spark{display:none}}

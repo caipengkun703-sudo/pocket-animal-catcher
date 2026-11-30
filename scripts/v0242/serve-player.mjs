@@ -4,7 +4,7 @@ import {extname,resolve,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const distribution=fileURLToPath(new URL('../../player-dist/',import.meta.url));
-const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.json':'application/json','.mp3':'audio/mpeg'};
+const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.json':'application/json','.mp3':'audio/mpeg'};
 
 // A loopback static file server for the unpacked game, also used in offline acceptance.
 export async function servePlayer({port=8081,directory=distribution,onRequest=()=>{}}={}) {
