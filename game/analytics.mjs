@@ -19,7 +19,10 @@ export function installAnalyticsLifecycle(service,session,win=window,doc=documen
     }
     service.saveJournal();
   }
+  const error=event=>service.record('client_error',{kind:event.target===win?'script':'resource'},current());
+  const rejection=()=>service.record('client_error',{kind:'promise'},current());
+  win.addEventListener('error',error,true);win.addEventListener('unhandledrejection',rejection);
   doc.addEventListener('visibilitychange',visibility);
   win.addEventListener('pagehide',hide);
-  return ()=>{doc.removeEventListener('visibilitychange',visibility);win.removeEventListener('pagehide',hide);};
+  return ()=>{win.removeEventListener('error',error,true);win.removeEventListener('unhandledrejection',rejection);doc.removeEventListener('visibilitychange',visibility);win.removeEventListener('pagehide',hide);};
 }

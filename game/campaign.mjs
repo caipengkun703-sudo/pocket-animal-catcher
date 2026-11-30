@@ -11,7 +11,10 @@ function picture(library,animal,locked=false){
   if(!asset||!library.assets[asset])return element('span','素材待开放','album-placeholder');
   const image=element('img','','album-art'+(locked&&animal.silhouette.mode==='alpha'?' album-silhouette':''));
   image.decoding='async';image.loading='lazy';
-  image.src=library.assets[asset].dataUrl;image.alt=locked?'动物剪影':animal.name;return image;
+  const art=library.assets[asset];
+  if(art.dataUrl)image.src=art.dataUrl;
+  else art.ready?.then(url=>{if(url)image.src=url;});
+  image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
   const content=bundledPlayer

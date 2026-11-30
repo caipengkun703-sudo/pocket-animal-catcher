@@ -47,7 +47,7 @@ export const sameRelease = (a,b) => !!a && !!b && a.releaseId === b.releaseId &&
 
 // A pointer is committed only after every referenced board and PNG has been verified.
 export function contentReader(cache, source, keys) {
-  async function materialize(pointer, network, makeCurrent) {
+  async function materialize(pointer, network, makeCurrent, progressive) {
     let manifest = await cache.read(keys.manifest(pointer));
     try { await checkManifest(manifest, pointer); }
     catch (error) {
@@ -64,8 +64,8 @@ export function contentReader(cache, source, keys) {
     const values = await cache.readMany(jobs.map(j => j.key));
     const writes = [];
     let next = 0, failed;
-    async function worker() {
-      while (!failed && next < jobs.length) {
+    async function worker(limit) {
+      while (!failed && next < limit) {
         const i = next++;
         const { row, key, board } = jobs[i];
         const validate = board ? checkBoard : checkPng;
@@ -81,14 +81,26 @@ export function contentReader(cache, source, keys) {
             await validate(values[i], row);
             writes.push([key,values[i]]);
           }
+          if(!board)progressive?.image(row.sha256,values[i]);
         } catch (e) { failed = e; }
       }
     }
-    await Promise.all(Array.from({length:Math.min(8,jobs.length)}, worker));
-    if (failed) throw failed;
+    async function through(limit){
+      await Promise.all(Array.from({length:Math.min(8,limit-next)},()=>worker(limit)));
+      if(failed)throw failed;
+    }
+    await through(progressive?manifest.levels.length:jobs.length);
     const animals = manifest.animals.map(a => ({...a, image:a.assets.collection, silhouette:{mode:'asset',assetId:a.assets.silhouette}}));
     const entries = manifest.levels.map((row,i) => ({...row, enabled:true, archived:false, level:values[i]}));
     const library = {format:'animal-catcher-library',version:1,revision:pointer.releaseId,categories:manifest.categories,animals,entries,assets:{},retiredLevelIds:[]};
+    if(progressive){
+      // A new session can pin these verified boards while gallery files install.
+      // The current-release pointer is committed only by the final transaction.
+      await cache.commit([...writes,[keys.manifest(pointer),manifest],[keys.catalog(pointer),library]]);
+      writes.length=0;
+      progressive.boards({pointer,library,catalogKey:keys.catalog(pointer),historical:false});
+      await through(jobs.length);
+    }
     if (network) {
       writes.push([keys.manifest(pointer),manifest],[keys.catalog(pointer),library]);
       if (makeCurrent) writes.push([keys.current,pointer]);

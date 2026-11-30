@@ -181,7 +181,7 @@ def production_files(root):
                 "Missing offline player shell, local release or audio")
         public_path = re.compile(r"(?:assets/[^/]+\.(?:js|css)|content/releases/[1-9][0-9]*/manifest\.json|"
                                  r"content/levels/[a-f0-9]{64}\.json|content/assets/[a-f0-9]{64}\.png)")
-        require(all(name in {"index.html", "player-sw.js", "content/current.json", "media/home.mp3"}
+        require(all(name in {"_headers", "index.html", "player-sw.js", "content/current.json", "media/home.mp3"}
                     or public_path.fullmatch(name) for name in files),
                 "Unexpected file in the standalone player distribution")
         artifacts.update({"player-dist/" + name: path for name, path in files.items()})

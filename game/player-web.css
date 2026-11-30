@@ -1,0 +1,7 @@
+.web-research{margin:14px 0;padding-block-start:10px;border-top:1px solid #bbcdbb;display:flex;flex-wrap:wrap;gap:6px}
+.web-research p{flex-basis:100%;margin:0;color:#354e42}.web-research p:empty,.research-dialog [role=status]:empty{display:none}
+.web-research button,.research-dialog button{min-height:40px;padding:7px 12px}
+.research-dialog{width:min(390px,88vw);max-height:85dvh;overflow:auto;border:1px solid #9dbca9;border-radius:16px;background:#fffdf4;color:#233d31}
+.research-dialog::backdrop{background:#10261dbb}.research-dialog h2{margin:0}.research-dialog label{display:grid;gap:3px;margin:10px 0}
+.research-dialog select,.research-dialog textarea{font:inherit;width:100%;box-sizing:border-box;padding:6px;border:1px solid #b3c8b5;border-radius:7px}
+.research-actions{display:flex;gap:4px;flex-wrap:wrap}

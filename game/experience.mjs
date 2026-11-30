@@ -1,3 +1,6 @@
+import {releaseControls} from './release-status.mjs';
+import {mountResearch} from './player-research.mjs';
+import './player-web.css';
 import {analyticsFor} from './analytics.mjs';
 import {mountTutorial} from './tutorial.mjs';
 import './experience.css';
@@ -13,6 +16,8 @@ function download(data,name='animal-catcher-internal-backup.json',csv=false){
 export function mountExperience({storage,internalTest,testStore,testProfile,hasLevels,online=false}){
   const panel=document.querySelector('#settingsPage .front-panel');
   const scope=internalTest?'internal':'official',analytics=analyticsFor(scope);
+  if(typeof __PUBLIC_PLAYER__!=='undefined'&&__PUBLIC_PLAYER__)releaseControls(panel,window.playerWorkerRegistration);
+  const resetFeedback=mountResearch({panel,storage,scope,download});
   const tutorial=mountTutorial({storage,scope,enabled:()=>testProfile?.tutorial??true,onEvent(type,d){
     void analytics.record(type,{lesson:d.lessonId},{id:d.sessionId,levelId:d.levelId,version:d.levelVersion});
   }});
@@ -36,7 +41,7 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
   section.append(exports,message);panel.append(section);
   const switchMode=node('a',internalTest?'返回正式百关':'进入内部玩家测试','front-button experience-switch');
   switchMode.href=internalTest?'?campaign=expert100-v2':'?campaign=internal';
-  if(!internalTest){if(!online)section.append(switchMode);return;}
+  if(!internalTest){if(!online || (typeof __ONLINE_PLAYER__!=='undefined'&&!__ONLINE_PLAYER__))section.append(switchMode);return;}
   document.body.classList.add('internal-playtest');
   const badge=node('p','内部玩家测试 · 独立存档','internal-badge');
   document.querySelector('#front .front-head').after(badge);
@@ -47,7 +52,7 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
     wrap.append(input,document.createTextNode(label));inputs[key]=input;group.append(wrap);
   }
   const admin=testStore.playtest;
-  if(typeof __PUBLIC_PLAYER__==='undefined'||!__PUBLIC_PLAYER__){
+  {
     for(const format of ['json','csv']){
       const output=button('导出测试摘要 '+format.toUpperCase(),async()=>{
         const {playtestSummary,summaryCsv}=await import('../packages/playtest/summary.mjs');
@@ -66,7 +71,7 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
   section.open=true;
   const reset=button('重置测试玩家存档',async()=>{
     if(!confirm('清空本浏览器的测试进度、库存、教学及匿名行为记录？此操作无法撤销。'))return;
-    await admin.resetPlayer();await analytics.reset();tutorial.reset();
+    await admin.resetPlayer();await analytics.reset();tutorial.reset();resetFeedback();
     for(const key of ['captureSound','captureHomeMusic','captureVibration','animalCatcherToolsV019'])storage.removeItem('animal-catcher-internal:'+key);
     location.reload();
   });

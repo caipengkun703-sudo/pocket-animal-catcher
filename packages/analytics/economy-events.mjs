@@ -44,6 +44,7 @@ export function economyObserver(service, economyName) {
     }
     for(const entry of state.ledger.slice(before?.ledger.length??0)) {
       const context=state.sessions[entry.sessionId]??adSessions.get(entry.id)??null;
+      if(entry.kind==='settlement')service.settled?.(context);
       if(entry.kind==='tool-use')emit('tool_use',{tool:entry.tool},context,entry.id);
       if(entry.kind==='revive')emit('revive',{revives:context.revives},context,entry.id);
       if(entry.kind==='settlement' && entry.energy<0)

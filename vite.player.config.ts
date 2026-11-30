@@ -1,3 +1,5 @@
+import {GAME_VERSION} from './game/web-version.mjs';
+import {playerRulesPlugin} from './scripts/v0250/web-rules.mjs';
 import { defineConfig, type Plugin } from 'vite';
 import { createHash } from 'node:crypto';
 import { playerContentFiles } from './scripts/v0243/player-content.mjs';
@@ -15,7 +17,7 @@ function gameMusic(): Plugin {
       if(!match)throw Error('Original home music is missing');
       this.emitFile({type:'asset',fileName:'media/home.mp3',source:Buffer.from(match[1],'base64')});
     },
-    transformIndexHtml:{order:'post',handler:html=>html.replace(encoded,'src="./media/home.mp3"')}
+    transformIndexHtml:{order:'post',handler:html=>html.replace(/<title>动物捕捉器 V[\d.]+<\/title>/, `<title>动物捕捉器 V${GAME_VERSION}</title>`).replace(encoded,'src="./media/home.mp3"').replace('id="homeBgm" loop preload="auto"','id="homeBgm" loop preload="none"')}
   };
 }
 
@@ -23,27 +25,35 @@ function offlinePlayerShell(bundled: boolean): Plugin {
   return {
     name: 'offline-public-game-shell',
     enforce: 'post',
-    async generateBundle(_options, bundle) {
+    generateBundle:{order:'post',async handler(_options,bundle) {
       const names = Object.keys(bundle).sort();
       const digest = createHash('sha256');
       for (const name of names) {
         const item = bundle[name];
         digest.update(name).update(item.type === 'chunk' ? item.code : item.source);
       }
-      const cache = digest.digest('hex');
+      const cache = digest.update('web-shell-0.25.0-v1').digest('hex');
       // Each build installs its HTML and all lazy chunks together. API data has its own verified IndexedDB transaction.
       this.emitFile({type:'asset',fileName:'player-sw.js',source:`
 const prefix = 'ac-player-shell:' + self.registration.scope + ':';
 const name = prefix + ${JSON.stringify(cache)};
+const checks = ${JSON.stringify(names.map(name=>{const item=bundle[name];return createHash('sha256').update(item.type==='chunk'?item.code:item.source).digest('hex');}))};
 const files = ${JSON.stringify(names)}.map(path => new URL(path, self.registration.scope).href);
 const index = new URL('index.html', self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil((async () => {
-  const cache = await caches.open(name);
-  await cache.addAll(files.map(url => new Request(url,{cache:'reload'})));
+  const verified=await Promise.all(files.map(async(url,i)=>{
+      const response=await fetch(url,{cache:'reload'});
+      if(!response.ok)throw Error('shell request failed');
+      const hash=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+      if(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')!==checks[i])throw Error('shell integrity failed');
+      return [url,response];
+    }));
+  const cache=await caches.open(name);
+  await Promise.all(verified.map(([url,response])=>cache.put(url,response)));
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const keys = await caches.keys();
-  await Promise.all(keys.filter(k => k.startsWith(prefix) && k !== name).map(k => caches.delete(k)));
+  await Promise.all(keys.filter(k => k.startsWith(prefix) && k !== name).slice(0,-1).map(k => caches.delete(k)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', event => {
@@ -57,6 +67,7 @@ self.addEventListener('fetch', event => {
 });
 `});
       if (bundled) {
+        this.emitFile({type:'asset',fileName:'_headers',source:'/*\n  Cache-Control: no-cache\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n'});
         if(process.env.PLAYER_MODULE_REPORT) {
           const rows = Object.values(bundle).filter(entry=>entry.type==='chunk').flatMap(chunk=>
             Object.entries(chunk.modules).filter(([,info])=>info.renderedLength>0).map(([id,info])=>{
@@ -70,7 +81,7 @@ self.addEventListener('fetch', event => {
         const files = await playerContentFiles();
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
-    }
+    }}
   };
 }
 export default defineConfig(({mode}) => ({
@@ -78,6 +89,6 @@ export default defineConfig(({mode}) => ({
   base: './',
   publicDir: false,
   define: { __PUBLIC_PLAYER__: 'true', __ONLINE_PLAYER__: JSON.stringify(mode==='online') },
-  plugins: [gameMusic(),offlinePlayerShell(mode!=='online')],
+  plugins: [playerRulesPlugin(),gameMusic(),offlinePlayerShell(mode!=='online')],
   build: { outDir: fileURLToPath(new URL(mode==='online'?'./online-player-dist/':'./player-dist/', import.meta.url)), emptyOutDir: true }
 }));

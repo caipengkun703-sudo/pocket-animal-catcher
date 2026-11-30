@@ -14,6 +14,7 @@ const fields = {
   level_enter:{}, level_retry:{previousSessionId:key}, challenge_exit:{started:bool},
   ball_select:{column:n=>int(n)&&n<4, row:n=>int(n)&&n<3, ballIds:v=>Array.isArray(v)&&v.length>0&&v.length<=2&&v.every(int), bound:bool},
   tool_use:{tool}, level_fail:{rescueOffered:bool, revives:int}, revive:{revives:int},
+  challenge_settled:{result:oneOf('won','lost','exited'),elapsedMs:int}, client_error:{kind:oneOf('script','promise','resource')},
   level_win:{usedTools:bool, revives:int}, animal_unlock:{animalId:key},
   ad_start:ad, ad_complete:ad, ad_cancel:ad, ad_fail:adsFailed,
   energy_spend:energy, energy_recover:energy
@@ -36,9 +37,9 @@ export function eventData(type, params = {}, session = null) {
 }
 
 export function encodeCSV(events) {
-  const columns = ['eventId','playerId','scope','time','type','sessionId','levelId','levelVersion','params'];
+  const columns = ['eventId','playerId','scope','time','type','sessionId','levelId','levelVersion','gameVersion','pageId','params'];
   const cell = value => {
-    let text = value === null ? '' : String(value);
+    let text = value == null ? '' : String(value);
     if (/^[=+@\-\t\r]/.test(text)) text = "'"+text;
     return '"'+text.replace(/"/g,'""')+'"';
   };

@@ -1,3 +1,4 @@
+import {GAME_VERSION} from '../../game/web-version.mjs';
 import {eventData, encodeCSV, SCOPES} from './events.mjs';
 
 const DATABASE = 'animal-catcher-analytics-v1-';
@@ -68,7 +69,7 @@ export function createAnalyticsService(scope, {
       const data=eventData(type,params,session);
       if(key!==null && (typeof key!=='string'||!/^[\w:-]{1,180}$/.test(key)))throw Error('行为去重标识无效');
       const eventId=key===null?uuid():[type,data.sessionId??'-',key].join(':');
-      queue({...data,eventId,time:new Date(now()).toISOString()});
+      queue({...data,eventId,gameVersion:GAME_VERSION,pageId,time:new Date(now()).toISOString()});
       return true;
     } catch(error){lastError=error;return false;}
   }
@@ -96,7 +97,7 @@ export function createAnalyticsService(scope, {
           if(typeof row?.eventId!=='string'||!/^[\w:-]{1,340}$/.test(row.eventId)||!Number.isFinite(Date.parse(row.time)))continue;
           try{
             const data=eventData(row.type,row.params,row);
-            queue({...data,eventId:row.eventId,time:new Date(row.time).toISOString()});ids.push(row.eventId);
+            queue({...data,eventId:row.eventId,pageId:row.pageId??null,gameVersion:row.gameVersion??null,time:new Date(row.time).toISOString()});ids.push(row.eventId);
           }catch{/* Ignore malformed records in this journal. */}
         }
         tail=tail.then(()=>{
@@ -138,5 +139,9 @@ export function createAnalyticsService(scope, {
     const url=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=url;a.download='animal-catcher-events-'+scope+'.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
-  return {record,exportData,download,reset,saveJournal,scope,pageId,get lastError(){return lastError;}};
+  function settled(s){
+    if(s && Number.isSafeInteger(s.settledAt)&&Number.isSafeInteger(s.createdAt))
+      record('challenge_settled',{result:s.status,elapsedMs:Math.max(0,s.settledAt-s.createdAt)},s,'final');
+  }
+  return {record,settled,exportData,download,reset,saveJournal,scope,pageId,get lastError(){return lastError;}};
 }

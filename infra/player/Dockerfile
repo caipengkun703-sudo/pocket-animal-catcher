@@ -9,6 +9,7 @@ COPY public/expert100-v2/release.json ./public/expert100-v2/release.json
 COPY assets/animal-library ./assets/animal-library
 COPY scripts/v0242/baseline-content.mjs ./scripts/v0242/
 COPY scripts/v0243/player-content.mjs ./scripts/v0243/
+COPY scripts/v0250/web-rules.mjs ./scripts/v0250/
 ARG PLAYER_MODE=production
 RUN ./node_modules/.bin/vite build --config vite.player.config.ts --mode "$PLAYER_MODE" --outDir /app/player-dist
 
