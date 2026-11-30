@@ -1,4 +1,5 @@
 import {GAME_VERSION} from './game/web-version.mjs';
+import {stageContentFiles} from './scripts/v0251/player-content.mjs';
 import {playerRulesPlugin} from './scripts/v0250/web-rules.mjs';
 import { defineConfig, type Plugin } from 'vite';
 import { createHash } from 'node:crypto';
@@ -7,7 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Preserve the original recording bit-for-bit while removing its Base64 expansion from HTML.
-function gameMusic(): Plugin {
+function gameMusic(version: string): Plugin {
   const encoded=/src="data:audio\/mpeg;base64,([A-Za-z0-9+/=]+)"/;
   return {
     name:'extract-original-home-music',
@@ -17,11 +18,11 @@ function gameMusic(): Plugin {
       if(!match)throw Error('Original home music is missing');
       this.emitFile({type:'asset',fileName:'media/home.mp3',source:Buffer.from(match[1],'base64')});
     },
-    transformIndexHtml:{order:'post',handler:html=>html.replace(/<title>动物捕捉器 V[\d.]+<\/title>/, `<title>动物捕捉器 V${GAME_VERSION}</title>`).replace(encoded,'src="./media/home.mp3"').replace('id="homeBgm" loop preload="auto"','id="homeBgm" loop preload="none"')}
+    transformIndexHtml:{order:'post',handler:html=>html.replace(/<title>动物捕捉器 V[\d.]+<\/title>/, `<title>动物捕捉器 V${version}</title>`).replace(encoded,'src="./media/home.mp3"').replace('id="homeBgm" loop preload="auto"','id="homeBgm" loop preload="none"')}
   };
 }
 
-function offlinePlayerShell(bundled: boolean): Plugin {
+function offlinePlayerShell(bundled: boolean, stage: boolean): Plugin {
   return {
     name: 'offline-public-game-shell',
     enforce: 'post',
@@ -78,7 +79,7 @@ self.addEventListener('fetch', event => {
           );
           writeFileSync(process.env.PLAYER_MODULE_REPORT,JSON.stringify(rows,null,2)+'\n');
         }
-        const files = await playerContentFiles();
+        const files = stage ? await stageContentFiles() : await playerContentFiles();
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
     }}
@@ -88,7 +89,7 @@ export default defineConfig(({mode}) => ({
   root: fileURLToPath(new URL('./game/', import.meta.url)),
   base: './',
   publicDir: false,
-  define: { __PUBLIC_PLAYER__: 'true', __ONLINE_PLAYER__: JSON.stringify(mode==='online') },
-  plugins: [playerRulesPlugin(),gameMusic(),offlinePlayerShell(mode!=='online')],
-  build: { outDir: fileURLToPath(new URL(mode==='online'?'./online-player-dist/':'./player-dist/', import.meta.url)), emptyOutDir: true }
+  define: { __STAGE_PREVIEW__: JSON.stringify(mode==='stage1'), __PUBLIC_PLAYER__: 'true', __ONLINE_PLAYER__: JSON.stringify(mode==='online') },
+  plugins: [playerRulesPlugin(),gameMusic(mode==='stage1'?'0.25.1 阶段一':GAME_VERSION),offlinePlayerShell(mode!=='online',mode==='stage1')],
+  build: { outDir: fileURLToPath(new URL(mode==='online'?'./online-player-dist/':mode==='stage1'?'./stage1-dist/':'./player-dist/', import.meta.url)), emptyOutDir: true }
 }));

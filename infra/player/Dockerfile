@@ -10,6 +10,8 @@ COPY assets/animal-library ./assets/animal-library
 COPY scripts/v0242/baseline-content.mjs ./scripts/v0242/
 COPY scripts/v0243/player-content.mjs ./scripts/v0243/
 COPY scripts/v0250/web-rules.mjs ./scripts/v0250/
+COPY scripts/v0251/player-content.mjs ./scripts/v0251/
+COPY campaign/v0251/stage1 ./campaign/v0251/stage1
 ARG PLAYER_MODE=production
 RUN ./node_modules/.bin/vite build --config vite.player.config.ts --mode "$PLAYER_MODE" --outDir /app/player-dist
 

@@ -49,6 +49,8 @@
     "api:start": "npm --prefix backend start",
     "play": "node scripts/v0242/serve-player.mjs",
     "verify:offline": "node scripts/v0242/offline-browser.mjs",
+    "build:stage1": "vite build --config vite.player.config.ts --mode stage1",
+    "queue:optimize": "node scripts/v0251/optimize.mjs",
     "build:player": "npm run player:build",
     "testdata:merge": "python scripts/v0250/merge.py",
     "player:build": "vite build --config vite.player.config.ts",

@@ -1,3 +1,9 @@
+# 动物捕捉器 V0.25.1 · 前十关难度试玩
+
+使用 `npm ci` 和 `npm run build:stage1` 生成阶段一静态玩家包，然后运行 `node scripts/v0242/serve-player.mjs 8251 stage1-dist`，打开[本机独立测试档](http://127.0.0.1:8251/play/?campaign=internal)。第 11—100 关继续沿用 V0.25.0。原版构建仍可用 `npm run build:player`。
+
+[试玩与对照](docs/v0251/README.md) · [逐关可视化](docs/v0251/curve.html) · [20 项验收记录](docs/v0251/checklist.md) · [研发工具](docs/v0251/tool.md)
+
 # 动物捕捉器 V0.25.0 · 网页测试版
 
 [独立静态玩家包](docs/v0250/distribution/animal-catcher-v0250-player-web.zip)包含正式百关、动物图鉴、教学与独立测试模式。解压后在含有 `index.html` 的目录运行 `python -m http.server 8081 --bind 127.0.0.1`，打开[本机游戏](http://127.0.0.1:8081/)。从完整工程重新构建可使用 `npm ci` 和 `npm run build:player`，静态输出位于 `player-dist/`。

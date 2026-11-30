@@ -36,7 +36,7 @@ export function summarizeDecision(decision:Pick<Decision,'step'|'operations'>):D
 export function createBudget(limit:number):Budget;
 export function analyzeDecision(ctx:Context,state:State,step:number,config:Config,budget:Budget,cache?:Map<string,unknown>):Decision;
 export function seededRandom(seed:number):()=>number;
-export function simulateTrial(ctx:Context,strategy:Strategy,seed:number,budget?:Budget):Trial;
+export function simulateTrial(ctx:Context,strategy:Strategy,seed:number,budget?:Budget,traversal?:{initial:State;step:typeof transition}):Trial;
 export function simulationSummary(strategy:Strategy,trials:Trial[],requested:number):Simulation;
 export function validateWeights(weights:Weights):Weights;
 export function scoreDifficulty(pressure:Pressure,branches:BranchMetrics,weights?:Weights):Score;

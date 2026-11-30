@@ -12,8 +12,13 @@ const out=resolve(process.env.OFFLINE_REPORT_DIR||resolve(root,'docs/v0242/brows
 await mkdir(out,{recursive:true});
 const original=JSON.parse(await readFile(resolve(root,'public/expert100-v2/release.json'),'utf8')).payload;
 const entries=original.entries.slice().sort((a,b)=>a.sortOrder-b.sortOrder);
+const stage=process.env.STAGE1_ACCEPTANCE==='1',challengeCount=stage?10:8;
+if(stage)for(let i=0;i<10;i++){
+  const update=JSON.parse(await readFile(resolve(root,'campaign/v0251/stage1/levels/'+String(i+1).padStart(3,'0')+'.json'),'utf8'));
+  assert.equal(entries[i].levelId,update.levelId);entries[i]=update;
+}
 const paths=new Set(), forbidden=[], errors=[];
-const server=await servePlayer({port:0,onRequest(path){
+const server=await servePlayer({port:0,directory:stage?resolve(root,'stage1-dist'):undefined,onRequest(path){
   paths.add(path);if(!path.startsWith('/play/')&&path!=='/favicon.ico')forbidden.push(path);
 }});
 const origin=server.origin;
@@ -90,7 +95,7 @@ try {
       return s.queue.flat().length<n&&!s.active&&!s.arrivals&&!document.querySelector('.flight,.pixel-flight');},length);
     assert.doesNotMatch(await page.locator('#slots').innerText(),/等待/);assert.doesNotMatch(await page.locator('#rescueSlots').textContent(),/等待/);
   }
-  for(let i=0;i<8;i++){
+  for(let i=0;i<challengeCount;i++){
     if(i===3)await page.emulateMedia({reducedMotion:'no-preference'});
     await openLevel(i);
     const row=entries[i],proof=row.proof.path;
@@ -126,7 +131,7 @@ try {
   const old=(await readStore())[1].inventory.undo;await claim.click();await button('已领取').waitFor();
   assert.equal((await readStore())[1].inventory.undo,old+1);assert.equal(await button('已领取').count(),1);
   await shot('04-collection-reward');report.collected=Object.keys((await readStore())[0].unlocked).length;
-  assert.equal(report.collected,8);
+  assert.equal(report.collected,challengeCount);
   assert.ok(report.tutorialPeak>=2||report.wins.some(w=>w.parallelPeak>=2),'real simultaneous animation was not observed');
   report.offlineAudio.oscillators=await page.evaluate(()=>window.toneNodes);assert.ok(report.offlineAudio.oscillators>0);assert.deepEqual(forbidden,[]);assert.deepEqual(errors,[]);report.passed=true;
 } catch(error){report.passed=false;report.failure=error.message;throw error;}

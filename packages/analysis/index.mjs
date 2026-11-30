@@ -93,18 +93,19 @@ export function analyzeDecision(ctx,state,step,config,budget,cache=new Map()){
 }
 export function seededRandom(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
 export const STRATEGIES=['random','release-slots','remove-pixels'];
-export function simulateTrial(ctx,strategy,seed,budget=createBudget(Number.MAX_SAFE_INTEGER)){
+export function simulateTrial(ctx,strategy,seed,budget=createBudget(Number.MAX_SAFE_INTEGER),traversal){
  if(!STRATEGIES.includes(strategy))throw Error('模拟策略无效');
- const random=seededRandom(seed);let state=cloneState(ctx.initial),steps=0;const path=[];
+ const random=seededRandom(seed),advance=traversal?.step??transition;
+ let state=traversal?.initial??cloneState(ctx.initial),steps=0;const path=[];
  while(ctx.rules.outcome(state,5)==='play'){
   if(!budget.remaining)return {status:'unknown',reason:'total-budget',steps,progress:(ctx.total-remaining(state))/ctx.total,path};
   const ops=legalOperations(ctx.rules,state);let choice;
-  if(strategy==='random'){const op=ops[Math.floor(random()*ops.length)],column=op.initiators[Math.floor(random()*op.initiators.length)];choice={column,next:transition(ctx,state,column)};budget.charge({probeVisits:choice.next.probeVisits,transitions:1});}
+  if(strategy==='random'){const op=ops[Math.floor(random()*ops.length)],column=op.initiators[Math.floor(random()*op.initiators.length)];choice={column,next:advance(ctx,state,column)};budget.charge({probeVisits:choice.next.probeVisits,transitions:1});}
   else {
    const candidates=[];
    for(const op of ops)for(const column of op.initiators){
     if(!budget.remaining)return {status:'unknown',reason:'total-budget',steps,progress:(ctx.total-remaining(state))/ctx.total,path};
-    const next=transition(ctx,state,column);budget.charge({probeVisits:next.probeVisits,transitions:1});candidates.push({column,next});
+    const next=advance(ctx,state,column);budget.charge({probeVisits:next.probeVisits,transitions:1});candidates.push({column,next});
    }
    const rank=x=>strategy==='release-slots'?-x.next.state.ss.length:x.next.removed;
    const best=Math.max(...candidates.map(rank)),ties=candidates.filter(x=>rank(x)===best);choice=ties[Math.floor(random()*ties.length)];

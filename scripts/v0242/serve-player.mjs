@@ -33,7 +33,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   const port=Number(process.argv[2]||8081);
   if(!Number.isInteger(port)||port<1||port>65535)throw Error('端口应为 1 至 65535 的整数');
   try {
-    const server=await servePlayer({port});console.log('动物捕捉器 · 单机游戏  '+server.origin+'/play/');
+    const server=await servePlayer({port,directory:process.argv[3]?resolve(process.argv[3]):distribution});console.log('动物捕捉器 · 单机游戏  '+server.origin+'/play/');
     for(const event of ['SIGINT','SIGTERM'])process.once(event,()=>server.close());
   }catch(error){console.error(error.message);process.exitCode=1;}
 }
