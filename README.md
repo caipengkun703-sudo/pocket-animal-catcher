@@ -1,3 +1,14 @@
+# 动物捕捉器 V0.23.8 · 游戏体验打磨版
+
+从首页进入百关挑战，选择「开始教学」可体验五个互动场景。「设置 → 测试与数据」提供本地匿名事件导出及独立内测入口。100 张关卡画布、队列和五槽通关证明沿用百关 V2。
+
+在项目根目录运行 `npm ci`、`npm run dev` 后打开首页。使用原浏览器、原地址和原端口可继续旧存档。独立测试地址为 `/game/?campaign=internal`，编辑器入口为 `/editor/`。
+
+[版本验收报告与限制](docs/v0238/README.md) · [运行、内测与复测](docs/v0238/reproduce.md) · [五课操作记录](docs/v0238/tutorial/README.md) · [埋点字典及示例数据](docs/v0238/analytics/README.md)
+
+## 此前版本记录
+
+
 # 动物捕捉器 · 百关挑战难度复评与二次优化
 
 首页进入新版百关挑战。项目基于 V0.23.7.3，随包提供原版与新版各 100 关、两版评分、可重放的五槽通关证明和已经构建好的 `dist/`。新版重新编排 22 关，最高 V2 实测分为 77，专家线为 81。[逐关评估与未达标结果](docs/difficulty-v2/REPORT.md) · [100 关机器可读对照表](campaign/expert100-v2/comparison.json) · [公式、理论上限与校准](docs/difficulty-v2/formula.md)

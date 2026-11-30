@@ -1,0 +1,66 @@
+{
+  "baselinePassed": 763,
+  "testsPassed": 793,
+  "newTests": 30,
+  "failures": 0,
+  "skipped": 0,
+  "frozen": {
+    "baseline": "ef6989b",
+    "unchangedFiles": 2133,
+    "assetsPNG": 500,
+    "levels": 100,
+    "identicalProofs": 100,
+    "stableAnimalIds": 100
+  },
+  "hundred": {
+    "baselineHashes": 1619,
+    "publishedLevels": 100,
+    "recomputedLevels": 100,
+    "recomputedBranchAnalyses": 100,
+    "reproducedStrategyTrials": 400000,
+    "proofsAndParallelReplays": 100
+  },
+  "tutorial": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "environment": {
+    "browser": "158.0.8127.37",
+    "os": "win32 10.0.26200 x64",
+    "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+    "logicalProcessors": 12,
+    "memoryGiB": 31,
+    "device": "Desktop Chrome headless, mobile viewport, touch emulation, DPR 2; no physical phone or CPU throttling",
+    "origin": "http://127.0.0.1:5268",
+    "bundle": "/assets/game-CHFu9qHw.js",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "devicePixelRatio": 2,
+    "renderer": "ANGLE (AMD, AMD Radeon RX 7900 GRE (0x0000744C) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "physicalPhoneTested": false,
+  "testPlayerVictory": 49,
+  "sampleEvents": 74,
+  "nativeImports": 24,
+  "hdImports": 6,
+  "evidence": {
+    "logs/baseline-tests.txt": "873fd0e3b231fde0fa1867731ad06380378505247bb1d52427e20609b4ec8d4b",
+    "logs/test.txt": "e5157675e1f4cbd36322843f15b349d5bcc8601ade874654efef8730e839335a",
+    "logs/build.txt": "84f67813ce4d21d973931309746bac087cbaf23e829bf3e8ec8b338d0203e17f",
+    "logs/frozen-content.txt": "b7b786193d3bec6e397385e4e8790cead8b05922e5f2bb01d96eb48dd053ed24",
+    "logs/hundred-levels.txt": "fbfb65ef7c1ae8e9b788cfe7378c2938ed57531f813a82a044c597971cd56e19",
+    "logs/protected.txt": "5d8bfb6184637eefec685b7525a18e3482700489930aa43bb4f5ce27a1c217cf",
+    "tutorial/record.json": "ac63c3b5103370b3277b3570432c689a02d89f5425d4fbd2f0861fd2288b57ec",
+    "mobile/results.json": "041ed542ee9e8e7b805ddcfd9b80abe445d71d56951acab07652cc2024f717e8",
+    "playtest/record.json": "670034ff79d20a327a056c660cdf7b2641450dbec2c303726993062f70f5bf23",
+    "analytics/browser.json": "7407391f9f82c888188c63f2a76fd68ef24981cf3734ce9b793fc97183f3cace",
+    "compatibility/results.json": "97a011ea1de4bbe84555022c8cf9358e8feb358b7bc2c590e376433b275c8553",
+    "native/browser-cases.json": "3992b84eed2e89f60230706a1e842d49646946695e445e3ac42a1bc7f3d53229",
+    "hd/after/report.json": "ccf1d95f6909ccad9e5418aa63208e9ab21751c74cfec588ceb47c34da3cd276",
+    "rapid-bonds/browser.json": "a6d221a0a146496240c89fedcd056e348ac8facc6550407abe631c2d131548ba",
+    "rapid-bonds/level-011-browser.json": "e2cffa4cc588102d6311498d2f9b95af8657eccc87b2b7df70f21041aa6441c0",
+    "rewards/record.json": "d253bd3d67eec205513d1c99be7c8a2d15c975109ab62ca6a7fac2258c3aff5c"
+  }
+}

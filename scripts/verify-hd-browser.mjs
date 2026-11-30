@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-const out=resolve('docs/acceptance-hd'),cases=JSON.parse(await readFile(out+'/sources/index.json'));
+const baseline=resolve('docs/acceptance-hd'),out=resolve(process.env.HD_REPORT_DIR||baseline);
+const cases=JSON.parse(await readFile(baseline+'/sources/index.json'));
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'});
 const page=await browser.newPage({viewport:{width:1600,height:1000}}),errors=[],rows=[];
 page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(20000);
@@ -32,7 +33,7 @@ try{
   assert.equal(await page.locator('.hd-comparisons').first().locator('figure').count(),4);
   assert.equal(await page.locator('.hd-comparisons').last().locator('figure').count(),4);
   const old=await capture(page.getByRole('img',{name:'普通转换 · 默认参数对照',exact:true}),out+'/after/'+sample.key+'-ordinary.png');
-  const before=await readFile(out+'/before/'+sample.key+'.png');
+  const before=await readFile(baseline+'/before/'+sample.key+'.png');
   // Compare actual decoded canvas RGBA, independently of PNG encoder metadata.
   const beforePixels=await page.evaluate(async b64=>{const blob=await(await fetch('data:image/png;base64,'+b64)).blob();const im=await createImageBitmap(blob);
    const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);im.close();return [...ctx.getImageData(0,0,c.width,c.height).data];

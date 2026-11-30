@@ -1,4 +1,5 @@
 import './economy.css';
+import {economyObserver} from '../packages/analytics/economy-events.mjs';
 import {createSessionCommands,createRuntimeSession,rewardRecoveryMessage} from './session-commands.mjs';
 import {openEconomy} from '../packages/economy/store.mjs';
 import {DEFAULT_CONFIG,TOOLS,TOOL_NAMES,copy,rewardText} from '../packages/economy/config.mjs';
@@ -20,16 +21,17 @@ export function simulatedAdAdapter(){return {play({signal,onState}){return new P
   d.append(status,bar,el('p','完整观看4秒后发放奖励。提前关闭或失败没有奖励。'),button('提前关闭',()=>end('closed')),failure,playFail);d.showModal();
   loading=setTimeout(async()=>{if(ended)return;try{await onState('playing');if(ended)return;failure.disabled=true;playFail.disabled=false;status.textContent='播放中 · 4秒';let n=0;timer=setInterval(()=>{bar.value=++n;status.textContent=`播放中 · ${4-n}秒`;if(n===4)end('completed');},1000);}catch{end('load-failed');}},700);
 });}};}
-export async function createEconomyUI({campaign,levels,scope,legacyStorage,onResume,onRevive,onAbandon,onUpdate}){
+export async function createEconomyUI({campaign,levels,scope,legacyStorage,onResume,onRevive,onAbandon,onUpdate,analytics}){
   let store,view,testLibrary,working=false;
+  const onCommit=analytics?economyObserver(analytics,campaign?.databaseName??scope):undefined;
   if(scope==='official'){
     const legacy=()=>{const raw=legacyStorage.getItem('animal-catcher-operations:animalCatcherToolsV019');if(!raw)return null;try{return JSON.parse(raw);}catch{throw Error('旧版正式道具库存无法解析，请备份后修复');}};
-    store=await openEconomy({name:campaign?.databaseName,catalogKey:campaign?.catalogKey,otherCatalogKey:campaign?.otherCatalogKey,legacy:campaign?.expert?null:legacy});
+    store=await openEconomy({onCommit,name:campaign?.databaseName,catalogKey:campaign?.catalogKey,otherCatalogKey:campaign?.otherCatalogKey,legacy:campaign?.expert?null:legacy});
   }else{
     const library=emptyLibrary(),config=copy(DEFAULT_CONFIG);testLibrary=library;config.energy.enabled=false;let state=null,player=emptyPlayer();
     library.entries=levels.map((level,i)=>({levelId:level.id,version:1,animalId:library.animals[0].animalId,name:level.name,sortOrder:i,enabled:true,archived:false,level}));
     for(const entry of library.entries)player.completed[entry.levelId]={animalId:entry.animalId,version:1,firstAt:new Date().toISOString()};
-    store={async dispatch(action){const r=reduceEconomy(state,action,{config,library,player});state=r.state;player=r.player;return {...r,config};},read(){return this.dispatch({type:'read'});},close(){}};
+    store={async dispatch(action){const before=state,r=reduceEconomy(state,action,{config,library,player});state=r.state;player=r.player;const update={...r,config};onCommit?.(action,before,update);return update;},read(){return this.dispatch({type:'read'});},close(){}};
   }
   view=await store.read();
   const runtimeSession=createRuntimeSession(view.state.sessions[view.state.activeSessionId]);
@@ -42,7 +44,7 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
   const resume=button('继续未结束的挑战',resumeLatest),exitSaved=button('放弃未结束挑战',()=>action(async()=>{if(!confirm('放弃当前未结束挑战？已开始操作且不受保护的关卡将扣1点体力。'))return;await command('finish',{status:'exited'});}));
   box.append(energy,countdown,button('广告补充体力',()=>advert('energy')),button('道具背包',inventoryDialog),button('每日签到',signInDialog),resume,exitSaved,message);$('frontStart').before(box);
   const rewards=button('图鉴收集奖励',milestoneDialog);$('collectedText').after(rewards);
-  const gameInventory=el('div','','economy-gamebar');gameInventory.append(button('道具背包 / 测试广告',inventoryDialog));$('toolHelp').after(gameInventory);
+  const gameInventory=el('div','','economy-gamebar');const bag=button('背包',inventoryDialog);bag.setAttribute('aria-label','道具背包 / 测试广告');gameInventory.append(bag);$('toolHelp').after(gameInventory);
   if(scope!=='official')box.prepend(el('p','测试模式 · 临时库存和奖励，不写入正式玩家数据'));
   const rescueDialog=dialog('挑战受阻 · 失败救援');rescueDialog.oncancel=e=>e.preventDefault();
   function session(){return runtimeSession.session;}
@@ -74,8 +76,36 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
   });}
   function closeButton(d){return button('关闭',()=>{d.close();d.remove();});}
   function inventoryDialog(){const d=dialog('道具背包');for(const t of TOOLS){const row=el('div','','economy-row');row.append(el('span',`${TOOL_NAMES[t]} × ${view.state.inventory[t]}`),button('测试广告获取 +1',async()=>{d.close();d.remove();await advert(t);inventoryDialog();}));d.append(row);}const details=el('details'),summary=el('summary','获取与消耗记录（最近30笔）');details.append(summary);for(const r of view.state.ledger.slice(-30).reverse())details.append(el('p',`${new Date(r.at).toLocaleString()} · ${r.kind} · ${r.tool?TOOL_NAMES[r.tool]+' '+r.amount:JSON.stringify(r.tools??{})}`));d.append(details,closeButton(d));d.showModal();}
-  function signInDialog(){const d=dialog('七日累计签到'),next=view.state.signIn.count%7;d.append(el('p',`累计签到 ${view.state.signIn.count} 天 · 中断不重置 · 今天${dayKey(Date.now())<=view.state.signIn.lastDay?'已领取或日期回退':'可领取'}`));view.config.signIn.forEach((r,i)=>d.append(el('p',`第${i+1}天：${rewardText(r)}${i===next?' · 下次领取':''}`)));const b=button('领取今日签到',async()=>{await action(()=>send({type:'sign-in'}));d.close();d.remove();signInDialog();});b.disabled=dayKey(Date.now())<=view.state.signIn.lastDay;d.append(b,closeButton(d));d.showModal();}
-  function milestoneDialog(){const d=dialog('图鉴分类收集奖励'),library=campaign?.library??emptyLibrary();for(const m of milestoneView(view.state,view.config,library,view.player)){const row=el('div','','economy-row');row.append(el('span',`${m.name} ${m.collected}/${m.count} · ${rewardText(m.reward)}`));const b=button(m.status==='claimed'?'已领取':m.status==='locked'?'未达成':'领取奖励',async()=>{await action(()=>send({type:'milestone',id:m.id}));d.close();d.remove();milestoneDialog();});b.disabled=m.status!=='available';row.append(b);d.append(row);}d.append(closeButton(d));d.showModal();}
+  function presentReward(d){
+    // When every milestone is disabled, native autofocus would otherwise jump
+    // to the sole enabled button at the very end of the scrollable list.
+    const title=d.children[0];title.tabIndex=-1;title.autofocus=true;
+    d.showModal();return d;
+  }
+  // A reward prompt can outlive a claim made in another tab. The transaction
+  // decides eligibility; refresh the view after a rejection before re-opening it.
+  async function claimReward(d,control,request,reopen){
+    if(working||control.disabled)return;
+    control.disabled=true;
+    let warning='',current=true;
+    await action(async()=>{
+      try{await send(request);}
+      catch(error){
+        warning=error.message;
+        try{acceptView(await store.read());}
+        catch(readError){current=false;warning+='。请刷新后检查领取记录：'+readError.message;}
+        showError(new Error(warning));
+      }
+    });
+    if(!d.open)return;
+    if(current){d.close();d.remove();d=reopen();}
+    if(warning){
+      const notice=el('p',warning,'economy-message');
+      notice.setAttribute('role','status');notice.tabIndex=-1;d.children[0].after(notice);notice.focus?.();
+    }
+  }
+  function signInDialog(){const d=dialog('七日累计签到'),next=view.state.signIn.count%7;d.append(el('p',`累计签到 ${view.state.signIn.count} 天 · 中断不重置 · 今天${dayKey(Date.now())<=view.state.signIn.lastDay?'已领取或日期回退':'可领取'}`));view.config.signIn.forEach((r,i)=>d.append(el('p',`第${i+1}天：${rewardText(r)}${i===next?' · 下次领取':''}`)));const b=button('领取今日签到',()=>claimReward(d,b,{type:'sign-in'},signInDialog));b.disabled=dayKey(Date.now())<=view.state.signIn.lastDay;d.append(b,closeButton(d));return presentReward(d);}
+  function milestoneDialog(){const d=dialog('图鉴分类收集奖励'),library=campaign?.library??emptyLibrary();for(const m of milestoneView(view.state,view.config,library,view.player)){const row=el('div','','economy-row');row.append(el('span',`${m.name} ${m.collected}/${m.count} · ${rewardText(m.reward)}`));const b=button(m.status==='claimed'?'已领取':m.status==='locked'?'未达成':'领取奖励',()=>claimReward(d,b,{type:'milestone',id:m.id},milestoneDialog));b.disabled=m.status!=='available';row.append(b);d.append(row);}d.append(closeButton(d));return presentReward(d);}
   function showRescue(){
     const s=session();if(!s)return;let reason='观看测试广告，把两颗未完成球移至独立救援区；待救援不会扣体力。';let available=s.status==='rescue-pending'&&s.revives<s.reviveLimit&&view.config.simulatedAds&&!runtimeSession.stale(view.state);
     if(available)try{planRescue(runtimeFor(s.level),s.runtime);}catch(e){available=false;reason=e.message;}

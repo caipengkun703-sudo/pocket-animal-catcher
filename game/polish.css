@@ -1,0 +1,91 @@
+/* Keep the game surface within both the small viewport and its safe insets. */
+body { --forest-ink:#234337; --forest-green:#27684f; }
+body :where(button,[role=button]){touch-action:manipulation}
+body button:focus-visible{outline:3px solid #267d86;outline-offset:2px}
+html #front {padding-block-start:max(14px,env(safe-area-inset-top));padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));padding-block-end:max(20px,env(safe-area-inset-bottom))}
+#front .economy-home {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:5px 8px;background:#f0f6eb;border:1px solid #c4d5bc;border-radius:14px;padding:10px;margin:10px 0}
+#front .economy-home strong{grid-column:1/3;text-align:left;font-size:18px;color:#21593d;font-variant-numeric:tabular-nums}
+#front .economy-home>span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+#front .economy-home>p{grid-column:1/-1;margin:0}
+#front .economy-home>p:empty{display:none}
+#front .economy-home button{min-height:36px;padding:5px 2px;font-size:12px}
+#front .economy-home button[hidden]{display:none}
+#front #vibrationToggle{padding:10px 14px;min-height:44px;border:1px solid #bccdbd}
+#front #vibrationToggle[aria-pressed=true]{background:#2c7053;color:#fff}
+html body.screen-game main {--ball-side:clamp(44px,6dvh,55px);--reserve:480px;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));color:var(--forest-ink)}
+html body.screen-game main:has(.rescue-zone:not([hidden])){--reserve:534px}
+html body.screen-game main header{min-height:36px;flex-wrap:nowrap;gap:4px}
+html body.screen-game main header h1 {font-size:17px;font-weight:750;letter-spacing:.04em}
+html body.screen-game main header button {min-height:32px;margin:0;padding:5px 8px;background:#fbfcf6;color:#365849;border:1px solid #c3d0be}
+html body.screen-game main .panel{padding:6px 9px;margin:5px 0;border:1px solid #ced9c7;box-shadow:none;border-radius:13px;background:#fffef6}
+html body.screen-game main .canvas-slot-panel>div:first-child{align-items:baseline;flex-wrap:nowrap}
+html body.screen-game main #level{flex:1;line-height:1.3;font-size:13px}
+html body.screen-game main #count,html body.screen-game main #remaining{font-size:11px;font-variant-numeric:tabular-nums;color:#506457}
+html body.screen-game main .progress{height:4px;margin:4px 0!important}
+html body.screen-game main .board{width:min(100%,max(136px,calc(100dvh - var(--reserve) - env(safe-area-inset-top) - env(safe-area-inset-bottom))));margin-inline:auto;padding:3px;background:#e6e9db;gap:0;border:1px solid #d1dbc8;border-radius:6px}
+html body.screen-game main .slot-attached{background:#eef2e7;border-radius:9px;margin-top:4px;padding:3px 5px}
+html body.screen-game main .slot-attached h2{margin:0;padding:0;justify-content:space-between;font-size:11px;line-height:16px}
+html body.screen-game main .slot-zone{padding:2px;margin:0}
+html body.screen-game main #slots>.slot,html body.screen-game main #slots>.crate{width:min(100%,var(--ball-side))}
+html body.screen-game main .pressure-text{font-size:11px;font-variant-numeric:tabular-nums}
+body.screen-game .rescue-zone:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 0;padding:3px 8px;background:#dfefed;border:1px solid #9bbfb8;border-radius:8px}
+body.screen-game .rescue-zone h3{margin:0;font-size:12px}
+body.screen-game .rescue-zone .rescue-slots{gap:12px}
+body.screen-game .rescue-slots>.slot,body.screen-game .rescue-slots>.crate{width:var(--ball-side);height:var(--ball-side);aspect-ratio:1;border-radius:50%}
+html body.screen-game main .tool-panel {display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:3px 5px;align-items:stretch}
+html body.screen-game main .tool-panel h2{grid-column:1/-1;font-size:11px;line-height:13px;margin:0}
+html body.screen-game main .tool-panel .tool-row{grid-area:2/1;margin:0}
+html body.screen-game main .tool-panel .tool-btn{display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;gap:0 2px;min-height:43px;font-size:11px}
+html body.screen-game main .tool-btn .tool-ico{font-size:15px;line-height:18px}
+html body.screen-game main .tool-btn small{grid-column:1/-1;line-height:13px;font-size:10px}
+html body.screen-game main .economy-gamebar{grid-area:2/2;display:grid;margin:0}
+html body.screen-game main .economy-gamebar button{min-height:43px;background:#eef2e7;border:1px solid #bdcdb6;padding:2px 4px;font-size:11px;line-height:1.25}
+html body.screen-game main #adPrompt{grid-column:1/-1}
+html body.screen-game main .queue-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:3px}
+html body.screen-game main .queue-heading h2{font-size:12px;margin:0}
+html body.screen-game main #queue{grid-template-rows:repeat(3,var(--ball-side));gap:4px 7px;margin:0}
+html body.screen-game main #queue .crate,.screen-game main #queue .empty{width:var(--ball-side);height:var(--ball-side)}
+html body.screen-game main #queue .bond-lines path{stroke:#855020;stroke-width:2.5;filter:drop-shadow(0 0 1px white)}
+html body.screen-game main #queue .bond-lines circle{fill:#fff3cf;stroke:#805321}
+html body.screen-game main .actions{gap:8px}
+html body.screen-game main .actions button{min-height:30px;padding:3px 16px;font-size:12px}
+html body.screen-game main .status{min-height:15px;line-height:15px;font-size:11px;margin:3px 0}
+body.screen-game .pixel-flight{will-change:transform,opacity;box-shadow:0 0 4px var(--ray);border-radius:2px}
+body.screen-game .crate.departing{transition:opacity .11s,transform .11s;transform:translateY(-4px) scale(.86)}
+body .end-overlay{padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#14241dcc}
+body .end-dialog,body .economy-dialog{max-width:min(410px,95vw);max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:18px;border:1px solid #bcccb6;border-radius:18px;background:#fffdf4}
+body .end-icon{font-size:32px;line-height:1}body .end-title{font-size:23px}
+body .end-message,body .economy-dialog p{font-size:14px;line-height:1.5}
+body .first-capture canvas{max-width:min(40vw,18dvh);margin:auto}
+body .first-capture h3,body .first-capture p{margin:4px 0}
+body .end-actions button,body .economy-dialog button{min-height:44px}
+body .economy-dialog h2{color:#255a44;margin:0 0 8px;font-size:20px}
+body .economy-dialog .economy-button{margin:3px}
+@media(max-height:700px){
+ html body.screen-game main{--reserve:441px}
+ html body.screen-game main:has(.rescue-zone:not([hidden])){--reserve:495px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.screen-game .crate,body.screen-game .slot-zone,body .end-dialog{animation:none!important;transition:none!important}
+}
+
+
+body.screen-game .game-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+body.screen-game .game-foot .status{text-align:start}
+@media(max-height:700px){
+ html body.screen-game main .tool-panel h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html body.screen-game main .tool-panel .tool-row,html body.screen-game main .economy-gamebar{grid-row:1}
+ html body.screen-game main .slot-attached{display:grid;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:4px}
+ html body.screen-game main .slot-attached h2{display:block;text-align:center;font-size:10px}
+ html body.screen-game main .pressure-text{display:block;margin:0;line-height:13px}
+}
+
+@media(max-width:380px){
+ html body.screen-game main .tool-panel .tool-btn{grid-template-columns:minmax(0,1fr);gap:0}
+ html body.screen-game main .tool-btn .tool-ico{display:none}
+ html body.screen-game main .tool-btn span{white-space:nowrap}
+}
+
+/* The historical fixed 112px minimum clipped the outer buttons with three actions. */
+body .end-dialog .end-actions{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+body .end-dialog .end-actions button{min-width:0;margin:0;padding:8px 2px;font-size:14px}

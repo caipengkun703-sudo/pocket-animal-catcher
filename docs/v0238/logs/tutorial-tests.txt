@@ -1,0 +1,17 @@
+✔ tutorial scenes use separate T01–T05 identities and strict five-slot level data (2.26ms)
+✔ T01 matches exact pixels and leaves the other color for a second choice (1.4582ms)
+✔ T02 inner ball waits for exposed bottom layer then both complete (0.4504ms)
+✔ T03 reaches a real five-slot loss and replays a winning route from the original board (1.1432ms)
+✔ T04 disjoint shared-engine events span three balls while the fourth remains selectable (0.5291ms)
+✔ T05 keeps bound partners in rescue, uses a real second-row grab and settles both zones (1.3826ms)
+✔ tutorial completion and skips persist idempotently per audience and preserve unrelated storage (0.3372ms)
+✔ starting or replaying a lesson cannot mutate its template or another attempt (0.3395ms)
+✔ every guided branch can finish, including either bonded endpoint and all legal post-retry orders (62.8208ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.1592

@@ -1,9 +1,10 @@
 import {DEFAULT_CONFIG,assertConfig,copy,ensure} from './config.mjs';
+import {INTERNAL_DATABASE,PROFILE_KEY,readProfile,internalAdmin} from '../playtest/profile.mjs';
 import {reduceEconomy} from './model.mjs';
 import {DATABASE} from '../operations/store.mjs';
 import {emptyLibrary,emptyPlayer} from '../operations/model.mjs';
 
-export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalogKey='current',otherCatalogKey,now=()=>Date.now(),legacy=null}={}){
+export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalogKey='current',otherCatalogKey,now=()=>Date.now(),legacy=null,onCommit}={}){
   return new Promise((resolve,reject)=>{
     if(!indexedDB){reject(Error('IndexedDB不可用，无法保存玩家运营数据'));return;}
     const request=indexedDB.open(name,2);let rejected=false;
@@ -14,14 +15,21 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
       function transact(action){return new Promise((ok,no)=>{
         const tx=db.transaction(['economy','economyConfig','published','player'],'readwrite'),values={};
         const reads=[['economy','current'],['economyConfig','current'],['player','current'],['published',catalogKey]];
+        if(name===INTERNAL_DATABASE)reads.push(['economyConfig',PROFILE_KEY,'playtest']);
         // A resumed challenge uses its frozen board. Complete it against the
         // edition that certified that board, even after switching edition URLs.
         if(otherCatalogKey&&(action.type==='finish'||action.type==='fail'))reads.push(['published',otherCatalogKey,'otherPublished']);
         let result,failure,remaining=reads.length;
-        const fail=e=>{failure=e;tx.abort();};tx.onabort=()=>no(failure??tx.error??Error('运营数据写入失败，操作已回滚'));tx.onerror=()=>{};tx.oncomplete=()=>ok(result);
+        const fail=e=>{failure=e;tx.abort();};tx.onabort=()=>no(failure??tx.error??Error('运营数据写入失败，操作已回滚'));tx.onerror=()=>{};tx.oncomplete=()=>{
+          ok(result);
+          try{onCommit?.(action,values.economy,result);}catch{/* Analytics cannot roll back a committed challenge. */}
+        };
         for(const [store,key,alias=store] of reads){const r=tx.objectStore(store).get(key);r.onsuccess=()=>{values[alias]=r.result;if(--remaining)return;
           try{
-            const config=values.economyConfig??copy(DEFAULT_CONFIG);assertConfig(config);
+            const config=values.economyConfig??copy(DEFAULT_CONFIG);
+            const playtest=name===INTERNAL_DATABASE?readProfile(values.playtest):null;
+            if(playtest){config.energy.enabled=!playtest.unlimitedEnergy;config.simulatedAds=playtest.simulatedAds;}
+            assertConfig(config);
             let legacyValue=null;
             if(values.economy===undefined)try{legacyValue=typeof legacy==='function'?legacy():legacy;}catch(e){throw Error('旧版正式道具库存无法解析，请备份后修复：'+e.message);}
             let library=values.published??emptyLibrary();
@@ -30,7 +38,7 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
               const matches=entry=>entry.levelId===session?.levelId&&entry.animalId===session.animalId&&entry.version===session.version;
               if(!library.entries.some(matches)&&values.otherPublished.entries.some(matches))library=values.otherPublished;
             }
-            const update=reduceEconomy(values.economy,action,{config,library,player:values.player??emptyPlayer(),now:now(),legacy:legacyValue});
+            const update=reduceEconomy(values.economy,action,{config,library,player:values.player??emptyPlayer(),now:now(),legacy:legacyValue,playtest});
             tx.objectStore('economy').put(update.state,'current');
             if(JSON.stringify(update.player)!==JSON.stringify(values.player??emptyPlayer()))tx.objectStore('player').put(update.player,'current');
             result={...update,config:copy(config)};
@@ -51,7 +59,7 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
           }catch(e){failure=e;tx.abort();}
         };
       });}
-      resolve({dispatch:transact,read:()=>transact({type:'read'}),readConfig:()=>configuration(),saveConfig:(value,expectedRevision)=>configuration({value,expectedRevision}),close:()=>db.close()});
+      resolve({...(name===INTERNAL_DATABASE?{playtest:internalAdmin(db)}:{}),dispatch:transact,read:()=>transact({type:'read'}),readConfig:()=>configuration(),saveConfig:(value,expectedRevision)=>configuration({value,expectedRevision}),close:()=>db.close()});
     };
   });
 }

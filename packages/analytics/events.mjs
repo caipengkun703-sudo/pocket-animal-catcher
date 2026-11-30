@@ -1,0 +1,46 @@
+const int = value => Number.isSafeInteger(value) && value >= 0;
+const oneOf = (...values) => value => values.includes(value);
+const key = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(value);
+const lesson = oneOf('T01','T02','T03','T04','T05');
+const tool = oneOf('undo','extra','grab','net');
+const bool = value => typeof value === 'boolean';
+const ad = {scene:oneOf('energy','revive','undo','extra','grab','net'), adId:key, simulated:value=>value===true};
+const adsFailed = {...ad, stage:oneOf('load-failed','play-failed')};
+const energy = {amount:int, reason:oneOf('natural','ad-energy','sign-in','milestone','lost','exited')};
+export const SCOPES = Object.freeze(['official','internal','preview','history']);
+const fields = {
+  game_launch:{}, game_exit:{}, game_background:{}, game_foreground:{}, album_visit:{},
+  tutorial_start:{lesson}, tutorial_complete:{lesson}, tutorial_skip:{lesson},
+  level_enter:{}, level_retry:{previousSessionId:key}, challenge_exit:{started:bool},
+  ball_select:{column:n=>int(n)&&n<4, row:n=>int(n)&&n<3, ballIds:v=>Array.isArray(v)&&v.length>0&&v.length<=2&&v.every(int), bound:bool},
+  tool_use:{tool}, level_fail:{rescueOffered:bool, revives:int}, revive:{revives:int},
+  level_win:{usedTools:bool, revives:int}, animal_unlock:{animalId:key},
+  ad_start:ad, ad_complete:ad, ad_cancel:ad, ad_fail:adsFailed,
+  energy_spend:energy, energy_recover:energy
+};
+export const EVENT_NAMES = Object.freeze(Object.keys(fields));
+export function eventData(type, params = {}, session = null) {
+  if (!Object.hasOwn(fields,type)) throw Error('未知行为事件');
+  if (!params || typeof params !== 'object' || Array.isArray(params)) throw Error('行为事件参数无效');
+  const schema = fields[type], selected = {};
+  for (const [name, validate] of Object.entries(schema)) {
+    if (!validate(params[name])) throw Error('行为参数无效 '+name);
+    selected[name] = Array.isArray(params[name]) ? params[name].slice() : params[name];
+  }
+  const sessionId = session?.id ?? session?.sessionId ?? null;
+  const levelId = session?.levelId ?? null;
+  const levelVersion = session?.version ?? session?.levelVersion ?? null;
+  if (sessionId !== null && !key(sessionId) || levelId !== null && !key(levelId) ||
+      levelVersion !== null && !(int(levelVersion) && levelVersion>0)) throw Error('事件关卡或会话无效');
+  return {type,sessionId,levelId,levelVersion,params:selected};
+}
+
+export function encodeCSV(events) {
+  const columns = ['eventId','playerId','scope','time','type','sessionId','levelId','levelVersion','params'];
+  const cell = value => {
+    let text = value === null ? '' : String(value);
+    if (/^[=+@\-\t\r]/.test(text)) text = "'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  };
+  return '\ufeff'+[columns.join(','), ...events.map(row=>columns.map(k=>cell(k==='params'?JSON.stringify(row[k]):row[k])).join(','))].join('\r\n')+'\r\n';
+}

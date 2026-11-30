@@ -143,7 +143,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
     <section v-if="listFilter!=='draft'" class="library-group"><h2>历史关卡 <span>{{ official.length }} · 只读</span></h2><button v-for="l in officialList" :key="l.id" class="level-item" :class="{selected:selected===l.id}" @click="select(l.id)"><span class="level-emoji">{{ l.emoji }}</span><span class="level-name">{{ l.name }}<small>#{{ String(l.order).padStart(2,'0') }} · 历史</small></span></button></section>
    </div>
    <section class="drawing-tools"><h2>绘制工具</h2><div class="tool-grid"><button v-for="item in toolItems" :key="item.id" :class="{active:tool===item.id}" :aria-pressed="tool===item.id" @click="tool=item.id"><span>{{ item.icon }}</span>{{ item.name }}<kbd>{{ item.key }}</kbd></button></div><label class="mirror-toggle"><input v-model="mirror" type="checkbox" />左右镜像绘制</label></section>
-   <div class="sidebar-footer"><span class="version-tag">V0.23.7.3</span><span>本地 IndexedDB 草稿</span></div>
+   <div class="sidebar-footer"><span class="version-tag">V0.23.8</span><span>本地 IndexedDB 草稿</span></div>
   </aside>
   <AnimalLibrary v-if="workspaceMode==='library'" :current-name="activeDraft?.level.name??null" :disabled="loading||jsonDirty||painting" @create="createImageDraft" @apply="applyImage"/>
   <EconomyConfig v-if="workspaceMode==='economy'"/>
@@ -179,7 +179,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
        <section v-if="activeDraft" class="draft-meta"><p v-if="activeDraft.animalId">关联动物 · {{ activeDraft.animalId }}</p><p>创建 {{ new Date(activeDraft.createdAt).toLocaleString('zh-CN') }}</p><p>修改 {{ new Date(activeDraft.updatedAt).toLocaleString('zh-CN') }}</p><p>来源：{{ activeDraft.source?`#${activeDraft.source.order} ${activeDraft.source.name}`:'新建空白画布' }}</p><details><summary>草稿唯一 ID</summary><code>{{ activeDraft.id }}</code></details><button class="button danger-quiet full" @click="deleteDraft">删除草稿</button></section>
       </aside>
      </div>
-     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.7.3 · 自动保存 / Ctrl+S 手动保存</span></footer>
+     <footer class="page-footer"><span>固定六色 · 原始 30 关受保护</span><span>V0.23.8 · 自动保存 / Ctrl+S 手动保存</span></footer>
     </template>
    </div>
   </main>

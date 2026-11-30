@@ -1,0 +1,119 @@
+{
+  "origin": "http://127.0.0.1:5268",
+  "releaseDigest": "3ddee4494e3be4b6af2133163e0d5690c26eec7ae8a18c9766f9cfd796c78233",
+  "browser": "158.0.8127.37",
+  "scope": "fresh headless Chrome context, official campaign, Asia/Shanghai",
+  "fixture": {
+    "method": "5 shared-engine proofs + explicit out-of-order test fixture, seeded once into an empty disposable player store; no levels physically played here",
+    "category": "domestic",
+    "levels": [
+      {
+        "order": 1,
+        "animalId": "animal-domestic-001",
+        "levelId": "expert-animal-domestic-001",
+        "version": 1,
+        "fingerprint": "6989fcbebe709fe994b14b62015ab9df55bd5ce947b149fa6a7c4c93c1409ae6",
+        "fiveSlotVerified": true,
+        "steps": 62
+      },
+      {
+        "order": 14,
+        "animalId": "animal-domestic-017",
+        "levelId": "expert-animal-domestic-017",
+        "version": 2,
+        "fingerprint": "031fc2a64deabe6ae57e9d81e015ff6c6f4876ce7df13fd6eed8f87eb91a0eea",
+        "fiveSlotVerified": true,
+        "steps": 43
+      },
+      {
+        "order": 17,
+        "animalId": "animal-domestic-020",
+        "levelId": "expert-animal-domestic-020",
+        "version": 2,
+        "fingerprint": "171c51197eaf696ee825d3e374652bfdfc8cd9be2bc3c9cb45490406aea227bb",
+        "fiveSlotVerified": true,
+        "steps": 47
+      },
+      {
+        "order": 19,
+        "animalId": "animal-domestic-023",
+        "levelId": "expert-animal-domestic-023",
+        "version": 2,
+        "fingerprint": "7e418de6ec9fc45ba4919368455f2ee684d8008e1439779d5886c84436f781ad",
+        "fiveSlotVerified": true,
+        "steps": 49
+      },
+      {
+        "order": 23,
+        "animalId": "animal-domestic-018",
+        "levelId": "expert-animal-domestic-018",
+        "version": 2,
+        "fingerprint": "ebb0341ce2f6f2675bdea3c36b7923907199940a41514e44960cbfd43cc1c798",
+        "fiveSlotVerified": true,
+        "steps": 42
+      }
+    ]
+  },
+  "actualUI": {
+    "day1Signed": {
+      "count": 1,
+      "lastDay": 20261130
+    },
+    "sameDaySecondTabDuplicateRejected": true,
+    "signInDisabledAfterReload": true,
+    "initialLockedMilestones": 20,
+    "availableBeforeClaim": 1,
+    "lockedAfterFixture": 19,
+    "milestoneId": "domestic-5",
+    "repeatClaimSecondTabRejected": true,
+    "milestoneDisabledAfterReload": true,
+    "staleDailyShowsClaimed": true,
+    "staleMilestoneShowsClaimed": true,
+    "retainedFiveCollections": true,
+    "day2Clock": "test advances this page local clock by 24h",
+    "day2Signed": {
+      "count": 2,
+      "lastDay": 20261201
+    }
+  },
+  "receipts": {
+    "signIn": [
+      {
+        "id": "signin-20261130",
+        "kind": "sign-in",
+        "at": 1796010807183,
+        "energy": 0,
+        "tools": {},
+        "badge": null
+      },
+      {
+        "id": "signin-20261201",
+        "kind": "sign-in",
+        "at": 1796097211499,
+        "energy": 0,
+        "tools": {
+          "undo": 1
+        },
+        "badge": null
+      }
+    ],
+    "milestone": [
+      {
+        "id": "milestone-domestic-5",
+        "kind": "milestone",
+        "at": 1796010810959,
+        "energy": 0,
+        "tools": {
+          "undo": 1
+        },
+        "badge": null
+      }
+    ]
+  },
+  "undoBalance": [
+    3,
+    4,
+    5
+  ],
+  "errors": []
+}

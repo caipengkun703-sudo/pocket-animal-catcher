@@ -139,7 +139,8 @@ def collect_history(root, folder, head, base, logs, report, temp):
     restored = temp / "restored.git"
     run_logged(["git", "clone", "--bare", bundle, restored], temp, logs, "bundle-clone", report)
     require(git(restored, "rev-parse", "HEAD").decode().strip() == head, "Restored HEAD differs")
-    require(git(restored, "rev-parse", "refs/heads/content/difficulty-v2").decode().strip() == head,
+    branch = git(root, "branch", "--show-current").decode().strip()
+    require(branch and git(restored, "rev-parse", "refs/heads/" + branch).decode().strip() == head,
             "The restored release branch does not point to the packaged commit")
     run_logged(["git", "fsck", "--full", "--no-reflogs"], restored, logs, "bundle-fsck", report)
     (folder / "commits.txt").write_bytes(git(root, "log", head, "--format=%H%x09%aI%x09%an%x09%s"))
@@ -147,7 +148,7 @@ def collect_history(root, folder, head, base, logs, report, temp):
                                              "--name-status", "-M", base, head))
     (folder / "refs.txt").write_bytes(git(root, "bundle", "list-heads", bundle))
     write_json(folder / "source.json", {"baseline": base, "commit": head,
-               "restore": "git clone --branch content/difficulty-v2 git-history/project.bundle restored-project",
+               "restore": f"git clone --branch {branch} git-history/project.bundle restored-project",
                "history": "All local branches and tags, plus release HEAD"})
 
 

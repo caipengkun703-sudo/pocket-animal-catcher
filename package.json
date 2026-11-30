@@ -1,13 +1,17 @@
 {
   "name": "animal-catcher-editor",
-  "version": "0.23.7-3",
-  "displayVersion": "0.23.7.3",
+  "version": "0.23.8",
+  "displayVersion": "0.23.8",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
+    "v0238:mobile": "node scripts/v0238/mobile-browser.mjs",
+    "v0238:tutorial": "node scripts/v0238/tutorial-browser.mjs",
+    "v0238:analytics": "node scripts/v0238/analytics-browser.mjs",
+    "v0238:internal": "node scripts/v0238/playtest-browser.mjs",
     "difficulty:verify": "node scripts/difficulty-v2/verify.mjs",
     "difficulty:calibrate": "node scripts/difficulty-v2/calibrate.mjs",
     "difficulty:holdout": "node scripts/difficulty-v2/holdout.mjs",

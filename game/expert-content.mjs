@@ -1,4 +1,5 @@
 import {openOperations,DATABASE} from '../packages/operations/store.mjs';
+import {INTERNAL_DATABASE} from '../packages/playtest/profile.mjs';
 import {importPackage} from '../packages/operations/model.mjs';
 
 export const EXPERT_DATABASE=DATABASE+'-expert100';
@@ -8,9 +9,10 @@ export async function openCampaignContent(edition,loadPack=async(name)=>{
   if(!response.ok)throw Error('100关内容包加载失败（'+response.status+'）');
   return response.json();
 }){
-  const v2=edition===V2;
+  const internalTest=edition==='internal';
+  const v2=edition===V2||internalTest;
   const expert=v2||edition==='expert100'||edition===true;
-  const databaseName=expert?EXPERT_DATABASE:DATABASE;
+  const databaseName=internalTest?INTERNAL_DATABASE:expert?EXPERT_DATABASE:DATABASE;
   const catalogKey=v2?V2:'current';
   const otherCatalogKey=expert?(v2?'current':V2):undefined;
   const store=await openOperations({name:databaseName,catalogKey});
@@ -34,6 +36,6 @@ export async function openCampaignContent(edition,loadPack=async(name)=>{
     }
     const library=expert&&globalThis.navigator?.locks?
       await navigator.locks.request(databaseName+'-install',initialize):await initialize();
-    return {store,databaseName,catalogKey,otherCatalogKey,library,expert};
+    return {store,databaseName,catalogKey,otherCatalogKey,library,expert,internalTest};
   }catch(error){store.close();throw error;}
 }

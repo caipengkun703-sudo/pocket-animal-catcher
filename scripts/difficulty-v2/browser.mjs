@@ -11,7 +11,7 @@ import {EXPERT_DATABASE} from '../../game/expert-content.mjs';
 const base=process.env.GAME_ORIGIN??'http://127.0.0.1:5226';
 const fixture=process.argv.includes('--fixture');
 const root=new URL('../../',import.meta.url);
-const out=fixture?await mkdtemp(join(tmpdir(),'animal-v2-compat-fixture-')):fileURLToPath(new URL('docs/difficulty-v2/browser/',root));
+const out=fixture?await mkdtemp(join(tmpdir(),'animal-v2-compat-fixture-')):(process.env.GAME_REPORT_DIR??fileURLToPath(new URL('docs/difficulty-v2/browser/',root)));
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL??'chrome'});
 const context=await browser.newContext({viewport:{width:1200,height:900},reducedMotion:'reduce'});

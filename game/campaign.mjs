@@ -1,3 +1,4 @@
+import {openEconomy} from '../packages/economy/store.mjs';
 import {openCampaignContent} from './expert-content.mjs';
 import {activeEntries,levelAccess,collection,emptyPlayer} from '../packages/operations/model.mjs';
 
@@ -11,7 +12,9 @@ function picture(library,animal,locked=false){
   image.src=library.assets[asset].dataUrl;image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
-  const {store,library,databaseName,catalogKey,otherCatalogKey,expert}=await openCampaignContent(new URLSearchParams(location.search).get('campaign'));
+  const {store,library,databaseName,catalogKey,otherCatalogKey,expert,internalTest}=await openCampaignContent(new URLSearchParams(location.search).get('campaign'));
+  const testStore=internalTest?await openEconomy({name:databaseName,catalogKey}):null;
+  const testProfile=await testStore?.playtest.readProfile();
   let player=await store.readPlayer(),category='';
   const entries=activeEntries(library);
   const dialog=element('dialog','','album-dialog');dialog.setAttribute('aria-label','动物详情');document.body.append(dialog);
@@ -43,12 +46,15 @@ export async function loadCampaign(){
   function front(enter){
     const access=levelAccess(library,player),view=collection(library,player),t=view.total;
     const latest=Object.keys(player.unlocked).at(-1),animal=library.animals.find(a=>a.animalId===latest);
-    $('homeAnimal').replaceChildren(animal?picture(library,animal):element('span','动物图鉴','album-placeholder'));
+    const upcoming=access.find(e=>e.accessible&&!e.completed);
+    const featured=animal??library.animals.find(a=>a.animalId===upcoming?.animalId);
+    $('homeAnimal').replaceChildren(featured?picture(library,featured,!animal):element('span','动物图鉴','album-placeholder'));
     $('homeAnimalName').textContent=!entries.length?'新关卡准备中':animal?'最近捕捉：'+animal.name:'选择正式关卡，开启动物收集';
     $('frontCount').textContent=`已收集 ${t.collected} / ${t.planned} · 当前开放 ${t.opened} 种动物`;
     $('frontStart').disabled=!entries.length;$('frontStart').textContent=entries.length?'开始捕捉':'新关卡准备中';
     document.querySelector('#homePage > .front-note').textContent=`规划 ${t.planned} 种动物 · 开放收集 ${t.openedCollected} / ${t.opened} · 数据仅保存在本浏览器`;
-    $('levelCards').replaceChildren(...access.map((e,i)=>{
+    $('levelCards').replaceChildren(...access.map((entry,i)=>{
+      const e=testProfile?.anyLevel?{...entry,accessible:true}:entry;
       const b=element('button','','level-card'+(e.accessible?'':' locked')),a=library.animals.find(a=>a.animalId===e.animalId);
       b.dataset.levelId=e.levelId;b.append(picture(library,a,!e.completed),element('b',e.name),element('small',e.completed?'已通关 · 可重复挑战':e.accessible?'可以挑战':'完成前面的已启用关卡后开放'));
       b.disabled=!e.accessible;b.onclick=()=>enter(i);return b;
@@ -71,10 +77,14 @@ export async function loadCampaign(){
     box.append(element('p','正式进度以稳定关卡ID与动物ID保存。历史30关存档完整保留，不自动迁移关卡编号或收藏。不同浏览器、设备和端口不会自动同步。','rule'));
     const backup=element('button','备份正式玩家记录','front-button');backup.onclick=()=>download(player,'animal-catcher-player-v2.json');
     const legacy=element('button','备份历史存档（不迁移）','front-button');legacy.onclick=()=>{const values={};for(const k of ['animal-catcher-v018-progress','animalCatcherToolsV019','captureSound','captureHomeMusic'])values[k]=rawStorage.getItem(k);download({format:'animal-catcher-save-v1',values},'animal-catcher-legacy-save.json');};
-    box.append(backup,legacy);
+    if(!internalTest)box.append(backup,legacy);
   }
-  return {library,databaseName,catalogKey,otherCatalogKey,expert,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
-    access:index=>!!levelAccess(library,player)[index]?.accessible,
+  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
+    mountExperience:async storage=>{
+      const {mountExperience}=await import('./experience.mjs');
+      return mountExperience({storage,internalTest,testStore,testProfile,hasLevels:entries.length>0});
+    },
+    access:index=>!!entries[index]&&(testProfile?.anyLevel||!!levelAccess(library,player)[index]?.accessible),
     nextIndex:()=>Math.max(0,levelAccess(library,player).findIndex(e=>e.accessible&&!e.completed)),
-    close:()=>store.close()};
+    close:()=>{testStore?.close();store.close();}};
 }

@@ -1,0 +1,1123 @@
+{
+  "format": "animal-catcher-local-events",
+  "version": 1,
+  "scope": "official",
+  "exportedAt": "2026-11-30T03:53:39.272Z",
+  "events": [
+    {
+      "type": "game_launch",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_launch:-:c260f8ad-4065-4f44-b818-1d14b2093f65",
+      "time": "2026-11-30T03:53:23.761Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "tutorial_start",
+      "sessionId": "ec99bdee-016d-4044-aec1-70c359b70e4a",
+      "levelId": "T01",
+      "levelVersion": 1,
+      "params": {
+        "lesson": "T01"
+      },
+      "eventId": "f2430767-064e-450e-b6a6-746e72064970",
+      "time": "2026-11-30T03:53:24.190Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "tutorial_complete",
+      "sessionId": "ec99bdee-016d-4044-aec1-70c359b70e4a",
+      "levelId": "T01",
+      "levelVersion": 1,
+      "params": {
+        "lesson": "T01"
+      },
+      "eventId": "e9b80993-87b8-45dc-a2de-49a4f1bd3909",
+      "time": "2026-11-30T03:53:24.748Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "tutorial_start",
+      "sessionId": "f1eefae4-c03e-402b-ba07-144d4ee415f7",
+      "levelId": "T02",
+      "levelVersion": 1,
+      "params": {
+        "lesson": "T02"
+      },
+      "eventId": "3033133c-fd69-48ed-82ab-0430a2266296",
+      "time": "2026-11-30T03:53:25.067Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "tutorial_skip",
+      "sessionId": "f1eefae4-c03e-402b-ba07-144d4ee415f7",
+      "levelId": "T02",
+      "levelVersion": 1,
+      "params": {
+        "lesson": "T02"
+      },
+      "eventId": "fe80dc0b-1f08-45da-84c5-a6c25ba3561a",
+      "time": "2026-11-30T03:53:25.352Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:begin",
+      "time": "2026-11-30T03:53:25.440Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "tool_use",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {
+        "tool": "extra"
+      },
+      "eventId": "tool_use:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:use-5cadb7ff-e8b8-44c6-8078-60f56ef63a67",
+      "time": "2026-11-30T03:53:25.661Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:pick-2",
+      "time": "2026-11-30T03:53:25.951Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:pick-3",
+      "time": "2026-11-30T03:53:26.127Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {
+        "column": 2,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:pick-4",
+      "time": "2026-11-30T03:53:26.250Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_win",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {
+        "usedTools": true,
+        "revives": 0
+      },
+      "eventId": "level_win:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:won",
+      "time": "2026-11-30T03:53:26.260Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "animal_unlock",
+      "sessionId": "session-a9b1d48e-95e9-454e-b19c-8aad3ead3543",
+      "levelId": "economy-acceptance-1",
+      "levelVersion": 1,
+      "params": {
+        "animalId": "animal-domestic-001"
+      },
+      "eventId": "animal_unlock:session-a9b1d48e-95e9-454e-b19c-8aad3ead3543:first-animal-domestic-001",
+      "time": "2026-11-30T03:53:26.260Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-98481751-f1d3-4857-95ab-54e49d371077",
+      "levelId": "economy-acceptance-2",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-98481751-f1d3-4857-95ab-54e49d371077:begin",
+      "time": "2026-11-30T03:53:26.445Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-98481751-f1d3-4857-95ab-54e49d371077",
+      "levelId": "economy-acceptance-2",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-98481751-f1d3-4857-95ab-54e49d371077:pick-1",
+      "time": "2026-11-30T03:53:26.552Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-98481751-f1d3-4857-95ab-54e49d371077",
+      "levelId": "economy-acceptance-2",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-98481751-f1d3-4857-95ab-54e49d371077:pick-2",
+      "time": "2026-11-30T03:53:26.653Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-98481751-f1d3-4857-95ab-54e49d371077",
+      "levelId": "economy-acceptance-2",
+      "levelVersion": 1,
+      "params": {
+        "column": 2,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-98481751-f1d3-4857-95ab-54e49d371077:pick-3",
+      "time": "2026-11-30T03:53:26.779Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_win",
+      "sessionId": "session-98481751-f1d3-4857-95ab-54e49d371077",
+      "levelId": "economy-acceptance-2",
+      "levelVersion": 1,
+      "params": {
+        "usedTools": false,
+        "revives": 0
+      },
+      "eventId": "level_win:session-98481751-f1d3-4857-95ab-54e49d371077:won",
+      "time": "2026-11-30T03:53:26.794Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "animal_unlock",
+      "sessionId": "session-98481751-f1d3-4857-95ab-54e49d371077",
+      "levelId": "economy-acceptance-2",
+      "levelVersion": 1,
+      "params": {
+        "animalId": "animal-domestic-002"
+      },
+      "eventId": "animal_unlock:session-98481751-f1d3-4857-95ab-54e49d371077:first-animal-domestic-002",
+      "time": "2026-11-30T03:53:26.794Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-a9cefc03-5171-4662-ae27-7ae3e8435109",
+      "levelId": "economy-acceptance-3",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-a9cefc03-5171-4662-ae27-7ae3e8435109:begin",
+      "time": "2026-11-30T03:53:26.871Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-a9cefc03-5171-4662-ae27-7ae3e8435109",
+      "levelId": "economy-acceptance-3",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-a9cefc03-5171-4662-ae27-7ae3e8435109:pick-1",
+      "time": "2026-11-30T03:53:26.932Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-a9cefc03-5171-4662-ae27-7ae3e8435109",
+      "levelId": "economy-acceptance-3",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-a9cefc03-5171-4662-ae27-7ae3e8435109:pick-2",
+      "time": "2026-11-30T03:53:26.987Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-a9cefc03-5171-4662-ae27-7ae3e8435109",
+      "levelId": "economy-acceptance-3",
+      "levelVersion": 1,
+      "params": {
+        "column": 2,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-a9cefc03-5171-4662-ae27-7ae3e8435109:pick-3",
+      "time": "2026-11-30T03:53:27.023Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_win",
+      "sessionId": "session-a9cefc03-5171-4662-ae27-7ae3e8435109",
+      "levelId": "economy-acceptance-3",
+      "levelVersion": 1,
+      "params": {
+        "usedTools": false,
+        "revives": 0
+      },
+      "eventId": "level_win:session-a9cefc03-5171-4662-ae27-7ae3e8435109:won",
+      "time": "2026-11-30T03:53:27.032Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "animal_unlock",
+      "sessionId": "session-a9cefc03-5171-4662-ae27-7ae3e8435109",
+      "levelId": "economy-acceptance-3",
+      "levelVersion": 1,
+      "params": {
+        "animalId": "animal-domestic-003"
+      },
+      "eventId": "animal_unlock:session-a9cefc03-5171-4662-ae27-7ae3e8435109:first-animal-domestic-003",
+      "time": "2026-11-30T03:53:27.032Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-fac12122-268c-435c-a9ed-dd963adc0661",
+      "levelId": "economy-acceptance-4",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-fac12122-268c-435c-a9ed-dd963adc0661:begin",
+      "time": "2026-11-30T03:53:27.105Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-fac12122-268c-435c-a9ed-dd963adc0661",
+      "levelId": "economy-acceptance-4",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-fac12122-268c-435c-a9ed-dd963adc0661:pick-1",
+      "time": "2026-11-30T03:53:27.147Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-fac12122-268c-435c-a9ed-dd963adc0661",
+      "levelId": "economy-acceptance-4",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-fac12122-268c-435c-a9ed-dd963adc0661:pick-2",
+      "time": "2026-11-30T03:53:27.190Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-fac12122-268c-435c-a9ed-dd963adc0661",
+      "levelId": "economy-acceptance-4",
+      "levelVersion": 1,
+      "params": {
+        "column": 2,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-fac12122-268c-435c-a9ed-dd963adc0661:pick-3",
+      "time": "2026-11-30T03:53:27.285Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_win",
+      "sessionId": "session-fac12122-268c-435c-a9ed-dd963adc0661",
+      "levelId": "economy-acceptance-4",
+      "levelVersion": 1,
+      "params": {
+        "usedTools": false,
+        "revives": 0
+      },
+      "eventId": "level_win:session-fac12122-268c-435c-a9ed-dd963adc0661:won",
+      "time": "2026-11-30T03:53:27.294Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "animal_unlock",
+      "sessionId": "session-fac12122-268c-435c-a9ed-dd963adc0661",
+      "levelId": "economy-acceptance-4",
+      "levelVersion": 1,
+      "params": {
+        "animalId": "animal-domestic-004"
+      },
+      "eventId": "animal_unlock:session-fac12122-268c-435c-a9ed-dd963adc0661:first-animal-domestic-004",
+      "time": "2026-11-30T03:53:27.294Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-04d6acee-f36a-4237-9669-103ccd4c7b88",
+      "levelId": "economy-acceptance-5",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-04d6acee-f36a-4237-9669-103ccd4c7b88:begin",
+      "time": "2026-11-30T03:53:27.385Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-04d6acee-f36a-4237-9669-103ccd4c7b88",
+      "levelId": "economy-acceptance-5",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-04d6acee-f36a-4237-9669-103ccd4c7b88:pick-1",
+      "time": "2026-11-30T03:53:27.434Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-04d6acee-f36a-4237-9669-103ccd4c7b88",
+      "levelId": "economy-acceptance-5",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-04d6acee-f36a-4237-9669-103ccd4c7b88:pick-2",
+      "time": "2026-11-30T03:53:27.482Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-04d6acee-f36a-4237-9669-103ccd4c7b88",
+      "levelId": "economy-acceptance-5",
+      "levelVersion": 1,
+      "params": {
+        "column": 2,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-04d6acee-f36a-4237-9669-103ccd4c7b88:pick-3",
+      "time": "2026-11-30T03:53:27.524Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_win",
+      "sessionId": "session-04d6acee-f36a-4237-9669-103ccd4c7b88",
+      "levelId": "economy-acceptance-5",
+      "levelVersion": 1,
+      "params": {
+        "usedTools": false,
+        "revives": 0
+      },
+      "eventId": "level_win:session-04d6acee-f36a-4237-9669-103ccd4c7b88:won",
+      "time": "2026-11-30T03:53:27.533Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "animal_unlock",
+      "sessionId": "session-04d6acee-f36a-4237-9669-103ccd4c7b88",
+      "levelId": "economy-acceptance-5",
+      "levelVersion": 1,
+      "params": {
+        "animalId": "animal-domestic-005"
+      },
+      "eventId": "animal_unlock:session-04d6acee-f36a-4237-9669-103ccd4c7b88:first-animal-domestic-005",
+      "time": "2026-11-30T03:53:27.533Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-f54fefdb-3bfb-4712-afd3-4015204d5816:begin",
+      "time": "2026-11-30T03:53:27.592Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-f54fefdb-3bfb-4712-afd3-4015204d5816:pick-1",
+      "time": "2026-11-30T03:53:27.641Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-f54fefdb-3bfb-4712-afd3-4015204d5816:pick-2",
+      "time": "2026-11-30T03:53:27.684Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-f54fefdb-3bfb-4712-afd3-4015204d5816:pick-3",
+      "time": "2026-11-30T03:53:27.725Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          4
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-f54fefdb-3bfb-4712-afd3-4015204d5816:pick-4",
+      "time": "2026-11-30T03:53:27.762Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          5
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-f54fefdb-3bfb-4712-afd3-4015204d5816:pick-5",
+      "time": "2026-11-30T03:53:27.809Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_fail",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "rescueOffered": true,
+        "revives": 0
+      },
+      "eventId": "level_fail:session-f54fefdb-3bfb-4712-afd3-4015204d5816:attempt-0",
+      "time": "2026-11-30T03:53:27.824Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "energy_spend",
+      "sessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "amount": 1,
+        "reason": "lost"
+      },
+      "eventId": "energy_spend:session-f54fefdb-3bfb-4712-afd3-4015204d5816:settle-session-f54fefdb-3bfb-4712-afd3-4015204d5816",
+      "time": "2026-11-30T03:53:27.904Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_start",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "energy",
+        "adId": "ad-9489b8e3-22c1-4087-9117-28e652846651",
+        "simulated": true
+      },
+      "eventId": "ad_start:-:ad-9489b8e3-22c1-4087-9117-28e652846651",
+      "time": "2026-11-30T03:53:27.983Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_complete",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "energy",
+        "adId": "ad-9489b8e3-22c1-4087-9117-28e652846651",
+        "simulated": true
+      },
+      "eventId": "ad_complete:-:ad-9489b8e3-22c1-4087-9117-28e652846651",
+      "time": "2026-11-30T03:53:32.697Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "energy_recover",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "amount": 1,
+        "reason": "ad-energy"
+      },
+      "eventId": "energy_recover:-:ad-9489b8e3-22c1-4087-9117-28e652846651",
+      "time": "2026-11-30T03:53:32.699Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_start",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-d7e20680-e46a-4978-b8c5-226d7c989734",
+        "simulated": true
+      },
+      "eventId": "ad_start:-:ad-d7e20680-e46a-4978-b8c5-226d7c989734",
+      "time": "2026-11-30T03:53:32.974Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_cancel",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-d7e20680-e46a-4978-b8c5-226d7c989734",
+        "simulated": true
+      },
+      "eventId": "ad_cancel:-:ad-d7e20680-e46a-4978-b8c5-226d7c989734",
+      "time": "2026-11-30T03:53:33.015Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_start",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-c8fa2119-7136-40e1-bef9-d61a994add06",
+        "simulated": true
+      },
+      "eventId": "ad_start:-:ad-c8fa2119-7136-40e1-bef9-d61a994add06",
+      "time": "2026-11-30T03:53:33.057Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_fail",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-c8fa2119-7136-40e1-bef9-d61a994add06",
+        "simulated": true,
+        "stage": "load-failed"
+      },
+      "eventId": "ad_fail:-:ad-c8fa2119-7136-40e1-bef9-d61a994add06",
+      "time": "2026-11-30T03:53:33.077Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_start",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-3d0a8cca-0fac-47ab-8c19-423f302f4741",
+        "simulated": true
+      },
+      "eventId": "ad_start:-:ad-3d0a8cca-0fac-47ab-8c19-423f302f4741",
+      "time": "2026-11-30T03:53:33.121Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_fail",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-3d0a8cca-0fac-47ab-8c19-423f302f4741",
+        "simulated": true,
+        "stage": "play-failed"
+      },
+      "eventId": "ad_fail:-:ad-3d0a8cca-0fac-47ab-8c19-423f302f4741",
+      "time": "2026-11-30T03:53:33.947Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {},
+      "eventId": "level_enter:session-27ce0e86-6e4f-4533-8f90-978a3683f678:begin",
+      "time": "2026-11-30T03:53:34.022Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_retry",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "previousSessionId": "session-f54fefdb-3bfb-4712-afd3-4015204d5816"
+      },
+      "eventId": "level_retry:session-27ce0e86-6e4f-4533-8f90-978a3683f678:retry",
+      "time": "2026-11-30T03:53:34.022Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          1
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-1",
+      "time": "2026-11-30T03:53:34.051Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          2
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-2",
+      "time": "2026-11-30T03:53:34.078Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          3
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-3",
+      "time": "2026-11-30T03:53:34.106Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          4
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-4",
+      "time": "2026-11-30T03:53:34.134Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          5
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-5",
+      "time": "2026-11-30T03:53:34.162Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_fail",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "rescueOffered": true,
+        "revives": 0
+      },
+      "eventId": "level_fail:session-27ce0e86-6e4f-4533-8f90-978a3683f678:attempt-0",
+      "time": "2026-11-30T03:53:34.170Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_start",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "scene": "revive",
+        "adId": "ad-3c16c9db-2ef5-4099-8d96-4ec8007f6f5a",
+        "simulated": true
+      },
+      "eventId": "ad_start:session-27ce0e86-6e4f-4533-8f90-978a3683f678:ad-3c16c9db-2ef5-4099-8d96-4ec8007f6f5a",
+      "time": "2026-11-30T03:53:34.224Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ad_complete",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "scene": "revive",
+        "adId": "ad-3c16c9db-2ef5-4099-8d96-4ec8007f6f5a",
+        "simulated": true
+      },
+      "eventId": "ad_complete:session-27ce0e86-6e4f-4533-8f90-978a3683f678:ad-3c16c9db-2ef5-4099-8d96-4ec8007f6f5a",
+      "time": "2026-11-30T03:53:38.940Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "revive",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "revives": 1
+      },
+      "eventId": "revive:session-27ce0e86-6e4f-4533-8f90-978a3683f678:ad-3c16c9db-2ef5-4099-8d96-4ec8007f6f5a",
+      "time": "2026-11-30T03:53:38.941Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          6
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-9",
+      "time": "2026-11-30T03:53:38.975Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          7
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-10",
+      "time": "2026-11-30T03:53:39.003Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          8
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-11",
+      "time": "2026-11-30T03:53:39.031Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "column": 1,
+        "row": 0,
+        "ballIds": [
+          9
+        ],
+        "bound": false
+      },
+      "eventId": "ball_select:session-27ce0e86-6e4f-4533-8f90-978a3683f678:pick-12",
+      "time": "2026-11-30T03:53:39.058Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "level_win",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "usedTools": false,
+        "revives": 1
+      },
+      "eventId": "level_win:session-27ce0e86-6e4f-4533-8f90-978a3683f678:won",
+      "time": "2026-11-30T03:53:39.066Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "animal_unlock",
+      "sessionId": "session-27ce0e86-6e4f-4533-8f90-978a3683f678",
+      "levelId": "economy-acceptance-6",
+      "levelVersion": 1,
+      "params": {
+        "animalId": "animal-forest-001"
+      },
+      "eventId": "animal_unlock:session-27ce0e86-6e4f-4533-8f90-978a3683f678:first-animal-forest-001",
+      "time": "2026-11-30T03:53:39.066Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "album_visit",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "e939f96e-2a4a-4289-b2d3-12e666c177de",
+      "time": "2026-11-30T03:53:39.114Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "game_exit",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_exit:-:c260f8ad-4065-4f44-b818-1d14b2093f65",
+      "time": "2026-11-30T03:53:39.157Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "game_background",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "fa900ea7-4af5-49bc-a7bf-e000e5d78575",
+      "time": "2026-11-30T03:53:39.158Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    },
+    {
+      "type": "game_launch",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_launch:-:3f39f0a0-2edd-44e6-acf6-6652d86af939",
+      "time": "2026-11-30T03:53:39.192Z",
+      "scope": "official",
+      "playerId": "0101307c-3b78-4f2e-98ea-483635440a73"
+    }
+  ]
+}

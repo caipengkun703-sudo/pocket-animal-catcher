@@ -68,7 +68,7 @@ export function milestoneView(s,c,library,player){return library.categories.flat
   const ids=new Set(library.animals.filter(a=>a.categoryId===category.categoryId&&player.unlocked[a.animalId]).map(a=>a.animalId));
   return c.milestones.map(m=>{const id=category.categoryId+'-'+m.count;return {id,categoryId:category.categoryId,name:category.name,count:m.count,collected:ids.size,reward:copy(m.reward),status:s.milestones[id]?'claimed':ids.size>=m.count?'available':'locked'};});
 });}
-export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,player,now=Date.now(),legacy=null}){
+export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,player,now=Date.now(),legacy=null,playtest=null}){
   assertConfig(config);const s=source?copy(assertEconomy(source)):newEconomy(config,now,legacy);const effective=recover(s,config,now),day=dayKey(now);let p=copy(player),result={};
   const session=()=>{const v=s.sessions[action.sessionId];ensure(v,'挑战会话不存在');return v;};
   const active=()=>{const v=session();ensure(s.activeSessionId===v.id&&!FINAL.includes(v.status),'挑战已结束或不是当前会话');if(action.expectedRevision!==undefined)ensure(v.revision===action.expectedRevision,'挑战已在其他页面更新，请恢复最新进度');return v;};
@@ -78,7 +78,7 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
     // Leaving during those effects cannot turn a proven win into a paid failure.
     if(runtimeOutcome(runtimeFor(v.level),v.runtime)==='win')status='won';
     let record={recorded:false,newAnimal:false};
-    if(status==='won'){ensure(runtimeOutcome(runtimeFor(v.level),v.runtime)==='win','尚未通过共享引擎通关');try{record=completeLevel(library,p,v,{result:'win',usedTools:v.usedTools,now:new Date(effective).toISOString()});p=record.player;}catch(e){record={...record,warning:e.message};}}
+    if(status==='won'){ensure(runtimeOutcome(runtimeFor(v.level),v.runtime)==='win','尚未通过共享引擎通关');try{record=completeLevel(library,p,v,{result:'win',usedTools:v.usedTools,now:new Date(effective).toISOString()},!!playtest&&v.testFreeChoice===true);p=record.player;}catch(e){record={...record,warning:e.message};}}
     const charge=v.chargeable&&(status==='lost'||status==='exited'&&v.started);
     if(charge){if(s.energy.value>=config.energy.maximum)s.energy.anchor=effective;s.energy.value=Math.max(0,s.energy.value-1);}
     v.status=status;v.settledAt=effective;v.energyCharged=charge?1:0;v.revision++;s.activeSessionId=null;
@@ -109,9 +109,10 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
     case 'begin': {
       if(s.activeSessionId){result={session:copy(s.sessions[s.activeSessionId]),resumed:true};break;}
       ensure(keyValid(action.id)&&!s.sessions[action.id],'挑战ID无效或重复');
-      const entries=levelAccess(library,p),index=entries.findIndex(e=>e.levelId===action.levelId),e=entries[index];ensure(e?.accessible,'关卡未开放');
+      const entries=levelAccess(library,p),index=entries.findIndex(e=>e.levelId===action.levelId),e=entries[index];ensure(e&&(e.accessible||playtest?.anyLevel),'关卡未开放');
       const chargeable=config.energy.enabled&&index>=config.energy.protectedLevels&&!p.completed[e.levelId];ensure(!chargeable||s.energy.value>0,'体力不足，免费关卡仍可挑战');
       const v={id:action.id,levelId:e.levelId,animalId:e.animalId,version:e.version,level:copy(e.level),revision:0,status:'playing',started:false,chargeable,revives:0,reviveLimit:config.reviveLimit,usedTools:false,createdAt:effective,runtime:initialRuntime(e.level),history:[]};
+      if(playtest?.anyLevel)v.testFreeChoice=true;
       s.sessions[v.id]=v;s.activeSessionId=v.id;result={session:copy(v)};break;
     }
     case 'checkpoint': {

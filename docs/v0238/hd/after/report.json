@@ -1,0 +1,162 @@
+{
+  "browser": "158.0.8127.37",
+  "rows": [
+    {
+      "key": "chick",
+      "source": "docs/acceptance-hd/sources/chick.png",
+      "diagnostics": "未检测到可靠的规则网格 · 使用高保真降采样，细节以预览为准。",
+      "grid": "网格定位 · 27 × 31 个候选格",
+      "metrics": "有效像素 289 · 调色板最小 ΔE00 28.95",
+      "palette": [
+        "#fdf0da",
+        "#0f1c31",
+        "#25bfad",
+        "#8774d1",
+        "#f67c16",
+        "#f93a5c"
+      ],
+      "counts": [
+        140,
+        88,
+        26,
+        15,
+        12,
+        8
+      ],
+      "rgbaSha256": "b50a6427b27606ed5a8eea71d085836bbb69e81b601b52a58f3d4a9ee2845fb5",
+      "legacyComparisonMatchesBaseline": true
+    },
+    {
+      "key": "fox",
+      "source": "art-tools/concepts/fox.png",
+      "diagnostics": "未检测到可靠的规则网格 · 使用高保真降采样，细节以预览为准。",
+      "grid": "网格定位 · 26 × 30 个候选格",
+      "metrics": "有效像素 237 · 调色板最小 ΔE00 23.24",
+      "palette": [
+        "#e96a26",
+        "#1cb6ac",
+        "#192a46",
+        "#fce7b6",
+        "#8c49b5",
+        "#f2657a"
+      ],
+      "counts": [
+        79,
+        46,
+        49,
+        34,
+        21,
+        8
+      ],
+      "rgbaSha256": "09937dfbab29e964247ce30e032e1b7b95ca5239120d9c56cab0972bd63d286b",
+      "legacyComparisonMatchesBaseline": true
+    },
+    {
+      "key": "panda",
+      "source": "art-tools/concepts/panda.png",
+      "diagnostics": "未检测到可靠的规则网格 · 使用高保真降采样，细节以预览为准。",
+      "grid": "网格定位 · 28 × 29 个候选格",
+      "metrics": "有效像素 304 · 调色板最小 ΔE00 25.41",
+      "palette": [
+        "#fce9b7",
+        "#172b4c",
+        "#ee7126",
+        "#21baa9",
+        "#8a42b1",
+        "#f1647c"
+      ],
+      "counts": [
+        105,
+        103,
+        42,
+        22,
+        27,
+        5
+      ],
+      "rgbaSha256": "84f94f56a21285c2f3a66b6e9d9da13ed861f1f5a4efe3a776ef98b93550d289",
+      "legacyComparisonMatchesBaseline": true
+    },
+    {
+      "key": "clownfish",
+      "source": "art-tools/concepts/clownfish.png",
+      "diagnostics": "未检测到可靠的规则网格 · 使用高保真降采样，细节以预览为准。",
+      "grid": "网格定位 · 31 × 22 个候选格",
+      "metrics": "有效像素 210 · 调色板最小 ΔE00 25.18",
+      "palette": [
+        "#ef6c23",
+        "#fcebbb",
+        "#192944",
+        "#11baa5",
+        "#8a42b5",
+        "#ef5e79"
+      ],
+      "counts": [
+        66,
+        38,
+        39,
+        21,
+        26,
+        20
+      ],
+      "rgbaSha256": "d888226e0cfe520788e9a6881494a2d0311f1e04824695c40f90646314578ee7",
+      "legacyComparisonMatchesBaseline": true
+    },
+    {
+      "key": "irregular",
+      "source": "art-tools/concepts/cow.png",
+      "diagnostics": "未检测到可靠的规则网格 · 使用高保真降采样，细节以预览为准。",
+      "grid": "网格定位 · 32 × 29 个候选格",
+      "metrics": "有效像素 278 · 调色板最小 ΔE00 26.25",
+      "palette": [
+        "#15294d",
+        "#fcebbd",
+        "#ee6e21",
+        "#08beac",
+        "#f3647f",
+        "#8b49b6"
+      ],
+      "counts": [
+        144,
+        81,
+        19,
+        8,
+        18,
+        8
+      ],
+      "rgbaSha256": "514449f88a3599f5930a9ada13630e6260e83d9c0531bf7f350a838c30a0d37c",
+      "legacyComparisonMatchesBaseline": true
+    },
+    {
+      "key": "integer",
+      "source": "docs/acceptance-hd/sources/integer.png",
+      "diagnostics": "检测到规则重复色块 · 可用逐像素重建检验网格。",
+      "grid": "网格定位 · 22 × 22 个候选格",
+      "metrics": "有效像素 343 · 调色板最小 ΔE00 31.16 · 逐像素重建通过",
+      "palette": [
+        "#e58116",
+        "#101e36",
+        "#fff5e1",
+        "#1cc3ad",
+        "#8174d7",
+        "#f93665"
+      ],
+      "counts": [
+        107,
+        64,
+        52,
+        47,
+        40,
+        33
+      ],
+      "rgbaSha256": "daa2f7a05dfe66e33336a22d36c9ea8ca69129dcccd8307144b37331d7e12422",
+      "legacyComparisonMatchesBaseline": true
+    }
+  ],
+  "nativeIntegerOracle": true,
+  "allSixLockAndReextract": true,
+  "eyedropper": true,
+  "manualGrid": true,
+  "independentDraftRGBA": true,
+  "undoAfterPaintAndReplace": true,
+  "pageErrors": []
+}
