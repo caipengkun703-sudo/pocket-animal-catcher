@@ -13,3 +13,4 @@ python -B scripts/v0240/check-sensitive.py --scope head --secret-file $privateCr
 
 index 模式读取暂存的真实 Git blob；head 模式还核对交付 ZIP 的基线和提交信息。两者检查当前发布分支在 V0.23.8 之后各提交涉及的内容。建议在提交前执行第一条，打包后执行第二条，并把第二次报告保存在 ZIP 旁边。返回码 0 代表检查通过，1 代表有发现，2 代表检查未完成。此检查的覆盖范围为提供的凭据与所列模式；新增提供方或变更密码后的验收需要提供对应的新参考值。
 
+另可重复传入本机与 Compose 的独立凭据文件。浏览器验收账号使用外部 JSON 中 admin.password 与 viewer.password 两个字段。实际发布检查覆盖六份数据库凭据和两份 Compose 验收账号密码，报告只记录数量及发现。

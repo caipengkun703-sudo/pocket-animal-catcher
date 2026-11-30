@@ -1,0 +1,60 @@
+{
+  "sourceCommit": "1df12d2bbc1bdf7d6e911a8b279b450d203aac84",
+  "purpose": "独立解压工程并重新安装、测试和构建；最终 ZIP 单独复验并附校验回执。",
+  "verified": true,
+  "baselineCommit": "64776f72d73f68a769c3e5348851f639821759eb",
+  "commands": [
+    {
+      "stage": "bundle-verify.log",
+      "exitCode": 0,
+      "seconds": 0.031
+    },
+    {
+      "stage": "bundle-clone.log",
+      "exitCode": 0,
+      "seconds": 1.422
+    },
+    {
+      "stage": "bundle-fsck.log",
+      "exitCode": 0,
+      "seconds": 1.125
+    },
+    {
+      "stage": "npm-ci.log",
+      "exitCode": 0,
+      "seconds": 4.39
+    },
+    {
+      "stage": "npm-test.log",
+      "exitCode": 0,
+      "seconds": 6.672
+    },
+    {
+      "stage": "npm-build.log",
+      "exitCode": 0,
+      "seconds": 5.047
+    },
+    {
+      "stage": "npm-verify-protected.log",
+      "exitCode": 0,
+      "seconds": 0.375
+    },
+    {
+      "stage": "api-install.log",
+      "exitCode": 0,
+      "seconds": 4.875
+    },
+    {
+      "stage": "api-test.log",
+      "exitCode": 0,
+      "seconds": 3.594
+    },
+    {
+      "stage": "admin-build.log",
+      "exitCode": 0,
+      "seconds": 2.265
+    }
+  ],
+  "rebuiltProductionFiles": 765,
+  "mismatches": []
+}

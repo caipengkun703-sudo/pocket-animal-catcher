@@ -63,9 +63,12 @@ def secrets(file):
         record = json.loads(text)
     else:
         record = dict(line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#"))
-    keys = ("pg", "owner", "app") if "pg" in record else ("POSTGRES_PASSWORD", "MIGRATION_DB_PASSWORD", "APP_DB_PASSWORD")
-    values = [record.get(k) for k in keys]
-    if any(not isinstance(v, str) or len(v) < 12 for v in values) or len(set(values)) != 3:
+    if set(record) == {"admin", "viewer"}:
+        values = [record[role]["password"] for role in ("admin", "viewer")]
+    else:
+        keys = ("pg", "owner", "app") if "pg" in record else ("POSTGRES_PASSWORD", "MIGRATION_DB_PASSWORD", "APP_DB_PASSWORD")
+        values = [record.get(k) for k in keys]
+    if any(not isinstance(v, str) or len(v) < 12 for v in values) or len(set(values)) != len(values):
         raise ValueError("Private reference requires three independent database credentials")
     return values
 

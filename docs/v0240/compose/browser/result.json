@@ -1,0 +1,38 @@
+{
+  "started": "2026-11-30T05:06:05.482Z",
+  "browser": "142.0.7444.59",
+  "os": "linux",
+  "mode": "已部署管理端及真实认证服务",
+  "passed": [
+    "匿名访问深链显示登录页面，受保护的 API 返回 401",
+    "错误密码被拒绝并清空输入框",
+    "管理员从深链成功登录后进入原目标页面",
+    "后台首页连接状态和版本与真实 API 一致，刷新成功",
+    "会话使用 HttpOnly、SameSite=Strict 的 Cookie，浏览器存储中无凭据",
+    "关卡管理入口标注待开发，深链刷新成功",
+    "动物资料入口标注待开发，深链刷新成功",
+    "玩家管理入口标注待开发，深链刷新成功",
+    "运营配置入口标注待开发，深链刷新成功",
+    "数据分析入口标注待开发，深链刷新成功",
+    "系统页面显示来自 PostgreSQL 的登录及拒绝访问记录，并可打开 OpenAPI",
+    "退出撤销会话并同步其他标签页",
+    "390×844 触达侧栏，只读角色可以查看会话，审计请求返回 403"
+  ],
+  "statuses": {
+    "anonymousOverview": 401,
+    "anonymousAudit": 401,
+    "authenticatedOverview": 200,
+    "adminAudit": 200,
+    "loggedOutMe": 401,
+    "viewerAudit": 403
+  },
+  "screenshots": [
+    "login.png",
+    "dashboard.png",
+    "pending-section.png",
+    "system-audit.png",
+    "viewer-mobile.png"
+  ],
+  "pageErrors": [],
+  "finished": "2026-11-30T05:06:08.710Z"
+}
