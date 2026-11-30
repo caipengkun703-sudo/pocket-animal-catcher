@@ -1,0 +1,12 @@
+
+> animal-catcher-editor@0.24.0 verify:hd-browser
+> node scripts/verify-hd-browser.mjs
+
+[
+  { key: 'chick', metrics: '有效像素 289 · 调色板最小 ΔE00 28.95' },
+  { key: 'fox', metrics: '有效像素 237 · 调色板最小 ΔE00 23.24' },
+  { key: 'panda', metrics: '有效像素 304 · 调色板最小 ΔE00 25.41' },
+  { key: 'clownfish', metrics: '有效像素 210 · 调色板最小 ΔE00 25.18' },
+  { key: 'irregular', metrics: '有效像素 278 · 调色板最小 ΔE00 26.25' },
+  { key: 'integer', metrics: '有效像素 343 · 调色板最小 ΔE00 31.16 · 逐像素重建通过' }
+]

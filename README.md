@@ -1,3 +1,21 @@
+# 动物捕捉器 V0.24.0 · 后端基础架构
+
+游戏和编辑器在项目根目录通过 `npm ci`、`npm run dev` 启动，继续使用本机原有存档。此版本增加独立的 Fastify 管理 API、PostgreSQL 数据库和 Vue 3 管理后台。首次部署从空业务库启动，使用 CLI 创建管理员。
+
+安装支持 Linux 容器的 Docker Compose 后，可在项目根目录执行：
+
+```sh
+python infra/init-env.py
+docker compose up --build -d --wait
+docker compose run --rm migrate npm run admin:create -- --username operator --role admin
+```
+
+使用刚创建的账号打开 [本机管理后台](http://127.0.0.1:8080)。后台首页和系统审计查询真实 API；另外五个业务入口显示待开发。游戏、图鉴、运营存档和关卡编辑仍在本地运行。现有玩家沿用原浏览器、地址和端口即可继续原进度。
+
+[本版验收与已知限制](docs/v0240/README.md) · [部署和备份恢复](docs/v0240/deployment.md) · [数据库 ER 图](docs/v0240/database-er.svg) · [API 文档](docs/v0240/api.md) · [管理后台截图](docs/v0240/browser/README.md)
+
+## 历史交付记录
+
 # 动物捕捉器 V0.23.8 · 游戏体验打磨版
 
 从首页进入百关挑战，选择「开始教学」可体验五个互动场景。「设置 → 测试与数据」提供本地匿名事件导出及独立内测入口。100 张关卡画布、队列和五槽通关证明沿用百关 V2。

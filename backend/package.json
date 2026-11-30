@@ -1,0 +1,30 @@
+{
+  "name": "animal-catcher-api",
+  "version": "0.24.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "migrate": "node --env-file-if-exists=.env dist/migrate.js",
+    "admin:create": "node --env-file-if-exists=.env dist/admin-cli.js",
+    "test": "npm run build && node --test tests/unit.test.mjs",
+    "test:db": "npm run build && node --env-file-if-exists=.env --test tests/postgres.test.mjs"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@fastify/cors": "11.4.3",
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/swagger": "9.9.5",
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.5",
+    "typescript": "~5.9.3"
+  }
+}

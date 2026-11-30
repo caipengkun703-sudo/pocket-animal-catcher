@@ -1,0 +1,29 @@
+
+> animal-catcher-api@0.24.0 test:db
+> npm run build && node --env-file-if-exists=.env --test tests/postgres.test.mjs
+
+
+> animal-catcher-api@0.24.0 build
+> tsc -p tsconfig.json
+
+.env not found. Continuing without it.
+.env not found. Continuing without it.
+✔ live PostgreSQL readiness succeeds over a real TCP HTTP listener (771.3085ms)
+✔ loopback health checks and application requests have independent budgets on a real listener (29.2861ms)
+✔ concurrent reruns do not reapply migrations or produce duplicate ledger rows (6.8171ms)
+✔ migration drift is refused; failed DDL rolls back as one transaction (12.3676ms)
+✔ duplicate provisioning cannot replace or reset an existing account (308.9348ms)
+✔ session, cookie and audit storage exclude raw credentials (152.6123ms)
+✔ valid session sees live overview; viewer role cannot read audit, admin can (301.2563ms)
+✔ CSRF rejection preserves session, valid logout revokes it and clears cookie (309.0084ms)
+✔ account throttle persists across HTTP service instances and recovers after its window (473.1771ms)
+✔ simultaneous bad logins cannot bypass configured account cap (310.3792ms)
+✔ disabled accounts and expired sessions are rejected immediately (451.6426ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3408.1036

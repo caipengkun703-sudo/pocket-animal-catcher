@@ -165,6 +165,18 @@ def add_file(archive, name, stream, timestamp):
     return digest.hexdigest()
 
 
+def production_files(root):
+    artifacts = {"dist/" + name: path for name, path in regular_tree(root / "dist").items()}
+    require({"dist/index.html", "dist/editor/index.html", "dist/game/index.html"} <= artifacts.keys(),
+            "Incomplete client production build")
+    if (root / "backend/package.json").is_file():
+        for area, entry in [("admin", "index.html"), ("backend", "server.js")]:
+            files = regular_tree(root / area / "dist")
+            require(entry in files, f"Incomplete {area} production build")
+            artifacts.update({f"{area}/dist/{name}": path for name, path in files.items()})
+    return artifacts
+
+
 def build_zip(root, temp, archive_path, head, base, logs, report):
     require(not git(root, "status", "--porcelain", "--untracked-files=normal"),
             "Commit the intended files and use a clean checkout before packaging")
@@ -173,9 +185,8 @@ def build_zip(root, temp, archive_path, head, base, logs, report):
     tracked = {entry.decode("utf-8") for entry in git(root, "ls-tree", "-rz", "--name-only", head).split(b"\0") if entry}
     history = temp / HISTORY
     collect_history(root, history, head, base, logs, report, temp)
-    dist = regular_tree(root / "dist")
-    require({"index.html", "editor/index.html", "game/index.html"} <= dist.keys(), "Incomplete production dist")
-    extras = {f"dist/{name}": path for name, path in dist.items()}
+    dist = production_files(root)
+    extras = dict(dist)
     extras.update({f"{HISTORY}/{name}": path for name, path in regular_tree(history).items()})
     require(not (set(extras) & tracked) and MANIFEST not in tracked, "Release metadata conflicts with tracked paths")
     seconds = int(git(root, "show", "-s", "--format=%ct", head))
@@ -227,11 +238,23 @@ def verify_zip(path, hashes, extracted):
 def smoke(folder, hashes, logs, report):
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
     require(npm, "npm is not on PATH")
+    # Compare fresh output with the archive, including files that a compiler no longer emits.
+    for relative in ("dist", "admin/dist", "backend/dist"):
+        artifact = (folder / relative).resolve()
+        require(folder.resolve() in artifact.parents, "Expected unpacked release path")
+        if artifact.is_dir():
+            backup = folder.parent / ("shipped-" + relative.replace("/", "-"))
+            artifact.rename(backup)
     for label, args in [("npm-ci", ["ci"]), ("npm-test", ["test"]), ("npm-build", ["run", "build"]),
                         ("npm-verify-protected", ["run", "verify:protected"])]:
         run_logged([npm, *args], folder, logs, label, report)
-    rebuilt = {"dist/" + name: file_sha(path) for name, path in regular_tree(folder / "dist").items()}
-    shipped = {k: v for k, v in hashes.items() if k.startswith("dist/")}
+    if (folder / "backend/package.json").exists():
+        for label, cwd, args in [("api-install", folder / "backend", ["ci"]),
+                                 ("api-test", folder / "backend", ["test"]),
+                                 ("admin-build", folder, ["run", "admin:build"])]:
+            run_logged([npm, *args], cwd, logs, label, report)
+    rebuilt = {name: file_sha(path) for name, path in production_files(folder).items()}
+    shipped = {k: v for k, v in hashes.items() if k.startswith(("dist/", "admin/dist/", "backend/dist/"))}
     mismatch = sorted(k for k in rebuilt.keys() | shipped.keys() if rebuilt.get(k) != shipped.get(k))
     write_json(logs / "rebuilt-dist.json", {"files": len(rebuilt), "mismatches": mismatch})
     require(not mismatch, f"Rebuilt dist differs in {len(mismatch)} files; see rebuilt-dist.json")

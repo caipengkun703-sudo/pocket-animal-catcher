@@ -7,3 +7,29 @@ dist/
 /MANIFEST.sha256
 .expert-work/
 .difficulty-v2-work/
+
+# Local service credentials, private database dumps and keys
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.dump
+*.backup
+*.key
+*.pem
+/backups/
+
+# Additional secret stores and PostgreSQL archive formats
+*.p12
+*.pfx
+*.jks
+*.pkcs12
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+.pgpass
+pgpass.conf
+id_rsa
+id_ecdsa
+id_ed25519
+test-connections.json

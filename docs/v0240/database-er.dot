@@ -1,0 +1,51 @@
+digraph Foundation {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.22, ranksep=0.7, fontname="Arial", fontsize=16];
+  node [shape=box, style="rounded,filled", color="#adc6bc", fillcolor="#ecf5f0", fontname="Arial", fontsize=11, margin="0.13,0.08"];
+  edge [color="#63776f", arrowsize=0.55, fontname="Arial", fontsize=9];
+  subgraph cluster_staff {
+    label="Administration"; color="#c9dbd3";
+    admins [label="admins\nid (PK) · username (unique)"];
+    admin_sessions [label="admin_sessions\ntoken_hash (PK)"];
+    admin_login_limits [label="admin_login_limits\nkey_hash (PK)"];
+    admin_audit_logs [label="admin_audit_logs\nid (PK) · request_id"];
+    operation_configs [label="operation_configs\n(config_key, revision) (PK)"];
+    admins -> {admin_sessions admin_audit_logs operation_configs};
+  }
+  subgraph cluster_catalog {
+    label="Catalog and versions"; color="#cad9ea";
+    node [fillcolor="#edf4fc", color="#adc2d9"];
+    animal_categories [label="animal_categories\nid (PK)"];
+    animals [label="animals\nid (PK) · display_number (unique)"];
+    official_levels [label="official_levels\nid (PK) · sort_order"];
+    level_versions [label="level_versions\n(level_id, version) (PK) · animal_id"];
+    publication_records [label="publication_records\nid (PK) · published_by"];
+    animal_categories -> animals -> official_levels -> level_versions -> publication_records;
+    animals -> level_versions [label="version animal"];
+  }
+  subgraph cluster_game {
+    label="Players and sessions"; color="#d8d0e6";
+    node [fillcolor="#f6f0f9", color="#c9bad6"];
+    players [label="players\nid (PK)"];
+    challenge_sessions [label="challenge_sessions\nid (PK) · player_id · level_id · version"];
+    player_completions [label="player_completions\n(player_id, level_id) (PK)"];
+    player_collections [label="player_collections\n(player_id, animal_id) (PK)"];
+    player_events [label="player_events\nid (PK) · occurred_at"];
+    players -> {challenge_sessions player_completions player_collections player_events};
+    challenge_sessions -> {player_completions player_collections player_events};
+  }
+  subgraph cluster_ops {
+    label="Player operations"; color="#e3d3bb";
+    node [fillcolor="#fff6e8", color="#d6c2a3"];
+    player_energy [label="player_energy\nplayer_id (PK)"];
+    tool_inventory [label="tool_inventory\n(player_id, tool_id) (PK)"];
+    ad_reward_transactions [label="ad_reward_transactions\nid (PK)"];
+    sign_ins [label="sign_ins\n(player_id, business_day) (PK)"];
+    collection_reward_claims [label="collection_reward_claims\n(player_id, category_id, milestone) (PK)"];
+  }
+  admins -> publication_records;
+  level_versions -> {challenge_sessions player_collections player_events};
+  animals -> player_collections;
+  animal_categories -> collection_reward_claims;
+  players -> {player_energy tool_inventory ad_reward_transactions sign_ins collection_reward_claims};
+  challenge_sessions -> ad_reward_transactions;
+}

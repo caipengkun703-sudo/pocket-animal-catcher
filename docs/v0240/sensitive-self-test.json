@@ -1,0 +1,9 @@
+{
+  "passed": 4,
+  "checks": [
+    "UTF-16 value in staged blob is detected after the working file is cleaned",
+    "ZIP-only injected secret and backup filename rejected",
+    "intermediate release commit still detected after later removal",
+    "synthetic credentials absent from every scanner stdout/stderr"
+  ]
+}
