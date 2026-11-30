@@ -1,0 +1,38 @@
+{
+  "format": "animal-catcher-playtest-summary",
+  "version": 1,
+  "events": {
+    "game_launch": 3,
+    "game_exit": 1,
+    "level_enter": 1,
+    "ball_select": 1,
+    "challenge_exit": 1,
+    "challenge_settled": 1,
+    "ad_start": 1,
+    "ad_cancel": 1,
+    "game_background": 1,
+    "client_error": 1
+  },
+  "tutorialCompletions": {},
+  "simulatedAds": {
+    "ad_start": 1,
+    "ad_cancel": 1
+  },
+  "animalsUnlocked": 0,
+  "levels": [
+    {
+      "levelId": "expert-animal-ocean-025",
+      "version": 2,
+      "entries": 1,
+      "wins": 0,
+      "losses": 0,
+      "exits": 1,
+      "open": 0,
+      "firstResult": "exited",
+      "settled": 1,
+      "revives": 0,
+      "tools": 0,
+      "meanSettledDurationMs": 833
+    }
+  ]
+}

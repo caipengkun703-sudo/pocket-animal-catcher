@@ -1,3 +1,11 @@
+# 动物捕捉器 V0.25.0 · 网页测试版
+
+[独立静态玩家包](docs/v0250/distribution/animal-catcher-v0250-player-web.zip)包含正式百关、动物图鉴、教学与独立测试模式。解压后在含有 `index.html` 的目录运行 `python -m http.server 8081 --bind 127.0.0.1`，打开[本机游戏](http://127.0.0.1:8081/)。从完整工程重新构建可使用 `npm ci` 和 `npm run build:player`，静态输出位于 `player-dist/`。
+
+[部署与回滚](docs/v0250/deployment.md) · [玩家测试手册及反馈](docs/v0250/player-test.md) · [30 项验收结果](docs/v0250/acceptance.md) · [测试与百关回归](docs/v0250/regression.md) · [加载实测](docs/v0250/performance.md) · [设备范围及已知问题](docs/v0250/known-issues.md)
+
+## 历史版本
+
 # 动物捕捉器 V0.24.3 · 单机版
 
 解压完整工程后，在工程根目录运行下列命令，打开[本机游戏](http://127.0.0.1:8081/play/)。

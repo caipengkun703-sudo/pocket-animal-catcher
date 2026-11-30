@@ -1,0 +1,187 @@
+{
+  "format": "animal-catcher-local-events",
+  "version": 1,
+  "scope": "internal",
+  "exportedAt": "2026-11-30T09:33:49.706Z",
+  "events": [
+    {
+      "type": "game_launch",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_launch:-:8a8681d4-6ecc-4248-8d9f-ab0b3a96a1b9",
+      "gameVersion": "0.25.0",
+      "pageId": "8a8681d4-6ecc-4248-8d9f-ab0b3a96a1b9",
+      "time": "2026-11-30T09:33:46.891Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "game_exit",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_exit:-:8a8681d4-6ecc-4248-8d9f-ab0b3a96a1b9",
+      "pageId": "8a8681d4-6ecc-4248-8d9f-ab0b3a96a1b9",
+      "gameVersion": "0.25.0",
+      "time": "2026-11-30T09:33:47.686Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "game_launch",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_launch:-:5a7972a6-c16c-45d0-9361-3cd151089483",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:47.814Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "level_enter",
+      "sessionId": "session-94e5b0f1-026c-4465-b879-a8e954fb272b",
+      "levelId": "expert-animal-ocean-025",
+      "levelVersion": 2,
+      "params": {},
+      "eventId": "level_enter:session-94e5b0f1-026c-4465-b879-a8e954fb272b:begin",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:47.917Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "ball_select",
+      "sessionId": "session-94e5b0f1-026c-4465-b879-a8e954fb272b",
+      "levelId": "expert-animal-ocean-025",
+      "levelVersion": 2,
+      "params": {
+        "column": 0,
+        "row": 0,
+        "ballIds": [
+          8,
+          7
+        ],
+        "bound": true
+      },
+      "eventId": "ball_select:session-94e5b0f1-026c-4465-b879-a8e954fb272b:pick-1",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:48.237Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "challenge_exit",
+      "sessionId": "session-94e5b0f1-026c-4465-b879-a8e954fb272b",
+      "levelId": "expert-animal-ocean-025",
+      "levelVersion": 2,
+      "params": {
+        "started": true
+      },
+      "eventId": "challenge_exit:session-94e5b0f1-026c-4465-b879-a8e954fb272b:exit",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:48.965Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "challenge_settled",
+      "sessionId": "session-94e5b0f1-026c-4465-b879-a8e954fb272b",
+      "levelId": "expert-animal-ocean-025",
+      "levelVersion": 2,
+      "params": {
+        "result": "exited",
+        "elapsedMs": 1049
+      },
+      "eventId": "challenge_settled:session-94e5b0f1-026c-4465-b879-a8e954fb272b:final",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:48.965Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "ad_start",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-55406d10-44c7-41a3-8a6b-2c06e16b873d",
+        "simulated": true
+      },
+      "eventId": "ad_start:-:ad-55406d10-44c7-41a3-8a6b-2c06e16b873d",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:49.089Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "ad_cancel",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "scene": "undo",
+        "adId": "ad-55406d10-44c7-41a3-8a6b-2c06e16b873d",
+        "simulated": true
+      },
+      "eventId": "ad_cancel:-:ad-55406d10-44c7-41a3-8a6b-2c06e16b873d",
+      "gameVersion": "0.25.0",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "time": "2026-11-30T09:33:49.248Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "game_background",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "e3874c49-c2ae-470a-8a84-9829c992a567",
+      "pageId": "5a7972a6-c16c-45d0-9361-3cd151089483",
+      "gameVersion": "0.25.0",
+      "time": "2026-11-30T09:33:49.341Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "game_launch",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {},
+      "eventId": "game_launch:-:8d7e8d81-d7fc-44b8-9eb2-5de83d0a84d1",
+      "gameVersion": "0.25.0",
+      "pageId": "8d7e8d81-d7fc-44b8-9eb2-5de83d0a84d1",
+      "time": "2026-11-30T09:33:49.548Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    },
+    {
+      "type": "client_error",
+      "sessionId": null,
+      "levelId": null,
+      "levelVersion": null,
+      "params": {
+        "kind": "script"
+      },
+      "eventId": "915fe065-e551-489d-914e-666179ce2552",
+      "gameVersion": "0.25.0",
+      "pageId": "8d7e8d81-d7fc-44b8-9eb2-5de83d0a84d1",
+      "time": "2026-11-30T09:33:49.680Z",
+      "scope": "internal",
+      "playerId": "077dcc7c-932d-4436-970e-2b91e1062215"
+    }
+  ]
+}

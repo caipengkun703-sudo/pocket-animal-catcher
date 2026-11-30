@@ -1,0 +1,22 @@
+{
+  "started": "2026-11-30T09:33:43.599Z",
+  "origin": "http://127.0.0.1:57871",
+  "browser": "158.0.8127.37",
+  "platform": "win32",
+  "scope": "Isolated browser profile; standalone production files with no API routes",
+  "checks": [
+    "实际领取签到、跳过教学并调整音效和音乐，导出完整正式存档；文件内各字段及 SHA-256 核验通过",
+    "损坏备份和取消覆盖均保留当前正式数据",
+    "断网导入后自动重载，签到、道具、教程和设置可读",
+    "完全断网刷新后可恢复相同挑战 ID、开局资源版本和已操作的棋盘及队列",
+    "人工损坏专用测试档后，界面保留异常原值并可导出诊断；用户确认后从上一自动快照恢复"
+  ],
+  "screenshots": [
+    "01-backup.png",
+    "02-recovery.png"
+  ],
+  "unexpected": [],
+  "pageErrors": [],
+  "passed": true,
+  "finished": "2026-11-30T09:33:47.251Z"
+}
