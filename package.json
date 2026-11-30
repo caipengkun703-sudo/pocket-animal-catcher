@@ -1,6 +1,6 @@
 {
   "name": "animal-catcher-editor",
-  "version": "0.24.1",
+  "version": "0.24.2",
   "displayVersion": "0.23.8",
   "private": true,
   "type": "module",
@@ -47,10 +47,13 @@
     "api:test:db": "npm --prefix backend run test:db",
     "api:migrate": "npm --prefix backend run migrate",
     "api:start": "npm --prefix backend start",
+    "play": "node scripts/v0242/serve-player.mjs",
+    "verify:offline": "node scripts/v0242/offline-browser.mjs",
     "player:build": "vite build --config vite.player.config.ts",
     "api:seed": "npm --prefix backend run seed"
   },
   "dependencies": {
+    "fflate": "0.8.2",
     "vue": "^3.5.0"
   },
   "devDependencies": {

@@ -4,6 +4,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY tsconfig.json ./
 COPY admin ./admin
+COPY packages ./packages
+COPY game ./game
 COPY assets/animal-library/forest/animal-forest-001/large.png ./assets/animal-library/forest/animal-forest-001/large.png
 RUN npm run admin:build
 

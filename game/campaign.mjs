@@ -1,6 +1,6 @@
 import {openEconomy} from '../packages/economy/store.mjs';
-import {openCampaignContent} from './expert-content.mjs';
-import {usesOnlineContent} from './content-mode.mjs';
+
+import {bundledPlayer,publicPlayer,usesOnlineContent} from './content-mode.mjs';
 import {activeEntries,levelAccess,collection,emptyPlayer} from '../packages/operations/model.mjs';
 
 const $=id=>document.getElementById(id);
@@ -13,10 +13,12 @@ function picture(library,animal,locked=false){
   image.src=library.assets[asset].dataUrl;image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
-  const content=usesOnlineContent(location.search)
+  const content=bundledPlayer
+    ? await (await import('./bundled-campaign.mjs')).openBundledCampaign()
+    : usesOnlineContent(location.search)
     ? await (await import('./remote-campaign.mjs')).openOnlineCampaign()
-    : await openCampaignContent(new URLSearchParams(location.search).get('campaign'));
-  const {store,library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote}=content;
+    : await (await import('./expert-content.mjs')).openCampaignContent(new URLSearchParams(location.search).get('campaign'));
+  const {store,library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled}=content;
   const testStore=internalTest?await openEconomy({name:databaseName,catalogKey}):null;
   const testProfile=await testStore?.playtest.readProfile();
   let player=await store.readPlayer(),category='';
@@ -77,16 +79,17 @@ export async function loadCampaign(){
     firstPanel.replaceChildren(canvas,element('h3',`${String(animal.displayNumber).padStart(3,'0')} · ${animal.name}`),element('p',`${c.name} · 收集 ${c.collected} / ${c.planned}`),element('p',animal.description));firstPanel.hidden=false;
   }
   function settings(rawStorage){
+    if(publicPlayer)return; // The standalone player exposes a single complete save in Settings.
     const box=document.querySelector('#settingsPage .front-panel');
     box.append(element('p','正式进度以稳定关卡ID与动物ID保存。历史30关存档完整保留，不自动迁移关卡编号或收藏。不同浏览器、设备和端口不会自动同步。','rule'));
     const backup=element('button','备份正式玩家记录','front-button');backup.onclick=()=>download(player,'animal-catcher-player-v2.json');
     const legacy=element('button','备份历史存档（不迁移）','front-button');legacy.onclick=()=>{const values={};for(const k of ['animal-catcher-v018-progress','animalCatcherToolsV019','captureSound','captureHomeMusic'])values[k]=rawStorage.getItem(k);download({format:'animal-catcher-save-v1',values},'animal-catcher-legacy-save.json');};
     if(!internalTest)box.append(backup,legacy);
   }
-  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
+  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
     mountExperience:async storage=>{
       const {mountExperience}=await import('./experience.mjs');
-      return mountExperience({storage,internalTest,testStore,testProfile,online:!!remote,hasLevels:entries.length>0});
+      return mountExperience({storage,internalTest,testStore,testProfile,online:publicPlayer||!!remote,hasLevels:entries.length>0});
     },
     access:index=>!!entries[index]&&(testProfile?.anyLevel||!!levelAccess(library,player)[index]?.accessible),
     nextIndex:()=>Math.max(0,levelAccess(library,player).findIndex(e=>e.accessible&&!e.completed)),

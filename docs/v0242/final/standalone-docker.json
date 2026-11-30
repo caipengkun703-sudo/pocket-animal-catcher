@@ -1,0 +1,29 @@
+{
+  "timeUTC": "2026-11-30T07:37:14.616458+00:00",
+  "origin": "http://127.0.0.1:18482",
+  "docker": "28.3.3",
+  "compose": "2.36.2",
+  "service": "player",
+  "healthy": true,
+  "container": "a6ff7bbe11fcea982c1cf351883adfc6c5bc5795e73866abcc07dc387b3c26ec",
+  "otherServices": {
+    "backend": "stopped",
+    "db": "stopped"
+  },
+  "envFilePresent": false,
+  "publicManifest": {
+    "releaseId": 1,
+    "sha256": "1996db23e1d7f6933eeae29e9b5d8d7e3899bb248619aaa1132b8c867fdeec95"
+  },
+  "levels": 100,
+  "animals": 100,
+  "pngs": 500,
+  "notServed": {
+    "/api/public/current": 404,
+    "/api/admin/content": 404,
+    "/editor/": 404,
+    "/levels/index.json": 404,
+    "/play/expert100-v2/release.json": 404
+  },
+  "passed": true
+}

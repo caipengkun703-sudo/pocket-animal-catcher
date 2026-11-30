@@ -1,0 +1,72 @@
+{
+  "started": "2026-11-30T07:36:33.380Z",
+  "platform": "win32",
+  "browser": "158.0.8127.37",
+  "origin": "http://127.0.0.1:5173",
+  "checks": [
+    "在正式单机游戏通过首关并首次收藏，签到、调整音效并在下一局实际消耗道具；当前运行中的挑战纳入对照。",
+    "在真实编辑器导入验收草稿并点击试玩；独立窗口载入相同棋盘及队列。在临时库存消耗一次增加槽位，三次选择后通关。",
+    "通关、收藏、体力、道具、签到、奖励流水、运行会话及四个偏好键前后全字段相同，正式库中无试玩会话。"
+  ],
+  "pageErrors": [],
+  "backendRequests": [],
+  "formalBefore": {
+    "completed": [
+      "expert-animal-domestic-001"
+    ],
+    "collection": [
+      "animal-domestic-001"
+    ],
+    "energy": 5,
+    "inventory": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "signInCount": 1,
+    "sessionCount": 2,
+    "activeSession": "session-21c14776-d71b-4b8a-a421-bb2a949afcbb",
+    "playerSHA256": "128c3df9e9d69b749b879e4649a2794ea366118b7411525174edfa58e2b78734",
+    "economySHA256": "ec7be6bfa2bf930bd9b4fa1f5c6bbd4db90de30f22f4df092940f63d229fb405",
+    "preferencesSHA256": "01bfc08b253d51aae11102be126f374ec38184be5a2dd98ed4a1104206de1bfc"
+  },
+  "editor": {
+    "fixture": "examples/v0236-acceptance/level-1.json",
+    "name": "验收赤狐",
+    "levelId": "draft-e66ad601-0c4b-4b8c-b0a4-b28700935045",
+    "actualPopup": "/game/?preview=1",
+    "boardSHA256": "d9613dee20959c765992de19926faa811eb81d389f4800da21e72f75fd72985d",
+    "queueSHA256": "8715407e391c0c973ada1155beb245bffc9a6198f007cd46080fb46e6ed5a65c"
+  },
+  "preview": {
+    "steps": 3,
+    "scope": "preview",
+    "outcome": "won",
+    "spentExtra": 1,
+    "id": "session-9ce7aad3-8ea3-4e3a-8f06-e40b47f832a0"
+  },
+  "formalAfter": {
+    "completed": [
+      "expert-animal-domestic-001"
+    ],
+    "collection": [
+      "animal-domestic-001"
+    ],
+    "energy": 5,
+    "inventory": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "signInCount": 1,
+    "sessionCount": 2,
+    "activeSession": "session-21c14776-d71b-4b8a-a421-bb2a949afcbb",
+    "playerSHA256": "128c3df9e9d69b749b879e4649a2794ea366118b7411525174edfa58e2b78734",
+    "economySHA256": "ec7be6bfa2bf930bd9b4fa1f5c6bbd4db90de30f22f4df092940f63d229fb405",
+    "preferencesSHA256": "01bfc08b253d51aae11102be126f374ec38184be5a2dd98ed4a1104206de1bfc"
+  },
+  "passed": true,
+  "finished": "2026-11-30T07:36:48.609Z"
+}

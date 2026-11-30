@@ -14,6 +14,7 @@ import hashlib
 from io import BytesIO
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import stat
@@ -176,9 +177,13 @@ def production_files(root):
             artifacts.update({f"{area}/dist/{name}": path for name, path in files.items()})
     if (root / "vite.player.config.ts").is_file():
         files = regular_tree(root / "player-dist")
-        require({"index.html", "player-sw.js"} <= files.keys(), "Missing online player build or offline shell")
-        require(all(name in {"index.html", "player-sw.js"} or name.startswith("assets/") and name.endswith((".js", ".css")) for name in files),
-                "Unexpected file in the public player distribution")
+        require({"index.html", "player-sw.js", "content/current.json", "media/home.mp3"} <= files.keys(),
+                "Missing offline player shell, local release or audio")
+        public_path = re.compile(r"(?:assets/[^/]+\.(?:js|css)|content/releases/[1-9][0-9]*/manifest\.json|"
+                                 r"content/levels/[a-f0-9]{64}\.json|content/assets/[a-f0-9]{64}\.png)")
+        require(all(name in {"index.html", "player-sw.js", "content/current.json", "media/home.mp3"}
+                    or public_path.fullmatch(name) for name in files),
+                "Unexpected file in the standalone player distribution")
         artifacts.update({"player-dist/" + name: path for name, path in files.items()})
     return artifacts
 

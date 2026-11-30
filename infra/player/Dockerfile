@@ -5,9 +5,14 @@ RUN npm ci
 COPY vite.player.config.ts ./
 COPY game ./game
 COPY packages ./packages
-RUN npm run player:build
+COPY public/expert100-v2/release.json ./public/expert100-v2/release.json
+COPY assets/animal-library ./assets/animal-library
+COPY scripts/v0242/baseline-content.mjs ./scripts/v0242/
+ARG PLAYER_MODE=production
+RUN ./node_modules/.bin/vite build --config vite.player.config.ts --mode "$PLAYER_MODE" --outDir /app/player-dist
 
 FROM nginx:stable-alpine
-COPY infra/player/nginx.conf /etc/nginx/conf.d/default.conf
+ARG PLAYER_GATEWAY=nginx.conf
+COPY infra/player/${PLAYER_GATEWAY} /etc/nginx/conf.d/default.conf
 COPY --from=build /app/player-dist/ /usr/share/nginx/html/play/
 EXPOSE 8080

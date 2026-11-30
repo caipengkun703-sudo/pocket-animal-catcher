@@ -143,10 +143,10 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       reward(s,config,m.reward,'milestone-'+m.id,'milestone',effective,m.categoryId+'-collector');s.milestones[m.id]={at:effective,count:m.collected};result={reward:m.reward};break;
     }
     case 'ad-begin': {
-      ensure(config.simulatedAds,'测试广告已关闭');ensure(SCENES.includes(action.scene)&&keyValid(action.id)&&!s.ads[action.id],'广告场景或流水ID无效');
+      ensure(action.provider==='platform'||config.simulatedAds,'测试广告已关闭');ensure(SCENES.includes(action.scene)&&keyValid(action.id)&&!s.ads[action.id],'广告场景或流水ID无效');
       if(action.scene==='energy'){ensure(s.energy.value<config.energy.maximum,'体力已满');ensure(day>=Math.max(0,...Object.keys(s.adDays).map(Number)),'本地日期回退，广告额度暂停');ensure((s.adDays[day]??0)<config.energy.adDailyLimit,'今日广告补充体力次数已用完');}
       let v;if(action.scene==='revive'){v=active();ensure(v.status==='rescue-pending'&&v.revives<v.reviveLimit,'本局无法再次复活');planRescue(runtimeFor(v.level),v.runtime);}
-      s.ads[action.id]={id:action.id,scene:action.scene,state:'loading',at:effective,day,sessionId:v?.id??null,sessionRevision:v?.revision??null,claimed:false};result={receipt:copy(s.ads[action.id])};break;
+      s.ads[action.id]={id:action.id,scene:action.scene,provider:action.provider==='platform'?'platform':'simulated',state:'loading',at:effective,day,sessionId:v?.id??null,sessionRevision:v?.revision??null,claimed:false};result={receipt:copy(s.ads[action.id])};break;
     }
     case 'ad-state': {
       const ad=s.ads[action.id];ensure(ad,'广告流水不存在');

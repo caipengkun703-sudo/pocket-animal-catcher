@@ -1,0 +1,18 @@
+✔ reads existing V0.24.1 records without granting inventory or changing namespaces (10.3369ms)
+✔ restores complete save, retains prior data, leaves unrelated catalogs, scopes and settings untouched (4.2843ms)
+✔ partial legacy backups merge collection or migrate economy without resetting tutorial and audio (1.3441ms)
+✔ broken checksum, invalid receipt/state, newer version or historical backup never overwrite data (1.6361ms)
+✔ corrupt records block startup; diagnostic exports original data and a previous checkpoint recovers (3.3417ms)
+✔ unfinished settings projection after storage failure is durably retried before next startup (1.2834ms)
+✔ concurrent progress or settings changes invalidate the pending confirmation; old tab cannot write after restore (3.0237ms)
+✔ active checkpoint carries the real frozen queue and can only be restored against the correct installed level (3.0688ms)
+✔ metadata migration preserves older data and detects a lost record or unsupported future storage version (0.9101ms)
+✔ damaged preferences and explicit invalid database null remain available for diagnostics (1.0598ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.5805

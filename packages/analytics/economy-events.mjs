@@ -32,7 +32,7 @@ export function economyObserver(service, economyName) {
     }
     if(action.type==='ad-begin'||action.type==='ad-state'){
       const receipt=result.receipt;
-      if(!receipt||result.duplicate)return;
+      if(!receipt||receipt.provider==='platform'||result.duplicate)return;
       if(action.type==='ad-begin'&&s&&!['won','lost','exited'].includes(s.status)){
         adSessions.set(receipt.id,{id:s.id,levelId:s.levelId,version:s.version});
       }

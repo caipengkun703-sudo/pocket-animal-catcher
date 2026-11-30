@@ -1,0 +1,41 @@
+
+> animal-catcher-api@0.24.1 test:db
+> npm run build && node --env-file-if-exists=.env --test tests/postgres.test.mjs tests/content-postgres.test.mjs
+
+
+> animal-catcher-api@0.24.1 build
+> tsc -p tsconfig.png.json && tsc -p tsconfig.json
+
+.env not found. Continuing without it.
+.env not found. Continuing without it.
+✔ anonymous and viewer mutations, missing CSRF and private proof reads are rejected (1576.2443ms)
+✔ published projections omit private fields and have independently recomputable level and manifest digests (8.47ms)
+✔ batch import is atomic; false solved, stale fingerprints, illegal capacity and missing proof report the offending ID (71.5254ms)
+✔ concurrent edits with the same dashboard revision admit one writer (54.2301ms)
+✔ draft levels cannot be fetched publicly; a version restore appends history (39.4706ms)
+✔ bad uploads cannot overwrite existing bytes; valid replacements obtain private versions until publication (65.2916ms)
+✔ disabled associated animal or corrupt bytes abort publication without switching the active release (30.571ms)
+✔ whole release, idempotent retry and audited rollback retain both fixed snapshots (46.1799ms)
+✔ empty enabled catalog and reorder validation preserve stable IDs and old public reads (32.2572ms)
+✔ private release manifests retain operator and animal catalog version; player sees the filtered document only (3.9556ms)
+✔ content OpenAPI matches the shipped document; invalid integer and missing version errors are not cached (2.7518ms)
+.env not found. Continuing without it.
+✔ live PostgreSQL readiness succeeds over a real TCP HTTP listener (1197.1153ms)
+✔ loopback health checks and application requests have independent budgets on a real listener (52.6044ms)
+✔ concurrent reruns do not reapply migrations or produce duplicate ledger rows (10.4469ms)
+✔ migration drift is refused; failed DDL rolls back as one transaction (27.2176ms)
+✔ duplicate provisioning cannot replace or reset an existing account (397.4601ms)
+✔ session, cookie and audit storage exclude raw credentials (208.2969ms)
+✔ valid session sees live overview; viewer role cannot read audit, admin can (368.844ms)
+✔ CSRF rejection preserves session, valid logout revokes it and clears cookie (367.5045ms)
+✔ account throttle persists across HTTP service instances and recovers after its window (562.9526ms)
+✔ simultaneous bad logins cannot bypass configured account cap (387.6878ms)
+✔ disabled accounts and expired sessions are rejected immediately (544.0483ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4516.8883

@@ -2,7 +2,8 @@ import {openOperations,DATABASE} from '../packages/operations/store.mjs';
 import {INTERNAL_DATABASE} from '../packages/playtest/profile.mjs';
 import {importPackage} from '../packages/operations/model.mjs';
 
-export const EXPERT_DATABASE=DATABASE+'-expert100';
+import {EXPERT_DATABASE} from '../packages/operations/player-store.mjs';
+export {EXPERT_DATABASE};
 const V2='expert100-v2';
 export async function openCampaignContent(edition,loadPack=async(name)=>{
   const response=await fetch('/'+name+'/release.json');

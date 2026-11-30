@@ -1,19 +1,24 @@
 import './operations.css';
+import './player-save.css';
+import {mountPlayerSave} from './player-save-ui.mjs';
+import {DATABASE,EXPERT_DATABASE} from '../packages/operations/player-store.mjs';
 import {analyticsFor,installAnalyticsLifecycle} from './analytics.mjs';
 import './polish.css';
 import {confirmSelection,playableSlots} from './capture-turn.mjs';
+import {browserFeedback} from './browser-feedback.mjs';
 import {createFeedback,flightFrames} from './feedback.mjs';
+import {browserRewardedAds} from './browser-ads.mjs';
 import {createEconomyUI} from './economy-ui.mjs';
 import {confirmRuntime,planRescue,settleRuntime} from '../packages/runtime-rescue/index.mjs';
 import {campaignStorage} from './scoped-storage.mjs';
 import {loadCampaign} from './campaign.mjs';
-import {publicPlayer,usesOnlineContent} from './content-mode.mjs';
+import {publicPlayer,bundledPlayer,usesOnlineContent} from './content-mode.mjs';
 import {confirmCaptures,createCaptureAnimator} from './capture-animation.mjs';
 import {createRules} from '../packages/core/index.js';
 import {loadCatalog,assertLevel} from '../packages/level-format/index.js';
 import {loadLegacyStorage,saveProgress as persistProgress,saveInventory as persistInventory,exportSave,importSave} from '../packages/storage/index.js';
 if(publicPlayer && 'serviceWorker' in navigator){
- navigator.serviceWorker.register('/play/player-sw.js',{scope:'/play/',updateViaCache:'none'}).catch(()=>{});
+ navigator.serviceWorker.register(new URL('./player-sw.js',document.baseURI),{scope:'./',updateViaCache:'none'}).catch(()=>{});
 }
 const isPreview=!publicPlayer && new URLSearchParams(location.search).get('preview')==='1';
 const isHistory=!publicPlayer && new URLSearchParams(location.search).get('history')==='1',isOfficial=!isPreview&&!isHistory;
@@ -29,14 +34,20 @@ let legacyStorage;try{legacyStorage=window.localStorage;}catch{legacyStorage=fal
 const browserStorage=campaignStorage(legacyStorage,fallbackStorage,isOfficial,!publicPlayer && new URLSearchParams(location.search).get('campaign')==='internal');
 // Preview has its own in-memory inventory/progress and cannot write campaign saves.
 const gameStorage=isPreview?fallbackStorage:browserStorage;
+if(isOfficial && (publicPlayer || new URLSearchParams(location.search).get('campaign') !== 'internal')) {
+ const edition=new URLSearchParams(location.search).get('campaign');
+ const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2';
+ const ready=await mountPlayerSave({databaseName:bundled?EXPERT_DATABASE:DATABASE,storage:legacyStorage});
+ if(!ready)await new Promise(()=>{}); // Recovery controls own the page until the player restores and reloads.
+}
 let levelData;
 try {
- if(isOfficial){if(usesOnlineContent(location.search)){const startButton=document.getElementById('frontStart');startButton.disabled=true;startButton.textContent='正在校验在线关卡与素材…';}campaign=await loadCampaign();levelData=campaign.entries.map(e=>e.level);}
+ if(isOfficial){if(publicPlayer||usesOnlineContent(location.search)){const startButton=document.getElementById('frontStart');startButton.disabled=true;startButton.textContent=bundledPlayer?'正在载入关卡…':'正在校验在线关卡与素材…';}campaign=await loadCampaign();levelData=campaign.entries.map(e=>e.level);}
  else levelData=isPreview?[assertLevel(JSON.parse(sessionStorage.getItem('animal-catcher-editor-preview')||'null'))]:await loadCatalog(new URL('../levels/index.json',location.href));
 }catch(error){
  const panel=document.createElement('div');panel.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;padding:48px;font:18px/1.8 sans-serif;white-space:pre-wrap';
  panel.textContent='关卡加载失败\n'+error.message;
- if(usesOnlineContent(location.search)){const retry=document.createElement('button');retry.textContent='重新连接';retry.onclick=()=>location.reload();panel.append(document.createElement('br'),retry);}
+ if(publicPlayer||usesOnlineContent(location.search)){const retry=document.createElement('button');retry.textContent=bundledPlayer?'重新载入':'重新连接';retry.onclick=()=>location.reload();panel.append(document.createElement('br'),retry);}
  else panel.append('\n请使用 npm run dev 启动，并检查 levels JSON 文件。');
  document.body.append(panel);throw error;
 }
@@ -49,11 +60,11 @@ let rules;
 // V0.12: synthesized mechanical capture audio, no external assets.
 let audioCtx, audioBus, soundOn=true;
 try { soundOn=gameStorage.getItem('captureSound')!=='off'; } catch(e){}
-function unlockAudio(){try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC();audioBus=audioCtx.createGain();audioBus.gain.value=soundOn?.65:0;const limiter=audioCtx.createDynamicsCompressor();audioBus.connect(limiter);limiter.connect(audioCtx.destination);}if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});}catch(e){}}
+function unlockAudio(){try{if(!audioCtx){audioCtx=browserFeedback.openAudio();if(!audioCtx)return;audioBus=audioCtx.createGain();audioBus.gain.value=soundOn?.65:0;const limiter=audioCtx.createDynamicsCompressor();audioBus.connect(limiter);limiter.connect(audioCtx.destination);}if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});}catch(e){}}
 function tone(f,g,d,v,type='sine',delay=0){if(!soundOn||!audioCtx||!audioBus)return;try{let t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),a=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.009);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(audioBus);o.start(t);o.stop(t+d+.015);}catch(e){}}
 function playGameTone(k){switch(k){case 'click':tone(950,420,.055,.09,'triangle');break;case 'land':tone(250,100,.095,.13,'triangle');tone(1300,650,.04,.035);break;case 'open':tone(180,780,.19,.08,'triangle');break;case 'suck':{let f=350+Math.random()*130;tone(f,1200,.15,.035,'sine');break;}case 'hit':tone(740+Math.random()*160,420,.055,.04,'triangle');break;case 'close':tone(440,140,.10,.085,'triangle');break;case 'full':tone(260,90,.13,.15,'triangle');tone(660,880,.13,.075,'sine',.06);break;case 'win': [523,659,784,1047].forEach((f,i)=>tone(f,f,.26,.09,'sine',i*.105));break;case 'warning':tone(720,580,.15,.055,'triangle');tone(690,570,.15,.05,'triangle',.17);break;case 'danger':tone(510,350,.22,.075,'sawtooth');tone(490,330,.22,.07,'sawtooth',.26);break;case 'fail':tone(330,110,.30,.08,'triangle');break;case 'bond':tone(590,700,.075,.08,'triangle');tone(830,970,.11,.065,'sine',.045);break;case 'unlock':[880,1175,1480].forEach((f,i)=>tone(f,f,.17,.06,'sine',.46+i*.08));break;}}
-const feedback=createFeedback({storage:gameStorage,clock:()=>performance.now(),playTone:playGameTone,
- vibrate:pattern=>{try{navigator.vibrate?.(pattern);}catch{ /* Unsupported user agent. */ }}});
+const feedback=createFeedback({storage:gameStorage,clock:browserFeedback.clock,playTone:playGameTone,
+ vibrate:browserFeedback.vibrate});
 function sfx(event){feedback.play(event);}
 const hapticButton=document.getElementById('vibrationToggle');
 function showHaptics(){hapticButton.textContent='震动反馈：'+(feedback.haptics?'开':'关');hapticButton.setAttribute('aria-pressed',String(feedback.haptics));}
@@ -221,6 +232,9 @@ async function start(l,resuming=null,testOptions={}){
    if(!confirm('重新开始会结束当前挑战。已开始操作且不受保护的关卡将扣1体力，是否继续？')){if(!isOfficial)$('difficulty').value=String(difficulty);return;}
    // Retire old animation callbacks before the asynchronous final transaction.
    done=true;clearMotion();await economy.finish('exited');
+  }
+  if(!resuming && await campaign?.bundled?.requiresSwitch?.()){
+   const url=new URL(location.href);url.searchParams.set('startLevel',levelData[l].id);location.replace(url);return;
   }
   if(campaign?.remote && !resuming && !await campaign.remote.refresh(levelData[l].id))return;
   if(!isOfficial&&!resuming){
@@ -520,16 +534,21 @@ $('toolUndo').onclick=useUndo;$('toolExtra').onclick=useExtra;$('toolGrab').oncl
 // Campaign progress is separate from historical numeric saves and editor sessions.
 if(campaign)campaign.settings(legacyStorage);
 else {const notice=document.createElement('p');notice.textContent=isPreview?'编辑器试玩 · 临时进度，不写入正式图鉴':'历史关卡测试 · 临时进度，不写入正式图鉴';notice.style.cssText='text-align:center;font-weight:bold;color:#226443';document.querySelector('#front .front-head').after(notice);document.querySelector('#homePage > .front-note').textContent='历史/编辑器独立试玩 · 共 '+levels.length+' 关';}
-try{economy=await createEconomyUI({campaign,analytics,levels:levelData,scope:isOfficial?'official':isPreview?'preview':'history',legacyStorage,onResume:s=>start(levelData.findIndex(l=>l.id===s.levelId),s),onRevive:s=>{undoHistory=structuredClone(s.history);restoreState(s.runtime);},onAbandon:()=>showEnd('lose',true),onUpdate:view=>{inventory={...view.state.inventory};updateTools();if(inspection&&grid)inspectRuntime();}});}catch(error){const notice=document.createElement('p');notice.setAttribute('role','alert');notice.className='economy-message';notice.textContent='运营存档加载失败：'+error.message+'。原存档未删除，请备份后修复再刷新。';$('frontStart').before(notice);$('frontStart').disabled=true;}
+try{economy=await createEconomyUI({fullSaveAvailable:publicPlayer,adAdapter:await browserRewardedAds(),campaign,analytics,levels:levelData,scope:isOfficial?'official':isPreview?'preview':'history',legacyStorage,onResume:s=>start(levelData.findIndex(l=>l.id===s.levelId),s),onRevive:s=>{undoHistory=structuredClone(s.history);restoreState(s.runtime);},onAbandon:()=>showEnd('lose',true),onUpdate:view=>{inventory={...view.state.inventory};updateTools();if(inspection&&grid)inspectRuntime();}});}catch(error){const notice=document.createElement('p');notice.setAttribute('role','alert');notice.className='economy-message';notice.textContent='运营存档加载失败：'+error.message+'。原存档未删除，请备份后修复再刷新。';$('frontStart').before(notice);$('frontStart').disabled=true;}
 window.addEventListener('pagehide',event=>{if(event.persisted)return;done=true;clearMotion();economy?.close();campaign?.close();});
 installAnalyticsLifecycle(analytics,()=>economy?.session);
 campaign?.mountExperience?.(legacyStorage);
-if(campaign?.remote){
+if(campaign?.remote||campaign?.bundled){
  const url=new URL(location.href),requested=url.searchParams.get('startLevel');
  if(requested){
    url.searchParams.delete('startLevel');history.replaceState(null,'',url);
    const index=levelData.findIndex(item=>item.id===requested);
    if(index>=0 && campaign.access(index)) await start(index);
-   else {showPage('levels');document.getElementById('onlineReleaseStatus').textContent='正式目录已更新：原关卡已停用或尚未开放。';}
+   else {
+     showPage('levels');
+     const notice=document.createElement('p');notice.setAttribute('role','status');
+     notice.textContent='当前关卡目录中，该关卡已停用或尚未开放。';
+     $('levelCards').before(notice);
+   }
  }
 }

@@ -5,6 +5,8 @@ import { sortedLevels,type Catalog,type Preview,type Manifest,type Release,type 
 import ContentDialog from './ContentDialog.vue';
 const props=defineProps<{catalog:Catalog;session:Session;save:Save;preview:(revision:number)=>Promise<Preview>}>();
 const modal=ref<'preview'|'manifest'|'rollback'|null>(null),busy=ref(false),error=ref(''),notice=ref(''),note=ref('');
+let exportController:AbortController|undefined;
+const exportStatus=ref('');
 const catalogVersion=ref('');
 const snapshot=ref<Manifest|null>(null),selected=ref<Release|null>(null),previewed=ref<Preview|null>(null),baseline=ref<Manifest|null>(null),revision=ref(0),filter=ref('');
 const active=computed(()=>props.catalog.releases.find(r=>r.releaseId===props.catalog.activeReleaseId));
@@ -36,7 +38,7 @@ async function openPreview(){
   }catch(e){error.value=errorText(e);}finally{busy.value=false;}
 }
 async function showManifest(r:Release){
-  if(busy.value)return;busy.value=true;selected.value=r;modal.value='manifest';error.value='';snapshot.value=null;filter.value='';
+  if(busy.value)return;busy.value=true;selected.value=r;modal.value='manifest';error.value='';exportStatus.value='';snapshot.value=null;filter.value='';
   catalogVersion.value='';
   try{
     if(props.session.admin.role==='admin'){
@@ -44,6 +46,28 @@ async function showManifest(r:Release){
       snapshot.value=data.manifest;catalogVersion.value=data.animalCatalogVersion;
     }else snapshot.value=await getManifest(r.releaseId);
   }catch(e){error.value=errorText(e);}finally{busy.value=false;}
+}
+async function exportResources(release:Release){
+  if(busy.value) return;
+  busy.value=true;
+  error.value='';
+  const controller = new AbortController();
+  exportController=controller;
+  exportStatus.value='正在校验发布清单…';
+  try {
+    const {downloadResourcePack} = await import('./export-pack');
+    const count = await downloadResourcePack(release,controller.signal,(done,total)=>{
+      exportStatus.value='已核对 '+done+' / '+total+' 个关卡与素材';
+    });
+    exportStatus.value='已导出 R'+release.releaseId+' 游戏资源包，共 '+count+' 个文件。';
+  } catch(e) {
+    if(controller.signal.aborted) exportStatus.value='已取消导出。';
+    else {exportStatus.value='';error.value=errorText(e);}
+  } finally {
+    controller.abort();
+    busy.value=false;
+    exportController=undefined;
+  }
 }
 function rollback(r:Release){selected.value=r;revision.value=props.catalog.revision;error.value='';notice.value='';modal.value='rollback';}
 async function changeRelease(){
@@ -85,7 +109,7 @@ const matches=(s:string)=>s.toLowerCase().includes(filter.value.trim().toLowerCa
   <ContentDialog v-if="modal==='manifest'&&selected" :title="'R'+selected.releaseId+' 发布清单'" :busy="busy" wide @close="modal=null">
     <p>{{selected.note}}</p><p class="fingerprint">清单 SHA-256 <code>{{selected.sha256}}</code></p>
     <template v-if="snapshot"><p v-if="catalogVersion" class="fingerprint">动物目录版本 <code>{{catalogVersion}}</code></p>
-      <div v-if="session.admin.role==='admin'" class="actions"><button class="outline" @click="downloadJson({...selected,animalCatalogVersion:catalogVersion,manifest:snapshot},'release-R'+selected.releaseId+'.json')">导出发布清单</button></div><label class="field">筛选清单<input type="search" v-model="filter" placeholder="名称、ID 或素材摘要"></label>
+      <div v-if="session.admin.role==='admin'" class="actions"><button class="outline" @click="downloadJson({...selected,animalCatalogVersion:catalogVersion,manifest:snapshot},'release-R'+selected.releaseId+'.json')">导出发布清单</button><button class="primary" :disabled="busy" @click="exportResources(selected)">导出游戏资源包 ZIP</button><button v-if="busy" class="outline" @click="exportController?.abort()">取消导出</button></div><p v-if="exportStatus" role="status">{{exportStatus}}</p><label class="field">筛选清单<input type="search" v-model="filter" placeholder="名称、ID 或素材摘要"></label>
       <details open><summary>正式关卡顺序（{{snapshot.levels.length}}）</summary><ol class="scroll-list"><li v-for="l in snapshot.levels.filter(l=>matches(l.name+' '+l.levelId))" :key="l.levelId" :value="l.sortOrder">{{l.name}} · V{{l.version}} <code>{{l.levelId}}</code></li></ol></details>
       <details><summary>动物资料版本（{{snapshot.animals.length}}）</summary><ul class="scroll-list"><li v-for="a in snapshot.animals.filter(a=>matches(a.name+' '+a.animalId))" :key="a.animalId">{{a.name}} · V{{a.version}} <code>{{a.animalId}}</code></li></ul></details>
       <details><summary>素材索引（{{snapshot.assets.length}}）</summary><ul class="scroll-list"><li v-for="a in snapshot.assets.filter(a=>matches(a.sha256))" :key="a.sha256">{{a.width}}×{{a.height}} · {{a.bytes}} B · <code>{{a.sha256}}</code></li></ul></details>

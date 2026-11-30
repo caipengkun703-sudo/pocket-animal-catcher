@@ -1,0 +1,12 @@
+# Optional V0.24.1 player gateway for internal online publishing checks.
+# docker compose -f compose.yaml -f compose.online.yaml up --build -d --wait
+services:
+  player:
+    image: animal-catcher-online-player:0.24.2
+    build:
+      args:
+        PLAYER_MODE: online
+        PLAYER_GATEWAY: online-nginx.conf
+    depends_on:
+      backend:
+        condition: service_healthy

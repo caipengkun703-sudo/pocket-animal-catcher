@@ -9,10 +9,12 @@ export function createAdService(store,adapter){
     cancel(){running?.abort();},
     async show(scene,session){
       if(running)throw Error('已有广告正在播放');
+      const message=adapter?.unavailable?.(scene);
+      if(!adapter || message)return {status:'unavailable',message:message||'广告暂不可用，可继续游戏。'};
       const controller=new AbortController();running=controller;const id='ad-'+crypto.randomUUID();
       let playingPromise=null,playing=false,acceptEvents=true,abortHandler;
       try{
-        await store.dispatch({type:'ad-begin',scene,id,sessionId:session?.id,expectedRevision:session?.revision});
+        await store.dispatch({type:'ad-begin',scene,id,provider:adapter.kind==='platform'?'platform':'simulated',sessionId:session?.id,expectedRevision:session?.revision});
         let terminal,error;
         if(controller.signal.aborted)terminal='closed';
         else{
