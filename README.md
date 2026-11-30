@@ -1,14 +1,14 @@
-# 动物捕捉器 V0.24.2 · 单机版
+# 动物捕捉器 V0.24.3 · 单机版
 
-解压正式交付包，在工程根目录执行：
+解压完整工程后，在工程根目录运行下列命令，打开[本机游戏](http://127.0.0.1:8081/play/)。
 
 ```powershell
 node scripts/v0242/serve-player.mjs
 ```
 
-打开[本机单机游戏](http://127.0.0.1:8081/play/)。首次加载完整资源后可断网刷新继续游玩。100 个正式关卡、500 张动物素材和音乐随包提供。玩法、签到、收藏、体力、道具和存档在本机运行。游戏设置提供完整存档导出、恢复与备份迁移。
+独立玩家 ZIP 在 `docs/v0243/distribution`。它包含 100 个正式关卡、100 张图鉴展示图、100 张剪影、游戏代码和原音乐。首次完整加载后可断网挑战。研发工程保留全部 500 张动物素材、编辑器、历史样例、后台和 Git 历史。
 
-[单机运行与已知限制](docs/v0242/README.md) · [22 项验收](docs/v0242/acceptance.md) · [资源体积](docs/v0242/player-resources.md) · [管理端导出](docs/v0242/resources/README.md) · [微信适配分析](docs/v0242/platform.md)
+[Windows 运行与复测说明](docs/v0243/README.md) · [32 项验收与已知限制](docs/v0243/acceptance.md) · [性能和包体前后对照](docs/v0243/performance.md) · [存档可靠性](docs/v0243/save-offline.md) · [V0.24.2 历史说明](docs/v0242/README.md)
 
 ## V0.24.1 历史交付
 

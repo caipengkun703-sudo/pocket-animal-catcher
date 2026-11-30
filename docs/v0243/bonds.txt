@@ -1,0 +1,7 @@
+
+> animal-catcher-editor@0.24.3 verify:bonds
+> node scripts/verify-bond-samples.mjs
+
+{"sample":"A","stats":{"colors":[36,127,226,17,110,39],"capacity":[36,127,226,17,110,39],"total":555,"balls":62,"balanced":true},"pairs":0,"thresholds":[],"steps":62,"solverStatus":"solved","replay":"win","staticSelections":[],"dynamicEvents":[],"verifiedBrowser":false}
+{"sample":"B","stats":{"colors":[36,127,226,17,110,39],"capacity":[36,127,226,17,110,39],"total":555,"balls":62,"balanced":true},"pairs":2,"thresholds":[],"steps":60,"solverStatus":"solved","replay":"win","staticSelections":[{"step":7,"ids":[12,6],"freeSlots":3},{"step":10,"ids":[2,14],"freeSlots":4}],"dynamicEvents":[],"verifiedBrowser":false}
+{"sample":"C","stats":{"colors":[36,127,226,17,110,39],"capacity":[36,127,226,17,110,39],"total":555,"balls":62,"balanced":true},"pairs":2,"thresholds":[0.25,0.5,0.7],"steps":57,"solverStatus":"solved","replay":"win","staticSelections":[{"step":7,"ids":[12,6],"freeSlots":3},{"step":10,"ids":[2,14],"freeSlots":4}],"dynamicEvents":[{"step":12,"ids":[23,15]},{"step":25,"ids":[40,34]},{"step":36,"ids":[35,56]}],"verifiedBrowser":false}

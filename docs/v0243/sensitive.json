@@ -1,0 +1,23 @@
+{
+  "baseline": "00690c2",
+  "scope": "index",
+  "privateDatabaseCredentialsChecked": 8,
+  "sourceFiles": 4486,
+  "newOrChangedFiles": 137,
+  "buildFiles": 1097,
+  "archiveMembers": 0,
+  "checked": [
+    "private file paths",
+    "exact reference values in UTF-8/UTF-16LE/UTF-16BE/base64",
+    "private keys, database dumps, credential URLs, literal password assignments, provider-token signatures"
+  ],
+  "fixtureExceptions": [
+    "backend/tests/unit.test.mjs only: one-character invalid request value in parameter-validation cases"
+  ],
+  "findings": [],
+  "releaseCommitsScanned": 1,
+  "historicalChangedBlobs": 33,
+  "gitIgnoreProbes": 20,
+  "dockerFinalExclusions": 18,
+  "passed": true
+}

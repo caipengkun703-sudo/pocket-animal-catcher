@@ -1,0 +1,14 @@
+
+> animal-catcher-editor@0.24.3 admin:build
+> vue-tsc --noEmit -p admin/tsconfig.json && vite build --config admin/vite.config.ts
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 56 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                        0.52 kB │ gzip:  0.37 kB
+dist/assets/index-B6y4H7QD.css        16.61 kB │ gzip:  4.79 kB
+dist/assets/export-pack-CnXWsxna.js   16.49 kB │ gzip:  8.34 kB
+dist/assets/index-I-13avwu.js        129.27 kB │ gzip: 47.82 kB
+✓ built in 1.98s

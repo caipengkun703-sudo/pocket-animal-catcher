@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-30T08:04:56.204Z",
+  "chrome": "158.0.8127.37",
+  "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+  "memoryGiB": 31,
+  "host": "Windows 11 Pro",
+  "physicalPhone": false,
+  "profiles": [
+    {
+      "cpuRate": 1,
+      "board": {
+        "x": 80.5,
+        "y": 81.890625,
+        "width": 199,
+        "height": 199
+      },
+      "frames": 1828,
+      "meanFPS": 138.23,
+      "p95ms": 7,
+      "maxMs": 305.5999999999999,
+      "over33ms": 4,
+      "over50ms": 2,
+      "counts": {
+        "boardNodes": 1352,
+        "queueNodes": 612,
+        "albumNodes": 100,
+        "flightNodes": 88
+      },
+      "heap": {
+        "usedSize": 4856256,
+        "totalSize": 5644288,
+        "embedderHeapUsedSize": 4056648,
+        "backingStorageSize": 184156
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 2462,
+        "jsEventListeners": 315
+      },
+      "errors": []
+    },
+    {
+      "cpuRate": 4,
+      "board": {
+        "x": 80.5,
+        "y": 81.890625,
+        "width": 199,
+        "height": 199
+      },
+      "frames": 2022,
+      "meanFPS": 130.02,
+      "p95ms": 13.899999999999636,
+      "maxMs": 83.29999999999927,
+      "over33ms": 11,
+      "over50ms": 2,
+      "counts": {
+        "boardNodes": 1352,
+        "queueNodes": 612,
+        "albumNodes": 100,
+        "flightNodes": 88
+      },
+      "heap": {
+        "usedSize": 4847204,
+        "totalSize": 5644288,
+        "embedderHeapUsedSize": 4214552,
+        "backingStorageSize": 184156
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 2462,
+        "jsEventListeners": 315
+      },
+      "errors": []
+    }
+  ]
+}
