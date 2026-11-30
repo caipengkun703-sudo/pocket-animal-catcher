@@ -7,12 +7,16 @@ import {createEconomyUI} from './economy-ui.mjs';
 import {confirmRuntime,planRescue,settleRuntime} from '../packages/runtime-rescue/index.mjs';
 import {campaignStorage} from './scoped-storage.mjs';
 import {loadCampaign} from './campaign.mjs';
+import {publicPlayer,usesOnlineContent} from './content-mode.mjs';
 import {confirmCaptures,createCaptureAnimator} from './capture-animation.mjs';
 import {createRules} from '../packages/core/index.js';
 import {loadCatalog,assertLevel} from '../packages/level-format/index.js';
 import {loadLegacyStorage,saveProgress as persistProgress,saveInventory as persistInventory,exportSave,importSave} from '../packages/storage/index.js';
-const isPreview=new URLSearchParams(location.search).get('preview')==='1';
-const isHistory=new URLSearchParams(location.search).get('history')==='1',isOfficial=!isPreview&&!isHistory;
+if(publicPlayer && 'serviceWorker' in navigator){
+ navigator.serviceWorker.register('/play/player-sw.js',{scope:'/play/',updateViaCache:'none'}).catch(()=>{});
+}
+const isPreview=!publicPlayer && new URLSearchParams(location.search).get('preview')==='1';
+const isHistory=!publicPlayer && new URLSearchParams(location.search).get('history')==='1',isOfficial=!isPreview&&!isHistory;
 let campaign=null,usedTools=false;
 let economy=null,operationPending=false,rescueSlots=[null,null],completedBalls=[];
 const inspection=new URLSearchParams(location.search).get('diagnostics')==='1';let animationAudit={peakBalls:0,peakParticles:0,duplicatePixels:0,events:[],observations:[]};
@@ -22,16 +26,19 @@ const fallbackStorage={getItem:key=>memory.get(key)??null,setItem:(key,value)=>m
 let legacyStorage;try{legacyStorage=window.localStorage;}catch{legacyStorage=fallbackStorage;}
 // Existing tool counts/audio settings keep their original formats in a new namespace.
 // Neither preview nor history mode can write these campaign values.
-const browserStorage=campaignStorage(legacyStorage,fallbackStorage,isOfficial,new URLSearchParams(location.search).get('campaign')==='internal');
+const browserStorage=campaignStorage(legacyStorage,fallbackStorage,isOfficial,!publicPlayer && new URLSearchParams(location.search).get('campaign')==='internal');
 // Preview has its own in-memory inventory/progress and cannot write campaign saves.
 const gameStorage=isPreview?fallbackStorage:browserStorage;
 let levelData;
 try {
- if(isOfficial){campaign=await loadCampaign();levelData=campaign.entries.map(e=>e.level);}
+ if(isOfficial){if(usesOnlineContent(location.search)){const startButton=document.getElementById('frontStart');startButton.disabled=true;startButton.textContent='正在校验在线关卡与素材…';}campaign=await loadCampaign();levelData=campaign.entries.map(e=>e.level);}
  else levelData=isPreview?[assertLevel(JSON.parse(sessionStorage.getItem('animal-catcher-editor-preview')||'null'))]:await loadCatalog(new URL('../levels/index.json',location.href));
 }catch(error){
  const panel=document.createElement('div');panel.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;padding:48px;font:18px/1.8 sans-serif;white-space:pre-wrap';
- panel.textContent='关卡加载失败\n'+error.message+'\n请使用 npm run dev 启动，并检查 levels JSON 文件。';document.body.append(panel);throw error;
+ panel.textContent='关卡加载失败\n'+error.message;
+ if(usesOnlineContent(location.search)){const retry=document.createElement('button');retry.textContent='重新连接';retry.onclick=()=>location.reload();panel.append(document.createElement('br'),retry);}
+ else panel.append('\n请使用 npm run dev 启动，并检查 levels JSON 文件。');
+ document.body.append(panel);throw error;
 }
 const analytics=analyticsFor(campaign?.internalTest?'internal':isOfficial?'official':isPreview?'preview':'history');
 const levels=levelData.map((l,i)=>campaign?.entries[i].name??l.name),palettes=levelData.map(l=>l.palette),animalEmoji=levelData.map(l=>l.emoji);
@@ -215,6 +222,7 @@ async function start(l,resuming=null,testOptions={}){
    // Retire old animation callbacks before the asynchronous final transaction.
    done=true;clearMotion();await economy.finish('exited');
   }
+  if(campaign?.remote && !resuming && !await campaign.remote.refresh(levelData[l].id))return;
   if(!isOfficial&&!resuming){
    if(testOptions.seed!==undefined)seed=testOptions.seed;
    if(testOptions.difficulty!==undefined)difficulty=testOptions.difficulty;
@@ -229,6 +237,7 @@ async function start(l,resuming=null,testOptions={}){
    session=await economy.begin(l,testLevel);
   }else{
    session??=await economy.begin(l);
+   if(campaign?.remote && session.onlineRelease && session.onlineRelease.sha256!==campaign.remote.pointer.sha256){location.reload();return;}
    const index=levelData.findIndex(d=>d.id===session.levelId);
    if(index<0)throw Error('当前会话关卡已停用，请在首页点击“放弃未结束挑战”后选择其他关卡');
    startBase(index,session.level);
@@ -515,3 +524,12 @@ try{economy=await createEconomyUI({campaign,analytics,levels:levelData,scope:isO
 window.addEventListener('pagehide',event=>{if(event.persisted)return;done=true;clearMotion();economy?.close();campaign?.close();});
 installAnalyticsLifecycle(analytics,()=>economy?.session);
 campaign?.mountExperience?.(legacyStorage);
+if(campaign?.remote){
+ const url=new URL(location.href),requested=url.searchParams.get('startLevel');
+ if(requested){
+   url.searchParams.delete('startLevel');history.replaceState(null,'',url);
+   const index=levelData.findIndex(item=>item.id===requested);
+   if(index>=0 && campaign.access(index)) await start(index);
+   else {showPage('levels');document.getElementById('onlineReleaseStatus').textContent='正式目录已更新：原关卡已停用或尚未开放。';}
+ }
+}

@@ -1,3 +1,5 @@
+import { registerContentRoutes } from './content-routes.js'
+import { ContentError } from './content-model.js'
 import Fastify, { LogController, type FastifyRequest, type FastifyReply } from 'fastify'
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
@@ -57,7 +59,14 @@ export async function createApp(config:Settings, pool:Pool) {
   await app.register(swagger,{openapi:{openapi:'3.0.3',info:{title:'动物捕捉器管理 API',version:'0.24.0'},
     components:{securitySchemes:{adminCookie:{type:'apiKey',in:'cookie',name:cookieName},csrfToken:{type:'apiKey',in:'header',name:'X-CSRF-Token'}}}}})
   app.setErrorHandler((error: Error & {statusCode?:number, code?:string, validation?:unknown},req,reply) => {
-    if (error instanceof Fault) return reject(req,reply,error.statusCode,error.code,error.message)
+    if (error instanceof Fault || error instanceof ContentError) return reject(req,reply,error.statusCode,error.code,error.message)
+    if (Array.isArray(error.validation) && req.routeOptions.url==='/api/admin/levels/import') {
+      const issue=error.validation[0]
+      const index=Number(/^\/entries\/(\d+)/.exec(issue?.instancePath ?? '')?.[1])
+      const levelId=(req.body as {entries?:Array<{levelId?:unknown}>} | null)?.entries?.[index]?.levelId
+      const position=typeof levelId==='string'?levelId.slice(0,80):Number.isInteger(index)?'第 '+(index+1)+' 项':'批量目录'
+      return reject(req,reply,400,'INVALID_REQUEST','关卡 '+position+'：'+(issue?.instancePath??'')+' '+(issue?.message??'参数错误'))
+    }
     if (error.validation || error.statusCode === 400) return reject(req,reply,400,'INVALID_REQUEST','请求参数或 JSON 格式不正确')
     if (error.statusCode === 415) return reject(req,reply,415,'UNSUPPORTED_MEDIA','请使用 application/json')
     if (error.statusCode === 413) return reject(req,reply,413,'REQUEST_TOO_LARGE','请求超过大小限制')
@@ -106,7 +115,7 @@ export async function createApp(config:Settings, pool:Pool) {
   app.get('/api/admin/overview',{schema:{summary:'数据库状态与接口版本',security:secured,response:responses(overviewData)}},async req => {
     await session(req)
     await databaseReady(pool,files)
-    return ok(req,{database:'connected',version:'0.24.0'})
+    return ok(req,{database:'connected',version:'0.24.1'})
   })
   app.get('/api/admin/audit',{schema:{summary:'最近 50 条管理员操作日志（admin）',security:secured,response:responses(auditData)}},async req => {
     const {admin} = await session(req)
@@ -116,5 +125,6 @@ export async function createApp(config:Settings, pool:Pool) {
     }
     return ok(req,{entries:await listAudit(pool,admin.id,req.id)})
   })
+  registerContentRoutes(app,pool,session)
   return app
 }

@@ -1,0 +1,45 @@
+{
+  "started": "2026-11-30T05:53:35.437Z",
+  "origin": "http://127.0.0.1:58481",
+  "browser": "158.0.8127.37",
+  "platform": "win32",
+  "checks": [
+    "100关、100动物；名称/ID、分类、难度和状态组合筛选；缩略图逐像素等于服务端关卡画布",
+    "从私有历史版本导出的 JSON 含稳定 ID、原画布、捕捉球队列和对应证明",
+    "批量文件中的过期证明返回422及具体关卡ID，原子回滚首条，新旧发布指针均一致",
+    "单个、两个文件批量导入，工作版本递增，历史版本差异及恢复为新版本均已验证",
+    "通过对话框排序和停用，当前正式版本维持开局指针",
+    "按图鉴编号和分类筛选，关联关卡、介绍编辑、损坏PNG拦截、同画面重编码图鉴上传、历史素材回看",
+    "启用关卡引用停用动物时门禁拦截预览，线上指针不变",
+    "生产入口实际发布及回滚；新版本排序、禁用状态、图鉴摘要正确，回滚后原清单逐字段一致且历史发布保留",
+    "公开关卡与清单仅含公开字段；导出数据原画布不变",
+    "匿名读取后台返回401，只读账号不显示写操作，直接访问证明或发布返回403"
+  ],
+  "screenshots": [
+    "levels.png",
+    "versions.png",
+    "animal-history.png",
+    "animals.png",
+    "preview.png",
+    "releases.png",
+    "manifest.png"
+  ],
+  "pageErrors": [],
+  "startingRelease": {
+    "releaseId": 1,
+    "sha256": "1996db23e1d7f6933eeae29e9b5d8d7e3899bb248619aaa1132b8c867fdeec95",
+    "levels": 100
+  },
+  "published": {
+    "releaseId": 2,
+    "levels": 99,
+    "animals": 100,
+    "assetSha256": "f6f9d3b6c7e64fd6634ab555aee3763b049e1fa3d686a3b68814f52ec644c1e3"
+  },
+  "restored": {
+    "releaseId": 1,
+    "originalManifestIdentical": true,
+    "workingLevelOrderAndActivationRestored": true
+  },
+  "finished": "2026-11-30T05:53:42.512Z"
+}

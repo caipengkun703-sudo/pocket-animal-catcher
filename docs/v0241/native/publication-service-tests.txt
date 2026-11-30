@@ -1,0 +1,44 @@
+✔ anonymous and viewer mutations, missing CSRF and private proof reads are rejected (1197.2059ms)
+✔ published projections omit private fields and have independently recomputable level and manifest digests (6.7754ms)
+✔ batch import is atomic; false solved, stale fingerprints, illegal capacity and missing proof report the offending ID (61.4395ms)
+✔ concurrent edits with the same dashboard revision admit one writer (45.4164ms)
+✔ draft levels cannot be fetched publicly; a version restore appends history (32.8985ms)
+✔ bad uploads cannot overwrite existing bytes; valid replacements obtain private versions until publication (43.6279ms)
+✔ disabled associated animal or corrupt bytes abort publication without switching the active release (22.3919ms)
+✔ whole release, idempotent retry and audited rollback retain both fixed snapshots (33.6773ms)
+✔ empty enabled catalog and reorder validation preserve stable IDs and old public reads (27.1819ms)
+✔ private release manifests retain operator and animal catalog version; player sees the filtered document only (2.9409ms)
+✔ content OpenAPI matches the shipped document; invalid integer and missing version errors are not cached (2.5456ms)
+✔ live PostgreSQL readiness succeeds over a real TCP HTTP listener (731.2131ms)
+✔ loopback health checks and application requests have independent budgets on a real listener (38.11ms)
+✔ concurrent reruns do not reapply migrations or produce duplicate ledger rows (32.1814ms)
+✔ migration drift is refused; failed DDL rolls back as one transaction (11.5421ms)
+✔ duplicate provisioning cannot replace or reset an existing account (316.839ms)
+✔ session, cookie and audit storage exclude raw credentials (165.3275ms)
+✔ valid session sees live overview; viewer role cannot read audit, admin can (314.5239ms)
+✔ CSRF rejection preserves session, valid logout revokes it and clears cookie (305.3903ms)
+✔ account throttle persists across HTTP service instances and recovers after its window (476.823ms)
+✔ simultaneous bad logins cannot bypass configured account cap (306.0266ms)
+✔ disabled accounts and expired sessions are rejected immediately (444.5517ms)
+✔ production config requires exact HTTPS origins and Secure cookies (89.4932ms)
+✔ config rejects invalid bounds and keeps database credentials out of errors (0.5381ms)
+✔ scrypt uses fresh salts, accepts only matching passwords and verified encodings (945.4942ms)
+✔ CSRF derives from the individual session and compares only valid tokens (0.5561ms)
+✔ live works offline and ready returns 503 when PostgreSQL is unavailable (56.3694ms)
+✔ schema rejects missing fields, unexpected fields, invalid types and oversized usernames (3.9043ms)
+✔ login parser consistently rejects non-JSON, malformed JSON and oversized requests (1.5668ms)
+✔ cross-origin denial blocks even writes; exact origins permit credentialed preflight (1.3688ms)
+✔ signed-out API and unknown paths return standard errors with independent request IDs (0.9483ms)
+✔ OpenAPI is generated from the active routes and describes cookie and CSRF requirements (7.185ms)
+✔ process rate limit returns a request ID and HTTP 429 on the next request (26.1263ms)
+✔ forwarded client addresses cannot bypass shared proxy budget or claim local health exemption (21.1481ms)
+✔ unexpected database failures return sanitized HTTP 500 (0.7845ms)
+✔ running server logs request IDs and route metrics without request secrets (555.11ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3440.7378

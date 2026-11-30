@@ -1,4 +1,19 @@
-# 动物捕捉器 V0.24.0 · 后端基础架构
+# 动物捕捉器 V0.24.1 · 在线关卡发布及动物资料管理
+
+本版首次启动时从 100 Challenges V2 导入 100 个正式关卡、四类 100 种动物及 500 张 PNG。管理后台可编辑工作版本、校验通关证明、预览、发布及回滚。在线玩家在新挑战时读取最新有效发布，进行中的挑战继续使用开局版本。
+
+```powershell
+python infra/init-env.py
+docker compose up --build -d --wait
+docker compose run --rm migrate npm run admin:create -- --username operator --role admin
+```
+
+全新安装按以上顺序执行。升级已有 V0.24.0 时保留原私有环境文件、项目名与具名卷，沿用原管理员。在本机分别打开 [策划后台](http://127.0.0.1:8080/) 和 [在线玩家](http://127.0.0.1:8081/play/)。游戏与编辑器仍支持在工程根目录通过 `npm ci` 和 `npm run dev` 独立运行。
+
+[本版交付报告与已知限制](docs/v0241/README.md) · [31 项验收](docs/v0241/acceptance.md) · [启动、升级和回滚](docs/v0241/deployment.md) · [内容 API](docs/v0241/content-api.md) · [后台使用说明](admin/README.md)
+
+## V0.24.0 历史说明
+
 
 游戏和编辑器在项目根目录通过 `npm ci`、`npm run dev` 启动，继续使用本机原有存档。此版本增加独立的 Fastify 管理 API、PostgreSQL 数据库和 Vue 3 管理后台。首次部署从空业务库启动，使用 CLI 创建管理员。
 

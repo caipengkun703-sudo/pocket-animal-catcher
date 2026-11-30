@@ -20,7 +20,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
   let response: Response;
   try {
     response = await fetch('/api/' + path, {
-      ...init, credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(12000)
+      credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(20000),...init
     });
   } catch {
     throw new RequestError(0, '无法连接服务，请检查网络后重试。');
@@ -34,7 +34,11 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
       if (body?.error?.code === 'CSRF_DENIED') throw new RequestError(403, '会话校验信息已变化，请刷新页面后重试。');
       throw new RequestError(403, '当前会话没有执行此操作的权限。');
     }
-    if (response.status === 400) throw new RequestError(400, '请输入有效的管理员账号和密码。');
+    if (response.status === 400 && path === 'auth/login') throw new RequestError(400, '请输入有效的管理员账号和密码。');
+    if ([400,404,409,413,415,422].includes(response.status)) {
+      const message=body?.error?.message ?? (response.status===413?'文件或请求过大。':'请求未通过校验。');
+      throw new RequestError(response.status,message);
+    }
     throw new RequestError(response.status, '服务暂不可用，请稍后重试。');
   }
   return body.data as T;

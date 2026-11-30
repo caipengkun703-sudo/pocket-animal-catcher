@@ -25,6 +25,7 @@ onMounted(loadAudit);
     <h2>当前会话</h2>
     <dl><div><dt>账号</dt><dd>{{ session.admin.username }}</dd></div><div><dt>角色</dt><dd>{{ session.admin.role === 'admin' ? '管理员' : '只读用户' }}</dd></div></dl>
     <a href="/api/openapi.json" target="_blank" rel="noopener" class="text-button"><SymbolIcon name="book"/>查看 API 文档</a>
+    <a href="/api/content/openapi.json" target="_blank" rel="noopener" class="text-button"><SymbolIcon name="book"/>内容与发布 API 文档</a>
   </section>
   <section v-if="session.admin.role === 'admin'" class="panel audit">
     <div class="panel-heading"><h2>最近操作日志</h2><button class="text-button" :disabled="busy" @click="loadAudit"><SymbolIcon name="refresh"/>刷新日志</button></div>

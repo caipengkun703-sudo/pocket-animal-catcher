@@ -1,0 +1,56 @@
+{
+  "baselineArchiveSHA256": "16b4c90b3e28ad4c1ca9909a48e3596d486094b55e27b37519a53654b202e425",
+  "groups": {
+    "assets/animal-library": {
+      "originalFiles": 1275,
+      "addedTests": []
+    },
+    "campaign": {
+      "originalFiles": 817,
+      "addedTests": []
+    },
+    "levels": {
+      "originalFiles": 32,
+      "addedTests": []
+    },
+    "public/expert100": {
+      "originalFiles": 1,
+      "addedTests": []
+    },
+    "public/expert100-v2": {
+      "originalFiles": 1,
+      "addedTests": []
+    },
+    "examples": {
+      "originalFiles": 143,
+      "addedTests": []
+    },
+    "packages/core": {
+      "originalFiles": 5,
+      "addedTests": []
+    },
+    "packages/level-format": {
+      "originalFiles": 2,
+      "addedTests": []
+    },
+    "packages/analysis": {
+      "originalFiles": 3,
+      "addedTests": []
+    },
+    "tests": {
+      "originalFiles": 49,
+      "addedTests": [
+        "tests/online-content.test.mjs"
+      ]
+    },
+    "backend/tests": {
+      "originalFiles": 2,
+      "addedTests": [
+        "backend/tests/content-gate.test.mjs",
+        "backend/tests/content-postgres.test.mjs"
+      ]
+    }
+  },
+  "mismatches": [],
+  "passed": true
+}

@@ -3,5 +3,5 @@ services:
     environment:
       NODE_ENV: production
       COOKIE_SECURE: "true"
-      CORS_ORIGINS: ${PUBLIC_ORIGIN:?set the HTTPS admin origin}
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:?set the HTTPS admin origin},${PUBLIC_PLAYER_ORIGIN:?set the HTTPS player origin}
 

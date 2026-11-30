@@ -1,0 +1,30 @@
+
+> animal-catcher-api@0.24.0 test
+> npm run build && node --test tests/unit.test.mjs
+
+
+> animal-catcher-api@0.24.0 build
+> tsc -p tsconfig.json
+
+✔ production config requires exact HTTPS origins and Secure cookies (80.4832ms)
+✔ config rejects invalid bounds and keeps database credentials out of errors (0.4999ms)
+✔ scrypt uses fresh salts, accepts only matching passwords and verified encodings (939.7416ms)
+✔ CSRF derives from the individual session and compares only valid tokens (0.5633ms)
+✔ live works offline and ready returns 503 when PostgreSQL is unavailable (41.4605ms)
+✔ schema rejects missing fields, unexpected fields, invalid types and oversized usernames (4.7711ms)
+✔ login parser consistently rejects non-JSON, malformed JSON and oversized requests (1.7331ms)
+✔ cross-origin denial blocks even writes; exact origins permit credentialed preflight (1.0791ms)
+✔ signed-out API and unknown paths return standard errors with independent request IDs (0.7881ms)
+✔ OpenAPI is generated from the active routes and describes cookie and CSRF requirements (5.6918ms)
+✔ process rate limit returns a request ID and HTTP 429 on the next request (15.7964ms)
+✔ forwarded client addresses cannot bypass shared proxy budget or claim local health exemption (14.4911ms)
+✔ unexpected database failures return sanitized HTTP 500 (0.8502ms)
+✔ running server logs request IDs and route metrics without request secrets (509.7821ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1950.0064

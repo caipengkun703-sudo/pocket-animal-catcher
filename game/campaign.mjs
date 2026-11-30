@@ -1,5 +1,6 @@
 import {openEconomy} from '../packages/economy/store.mjs';
 import {openCampaignContent} from './expert-content.mjs';
+import {usesOnlineContent} from './content-mode.mjs';
 import {activeEntries,levelAccess,collection,emptyPlayer} from '../packages/operations/model.mjs';
 
 const $=id=>document.getElementById(id);
@@ -12,7 +13,10 @@ function picture(library,animal,locked=false){
   image.src=library.assets[asset].dataUrl;image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
-  const {store,library,databaseName,catalogKey,otherCatalogKey,expert,internalTest}=await openCampaignContent(new URLSearchParams(location.search).get('campaign'));
+  const content=usesOnlineContent(location.search)
+    ? await (await import('./remote-campaign.mjs')).openOnlineCampaign()
+    : await openCampaignContent(new URLSearchParams(location.search).get('campaign'));
+  const {store,library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote}=content;
   const testStore=internalTest?await openEconomy({name:databaseName,catalogKey}):null;
   const testProfile=await testStore?.playtest.readProfile();
   let player=await store.readPlayer(),category='';
@@ -79,12 +83,12 @@ export async function loadCampaign(){
     const legacy=element('button','备份历史存档（不迁移）','front-button');legacy.onclick=()=>{const values={};for(const k of ['animal-catcher-v018-progress','animalCatcherToolsV019','captureSound','captureHomeMusic'])values[k]=rawStorage.getItem(k);download({format:'animal-catcher-save-v1',values},'animal-catcher-legacy-save.json');};
     if(!internalTest)box.append(backup,legacy);
   }
-  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
+  return {library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
     mountExperience:async storage=>{
       const {mountExperience}=await import('./experience.mjs');
-      return mountExperience({storage,internalTest,testStore,testProfile,hasLevels:entries.length>0});
+      return mountExperience({storage,internalTest,testStore,testProfile,online:!!remote,hasLevels:entries.length>0});
     },
     access:index=>!!entries[index]&&(testProfile?.anyLevel||!!levelAccess(library,player)[index]?.accessible),
     nextIndex:()=>Math.max(0,levelAccess(library,player).findIndex(e=>e.accessible&&!e.completed)),
-    close:()=>{testStore?.close();store.close();}};
+    close:()=>{testStore?.close();store.close();content.release?.();}};
 }

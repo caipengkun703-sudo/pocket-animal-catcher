@@ -1,9 +1,10 @@
 name: animal-catcher-v0240
 x-backend: &backend-image
-  image: animal-catcher-backend:0.24.0
+  image: animal-catcher-backend:0.24.1
   build:
     context: .
     dockerfile: backend/Dockerfile
+    target: runtime
 services:
   db:
     image: postgres:17-alpine
@@ -32,16 +33,32 @@ services:
       DATABASE_URL: postgresql://ac_owner:${MIGRATION_DB_PASSWORD:?missing migration password}@db:5432/${APP_DATABASE:-animal_catcher}
     command: ["sh", "-ec", "node dist/migrate.js && node ../infra/postgres/grant-runtime.cjs"]
     restart: "no"
-  backend:
-    <<: *backend-image
+  seed:
+    image: animal-catcher-seed:0.24.1
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: seed
     depends_on:
       migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://ac_owner:${MIGRATION_DB_PASSWORD:?missing migration password}@db:5432/${APP_DATABASE:-animal_catcher}
+    volumes:
+      - content_assets:/var/lib/animal-catcher/assets
+    restart: "no"
+  backend:
+    <<: *backend-image
+    volumes:
+      - content_assets:/var/lib/animal-catcher/assets
+    depends_on:
+      seed:
         condition: service_completed_successfully
     environment:
       PORT: "4100"
       HOST: 0.0.0.0
       DATABASE_URL: postgresql://ac_api:${APP_DB_PASSWORD:?missing application password}@db:5432/${APP_DATABASE:-animal_catcher}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:8081,http://127.0.0.1:8081}
       NODE_ENV: development
       COOKIE_SECURE: "false"
     healthcheck:
@@ -51,7 +68,7 @@ services:
       retries: 20
     restart: unless-stopped
   admin:
-    image: animal-catcher-admin:0.24.0
+    image: animal-catcher-admin:0.24.1
     build:
       context: .
       dockerfile: admin/Dockerfile
@@ -59,13 +76,30 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${ADMIN_PORT:-8080}:8080"
+      - "${BIND_ADDRESS:-127.0.0.1}:${ADMIN_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "wget", "-Y", "off", "-q", "--spider", "http://127.0.0.1:8080/"]
       interval: 5s
       timeout: 3s
       retries: 12
     restart: unless-stopped
+  player:
+    image: animal-catcher-player:0.24.1
+    build:
+      context: .
+      dockerfile: infra/player/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PLAYER_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "--spider", "http://127.0.0.1:8080/play/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
 volumes:
+  content_assets:
   pgdata:
 

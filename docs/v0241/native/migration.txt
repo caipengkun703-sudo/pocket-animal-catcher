@@ -1,0 +1,6 @@
+
+> animal-catcher-api@0.24.1 migrate
+> node --env-file-if-exists=.env dist/migrate.js
+
+.env not found. Continuing without it.
+{"applied":["001_foundation.sql","002_content_releases.sql"],"current":"002_content_releases.sql"}

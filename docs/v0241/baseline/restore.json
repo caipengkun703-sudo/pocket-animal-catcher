@@ -1,0 +1,65 @@
+{
+  "dateUTC": "2026-11-30T05:28:51.309008+00:00",
+  "guest": "Linux 6.12.81-0-virt",
+  "alpine": "3.22.4",
+  "docker": "28.3.3",
+  "compose": "2.36.2",
+  "postgres": "17.12",
+  "node": "v24.22.3",
+  "productionConfigValidated": true,
+  "services": [
+    {
+      "service": "admin",
+      "state": "running",
+      "health": "healthy",
+      "exit": 0
+    },
+    {
+      "service": "backend",
+      "state": "running",
+      "health": "healthy",
+      "exit": 0
+    },
+    {
+      "service": "db",
+      "state": "running",
+      "health": "healthy",
+      "exit": 0
+    },
+    {
+      "service": "migrate",
+      "state": "exited",
+      "health": "",
+      "exit": 0
+    }
+  ],
+  "readinessBefore": {
+    "status": "ready"
+  },
+  "backupRestore": {
+    "freshTarget": true,
+    "comparedTables": 21,
+    "identicalRowFingerprint": "7ac5c45eaf27171dbefa5633047d9679e9ba098ffe18db48ba5626fdc1f37310",
+    "adminCount": 2,
+    "migrationRows": 1
+  },
+  "containerRecreation": {
+    "newDBContainer": true,
+    "preservedVolumeRows": true,
+    "preservedTwoAccounts": true,
+    "ready": {
+      "status": "ready"
+    }
+  },
+  "officialBaseDigests": {
+    "node:24-alpine": [
+      "node@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5"
+    ],
+    "nginx:stable-alpine": [
+      "nginx@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+    ],
+    "postgres:17-alpine": [
+      "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+    ]
+  }
+}

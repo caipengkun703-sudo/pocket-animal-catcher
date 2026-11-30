@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "rootDir": "../editor/src",
+    "outDir": "dist/png",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["../editor/src/native-png.ts"]
+}

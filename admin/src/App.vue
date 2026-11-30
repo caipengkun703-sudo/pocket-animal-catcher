@@ -5,6 +5,8 @@ import { request, RequestError, type Session } from './api';
 import { currentSection, sections } from './navigation';
 import Dashboard from './Dashboard.vue';
 import SystemPanel from './SystemPanel.vue';
+import ContentWorkspace from './ContentWorkspace.vue';
+import './catalog.css';
 import SymbolIcon from './SymbolIcon.vue';
 
 const section = ref(currentSection());
@@ -171,6 +173,7 @@ onBeforeUnmount(() => {
       <p v-if="message" class="error" role="alert">{{ message }}</p>
       <Dashboard v-if="section === 'home'" :key="session.admin.id" :session="session" @unauthorized="expire"/>
       <SystemPanel v-else-if="section === 'system'" :key="session.admin.id + session.admin.role" :session="session" @unauthorized="expire"/>
+      <ContentWorkspace v-else-if="['levels','animals','releases'].includes(section)" :key="session.admin.id" :section="section" :session="session" @unauthorized="expire"/>
       <section v-else class="panel empty">
         <span class="empty-icon"><SymbolIcon :name="selected.icon"/></span>
         <h2>{{ selected.name }}待开发</h2>

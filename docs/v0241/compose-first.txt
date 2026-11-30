@@ -1,0 +1,544 @@
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+#0 building with "default" instance using docker driver
+
+#1 [migrate internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [migrate internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.44kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.0s
+
+#3 [migrate internal] load .dockerignore
+#3 transferring context: 1.27kB done
+#3 DONE 0.0s
+
+#4 [migrate build 1/9] FROM docker.io/library/node:24-alpine
+#4 DONE 0.0s
+
+#5 [migrate build 2/9] WORKDIR /app/backend
+#5 CACHED
+
+#6 [migrate internal] load build context
+#6 transferring context: 261.56kB 0.0s done
+#6 DONE 0.1s
+
+#7 [migrate build 3/9] COPY backend/package.json backend/package-lock.json ./
+#7 DONE 0.1s
+
+#8 [migrate runtime  3/14] COPY package.json /app/package.json
+#8 DONE 0.1s
+
+#9 [migrate build 4/9] RUN npm ci
+#9 14.98 
+#9 14.98 added 78 packages, and audited 79 packages in 15s
+#9 14.98 
+#9 14.98 26 packages are looking for funding
+#9 14.98   run `npm fund` for details
+#9 14.98 
+#9 14.98 found 0 vulnerabilities
+#9 14.99 npm notice
+#9 14.99 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#9 14.99 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 14.99 npm notice To update run: npm install -g npm@12.2.3
+#9 14.99 npm notice
+#9 DONE 15.3s
+
+#10 [migrate build 5/9] COPY backend/tsconfig*.json ./
+#10 DONE 0.0s
+
+#11 [migrate build 6/9] COPY editor/src/native-png.ts /app/editor/src/native-png.ts
+#11 DONE 0.0s
+
+#12 [migrate build 7/9] COPY packages/level-format /app/packages/level-format
+#12 DONE 0.0s
+
+#13 [migrate build 8/9] COPY backend/src ./src
+#13 DONE 0.0s
+
+#14 [migrate build 9/9] RUN npm run build && npm prune --omit=dev
+#14 0.188 
+#14 0.188 > animal-catcher-api@0.24.1 build
+#14 0.188 > tsc -p tsconfig.png.json && tsc -p tsconfig.json
+#14 0.188 
+#14 6.124 
+#14 6.124 removed 4 packages, and audited 75 packages in 3s
+#14 6.124 
+#14 6.124 26 packages are looking for funding
+#14 6.124   run `npm fund` for details
+#14 6.125 
+#14 6.125 found 0 vulnerabilities
+#14 DONE 6.2s
+
+#15 [migrate runtime  4/14] COPY --from=build /app/backend/node_modules ./node_modules
+#15 DONE 0.3s
+
+#16 [migrate runtime  5/14] COPY --from=build /app/backend/dist ./dist
+#16 DONE 0.0s
+
+#17 [migrate runtime  6/14] COPY backend/package.json ./
+#17 DONE 0.0s
+
+#18 [migrate runtime  7/14] COPY packages/core /app/packages/core
+#18 DONE 0.0s
+
+#19 [migrate runtime  8/14] COPY packages/editor-model /app/packages/editor-model
+#19 DONE 0.0s
+
+#20 [migrate runtime  9/14] COPY packages/analysis /app/packages/analysis
+#20 DONE 0.0s
+
+#21 [migrate runtime 10/14] COPY packages/operations /app/packages/operations
+#21 DONE 0.0s
+
+#22 [migrate runtime 11/14] COPY packages/level-format /app/packages/level-format
+#22 DONE 0.0s
+
+#23 [migrate runtime 12/14] COPY database/migrations /app/database/migrations
+#23 DONE 0.0s
+
+#24 [migrate runtime 13/14] COPY infra/postgres/grant-runtime.cjs infra/postgres/runtime-grants.sql /app/infra/postgres/
+#24 DONE 0.0s
+
+#25 [migrate runtime 14/14] RUN mkdir -p /var/lib/animal-catcher/assets && chown node:node /var/lib/animal-catcher/assets
+#25 DONE 0.1s
+
+#26 [migrate] exporting to image
+#26 exporting layers
+#26 exporting layers 0.3s done
+#26 writing image sha256:9feac07b49d3b40401713d96552fb877b9c55f95d1ca17ed01e899417088abb4 done
+#26 naming to docker.io/library/animal-catcher-backend:0.24.1 done
+#26 DONE 0.4s
+
+#27 [migrate] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [seed internal] load build definition from Dockerfile
+#28 transferring dockerfile: 1.44kB done
+#28 DONE 0.0s
+
+#2 [seed internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.0s
+
+#29 [seed internal] load .dockerignore
+#29 transferring context: 1.27kB done
+#29 DONE 0.0s
+
+#4 [seed build 1/9] FROM docker.io/library/node:24-alpine
+#4 DONE 0.0s
+
+#30 [seed internal] load build context
+#30 transferring context: 2.21MB 0.1s done
+#30 DONE 0.1s
+
+#31 [seed build 3/9] COPY backend/package.json backend/package-lock.json ./
+#31 CACHED
+
+#32 [seed build 5/9] COPY backend/tsconfig*.json ./
+#32 CACHED
+
+#33 [seed runtime  6/14] COPY backend/package.json ./
+#33 CACHED
+
+#34 [seed build 4/9] RUN npm ci
+#34 CACHED
+
+#35 [seed runtime 11/14] COPY packages/level-format /app/packages/level-format
+#35 CACHED
+
+#36 [seed runtime  7/14] COPY packages/core /app/packages/core
+#36 CACHED
+
+#37 [seed runtime 13/14] COPY infra/postgres/grant-runtime.cjs infra/postgres/runtime-grants.sql /app/infra/postgres/
+#37 CACHED
+
+#38 [seed build 7/9] COPY packages/level-format /app/packages/level-format
+#38 CACHED
+
+#39 [seed runtime  8/14] COPY packages/editor-model /app/packages/editor-model
+#39 CACHED
+
+#40 [seed runtime  5/14] COPY --from=build /app/backend/dist ./dist
+#40 CACHED
+
+#41 [seed runtime 10/14] COPY packages/operations /app/packages/operations
+#41 CACHED
+
+#42 [seed runtime  3/14] COPY package.json /app/package.json
+#42 CACHED
+
+#43 [seed build 9/9] RUN npm run build && npm prune --omit=dev
+#43 CACHED
+
+#44 [seed build 6/9] COPY editor/src/native-png.ts /app/editor/src/native-png.ts
+#44 CACHED
+
+#45 [seed runtime 12/14] COPY database/migrations /app/database/migrations
+#45 CACHED
+
+#46 [seed build 8/9] COPY backend/src ./src
+#46 CACHED
+
+#5 [seed build 2/9] WORKDIR /app/backend
+#5 CACHED
+
+#47 [seed runtime  9/14] COPY packages/analysis /app/packages/analysis
+#47 CACHED
+
+#48 [seed runtime  4/14] COPY --from=build /app/backend/node_modules ./node_modules
+#48 CACHED
+
+#49 [seed runtime 14/14] RUN mkdir -p /var/lib/animal-catcher/assets && chown node:node /var/lib/animal-catcher/assets
+#49 CACHED
+
+#50 [seed seed 1/3] COPY scripts/v0241/verify-seed.mjs /app/scripts/v0241/verify-seed.mjs
+#50 DONE 0.1s
+
+#51 [seed seed 2/3] COPY public/expert100-v2/release.json /app/public/expert100-v2/release.json
+#51 DONE 0.0s
+
+#52 [seed seed 3/3] COPY assets/animal-library /app/assets/animal-library
+#52 DONE 0.1s
+
+#53 [seed] exporting to image
+#53 exporting layers 0.1s done
+#53 writing image sha256:292eb3cbb84ce4ff21094a97ccf0f0a84f24db2723d0898d0e1f5745ddc72c13 done
+#53 naming to docker.io/library/animal-catcher-seed:0.24.1 done
+#53 DONE 0.1s
+
+#54 [seed] resolving provenance for metadata file
+#54 DONE 0.0s
+
+#55 [backend internal] load build definition from Dockerfile
+#55 transferring dockerfile: 1.44kB done
+#55 DONE 0.0s
+
+#2 [backend internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.0s
+
+#56 [backend internal] load .dockerignore
+#56 transferring context: 1.27kB done
+#56 DONE 0.0s
+
+#4 [backend build 1/9] FROM docker.io/library/node:24-alpine
+#4 DONE 0.0s
+
+#57 [backend internal] load build context
+#57 transferring context: 2.57kB 0.0s done
+#57 DONE 0.0s
+
+#58 [backend runtime 13/14] COPY infra/postgres/grant-runtime.cjs infra/postgres/runtime-grants.sql /app/infra/postgres/
+#58 CACHED
+
+#59 [backend runtime  7/14] COPY packages/core /app/packages/core
+#59 CACHED
+
+#60 [backend build 6/9] COPY editor/src/native-png.ts /app/editor/src/native-png.ts
+#60 CACHED
+
+#61 [backend runtime  5/14] COPY --from=build /app/backend/dist ./dist
+#61 CACHED
+
+#62 [backend runtime  8/14] COPY packages/editor-model /app/packages/editor-model
+#62 CACHED
+
+#63 [backend runtime 11/14] COPY packages/level-format /app/packages/level-format
+#63 CACHED
+
+#64 [backend runtime 12/14] COPY database/migrations /app/database/migrations
+#64 CACHED
+
+#65 [backend runtime  9/14] COPY packages/analysis /app/packages/analysis
+#65 CACHED
+
+#66 [backend runtime  3/14] COPY package.json /app/package.json
+#66 CACHED
+
+#67 [backend build 3/9] COPY backend/package.json backend/package-lock.json ./
+#67 CACHED
+
+#68 [backend runtime  4/14] COPY --from=build /app/backend/node_modules ./node_modules
+#68 CACHED
+
+#69 [backend build 7/9] COPY packages/level-format /app/packages/level-format
+#69 CACHED
+
+#70 [backend build 4/9] RUN npm ci
+#70 CACHED
+
+#5 [backend build 2/9] WORKDIR /app/backend
+#5 CACHED
+
+#71 [backend build 8/9] COPY backend/src ./src
+#71 CACHED
+
+#72 [backend runtime 10/14] COPY packages/operations /app/packages/operations
+#72 CACHED
+
+#73 [backend build 9/9] RUN npm run build && npm prune --omit=dev
+#73 CACHED
+
+#74 [backend build 5/9] COPY backend/tsconfig*.json ./
+#74 CACHED
+
+#75 [backend runtime  6/14] COPY backend/package.json ./
+#75 CACHED
+
+#76 [backend runtime 14/14] RUN mkdir -p /var/lib/animal-catcher/assets && chown node:node /var/lib/animal-catcher/assets
+#76 CACHED
+
+#77 [backend] exporting to image
+#77 exporting layers done
+#77 writing image sha256:180af62dca014e64552063b674117560a7da2fec8ceeac3a303b8cbefe4f1154 done
+#77 naming to docker.io/library/animal-catcher-backend:0.24.1 done
+#77 DONE 0.0s
+
+#78 [backend] resolving provenance for metadata file
+#78 DONE 0.0s
+
+#79 [player internal] load build definition from Dockerfile
+#79 transferring dockerfile: 373B done
+#79 DONE 0.0s
+
+#80 [admin internal] load build definition from Dockerfile
+#80 transferring dockerfile: 466B done
+#80 DONE 0.0s
+
+#81 [admin internal] load metadata for docker.io/library/nginx:stable-alpine
+#81 DONE 0.0s
+
+#2 [admin internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.0s
+
+#82 [player internal] load .dockerignore
+#82 transferring context: 1.27kB done
+#82 DONE 0.0s
+
+#4 [player build 1/8] FROM docker.io/library/node:24-alpine
+#4 DONE 0.0s
+
+#83 [player stage-1 1/3] FROM docker.io/library/nginx:stable-alpine
+#83 DONE 0.0s
+
+#84 [player build 2/8] WORKDIR /app
+#84 CACHED
+
+#85 [admin internal] load .dockerignore
+#85 transferring context: 1.27kB done
+#85 DONE 0.0s
+
+#86 [player internal] load build context
+#86 transferring context: 1.27MB 0.0s done
+#86 DONE 0.0s
+
+#4 [admin build 1/8] FROM docker.io/library/node:24-alpine
+#4 DONE 0.0s
+
+#84 [admin build 2/8] WORKDIR /app
+#84 CACHED
+
+#87 [admin internal] load build context
+#87 transferring context: 145.46kB done
+#87 DONE 0.0s
+
+#83 [player stage-1 1/3] FROM docker.io/library/nginx:stable-alpine
+#83 CACHED
+
+#88 [admin stage-1 2/3] COPY admin/nginx.conf /etc/nginx/conf.d/default.conf
+#88 DONE 0.1s
+
+#89 [admin build 3/8] COPY package.json package-lock.json ./
+#89 DONE 0.1s
+
+#90 [player build 3/8] COPY package*.json ./
+#90 DONE 0.1s
+
+#91 [player stage-1 2/3] COPY infra/player/nginx.conf /etc/nginx/conf.d/default.conf
+#91 DONE 0.1s
+
+#92 [player build 4/8] RUN npm ci
+#92 ...
+
+#93 [admin build 4/8] RUN npm ci
+#93 20.93 
+#93 20.93 added 53 packages, and audited 54 packages in 21s
+#93 20.93 
+#93 20.93 6 packages are looking for funding
+#93 20.93   run `npm fund` for details
+#93 20.93 
+#93 20.93 found 0 vulnerabilities
+#93 20.93 npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+#93 20.93 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#93 20.93 npm warn install-scripts
+#93 20.93 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#93 20.94 npm notice
+#93 20.94 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#93 20.94 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#93 20.94 npm notice To update run: npm install -g npm@12.2.3
+#93 20.94 npm notice
+#93 DONE 21.4s
+
+#92 [player build 4/8] RUN npm ci
+#92 ...
+
+#94 [admin build 5/8] COPY tsconfig.json ./
+#94 DONE 0.0s
+
+#95 [admin build 6/8] COPY admin ./admin
+#95 DONE 0.0s
+
+#96 [admin build 7/8] COPY assets/animal-library/forest/animal-forest-001/large.png ./assets/animal-library/forest/animal-forest-001/large.png
+#96 DONE 0.0s
+
+#97 [admin build 8/8] RUN npm run admin:build
+#97 0.183 
+#97 0.183 > animal-catcher-editor@0.24.1 admin:build
+#97 0.183 > vue-tsc --noEmit -p admin/tsconfig.json && vite build --config admin/vite.config.ts
+#97 0.183 
+#97 ...
+
+#92 [player build 4/8] RUN npm ci
+#92 22.56 
+#92 22.56 added 53 packages, and audited 54 packages in 22s
+#92 22.56 
+#92 22.56 6 packages are looking for funding
+#92 22.56   run `npm fund` for details
+#92 22.56 
+#92 22.56 found 0 vulnerabilities
+#92 22.56 npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+#92 22.56 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#92 22.56 npm warn install-scripts
+#92 22.56 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#92 22.56 npm notice
+#92 22.56 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#92 22.56 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#92 22.56 npm notice To update run: npm install -g npm@12.2.3
+#92 22.56 npm notice
+#92 DONE 22.6s
+
+#98 [player build 5/8] COPY vite.player.config.ts ./
+#98 DONE 0.0s
+
+#99 [player build 6/8] COPY game ./game
+#99 DONE 0.0s
+
+#100 [player build 7/8] COPY packages ./packages
+#100 DONE 0.0s
+
+#101 [player build 8/8] RUN npm run player:build
+#101 0.194 
+#101 0.194 > animal-catcher-editor@0.24.1 player:build
+#101 0.194 > vite build --config vite.player.config.ts
+#101 0.194 
+#101 0.549 vite v7.3.8 building client environment for production...
+#101 0.949 transforming...
+#101 1.463 ✓ 45 modules transformed.
+#101 1.599 rendering chunks...
+#101 1.685 computing gzip size...
+#101 1.727 ../player-dist/player-sw.js                          1.48 kB
+#101 1.727 ../player-dist/index.html                          988.42 kB │ gzip: 727.94 kB
+#101 1.727 ../player-dist/assets/experience-Bo9osIBz.css        5.02 kB │ gzip:   1.82 kB
+#101 1.727 ../player-dist/assets/index-CB-y_myk.css            11.56 kB │ gzip:   3.14 kB
+#101 1.727 ../player-dist/assets/remote-campaign-CCqNJZI5.js    7.11 kB │ gzip:   3.41 kB
+#101 1.727 ../player-dist/assets/experience-BLTsQZXK.js        13.53 kB │ gzip:   6.55 kB
+#101 1.727 ../player-dist/assets/index-5UW-zwB-.js             13.84 kB │ gzip:   6.32 kB
+#101 1.727 ../player-dist/assets/index-BnAp4Dfj.js             13.95 kB │ gzip:   6.44 kB
+#101 1.727 ../player-dist/assets/expert-content-CVqiTPao.js    46.98 kB │ gzip:   8.64 kB
+#101 1.727 ../player-dist/assets/index-Bntqcuce.js             76.49 kB │ gzip:  29.35 kB
+#101 1.727 ✓ built in 1.13s
+#101 DONE 1.8s
+
+#102 [player stage-1 3/3] COPY --from=build /app/player-dist/ /usr/share/nginx/html/play/
+#102 DONE 0.0s
+
+#97 [admin build 8/8] RUN npm run admin:build
+#97 ...
+
+#103 [player] exporting to image
+#103 exporting layers 0.0s done
+#103 writing image sha256:20b26f562277e3951f5cb7fc61521386b07eda644b331f38bdaca2ccb587893b done
+#103 naming to docker.io/library/animal-catcher-player:0.24.1 done
+#103 DONE 0.0s
+
+#104 [player] resolving provenance for metadata file
+#104 DONE 0.0s
+
+#97 [admin build 8/8] RUN npm run admin:build
+#97 3.412 vite v7.3.8 building client environment for production...
+#97 3.466 transforming...
+#97 4.266 ✓ 40 modules transformed.
+#97 4.356 rendering chunks...
+#97 4.361 computing gzip size...
+#97 4.365 dist/index.html                   0.52 kB │ gzip:  0.37 kB
+#97 4.365 dist/assets/index-B6y4H7QD.css   16.61 kB │ gzip:  4.79 kB
+#97 4.365 dist/assets/index-DhungCyM.js   126.62 kB │ gzip: 46.84 kB
+#97 4.365 ✓ built in 933ms
+#97 DONE 4.4s
+
+#105 [admin stage-1 3/3] COPY --from=build /app/admin/dist/ /usr/share/nginx/html/
+#105 DONE 0.0s
+
+#106 [admin] exporting to image
+#106 exporting layers 0.0s done
+#106 writing image sha256:0761cb28564c3fd9090bb7b53ee57f630214a4d28f038cfddbb8585f1ebab811 done
+#106 naming to docker.io/library/animal-catcher-admin:0.24.1 done
+#106 DONE 0.0s
+
+#107 [admin] resolving provenance for metadata file
+#107 DONE 0.0s
+ admin  Built
+ backend  Built
+ migrate  Built
+ player  Built
+ seed  Built
+ Volume "animal-catcher-v0240_content_assets"  Creating
+ Volume "animal-catcher-v0240_content_assets"  Created
+ Container animal-catcher-v0240-db-1  Recreate
+ Container animal-catcher-v0240-db-1  Recreated
+ Container animal-catcher-v0240-migrate-1  Recreate
+ Container animal-catcher-v0240-migrate-1  Recreated
+ Container animal-catcher-v0240-seed-1  Creating
+ Container animal-catcher-v0240-seed-1  Created
+ Container animal-catcher-v0240-backend-1  Recreate
+ Container animal-catcher-v0240-backend-1  Recreated
+ Container animal-catcher-v0240-player-1  Creating
+ Container animal-catcher-v0240-admin-1  Recreate
+ Container animal-catcher-v0240-player-1  Created
+ Container animal-catcher-v0240-admin-1  Recreated
+ Container animal-catcher-v0240-db-1  Starting
+ Container animal-catcher-v0240-db-1  Started
+ Container animal-catcher-v0240-db-1  Waiting
+ Container animal-catcher-v0240-db-1  Healthy
+ Container animal-catcher-v0240-migrate-1  Starting
+ Container animal-catcher-v0240-migrate-1  Started
+ Container animal-catcher-v0240-migrate-1  Waiting
+ Container animal-catcher-v0240-migrate-1  Exited
+ Container animal-catcher-v0240-seed-1  Starting
+ Container animal-catcher-v0240-seed-1  Started
+ Container animal-catcher-v0240-seed-1  Waiting
+ Container animal-catcher-v0240-seed-1  Exited
+ Container animal-catcher-v0240-backend-1  Starting
+ Container animal-catcher-v0240-backend-1  Started
+ Container animal-catcher-v0240-backend-1  Waiting
+ Container animal-catcher-v0240-backend-1  Waiting
+ Container animal-catcher-v0240-backend-1  Healthy
+ Container animal-catcher-v0240-player-1  Starting
+ Container animal-catcher-v0240-backend-1  Healthy
+ Container animal-catcher-v0240-admin-1  Starting
+ Container animal-catcher-v0240-admin-1  Started
+ Container animal-catcher-v0240-player-1  Started
+ Container animal-catcher-v0240-migrate-1  Waiting
+ Container animal-catcher-v0240-seed-1  Waiting
+ Container animal-catcher-v0240-backend-1  Waiting
+ Container animal-catcher-v0240-admin-1  Waiting
+ Container animal-catcher-v0240-player-1  Waiting
+ Container animal-catcher-v0240-db-1  Waiting
+ Container animal-catcher-v0240-migrate-1  Exited
+ Container animal-catcher-v0240-db-1  Healthy
+ Container animal-catcher-v0240-seed-1  Exited
+ Container animal-catcher-v0240-backend-1  Healthy
+ Container animal-catcher-v0240-admin-1  Healthy
+ Container animal-catcher-v0240-player-1  Healthy

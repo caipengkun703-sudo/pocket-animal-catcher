@@ -174,6 +174,12 @@ def production_files(root):
             files = regular_tree(root / area / "dist")
             require(entry in files, f"Incomplete {area} production build")
             artifacts.update({f"{area}/dist/{name}": path for name, path in files.items()})
+    if (root / "vite.player.config.ts").is_file():
+        files = regular_tree(root / "player-dist")
+        require({"index.html", "player-sw.js"} <= files.keys(), "Missing online player build or offline shell")
+        require(all(name in {"index.html", "player-sw.js"} or name.startswith("assets/") and name.endswith((".js", ".css")) for name in files),
+                "Unexpected file in the public player distribution")
+        artifacts.update({"player-dist/" + name: path for name, path in files.items()})
     return artifacts
 
 
@@ -239,7 +245,7 @@ def smoke(folder, hashes, logs, report):
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
     require(npm, "npm is not on PATH")
     # Compare fresh output with the archive, including files that a compiler no longer emits.
-    for relative in ("dist", "admin/dist", "backend/dist"):
+    for relative in ("dist", "admin/dist", "backend/dist", "player-dist"):
         artifact = (folder / relative).resolve()
         require(folder.resolve() in artifact.parents, "Expected unpacked release path")
         if artifact.is_dir():
@@ -253,8 +259,10 @@ def smoke(folder, hashes, logs, report):
                                  ("api-test", folder / "backend", ["test"]),
                                  ("admin-build", folder, ["run", "admin:build"])]:
             run_logged([npm, *args], cwd, logs, label, report)
+    if (folder / "vite.player.config.ts").exists():
+        run_logged([npm, "run", "player:build"], folder, logs, "player-build", report)
     rebuilt = {name: file_sha(path) for name, path in production_files(folder).items()}
-    shipped = {k: v for k, v in hashes.items() if k.startswith(("dist/", "admin/dist/", "backend/dist/"))}
+    shipped = {k: v for k, v in hashes.items() if k.startswith(("dist/", "admin/dist/", "backend/dist/", "player-dist/"))}
     mismatch = sorted(k for k in rebuilt.keys() | shipped.keys() if rebuilt.get(k) != shipped.get(k))
     write_json(logs / "rebuilt-dist.json", {"files": len(rebuilt), "mismatches": mismatch})
     require(not mismatch, f"Rebuilt dist differs in {len(mismatch)} files; see rebuilt-dist.json")

@@ -8,6 +8,7 @@ defineProps<{ session: Session }>();
 const emit = defineEmits<{ unauthorized: [] }>();
 const overview = ref<Overview | null>(null), loading = ref(false), error = ref('');
 const checked = ref('');
+const captions:Record<string,string> = {levels:'版本、排序与五槽验证', animals:'分类、资料与图鉴素材', releases:'预览、发布与历史回滚'};
 const shortcuts = sections.filter(s => s.id !== 'home');
 async function refresh() {
   if (loading.value) return;
@@ -38,7 +39,7 @@ onMounted(refresh);
     <h2 id="entries-heading">管理入口</h2>
     <div class="entry-grid">
       <a v-for="entry in shortcuts" :key="entry.id" :href="'#/'+entry.id" class="entry">
-        <span class="entry-icon"><SymbolIcon :name="entry.icon"/></span><span><strong>{{ entry.name }}</strong><small>{{ entry.id === 'system' ? (session.admin.role === 'admin' ? '会话与操作日志' : '当前会话') : '待开发' }}</small></span><SymbolIcon class="go" name="arrow"/>
+        <span class="entry-icon"><SymbolIcon :name="entry.icon"/></span><span><strong>{{ entry.name }}</strong><small>{{ entry.id === 'system' ? (session.admin.role === 'admin' ? '会话与操作日志' : '当前会话') : (captions[entry.id] ?? '待开发') }}</small></span><SymbolIcon class="go" name="arrow"/>
       </a>
     </div>
   </section>

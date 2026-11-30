@@ -26,7 +26,7 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
   const onCommit=analytics?economyObserver(analytics,campaign?.databaseName??scope):undefined;
   if(scope==='official'){
     const legacy=()=>{const raw=legacyStorage.getItem('animal-catcher-operations:animalCatcherToolsV019');if(!raw)return null;try{return JSON.parse(raw);}catch{throw Error('旧版正式道具库存无法解析，请备份后修复');}};
-    store=await openEconomy({onCommit,name:campaign?.databaseName,catalogKey:campaign?.catalogKey,otherCatalogKey:campaign?.otherCatalogKey,legacy:campaign?.expert?null:legacy});
+    store=await openEconomy({onCommit,name:campaign?.databaseName,catalogKey:campaign?.catalogKey,onlineRelease:campaign?.remote?.pointer,otherCatalogKey:campaign?.otherCatalogKey,legacy:campaign?.expert?null:legacy});
   }else{
     const library=emptyLibrary(),config=copy(DEFAULT_CONFIG);testLibrary=library;config.energy.enabled=false;let state=null,player=emptyPlayer();
     library.entries=levels.map((level,i)=>({levelId:level.id,version:1,animalId:library.animals[0].animalId,name:level.name,sortOrder:i,enabled:true,archived:false,level}));

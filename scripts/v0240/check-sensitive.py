@@ -210,7 +210,7 @@ def main():
         process.stdin.close()
         process.stdout.close()
         process.wait()
-    for group in ("dist","backend/dist","admin/dist"):
+    for group in ("dist","backend/dist","admin/dist","player-dist"):
         folder = ROOT/group
         if not folder.is_dir():
             raise ValueError("Missing production build directory: "+group)

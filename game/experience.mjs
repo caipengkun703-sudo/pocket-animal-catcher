@@ -10,7 +10,7 @@ function download(data){
   const link=node('a');link.href=url;link.download='animal-catcher-internal-backup.json';
   link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export function mountExperience({storage,internalTest,testStore,testProfile,hasLevels}){
+export function mountExperience({storage,internalTest,testStore,testProfile,hasLevels,online=false}){
   const panel=document.querySelector('#settingsPage .front-panel');
   const scope=internalTest?'internal':'official',analytics=analyticsFor(scope);
   const tutorial=mountTutorial({storage,scope,enabled:()=>testProfile?.tutorial??true,onEvent(type,d){
@@ -36,7 +36,7 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
   section.append(exports,message);panel.append(section);
   const switchMode=node('a',internalTest?'返回正式百关':'进入内部玩家测试','front-button experience-switch');
   switchMode.href=internalTest?'?campaign=expert100-v2':'?campaign=internal';
-  if(!internalTest){section.append(switchMode);return;}
+  if(!internalTest){if(!online)section.append(switchMode);return;}
   document.body.classList.add('internal-playtest');
   const badge=node('p','内部玩家测试 · 独立存档','internal-badge');
   document.querySelector('#front .front-head').after(badge);

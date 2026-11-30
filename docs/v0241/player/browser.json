@@ -1,0 +1,57 @@
+{
+  "start": "2026-11-30T05:59:15.309Z",
+  "playerOrigin": "http://127.0.0.1:58482",
+  "adminOrigin": "http://127.0.0.1:58481",
+  "browser": "158.0.8127.37",
+  "platform": "win32",
+  "viewport": "430×932",
+  "checks": [
+    "线上首页实际载入了完整发布清单、100个关卡和全部图鉴素材",
+    "后台修改版本并重排后，已进行一步的挑战保留了原棋盘、队列、槽位和会话",
+    "刷新恢复原会话、关卡版本及已选球进度",
+    "旧版挑战按证明逐次点击通关，并将首次收藏、通关记录写入本地稳定 ID",
+    "下一局使用最新发布版本；重排后旧版通关与同一动物收藏继续有效",
+    "Chromium 断开所有网络后重新载入游戏、显示缓存提示，并可开始完整缓存中的关卡",
+    "首次访问且无网络缓存时显示明确失败和重试入口",
+    "匿名玩家页面无管理端请求；玩家站点阻止管理端、编辑器和自带私有关卡包访问"
+  ],
+  "screenshots": [
+    "01-online-home.png",
+    "02-challenge-before-update.png",
+    "03-resumed-previous-release.png",
+    "04-first-capture.png",
+    "05-new-version-challenge.png",
+    "06-offline-complete-cache.png"
+  ],
+  "runtimeErrors": [],
+  "initial": {
+    "release": 1,
+    "version": 1,
+    "level": "expert-animal-domestic-001",
+    "animal": "animal-domestic-001",
+    "assets": 500
+  },
+  "fetched": {
+    "boards": 100,
+    "assets": 500
+  },
+  "afterPublish": {
+    "release": 4,
+    "version": 7,
+    "oldIndex": 1,
+    "newIndex": 2,
+    "oldRuntime": "90118fbc905392ca9507e5a38ffa236ec16c2998c837c7b4b0f27d519a7d9931",
+    "liveRuntime": "90118fbc905392ca9507e5a38ffa236ec16c2998c837c7b4b0f27d519a7d9931"
+  },
+  "win": {
+    "moves": 62,
+    "levelId": "expert-animal-domestic-001",
+    "version": 1,
+    "animalId": "animal-domestic-001",
+    "usedTools": false,
+    "revives": 0
+  },
+  "passed": true,
+  "restoredRelease": 1,
+  "end": "2026-11-30T05:59:23.216Z"
+}

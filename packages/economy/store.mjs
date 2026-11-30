@@ -4,7 +4,7 @@ import {reduceEconomy} from './model.mjs';
 import {DATABASE} from '../operations/store.mjs';
 import {emptyLibrary,emptyPlayer} from '../operations/model.mjs';
 
-export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalogKey='current',otherCatalogKey,now=()=>Date.now(),legacy=null,onCommit}={}){
+export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalogKey='current',otherCatalogKey,onlineRelease,now=()=>Date.now(),legacy=null,onCommit}={}){
   return new Promise((resolve,reject)=>{
     if(!indexedDB){reject(Error('IndexedDB不可用，无法保存玩家运营数据'));return;}
     const request=indexedDB.open(name,2);let rejected=false;
@@ -38,10 +38,22 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
               const matches=entry=>entry.levelId===session?.levelId&&entry.animalId===session.animalId&&entry.version===session.version;
               if(!library.entries.some(matches)&&values.otherPublished.entries.some(matches))library=values.otherPublished;
             }
-            const update=reduceEconomy(values.economy,action,{config,library,player:values.player??emptyPlayer(),now:now(),legacy:legacyValue,playtest});
-            tx.objectStore('economy').put(update.state,'current');
-            if(JSON.stringify(update.player)!==JSON.stringify(values.player??emptyPlayer()))tx.objectStore('player').put(update.player,'current');
-            result={...update,config:copy(config)};
+            const apply=selected=>{
+              const update=reduceEconomy(values.economy,action,{config,library:selected,player:values.player??emptyPlayer(),now:now(),legacy:legacyValue,playtest});
+              if(onlineRelease && action.type==='begin' && !update.result.resumed){
+                update.result.session.onlineRelease=copy(onlineRelease);
+                update.state.sessions[update.result.session.id].onlineRelease=copy(onlineRelease);
+              }
+              tx.objectStore('economy').put(update.state,'current');
+              if(JSON.stringify(update.player)!==JSON.stringify(values.player??emptyPlayer()))tx.objectStore('player').put(update.player,'current');
+              result={...update,config:copy(config)};
+            };
+            // An online finish must use the exact original ordering and animal even if another tab has updated the catalog.
+            const pinned=values.economy?.sessions?.[action.sessionId]?.onlineRelease;
+            if(pinned && (action.type==='finish'||action.type==='fail') && catalogKey!=='online:catalog:'+pinned.releaseId){
+              const original=tx.objectStore('published').get('online:catalog:'+pinned.releaseId);
+              original.onsuccess=()=>{try{ensure(original.result,'缺少开局时校验过的在线目录');apply(original.result);}catch(e){fail(e);}};
+            }else apply(library);
           }catch(e){fail(e);}
         };}
       });}
