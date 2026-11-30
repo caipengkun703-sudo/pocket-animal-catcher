@@ -8,6 +8,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "difficulty:verify": "node scripts/difficulty-v2/verify.mjs",
+    "difficulty:calibrate": "node scripts/difficulty-v2/calibrate.mjs",
+    "difficulty:holdout": "node scripts/difficulty-v2/holdout.mjs",
     "content:generate": "node scripts/expert/produce.mjs",
     "content:finale": "node scripts/expert/finale.mjs",
     "content:sequence": "node scripts/expert/sequence-campaign.mjs",

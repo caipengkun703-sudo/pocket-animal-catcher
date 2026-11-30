@@ -11,7 +11,7 @@ function picture(library,animal,locked=false){
   image.src=library.assets[asset].dataUrl;image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
-  const {store,library,databaseName,expert}=await openCampaignContent(new URLSearchParams(location.search).get('campaign')==='expert100');
+  const {store,library,databaseName,catalogKey,otherCatalogKey,expert}=await openCampaignContent(new URLSearchParams(location.search).get('campaign'));
   let player=await store.readPlayer(),category='';
   const entries=activeEntries(library);
   const dialog=element('dialog','','album-dialog');dialog.setAttribute('aria-label','动物详情');document.body.append(dialog);
@@ -73,7 +73,7 @@ export async function loadCampaign(){
     const legacy=element('button','备份历史存档（不迁移）','front-button');legacy.onclick=()=>{const values={};for(const k of ['animal-catcher-v018-progress','animalCatcherToolsV019','captureSound','captureHomeMusic'])values[k]=rawStorage.getItem(k);download({format:'animal-catcher-save-v1',values},'animal-catcher-legacy-save.json');};
     box.append(backup,legacy);
   }
-  return {library,databaseName,expert,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
+  return {library,databaseName,catalogKey,otherCatalogKey,expert,entries,front,win,firstCapture,settings,acceptPlayer:value=>{player=value;},reset:()=>{firstPanel.hidden=true;},get player(){return player;},
     access:index=>!!levelAccess(library,player)[index]?.accessible,
     nextIndex:()=>Math.max(0,levelAccess(library,player).findIndex(e=>e.accessible&&!e.completed)),
     close:()=>store.close()};

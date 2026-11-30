@@ -1,3 +1,35 @@
+# 动物捕捉器 · 百关挑战难度复评与二次优化
+
+首页进入新版百关挑战。项目基于 V0.23.7.3，随包提供原版与新版各 100 关、两版评分、可重放的五槽通关证明和已经构建好的 `dist/`。新版重新编排 22 关，最高 V2 实测分为 77，专家线为 81。[逐关评估与未达标结果](docs/difficulty-v2/REPORT.md) · [100 关机器可读对照表](campaign/expert100-v2/comparison.json) · [公式、理论上限与校准](docs/difficulty-v2/formula.md)
+
+## 运行
+
+使用 Node.js 22.12 或更高版本，在项目根目录执行以下命令，打开终端给出的本机地址。
+
+```sh
+npm ci
+npm run dev
+```
+
+| 入口 | 用途 |
+|---|---|
+| `/` 或 `/game/?campaign=expert100-v2` | 优化后的百关挑战 |
+| `/game/?campaign=expert100` | 保留原始关卡的百关挑战 |
+| `/editor/` | 编辑和分析草稿。在关卡分析工作区取得有效通关证明，使用独立 V2 面板运行或取消分析、导出结果 |
+| `/game/` | 原有的本地运营目录 |
+
+也可使用 Python 在项目根目录运行 `python -m http.server 5248 --bind 127.0.0.1 --directory dist`，打开 `http://127.0.0.1:5248/`。升级时请在原浏览器、原地址和原端口运行新版，以继续读取原有通关记录、收藏和进行中的挑战。[存档兼容与浏览器实测](docs/difficulty-v2/compatibility.md)
+
+## 数据与复核
+
+- [新版关卡配置](campaign/expert100-v2/levels/)和[逐关通关证明](campaign/expert100-v2/proofs/)按编号 001–100 对应。原始内容和旧版分析保存在 `campaign/expert100/`。
+- [逐关完整分析](campaign/expert100-v2/reports/)包含覆盖率、决策分支、压力、四种策略、评分区间与重排证据。[独立种子复测](campaign/expert100-v2/holdout.json)提供另外 400,000 局的结果。
+- [复测和内容制作命令](docs/difficulty-v2/reproduce.md) · [测试记录](docs/difficulty-v2/logs/tests.txt) · [生产构建记录](docs/difficulty-v2/logs/build.txt) · [原版文件指纹](docs/difficulty-v2/baseline.json)。
+- 下载包中包含 Git 历史，可在解压后的项目目录运行 `git clone -b content/difficulty-v2 git-history/project.bundle ../animal-catcher-v2-source` 恢复源码仓库。
+
+## 历史版本说明
+
+
 # 动物捕捉器 · 百关挑战内容版
 
 在 V0.23.7.3 上制作了 100 个正式可玩动物关卡。运行 `npm ci` 和 `npm run dev`，打开终端给出的首页进入挑战。编辑器仍在 `/editor/`。预构建版本和本地存档说明见[启动与制作指南](docs/expert100/WORKFLOW.md)。

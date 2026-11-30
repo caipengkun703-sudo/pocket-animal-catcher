@@ -3,7 +3,7 @@ import {reduceEconomy} from './model.mjs';
 import {DATABASE} from '../operations/store.mjs';
 import {emptyLibrary,emptyPlayer} from '../operations/model.mjs';
 
-export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,now=()=>Date.now(),legacy=null}={}){
+export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalogKey='current',otherCatalogKey,now=()=>Date.now(),legacy=null}={}){
   return new Promise((resolve,reject)=>{
     if(!indexedDB){reject(Error('IndexedDB不可用，无法保存玩家运营数据'));return;}
     const request=indexedDB.open(name,2);let rejected=false;
@@ -12,14 +12,25 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,now=()
     request.onsuccess=()=>{
       const db=request.result;if(rejected){db.close();return;}db.onversionchange=()=>db.close();
       function transact(action){return new Promise((ok,no)=>{
-        const tx=db.transaction(['economy','economyConfig','published','player'],'readwrite'),values={};let result,failure,remaining=4;
+        const tx=db.transaction(['economy','economyConfig','published','player'],'readwrite'),values={};
+        const reads=[['economy','current'],['economyConfig','current'],['player','current'],['published',catalogKey]];
+        // A resumed challenge uses its frozen board. Complete it against the
+        // edition that certified that board, even after switching edition URLs.
+        if(otherCatalogKey&&(action.type==='finish'||action.type==='fail'))reads.push(['published',otherCatalogKey,'otherPublished']);
+        let result,failure,remaining=reads.length;
         const fail=e=>{failure=e;tx.abort();};tx.onabort=()=>no(failure??tx.error??Error('运营数据写入失败，操作已回滚'));tx.onerror=()=>{};tx.oncomplete=()=>ok(result);
-        for(const key of ['economy','economyConfig','published','player']){const r=tx.objectStore(key).get('current');r.onsuccess=()=>{values[key]=r.result;if(--remaining)return;
+        for(const [store,key,alias=store] of reads){const r=tx.objectStore(store).get(key);r.onsuccess=()=>{values[alias]=r.result;if(--remaining)return;
           try{
             const config=values.economyConfig??copy(DEFAULT_CONFIG);assertConfig(config);
             let legacyValue=null;
             if(values.economy===undefined)try{legacyValue=typeof legacy==='function'?legacy():legacy;}catch(e){throw Error('旧版正式道具库存无法解析，请备份后修复：'+e.message);}
-            const update=reduceEconomy(values.economy,action,{config,library:values.published??emptyLibrary(),player:values.player??emptyPlayer(),now:now(),legacy:legacyValue});
+            let library=values.published??emptyLibrary();
+            if(values.otherPublished){
+              const session=values.economy?.sessions?.[action.sessionId];
+              const matches=entry=>entry.levelId===session?.levelId&&entry.animalId===session.animalId&&entry.version===session.version;
+              if(!library.entries.some(matches)&&values.otherPublished.entries.some(matches))library=values.otherPublished;
+            }
+            const update=reduceEconomy(values.economy,action,{config,library,player:values.player??emptyPlayer(),now:now(),legacy:legacyValue});
             tx.objectStore('economy').put(update.state,'current');
             if(JSON.stringify(update.player)!==JSON.stringify(values.player??emptyPlayer()))tx.objectStore('player').put(update.player,'current');
             result={...update,config:copy(config)};

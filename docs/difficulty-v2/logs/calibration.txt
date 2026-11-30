@@ -1,0 +1,13 @@
+
+> animal-catcher-editor@0.23.7-3 difficulty:calibrate
+> node scripts/difficulty-v2/calibrate.mjs
+
+gate-0 V1 5 V2 0 choice nodes 0 lookahead 200/200
+gate-2 V1 13 V2 9 choice nodes 46 lookahead 200/200
+gate-mid V1 28 V2 37 choice nodes 46 lookahead 10/200
+gate-4 V1 59 V2 64 choice nodes 47 lookahead 10/200
+unopposed V1 1 V2 0 choice nodes 0 lookahead 200/200
+fork V1 1 V2 0 choice nodes 10 lookahead 200/200
+trap V1 9 V2 20 choice nodes 10 lookahead 82/200
+archive-01 V1 18 V2 14 choice nodes 47 lookahead 121/200
+archive-manual V1 20 V2 9 choice nodes 49 lookahead 199/200

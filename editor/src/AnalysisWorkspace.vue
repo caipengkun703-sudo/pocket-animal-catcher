@@ -5,7 +5,9 @@ import {analysisIdentity,canonical,normalizeConfig,PRESETS,DEFAULT_WEIGHTS,STATU
 import {createAnalysisSession} from './analysis-session.mjs';
 import {workerErrorMessage} from './worker-error.mjs';
 import ReplayBoard from './ReplayBoard.vue';
+import DifficultyV2Panel from './DifficultyV2Panel.vue';
 const props=defineProps<{level:Level;revisionKey:string;proof:number[]|null;available:boolean;active:boolean;documents:{level:Level;revision:string}[]}>();
+const view=ref<'legacy'|'v2'>('legacy');
 const mode=ref<'quick'|'deep'>('quick'),branchBudget=ref(200),totalBudget=ref(20000),runs=ref<10|50|100>(10),seed=ref(20261126),weights=ref<Weights>({...DEFAULT_WEIGHTS});
 const report=shallowRef<AnalysisReport|null>(null),running=ref(false),error=ref(''),notice=ref(''),stale=ref(false),step=ref(0),speed=ref(1),playing=ref(false);
 const identity=computed(()=>analysisIdentity(props.level,props.revisionKey));
@@ -59,6 +61,12 @@ onBeforeUnmount(()=>{jobs.stop();pause();});
 </script>
 <template>
 <section class="analysis-workspace" aria-label="关卡分析工作区">
+ <div class="analysis-actions" role="group" aria-label="分析版本">
+  <button class="button" :aria-pressed="view==='legacy'" @click="view='legacy'">V1 回放与分析</button>
+  <button class="button" :aria-pressed="view==='v2'" @click="pause();view='v2'">V2 难度评估</button>
+ </div>
+ <DifficultyV2Panel v-if="view==='v2'" :level="level" :identity="identity" :revision="revisionKey" :proof="proof" :available="available" />
+ <template v-else>
  <div class="analysis-heading"><div><p class="eyebrow">LEVEL INSIGHTS · V1.0</p><h2>关卡分析</h2><p>沿真实引擎回放，解释每一次选择。所有分析均为只读，不会修改草稿或玩家存档。</p></div><button class="button" :disabled="!report||stale" @click="exportReport">导出分析报告</button></div>
  <div v-if="stale" class="notice warning" role="status">关卡或修订已改变，旧分析已失效；过期结果不会覆盖当前草稿。请重新分析。</div>
  <div v-if="error" class="notice error" role="alert">{{error}}</div><div v-if="notice" class="notice" role="status">{{notice}}</div>
@@ -91,6 +99,7 @@ onBeforeUnmount(()=>{jobs.stop();pause();});
   <details class="analysis-card"><summary>分析预算、数据指纹与限制</summary><p>SHA-256：<code>{{report.level.dataFingerprint}}</code></p><p>已使用 {{report.budget.used}} / {{report.budget.limit}}，主搜索 {{report.budget.mainVisits}}，绑定探测 {{report.budget.probeVisits}}，转换 {{report.budget.transitionUnits}}，缓存命中 {{report.budget.cacheHits}}，单次调用超额 {{report.budget.overrun}}。</p><ul><li v-for="item in report.limitations" :key="item">{{item}}</li></ul><p>报告状态：{{report.status}} · 通关证明：{{report.proofSource}}</p></details>
  </template>
  <section class="analysis-card compare-panel"><h3>关卡对比</h3><p>保留本次会话最近20份分析。勾选两个或更多当前修订的已完成结果；修改或删除草稿后，旧结果自动退出可比较列表。</p><div class="comparison-options"><label v-for="e in eligible" :key="e.id"><input v-model="chosen" type="checkbox" :value="e.id" :aria-label="`对比 ${e.report.level.name} ${e.id}`"/>{{e.report.level.name}} · #{{e.report.level.order}} · {{e.report.config.mode==='deep'?'深度':'快速'}}</label></div><p v-if="eligible.length<2">请分别分析多个草稿，例如A、B、C绑定样例；不预设其难度排名。</p><p v-if="unequalConfigs" class="notice warning">所选报告的分析配置不同，请结合预算、覆盖率和权重解读，建议使用相同配置重新比较。</p><div v-if="compared.length>=2" class="analysis-table-wrap"><table class="analysis-table comparison-table"><thead><tr><th>指标</th><th v-for="e in compared" :key="e.id">{{e.report.level.name}}</th></tr></thead><tbody><tr><th>有效像素 / 球数</th><td v-for="e in compared" :key="e.id">{{e.report.level.pixels}} / {{e.report.level.balls}}</td></tr><tr><th>通关步数</th><td v-for="e in compared" :key="e.id">{{e.report.pressure.steps}}</td></tr><tr><th>平均 / 峰值占用</th><td v-for="e in compared" :key="e.id">{{pct(e.report.pressure.averageOccupancy)}} / {{pct(e.report.pressure.peakOccupancy)}}</td></tr><tr><th>关键决策数量</th><td v-for="e in compared" :key="e.id">{{e.report.branches.uniqueCorrectNodes}}</td></tr><tr><th>已证明错误比例</th><td v-for="e in compared" :key="e.id">{{pct(e.report.branches.provenWrongRatio)}}</td></tr><tr><th>分析覆盖率</th><td v-for="e in compared" :key="e.id">{{pct(e.report.branches.coverage)}}</td></tr><tr v-for="s in ['random','release-slots','remove-pixels']" :key="s"><th>{{strategies[s]}}通关率</th><td v-for="e in compared" :key="e.id">{{pct(e.report.simulations.find(t=>t.strategy===s)?.winRate)}}</td></tr><tr><th>综合评分</th><td v-for="e in compared" :key="e.id">{{e.report.score.value??'暂不评级'}} · {{e.report.score.rating??e.report.score.confidence}}</td></tr></tbody></table></div></section>
+ </template>
 </section>
 </template>
 <style scoped>
