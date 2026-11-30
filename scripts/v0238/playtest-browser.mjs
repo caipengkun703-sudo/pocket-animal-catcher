@@ -6,7 +6,7 @@ import {EXPERT_DATABASE} from '../../game/expert-content.mjs';
 import {INTERNAL_DATABASE} from '../../packages/playtest/profile.mjs';
 import {replayPath} from '../../packages/analysis/index.mjs';
 
-const origin=process.env.GAME_ORIGIN??'http://127.0.0.1:5268', out=new URL('../../docs/v0238/playtest/',import.meta.url);
+const origin=process.env.GAME_ORIGIN??'http://127.0.0.1:5268', out=new URL(process.env.PLAYTEST_REPORT_PATH??'../../docs/v0238/playtest/',import.meta.url);
 await mkdir(out,{recursive:true});
 const entry=JSON.parse(await readFile(new URL('../../public/expert100-v2/release.json',import.meta.url))).payload.entries.at(-1);
 const frames=replayPath(entry.level,entry.proof.path).frames;
@@ -67,6 +67,17 @@ try{
   assert.deepEqual(Object.keys(player.completed),[entry.levelId]);assert.equal(Object.keys(player.unlocked).length,1);
   await page.screenshot({path:fileURLToPath(new URL('first-capture.png',out))});
   await open('internal');await settings();
+  if(process.env.PLAYTEST_REPORT_PATH){
+    for(const format of ['json','csv']){
+      const pending=page.waitForEvent('download');await button('导出测试摘要 '+format.toUpperCase()).click();
+      const text=await readFile(await (await pending).path(),'utf8');
+      if(format==='json'){
+        const data=JSON.parse(text);assert.equal(data.levels[0].firstResult,'won');assert.equal(data.animalsUnlocked,1);
+        assert.equal(data.levels[0].wins,1);assert.ok(data.levels[0].meanSettledDurationMs>0);
+      }else assert.ok(text.includes('meanSettledDurationMs'));
+      await writeFile(new URL('summary.'+format,out),text);
+    }
+  }
   const download=page.waitForEvent('download');await button('导出内测存档').click();
   const snapshot=JSON.parse(await readFile(await (await download).path(),'utf8'));assert.deepEqual(snapshot.player,player);
   page.once('dialog',d=>d.dismiss());await button('重置测试玩家存档').click();assert.deepEqual(await state(INTERNAL_DATABASE,'player'),player);

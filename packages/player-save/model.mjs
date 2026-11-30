@@ -20,7 +20,19 @@ export function validateRecords({player, economy, invalidEconomy, issue}) {
   ensure(!invalidEconomy,'运营记录为空，原数据已保留');
   ensure(record(player) && record(player.completed) && record(player.unlocked), '通关及收藏记录损坏');
   assertPlayer(player);
+  for (const win of Object.values(player.completed))
+    ensure(Object.hasOwn(player.unlocked,win.animalId),'通关记录缺少对应的动物收藏');
+  // V1 could retain a collection after its original level disappeared. Preserve that entitlement.
   if (economy !== null) assertEconomy(economy);
+}
+export function recordIssue({meta,player,economy}) {
+  if(meta!==undefined){
+    if(meta?.version!==VERSION||typeof meta.hasPlayer!=='boolean'||typeof meta.hasEconomy!=='boolean')return '本机存档总版本不支持或元数据损坏';
+    if((meta.hasPlayer&&player===undefined)||(meta.hasEconomy&&economy===undefined))return '本机存档记录缺失，原数据已保留';
+  }
+  if(economy===null)return '运营记录为空，原数据已保留';
+  if(player===null)return '通关及收藏记录损坏';
+  return null;
 }
 export function validatePreferences(value) {
   ensure(record(value), '缺少音乐、音效、震动或教学记录');

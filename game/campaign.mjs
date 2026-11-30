@@ -10,6 +10,7 @@ function picture(library,animal,locked=false){
   const asset=locked&&animal.silhouette.mode==='asset'?animal.silhouette.assetId:animal.image;
   if(!asset||!library.assets[asset])return element('span','素材待开放','album-placeholder');
   const image=element('img','','album-art'+(locked&&animal.silhouette.mode==='alpha'?' album-silhouette':''));
+  image.decoding='async';image.loading='lazy';
   image.src=library.assets[asset].dataUrl;image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
@@ -49,7 +50,12 @@ export async function loadCampaign(){
       b.onclick=()=>detail(a);return b;
     }));
   }
+  let lastProgress;
   function front(enter){
+    // This catalog and test profile are fixed for the lifetime of this page.
+    const progressKey=JSON.stringify([player.completed,player.unlocked]);
+    if(lastProgress===progressKey)return;
+    lastProgress=progressKey;
     const access=levelAccess(library,player),view=collection(library,player),t=view.total;
     const latest=Object.keys(player.unlocked).at(-1),animal=library.animals.find(a=>a.animalId===latest);
     const upcoming=access.find(e=>e.accessible&&!e.completed);

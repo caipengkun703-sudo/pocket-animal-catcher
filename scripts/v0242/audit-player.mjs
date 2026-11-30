@@ -6,12 +6,12 @@ import {join,relative,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {build} from 'vite';
-import {baselineContentFiles} from './baseline-content.mjs';
+import {playerContentFiles} from '../v0243/player-content.mjs';
 import {assetPath} from '../../packages/offline-content/layout.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const distribution=resolve(root,'player-dist');
-const output=resolve(process.env.PLAYER_AUDIT_DIR||resolve(root,'docs/v0242'));
+const output=resolve(process.env.PLAYER_AUDIT_DIR||resolve(root,'docs/v0243'));
 const temp=await mkdtemp(join(tmpdir(),'ac242-modules-'));
 const moduleList=join(temp,'modules.json');
 const previous=process.env.PLAYER_MODULE_REPORT;
@@ -23,7 +23,7 @@ try {
   assert.deepEqual(forbidden,[]);
   for(const m of modules.filter(m=>m.module.startsWith('packages/analysis/')))assert.deepEqual(m.exports,['canonical']);
   const canonicalModule=modules.find(m=>m.module==='packages/analysis/index.mjs');
-  const originals=await baselineContentFiles();
+  const originals=await playerContentFiles();
   const manifest=JSON.parse(new TextDecoder().decode(originals.get('content/releases/1/manifest.json'))).manifest;
   const illustrated=new Set(manifest.animals.map(a=>assetPath(a.assets.collection)));
   const silhouettes=new Set(manifest.animals.map(a=>assetPath(a.assets.silhouette)));
@@ -68,10 +68,10 @@ try {
   await visit(distribution);
   files.sort((a,b)=>a.name.localeCompare(b.name,'en'));
   assert.equal(categories.levels.files,100);assert.equal(categories.collection.files,100);assert.equal(categories.silhouettes.files,100);
-  assert.equal(categories.nativeArt.files,300);assert.equal(categories.indexes.files,2);assert.equal(categories.audio.files,1);
+  assert.equal(categories.nativeArt.files,0);assert.equal(categories.indexes.files,2);assert.equal(categories.audio.files,1);
   const totalBytes=files.reduce((n,f)=>n+f.bytes,0);
   const report={timestamp:new Date().toISOString(),directory:'player-dist',totalBytes,totalFiles:files.length,
-    categories,verifiedOriginalPngs:500,verifiedOriginalBoards:100,verifiedMusicSHA256:createHash('sha256').update(originalBgm).digest('hex'),
+    categories,verifiedOriginalPngs:200,verifiedOriginalBoards:100,verifiedMusicSHA256:createHash('sha256').update(originalBgm).digest('hex'),
     mp3OriginalBase64Characters:originalBgm.toString('base64').length,analysisModuleUsedOnlyForCanonicalJson:canonicalModule??null,renderedModules:modules,files};
   await mkdir(output,{recursive:true});
   await writeFile(join(output,'player-resources.json'),JSON.stringify(report,null,2)+'\n');
@@ -81,7 +81,7 @@ try {
     '| 类别 | 文件数 | 字节 |','| --- | ---: | ---: |',
     ...Object.entries(categories).map(([k,v])=>'| '+labels[k]+' | '+v.files+' | '+v.bytes.toLocaleString('en-US')+' |'),
     '| **合计** | **'+files.length+'** | **'+totalBytes.toLocaleString('en-US')+'** |','',
-    '100 个图案、队列和六色调色板逐项来自原版 R1。500 张素材逐字节比对，收录其中的 300 张原生像素素材以保持完整动物资源映射。首次安装会校验并缓存关卡与所有动物素材。Service Worker 单独安装游戏页面、脚本、样式和音乐。浏览器 IndexedDB 的空间开销不计入这里的静态发行字节。','',
+    '100 个图案、队列和六色调色板逐项来自原版 R1。200 张图鉴展示图与剪影逐字节校验。300 张编辑器原生素材保存在完整工程。首次安装会校验并缓存关卡与所有动物素材。Service Worker 单独安装游戏页面、脚本、样式和音乐。浏览器 IndexedDB 的空间开销不计入这里的静态发行字节。','',
     '首页音乐直接解码原 HTML 的 Base64 取得 MP3 文件，保留原录音。点击、吸附和通关等音效使用运行时音频合成，代码计入首行。游戏内的提示功能会调用共享引擎内置搜索，共享引擎计入运行代码。独立难度评分和分析 Worker 未进入玩家构建，分析模块中仅保留验证清单所需的 canonical JSON 函数。','',
     '[逐文件体积、摘要和构建模块](player-resources.json)',''];
   await writeFile(join(output,'player-resources.md'),summary.join('\n'));

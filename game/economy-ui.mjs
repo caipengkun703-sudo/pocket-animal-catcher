@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 const button=(text,fn)=>{const b=el('button',text,'economy-button');b.type='button';b.onclick=fn;return b;};
 function dialog(title){const d=el('dialog','','economy-dialog');d.append(el('h2',title));document.body.append(d);return d;}
-export async function createEconomyUI({campaign,levels,scope,legacyStorage,onResume,onRevive,onAbandon,onUpdate,analytics,adAdapter,fullSaveAvailable=false}){
+export async function createEconomyUI({campaign,levels,scope,legacyStorage,onResume,onRevive,onAbandon,onUpdate,analytics,adAdapter,scheduleRefresh,fullSaveAvailable=false}){
   let store,view,testLibrary,working=false;
   const onCommit=analytics?economyObserver(analytics,campaign?.databaseName??scope):undefined;
   if(scope==='official'){
@@ -107,7 +107,7 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     if(runtimeSession.stale(view.state))rescueDialog.append(button('恢复最新挑战',async()=>{rescueDialog.close();await resumeLatest();}));
     if(!rescueDialog.open)rescueDialog.showModal();
   }
-  const timer=setInterval(render,1000);render();message.textContent=rewardRecoveryMessage(view.result);
+  const stopRefresh=scheduleRefresh?scheduleRefresh(render):(()=>{const timer=setInterval(render,1000);render();return ()=>clearInterval(timer);})();message.textContent=rewardRecoveryMessage(view.result);
   const backup=button('备份运营存档和奖励记录',async()=>{await action(async()=>{acceptView(await store.read());const url=URL.createObjectURL(new Blob([JSON.stringify({format:'animal-catcher-economy-backup',version:1,state:view.state,player:view.player},null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='animal-catcher-economy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});});if(!fullSaveAvailable)document.querySelector('#settingsPage .front-panel').append(backup);
   return {
     get view(){return view;},get session(){return session();},get busy(){return working||ad.busy;},
@@ -125,7 +125,7 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     async fail(){const r=await command('fail');if(session().status==='rescue-pending'){showRescue();return 'pending';}return r.result.status;},
     showRescue,advert,render,
     async reload(){acceptView(await store.read());},
-    close(){clearInterval(timer);ad.cancel();store.close();},
+    close(){stopRefresh();ad.cancel();store.close();},
     error:showError,
     insufficient(){const d=dialog('体力不足');d.append(el('p','需要体力的正式关卡暂不可进入。免费关卡、已通关重玩和编辑器试玩不受限制。'),button(adLabel+'补充体力',async()=>{d.close();d.remove();await advert('energy');}),closeButton(d));d.showModal();}
   };

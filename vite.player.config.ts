@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import { createHash } from 'node:crypto';
-import { baselineContentFiles } from './scripts/v0242/baseline-content.mjs';
+import { playerContentFiles } from './scripts/v0243/player-content.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -67,7 +67,7 @@ self.addEventListener('fetch', event => {
           );
           writeFileSync(process.env.PLAYER_MODULE_REPORT,JSON.stringify(rows,null,2)+'\n');
         }
-        const files = await baselineContentFiles();
+        const files = await playerContentFiles();
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
     }

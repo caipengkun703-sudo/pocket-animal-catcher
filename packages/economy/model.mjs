@@ -81,6 +81,7 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
     if(status==='won'){ensure(runtimeOutcome(runtimeFor(v.level),v.runtime)==='win','尚未通过共享引擎通关');try{record=completeLevel(library,p,v,{result:'win',usedTools:v.usedTools,now:new Date(effective).toISOString()},!!playtest&&v.testFreeChoice===true);p=record.player;}catch(e){record={...record,warning:e.message};}}
     const charge=v.chargeable&&(status==='lost'||status==='exited'&&v.started);
     if(charge){if(s.energy.value>=config.energy.maximum)s.energy.anchor=effective;s.energy.value=Math.max(0,s.energy.value-1);}
+    v.history=[]; // A settled session cannot be undone or resumed. Keep its result, board and receipts.
     v.status=status;v.settledAt=effective;v.energyCharged=charge?1:0;v.revision++;s.activeSessionId=null;
     s.ledger.push({id:'settle-'+v.id,kind:'settlement',at:effective,sessionId:v.id,status,energy:charge?-1:0});
     return {...record,status,energyCharged:v.energyCharged};

@@ -4,9 +4,9 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {context as engine} from '../../packages/analysis/index.mjs';
 
-const root=new URL('../../',import.meta.url), out=new URL('docs/v0238/mobile/',root);
+const root=new URL('../../',import.meta.url), out=new URL(process.env.MOBILE_REPORT_PATH??'docs/v0238/mobile/',root);
 const origin=process.env.GAME_ORIGIN??'http://127.0.0.1:5258';
-const sizes=[[360,640],[375,667],[390,844],[393,852],[430,932]];
+const sizes=[...(process.env.MOBILE_SMALL==='1'?[[320,568]]:[]),[360,640],[375,667],[390,844],[393,852],[430,932]];
 const read=async path=>JSON.parse(await readFile(new URL(path,root),'utf8'));
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL??'chrome',ignoreDefaultArgs:['--disable-back-forward-cache']});
@@ -279,7 +279,7 @@ try{
  const report={environment,started:new Date().toISOString(),layouts:await layouts(),fiveBalls:await stress(),rescue:await rescue(),lifecycle:await lifecycle(),firstCapture:await firstCapture(),bufferedSlot:await bufferedSlot(),netCheckpoint:await netCheckpoint(),finalLoss:await finalLoss(),errors};
  report.finished=new Date().toISOString();assert.deepEqual(errors,[]);
  await writeFile(new URL('results.json',out),JSON.stringify(report,null,2)+'\n');
- await import('./mobile-report.mjs');
+ if(!process.env.MOBILE_REPORT_PATH)await import('./mobile-report.mjs');
  console.log(JSON.stringify({browser:environment.browser,sizes:sizes.length,peak:report.fiveBalls.trace.peak,mixed:report.rescue.trace.mixed,freeze:report.lifecycle.lifecycleEvents}));
  }
 }finally{await browser.close();}

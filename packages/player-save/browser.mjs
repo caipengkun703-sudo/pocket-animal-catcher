@@ -1,6 +1,6 @@
 import {emptyPlayer} from '../operations/model.mjs';
 import {openPlayerDB} from '../operations/player-store.mjs';
-import {AUTO_RECOVERY,PREF_KEYS,SAVE_EPOCH,SAVE_METADATA,VERSION,validatePreferences,validateRecords} from './model.mjs';
+import {AUTO_RECOVERY,PREF_KEYS,SAVE_EPOCH,SAVE_METADATA,VERSION,recordIssue,validatePreferences,validateRecords} from './model.mjs';
 
 const PENDING = 'player-save:pending-preferences';
 const UNDO_IMPORT = 'player-save:before-import';
@@ -15,21 +15,26 @@ export function commitGameplay(tx, before, next, checkpoint) {
   if(checkpoint && before.economy) {
     let storage;
     try { storage=globalThis.localStorage; } catch { /* IndexedDB remains usable in this browser. */ }
-    store.put({player:before.player??emptyPlayer(),economy:before.economy,preferences:readPreferences(storage)},AUTO_RECOVERY);
+    const previous={player:before.player??emptyPlayer(),economy:before.economy,preferences:readPreferences(storage)};
+    validateRecords(previous);
+    validatePreferences(previous.preferences);
+    store.put(previous,AUTO_RECOVERY);
   }
   store.put(next.state,'current');
   const playerChanged=!equal(next.player,before.player??emptyPlayer());
-  if(playerChanged)tx.objectStore('player').put(next.player,'current');
+  if(playerChanged){
+    validateRecords({player:next.player,economy:null});
+    for(const [animalId,unlock] of Object.entries(next.player.unlocked)){
+      if(!Object.hasOwn(before.player?.unlocked??{},animalId)&&!Object.hasOwn(next.player.completed,unlock.levelId))
+        throw Error('本次动物解锁缺少对应的通关记录');
+    }
+    tx.objectStore('player').put(next.player,'current');
+  }
   store.put({version:VERSION,hasPlayer:before.player!==undefined || playerChanged,hasEconomy:true},SAVE_METADATA);
 }
 function current(records,storage) {
   // IndexedDB returns undefined for an absent value; explicit null in an existing record is corruption.
-  const meta=records.meta;
-  let issue=null;
-  if(meta!==undefined){
-    if(meta?.version!==VERSION || typeof meta.hasPlayer!=='boolean' || typeof meta.hasEconomy!=='boolean')issue='本机存档总版本不支持或元数据损坏';
-    else if((meta.hasPlayer&&records.player===undefined)||(meta.hasEconomy&&records.economy===undefined))issue='本机存档记录缺失，原数据已保留';
-  }
+  const issue=recordIssue(records);
   return {player:records.player === undefined ? emptyPlayer() : records.player,issue,
     economy:records.economy === undefined ? null : records.economy,
     preferences:readPreferences(storage),generation:records.generation ?? 0,invalidEconomy:records.economy===null};
@@ -100,7 +105,7 @@ export async function openBrowserSave({name,storage,indexedDB=globalThis.indexed
     },
     async diagnostic(){
       const data=await transact(db,'readonly',['player','economy'],
-        {...currentKeys,recovery:['economy',AUTO_RECOVERY],beforeImport:['economy',UNDO_IMPORT],pending:['economy',PENDING]},
+        {...currentKeys,lastDamaged:['economy','player-save:last-damaged'],recovery:['economy',AUTO_RECOVERY],beforeImport:['economy',UNDO_IMPORT],pending:['economy',PENDING]},
         records=>({...records,preferences:readPreferences(storage)}));
       return {format:'animal-catcher-save-diagnostic',version:1,data};
     },
@@ -114,7 +119,10 @@ export async function openBrowserSave({name,storage,indexedDB=globalThis.indexed
         if(!equal(before,expected))throw Error('存档在确认期间发生变化，请重新选择文件');
         const store=tx.objectStore('economy');
         verifyActiveCatalog(data,tx,catalogKeys,r.bundled,fail,()=>{
-          store.put(before,UNDO_IMPORT);
+          // Keep the previous usable rollback point when repairing a corrupt current save.
+          let valid=true;
+          try{validateRecords(before);validatePreferences(before.preferences);}catch{valid=false;}
+          store.put(before,valid?UNDO_IMPORT:'player-save:last-damaged');
           tx.objectStore('player').put(data.player,'current');
           if(data.economy===null)store.delete('current');else store.put(data.economy,'current');
           // Commit the preferences with gameplay records, then replay the projection into legacy localStorage.

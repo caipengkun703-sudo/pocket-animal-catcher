@@ -1,7 +1,7 @@
 import {DEFAULT_CONFIG,assertConfig,copy,ensure} from './config.mjs';
 import {INTERNAL_DATABASE,PROFILE_KEY,readProfile,internalAdmin} from '../playtest/profile.mjs';
 import {reduceEconomy} from './model.mjs';
-import {SAVE_EPOCH} from '../player-save/model.mjs';
+import {SAVE_EPOCH,SAVE_METADATA,recordIssue,validateRecords} from '../player-save/model.mjs';
 import {commitGameplay} from '../player-save/browser.mjs';
 import {DATABASE} from '../operations/store.mjs';
 import {emptyLibrary,emptyPlayer} from '../operations/model.mjs';
@@ -18,7 +18,7 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
       function transact(action){return new Promise((ok,no)=>{
         const tx=db.transaction(['economy','economyConfig','published','player'],'readwrite'),values={};
         const reads=[['economy','current'],['economyConfig','current'],['player','current'],['published',catalogKey]];
-        if(name!==INTERNAL_DATABASE)reads.push(['economy',SAVE_EPOCH,'saveGeneration']);
+        if(name!==INTERNAL_DATABASE)reads.push(['economy',SAVE_EPOCH,'saveGeneration'],['economy',SAVE_METADATA,'meta']);
         if(name===INTERNAL_DATABASE)reads.push(['economyConfig',PROFILE_KEY,'playtest']);
         // A resumed challenge uses its frozen board. Complete it against the
         // edition that certified that board, even after switching edition URLs.
@@ -30,6 +30,11 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
         };
         for(const [store,key,alias=store] of reads){const r=tx.objectStore(store).get(key);r.onsuccess=()=>{values[alias]=r.result;if(--remaining)return;
           try{
+            if(name!==INTERNAL_DATABASE){
+              // Check inside the modifying transaction too: another tab or storage fault can intervene after startup.
+              const issue=recordIssue(values);if(issue)throw Error(issue);
+              if(values.player!==undefined)validateRecords({player:values.player,economy:null});
+            }
             const generation=values.saveGeneration??0;
             if(loadedGeneration!==undefined&&generation!==loadedGeneration)throw Error('玩家存档已在其他页面恢复，请刷新游戏再操作');
             loadedGeneration=generation;

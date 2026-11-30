@@ -43,7 +43,7 @@ def main():
     manifest = doc["manifest"]
     assert digest(canonical(manifest)) == doc["sha256"] == pointer["sha256"]
     assert len(manifest["levels"]) == len(manifest["animals"]) == 100
-    assert len(manifest["assets"]) == 500
+    assert len(manifest["assets"]) == (200 if manifest.get("assetProfile") == "player-gallery-v1" else 500)
     for row in manifest["levels"]:
         level = json.loads(get("/play/content/levels/"+row["sha256"]+".json"))
         assert digest(canonical(level)) == row["sha256"] and level["id"] == row["levelId"]

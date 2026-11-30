@@ -5,7 +5,7 @@ import {EXPERT_DATABASE} from '../../game/expert-content.mjs';
 import {rapidFixture,oracle,temporaryPack} from '../../tests/rapid-bonds-fixture.mjs';
 
 const origin=process.env.GAME_ORIGIN??'http://127.0.0.1:5258';
-const out=new URL('../../docs/v0238/rapid-bonds/',import.meta.url);
+const out=new URL(process.env.RAPID_REPORT_PATH??'../../docs/v0238/rapid-bonds/',import.meta.url);
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL??'chrome'});
 const projectQueue=q=>q.map(column=>column.map(b=>[b.id,b.n,b.bond??null]));
 const project=(grid,queue,slots,bonds)=>({grid,queue:projectQueue(queue),

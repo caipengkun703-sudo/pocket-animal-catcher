@@ -89,3 +89,38 @@ body.screen-game .game-foot .status{text-align:start}
 /* The historical fixed 112px minimum clipped the outer buttons with three actions. */
 body .end-dialog .end-actions{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
 body .end-dialog .end-actions button{min-width:0;margin:0;padding:8px 2px;font-size:14px}
+
+/* Leave the playfield the available height after accounting for touch controls. */
+@media (max-height:700px) {
+ html body.screen-game main {--reserve:426px}
+ html body.screen-game main:has(.rescue-zone:not([hidden])) {--reserve:478px}
+ html body.screen-game main header h1 {letter-spacing:0}
+ html body.screen-game main .panel {margin-block:3px}
+ html body.screen-game main .status:empty {display:none}
+}
+@media (max-height:590px) {
+ html body.screen-game main {--ball-side:41px;--reserve:408px}
+ html body.screen-game main:has(.rescue-zone:not([hidden])) {--reserve:457px}
+ html body.screen-game main .board {width:min(100%,max(96px,calc(100dvh - var(--reserve) - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+ html body.screen-game main .queue-heading {margin-bottom:2px}
+ html body.screen-game main header {min-height:30px}
+ html body.screen-game main .panel {padding:4px 6px}
+ #front .front-panel {padding:10px}
+}
+body .album-dialog {max-width:calc(100vw - 24px);max-height:calc(100dvh - 28px - env(safe-area-inset-bottom));overflow:auto}
+body .album-detail img {max-height:32dvh;object-fit:contain}
+body .economy-dialog .economy-row {gap:6px;flex-wrap:wrap}
+body .end-dialog .first-capture canvas {image-rendering:pixelated}
+
+@media (max-height:700px) {
+ #front #homePage .hero {margin-block:8px;padding:10px 12px 14px}
+ #front #homePage .eyebrow {display:none}
+ #front #homePage h1 {font-size:30px;line-height:1.1;margin:5px}
+ #front #homePage .mascot {height:clamp(68px,13dvh,90px);margin:7px auto 3px}
+ #front #homeAnimal>.album-art {display:block;width:clamp(68px,13dvh,90px);height:clamp(68px,13dvh,90px)}
+ #front #homeAnimalName {margin:4px auto}
+ #front #homePage .front-grid {gap:8px}
+ #front #homePage .front-grid button {min-height:42px}
+ #front #homePage .front-note {margin:8px 0}
+ #front #homePage .economy-home {padding:6px 8px;margin-block:6px}
+}

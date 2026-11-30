@@ -27,7 +27,9 @@ export async function checkManifest(manifest, pointer) {
   assert(manifest?.releaseId === pointer.releaseId && await sha(canonical(manifest)) === pointer.sha256, '发布清单完整性校验失败');
   const categories = list(manifest.categories,'categoryId',c => id(c.categoryId) && text(c.name));
   const assets = list(manifest.assets,'sha256',a => hash(a.sha256) && positive(a.bytes) && positive(a.width) && positive(a.height));
-  const animals = list(manifest.animals,'animalId',a => id(a.animalId) && positive(a.version) && categories.has(a.categoryId) && positive(a.displayNumber) && text(a.name) && typeof a.enabled === 'boolean' && variants.every(v => assets.has(a.assets?.[v])));
+  assert(manifest.assetProfile === undefined || manifest.assetProfile === 'player-gallery-v1', '不支持的素材清单版本');
+  const required = manifest.assetProfile ? ['collection','silhouette'] : variants;
+  const animals = list(manifest.animals,'animalId',a => id(a.animalId) && positive(a.version) && categories.has(a.categoryId) && positive(a.displayNumber) && text(a.name) && typeof a.enabled === 'boolean' && required.every(v => assets.has(a.assets?.[v])));
   list(manifest.levels,'levelId',l => id(l.levelId) && animals.has(l.animalId) && positive(l.version) && text(l.name) && Number.isSafeInteger(l.sortOrder) && hash(l.sha256));
 }
 export async function checkBoard(level, row) {

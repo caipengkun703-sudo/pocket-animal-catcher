@@ -5,9 +5,9 @@ import './experience.css';
 function node(tag,text='',className=''){
   const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;return el;
 }
-function download(data){
-  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  const link=node('a');link.href=url;link.download='animal-catcher-internal-backup.json';
+function download(data,name='animal-catcher-internal-backup.json',csv=false){
+  const url=URL.createObjectURL(new Blob([csv?data:JSON.stringify(data,null,2)],{type:csv?'text/csv;charset=utf-8':'application/json'}));
+  const link=node('a');link.href=url;link.download=name;
   link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function mountExperience({storage,internalTest,testStore,testProfile,hasLevels,online=false}){
@@ -47,6 +47,17 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
     wrap.append(input,document.createTextNode(label));inputs[key]=input;group.append(wrap);
   }
   const admin=testStore.playtest;
+  if(typeof __PUBLIC_PLAYER__==='undefined'||!__PUBLIC_PLAYER__){
+    for(const format of ['json','csv']){
+      const output=button('导出测试摘要 '+format.toUpperCase(),async()=>{
+        const {playtestSummary,summaryCsv}=await import('../packages/playtest/summary.mjs');
+        const [backup,raw]=await Promise.all([admin.backup(),analytics.exportData()]);
+        const report=playtestSummary(backup,raw.events);
+        download(format==='csv'?summaryCsv(report):report,'animal-catcher-test-summary.'+format,format==='csv');
+      });
+      exports.append(output);
+    }
+  }
   group.append(button('应用内测选项',async()=>{
     const changes={revision:testProfile.revision};
     for(const [key,input] of Object.entries(inputs))changes[key]=input.checked;
