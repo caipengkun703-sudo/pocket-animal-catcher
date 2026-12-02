@@ -61,14 +61,14 @@ export function readDisplay(host:WxPlatform) {
   return {view:insets,dpr:Math.min(3,Math.max(1,info.pixelRatio||1))};
 }
 
-export function wxStorage(host:WxPlatform) {
+export function wxStorage(host:WxPlatform,prefix='') {
   return {
     get(key:string):string|undefined {
-      const value=host.getStorageSync(key);
+      const value=host.getStorageSync(prefix+key);
       if (value===''||value==null) return undefined;
       if (typeof value!=='string') throw Error('本地存档类型无效');
       return value;
     },
-    set(key:string,value:string){host.setStorageSync(key,value);}
+    set(key:string,value:string){host.setStorageSync(prefix+key,value);}
   };
 }

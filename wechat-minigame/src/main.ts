@@ -1,5 +1,11 @@
 import {stages} from './content';
-import {GameSession, type ActionResult} from './session';
+import type {ActionResult} from './session';
+import {OperationsSession} from './operations-session';
+import {DEFAULT_CONFIG} from '../../packages/economy/config.mjs';
+import {TestVideo,rewardedAds} from './rewarded-ads';
+import type {AdScene,AdState,EconomyPresentation} from './view-model';
+declare const __WECHAT_DEV_ADS__:boolean;
+declare const __WECHAT_ENERGY__:boolean;
 import {GameView} from './view';
 import {GalleryImages} from './gallery-images';
 import {GameAudio} from './player-audio';
@@ -16,8 +22,14 @@ function startGame(host:WxPlatform) {
   const canvas=host.createCanvas();
   const ctx=canvas.getContext('2d');
   if (!ctx) throw Error('设备无法建立 Canvas 2D 画布。');
-  const storage=wxStorage(host);
-  const session=new GameSession(stages,storage);
+  const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
+  const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
+  const storage=wxStorage(host,development?'test-0262:':'');
+  const session=new OperationsSession(stages,storage,{config:{...DEFAULT_CONFIG,
+    energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}});
+  let adState:AdState='loading',adReady=false,adScene:AdScene='energy';
+  const simulator=development?new TestVideo((state,ready)=>{adState=state;adReady=ready;invalidate();}):null;
+  const ads=rewardedAds(session.adStore,simulator);
   const audio=new GameAudio(host);
   try { audio.setEnabled(storage.get(SOUND)!=='off'); } catch { audio.setEnabled(true); }
   try { audio.setMusicEnabled(storage.get(MUSIC)!=='off'); } catch { audio.setMusicEnabled(true); }
@@ -30,7 +42,10 @@ function startGame(host:WxPlatform) {
   const images=new GalleryImages(host,invalidate);
   const view=new GameView(ctx,path=>images.get(path),cue=>audio.play(cue),
     (width,height)=>host.createOffscreenCanvas?.({type:'2d',width,height})??null);
-  let inventoryReturn:Screen='home',hintColumn:number|null=null;
+  let modalBase:NonNullable<ViewModel['modalBase']>='home',categoryId='',adReturn:'rescue'|'inventory'|'energy'|'play'|'home'='home',exitTo:Screen='levels';
+  let cachedEconomy:EconomyPresentation|undefined,cachedLedger:unknown,tick=-1;
+  let countdown:ReturnType<typeof setTimeout>|undefined;
+  let hintColumn:number|null=null;
   let cards:AnimalCard[]=[],lastCompleted:string[]|null=null,lastCollected:string[]|null=null;
   function resize(){
     display=readDisplay(host);
@@ -49,7 +64,15 @@ function startGame(host:WxPlatform) {
         completed:completed.has(stage.levelId),collected:collected.has(stage.animalId)}));
       lastCompleted=stats.completed;lastCollected=stats.collected;
     }
-    return {screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    const second=Math.floor(Date.now()/1000);
+    if(!cachedEconomy||cachedLedger!==session.economy||tick!==second){
+      const presentation=session.presentation();
+      cachedEconomy=!simulator&&session.rescuePending
+        ?{...presentation,rescue:{...presentation.rescue,available:false,reason:presentation.rescue.reason||'广告暂不可用，可放弃本次挑战。'}}
+        :presentation;
+      cachedLedger=session.economy;tick=second;
+    }
+    return {economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
@@ -61,13 +84,16 @@ function startGame(host:WxPlatform) {
     let animating=view.draw(model(),display.view,now);
     if(settling&&!view.effectsActive(now)){
       settling=false;
-      screen=session.outcome==='win'?'win':'lose';
+      screen=session.outcome==='win'?'win':session.rescuePending?'rescue':'lose';
       audio.play(screen==='win'?'win':'lose');
       if(screen==='win'&&session.firstCatch)audio.play('unlock');
       animating=view.draw(model(),display.view,now);
     }
     images.endFrame();
-    audio.setScene(screen==='play'?'battle':'home');
+    audio.setScene(['play','rescue','exit-confirm'].includes(screen)||screen==='advert'&&adReturn==='rescue'||screen==='inventory'&&modalBase==='play'?'battle':'home');
+    if(!countdown&&(screen==='home'||screen==='energy')&&cachedEconomy?.energy.enabled&&cachedEconomy.energy.remainingMs>0){
+      countdown=setTimeout(()=>{countdown=undefined;invalidate();},1000);
+    }
     if(animating||settling)invalidate();
   }
   function invalidate(){
@@ -78,11 +104,35 @@ function startGame(host:WxPlatform) {
     clearTimeout(toastTimer);toastTimer=setTimeout(invalidate,2750);
   }
   function enter(action:ActionResult){
-    if(!action.ok){note(action.message);return;}
-    hintColumn=null;selectedId=session.entry!.levelId;screen='play';settling=false;toast='';view.resetEffects();
+    if(!action.ok){
+      if(action.message.includes('体力不足')){modalBase=screen==='levels'?'levels':'home';screen='energy';}
+      note(action.message);return;
+    }
+    hintColumn=null;selectedId=session.entry!.levelId;screen=session.rescuePending?'rescue':'play';settling=false;toast='';view.resetEffects();
   }
   function leave(target:Screen){
-    session.home();settling=false;view.resetEffects();toast='';screen=target;
+    session.home();modalBase='home';settling=false;view.resetEffects();toast='';screen=target;
+  }
+  async function showAd(scene:AdScene){
+    if(ads.busy)return;
+    if(screen!=='rescue'&&screen!=='energy'&&screen!=='inventory'&&screen!=='play'&&screen!=='home')return;
+    adScene=scene;adReturn=screen;adState='loading';adReady=false;
+    if(development){screen='advert';invalidate();}
+    try{
+      const result=await ads.show(scene,scene==='revive'?session.challenge:undefined);
+      screen=adReturn;
+      if(result.status==='rewarded'){
+        if(scene==='revive'){screen='play';view.resetEffects();note('救援成功');}
+        else note(scene==='energy'?'体力已补充':'道具已放入背包');
+      }else note(result.message??(result.status==='closed'?'已提前关闭，本次未领奖':'广告暂不可用，请稍后再试'));
+    }catch(error){screen=adReturn;note(error instanceof Error?error.message:'奖励保存失败，请重试');}
+    invalidate();
+  }
+  function go(target:Screen){
+    if(screen==='play'){
+      exitTo=target;modalBase='play';screen='exit-confirm';return;
+    }
+    leave(target);
   }
   function handle(action:ViewAction){
     if(settling)return;
@@ -100,7 +150,27 @@ function startGame(host:WxPlatform) {
         note(hintColumn===null?'当前没有可选的球':'金框标出当前可选的球');break;
       }
       case 'rules': leave('rules');break;
-      case 'inventory': inventoryReturn=screen;screen='inventory';break;
+      case 'energy': modalBase='home';screen='energy';break;
+      case 'rewards':modalBase='album';screen='rewards';break;
+      case 'category':categoryId=action.categoryId;break;
+      case 'claim-signin':{const result=session.signIn();note(result.message||'签到成功');break;}
+      case 'claim-milestone':{const result=session.claimMilestone(action.id);note(result.message||'已领取图鉴奖励');break;}
+      case 'ad':void showAd(action.scene);break;
+      case 'close-ad':case 'sim-close':ads.cancel();break;
+      case 'sim-complete':simulator?.choose('complete');break;
+      case 'sim-fail':simulator?.choose('fail');break;
+      case 'abandon':{
+        const result=session.abandonRescue();
+        if(!result.ok){note(result.message);break;}
+        screen='lose';break;
+      }
+      case 'confirm-exit':{
+        const result=session.exitChallenge();
+        if(!result.ok){note(result.message);break;}
+        leave(exitTo);break;
+      }
+      case 'cancel-exit':screen='play';break;
+      case 'inventory': modalBase=screen==='play'?'play':'home';screen='inventory';break;
       case 'locate':view.locateCurrent();break;
       case 'settings': case 'checkin': leave(action.type);break;
       case 'sound': {
@@ -117,11 +187,19 @@ function startGame(host:WxPlatform) {
         if(index>=0&&index+1<stages.length)enter(session.start(stages[index+1].levelId));else leave('home');
         break;
       }
-      case 'back': if(screen==='inventory'){screen=inventoryReturn;break;} leave(screen==='detail'?'album':screen==='play'?'levels':'home');break;
-      case 'home': case 'levels': case 'album': leave(action.type);break;
+      case 'back':
+        if(screen==='advert'){ads.cancel();break;}
+        if(screen==='exit-confirm'){screen='play';break;}
+        if(screen==='rescue')break;
+        if(screen==='inventory'||screen==='energy'||screen==='rewards'){screen=modalBase;break;}
+        go(screen==='detail'?'album':screen==='play'?'levels':'home');break;
+      case 'home': case 'levels': case 'album': go(action.type);break;
       case 'detail': selectedId=action.animalId;screen='detail';toast='';break;
       case 'pick': case 'tool': {
-        if(screen!=='play')return;
+        if(screen!=='play'||view.netBusy(Date.now()))return;
+        if(action.type==='tool'&&session.stats.inventory[action.tool]<=0){
+          modalBase='play';screen='inventory';break;
+        }
         if(action.type==='tool'&&(action.tool==='extra'||action.tool==='net')&&view.effectsActive(Date.now())){
           note('请等本次捕捉完成');break;
         }
@@ -131,7 +209,10 @@ function startGame(host:WxPlatform) {
         hintColumn=null;toast='';
         if(action.type==='tool'&&(action.tool==='undo'||action.tool==='net'))view.resetEffects();
         if(action.type==='pick'&&before&&session.runtime)view.animatePick(before,session.runtime,result.events,Date.now());
-        else view.animate(result.events,Date.now());
+        else {
+          if(result.net)view.animateNet(result.net.pixels,result.net.color,Date.now());
+          view.animate(result.events,Date.now());
+        }
         if(action.type==='tool')audio.play('tool');
         else {
           const paired=before&&session.runtime&&before.queue.flat().length-session.runtime.queue.flat().length===2;
@@ -158,7 +239,7 @@ function startGame(host:WxPlatform) {
   host.onTouchMove?.(event=>{
     if(!touch||event.touches.length!==1)return;
     const point=event.touches[0];
-    if(point.identifier!==touch.id||!(screen==='levels'||screen==='album'))return;
+    if(point.identifier!==touch.id||!(screen==='levels'||screen==='album'||screen==='rewards'))return;
     if(!touch.dragged&&Math.abs(point.clientY-touch.y)<7)return;
     touch.dragged=true;
     if(view.scrollBy(touch.lastY-point.clientY))redraw();
@@ -176,7 +257,7 @@ function startGame(host:WxPlatform) {
   });
   host.onTouchCancel(()=>{touch=null;});
   host.onHide(()=>{
-    visible=false;touch=null;
+    visible=false;touch=null;ads.cancel();clearTimeout(countdown);countdown=undefined;
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
     audio.hide();
   });

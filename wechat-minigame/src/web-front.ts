@@ -1,6 +1,7 @@
 import {drawSymbol} from './web-symbols';
 import {label, type Ctx} from './paint';
 import {surface,webButton} from './web-paint';
+import {recoveryTime} from './economy-panels';
 import type {Rect,ViewAction,ViewModel,AnimalCard} from './view-model';
 export type ActionTarget=(r:Rect,action:ViewAction)=>void;
 export type Picture=(path:string,box:Rect)=>boolean;
@@ -41,9 +42,12 @@ export function homeScreen(s:Front){
   centered(c,captured.length?'最近捕捉：'+featured.name:'选择正式关卡，开启动物收集',mid,subtitle,13,'#6c8e76',400);
   const economy=compact?172:286,eh=compact?72:86;
   surface(c,box(x,economy,width,eh),14,'#f0f6eb','#c4d5bc');
-  label(c,'体力未启用',x+11,economy+20,18,'#21593d',700);
+  const energy=m.economy?.energy;
+  label(c,energy?.enabled?'体力 '+energy.value+' / '+energy.maximum:'体力未启用',x+11,economy+19,17,'#21593d',700);
+  if(energy)label(c,energy.enabled?recoveryTime(energy.remainingMs):'免费挑战',x+width-11,economy+19,12,'#496344',500,'right');
   const inner=x+11,bw=(width-38)/3,row=economy+eh-47;
-  webButton(c,box(inner,row,bw,36),'广告待开放','#f8faf5','#7f8f7c',12,undefined,0,8,'#c4d5bc');
+  if(energy?.enabled)action(nested,box(inner,row,bw,36),'补充体力',{type:'energy'},'#fff','#365e43',12,undefined,0,8,'#9cbe94');
+  else webButton(c,box(inner,row,bw,36),'免费挑战','#f8faf5','#7f8f7c',12,undefined,0,8,'#c4d5bc');
   action(nested,box(inner+bw+8,row,bw,36),'道具背包',{type:'inventory'},'#fff','#365e43',12,undefined,0,8,'#9cbe94');
   action(nested,box(inner+2*(bw+8),row,bw,36),'每日签到',{type:'checkin'},'#fff','#365e43',12,undefined,0,8,'#9cbe94');
   const start=economy+eh+13,bHeight=compact?46:54;
@@ -81,15 +85,12 @@ export function settingsScreen(s:Front){
   label(c,'本地存档',r.x+12,r.y+205,14,'#344e40',700);
   label(c,'已通关 '+m.cards.filter(a=>a.completed).length+' / '+m.cards.length,r.x+r.w-12,r.y+205,13,'#527762',500,'right');
   if(r.bottom>r.y+285){surface(c,box(r.x,r.y+241,r.w,43),12,'#f2f9ec');label(c,'百关资源随小游戏安装，可离线继续挑战。',r.x+12,r.y+262,13,'#527762',500);}
-  label(c,'微信小游戏 V0.26.1.1',r.x,r.bottom-21,14,'#344e40',500);
+  label(c,'微信小游戏 V0.26.2',r.x,r.bottom-21,14,'#344e40',500);
   back(s,r.bottom+13);
 }
 export function infoScreen(s:Front){
-  const check=s.m.screen==='checkin',inv=s.m.screen==='inventory';
-  const lines=inv?['撤回','+1槽','随手拿','捕捉网'].map((n,i)=>n+'　库存 '+s.m.inventory[(['undo','extra','grab','net'] as const)[i]]):
-    check?['本版每日签到待开放。']:
-    ['三行四列：从每列最上方选择捕捉球。','按颜色捕捉：球的数字表示剩余容量。','同色像素从暴露的外层飞入对应的球。','五个槽位：未装满的球会留在槽中。','绑定球须双双露出，并有两个空槽。','捕捉完所有像素，即可收集对应动物。'];
-  const r=frontPanel(s,inv?'道具背包':check?'每日签到':'玩法说明','',54+lines.length*50+22);
+  const lines=['三行四列：从每列最上方选择捕捉球。','按颜色捕捉：球的数字表示剩余容量。','同色像素从暴露的外层飞入对应的球。','五个槽位：未装满的球会留在槽中。','绑定球须双双露出，并有两个空槽。','捕捉完所有像素，即可收集对应动物。'];
+  const r=frontPanel(s,'玩法说明','',54+lines.length*50+22);
   lines.forEach((t,i)=>{const y=r.y-30+i*48;surface(s.c,box(r.x,y,r.w,39),12,'#f2f9ec');label(s.c,t,r.x+12,y+20,14,'#527762',500);});back(s,r.bottom+13);
 }
 export function stageTitle(a:AnimalCard){return String(a.level.order).padStart(3,'0')+' · '+a.name;}

@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: rescue: deterministic oldest valid pair moves atomically without capacity loss
+ok 1 - rescue: deterministic oldest valid pair moves atomically without capacity loss
+  ---
+  duration_ms: 2.2315
+  type: 'test'
+  ...
+# Subtest: rescue: stale, replayed or forged transfer plans are rejected
+ok 2 - rescue: stale, replayed or forged transfer plans are rejected
+  ---
+  duration_ms: 0.8124
+  type: 'test'
+  ...
+# Subtest: rescue: same-color ownership remains exclusive across both zones and full winning replay
+ok 3 - rescue: same-color ownership remains exclusive across both zones and full winning replay
+  ---
+  duration_ms: 1.2797
+  type: 'test'
+  ...
+# Subtest: rescue: empty rescue slots are never counted as normal queue entrance slots
+ok 4 - rescue: empty rescue slots are never counted as normal queue entrance slots
+  ---
+  duration_ms: 0.1497
+  type: 'test'
+  ...
+# Subtest: rescue: unfinished binding partners transfer together and preserve both references
+ok 5 - rescue: unfinished binding partners transfer together and preserve both references
+  ---
+  duration_ms: 0.3438
+  type: 'test'
+  ...
+# Subtest: rescue: single-direction, missing and queued bond references cannot be silently removed
+ok 6 - rescue: single-direction, missing and queued bond references cannot be silently removed
+  ---
+  duration_ms: 0.3619
+  type: 'test'
+  ...
+# Subtest: rescue: a ball with a proven completed partner retains its historical bond reference
+ok 7 - rescue: a ball with a proven completed partner retains its historical bond reference
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: rescue: occupied rescue, non-stable state and no safe two-ball selection cannot revive
+ok 8 - rescue: occupied rescue, non-stable state and no safe two-ball selection cannot revive
+  ---
+  duration_ms: 0.4433
+  type: 'test'
+  ...
+# Subtest: rescue: deferred dynamic binding never advances thresholds while rescue remains occupied
+ok 9 - rescue: deferred dynamic binding never advances thresholds while rescue remains occupied
+  ---
+  duration_ms: 0.4241
+  type: 'test'
+  ...
+# Subtest: rescue: clearing the area resumes the unchanged public binding decision
+ok 10 - rescue: clearing the area resumes the unchanged public binding decision
+  ---
+  duration_ms: 0.3327
+  type: 'test'
+  ...
+# Subtest: rescue: temporary sixth normal slot is reclaimed if its ball is transferred
+ok 11 - rescue: temporary sixth normal slot is reclaimed if its ball is transferred
+  ---
+  duration_ms: 0.2932
+  type: 'test'
+  ...
+# Subtest: rescue: clone settlement preserves all capacities and arrival-order scheduler events
+ok 12 - rescue: clone settlement preserves all capacities and arrival-order scheduler events
+  ---
+  duration_ms: 0.3516
+  type: 'test'
+  ...
+# Subtest: session: awaiting rescue does not charge, giving up charges once
+ok 13 - session: awaiting rescue does not charge, giving up charges once
+  ---
+  duration_ms: 3.7565
+  type: 'test'
+  ...
+# Subtest: session: completed revive receipt moves two balls once and never grants second revival
+ok 14 - session: completed revive receipt moves two balls once and never grants second revival
+  ---
+  duration_ms: 2.0177
+  type: 'test'
+  ...
+# Subtest: session: refresh serialization preserves rescue, remaining capacities, history and revives
+ok 15 - session: refresh serialization preserves rescue, remaining capacities, history and revives
+  ---
+  duration_ms: 2.2725
+  type: 'test'
+  ...
+# Subtest: session: an advertisement cannot revive a session already abandoned
+ok 16 - session: an advertisement cannot revive a session already abandoned
+  ---
+  duration_ms: 1.3084
+  type: 'test'
+  ...
+# Subtest: session: failure after a used revival settles once without reopening the rescue offer
+ok 17 - session: failure after a used revival settles once without reopening the rescue offer
+  ---
+  duration_ms: 2.6039
+  type: 'test'
+  ...
+# Subtest: 微信运营：V1活动棋盘、撤销历史、库存迁移一次且源档保留
+ok 18 - 微信运营：V1活动棋盘、撤销历史、库存迁移一次且源档保留
+  ---
+  duration_ms: 14.4695
+  type: 'test'
+  ...
+# Subtest: 微信运营：当前挑战仅在有效退出时扣一次，离线恢复、上限和倒计时引用正式配置
+ok 19 - 微信运营：当前挑战仅在有效退出时扣一次，离线恢复、上限和倒计时引用正式配置
+  ---
+  duration_ms: 3.1983
+  type: 'test'
+  ...
+# Subtest: 微信运营：零体力拦截、前五关保护、免费重玩与关闭体力系统
+ok 20 - 微信运营：零体力拦截、前五关保护、免费重玩与关闭体力系统
+  ---
+  duration_ms: 9.4778
+  type: 'test'
+  ...
+# Subtest: 微信运营：七日累计奖励与周期、回拨、跨重启重复领取拦截
+ok 21 - 微信运营：七日累计奖励与周期、回拨、跨重启重复领取拦截
+  ---
+  duration_ms: 7.6028
+  type: 'test'
+  ...
+# Subtest: 微信运营：图鉴唯一动物计数，分分类按次领取，旧收藏保留
+ok 22 - 微信运营：图鉴唯一动物计数，分分类按次领取，旧收藏保留
+  ---
+  duration_ms: 1.366
+  type: 'test'
+  ...
+# Subtest: 微信运营：四种道具和真实捕捉网像素，取消、无效操作、重复操作不扣库存
+ok 23 - 微信运营：四种道具和真实捕捉网像素，取消、无效操作、重复操作不扣库存
+  ---
+  duration_ms: 13.2661
+  type: 'test'
+  ...
+# Subtest: 微信运营：救援转移两个真实槽，双区并行、像素归属及复活通关结算
+ok 24 - 微信运营：救援转移两个真实槽，双区并行、像素归属及复活通关结算
+  ---
+  duration_ms: 12.6038
+  type: 'test'
+  ...
+# Subtest: 微信运营：待救援重启、拒绝广告后放弃、同一会话唯一最终扣费
+ok 25 - 微信运营：待救援重启、拒绝广告后放弃、同一会话唯一最终扣费
+  ---
+  duration_ms: 5.4331
+  type: 'test'
+  ...
+# Subtest: 微信运营：广告完整观看后补充道具与体力，回调幂等，生产默认禁止模拟
+ok 26 - 微信运营：广告完整观看后补充道具与体力，回调幂等，生产默认禁止模拟
+  ---
+  duration_ms: 3.9098
+  type: 'test'
+  ...
+# Subtest: 微信运营：写入失败回滚棋盘及库存，主档损坏回退，双份损坏保留原件
+ok 27 - 微信运营：写入失败回滚棋盘及库存，主档损坏回退，双份损坏保留原件
+  ---
+  duration_ms: 5.1133
+  type: 'test'
+  ...
+# Subtest: 微信运营：已完整播放但奖励未提交时再启动只补发一次，未完成观看绝不补发
+ok 28 - 微信运营：已完整播放但奖励未提交时再启动只补发一次，未完成观看绝不补发
+  ---
+  duration_ms: 1.1646
+  type: 'test'
+  ...
+# Subtest: 微信运营：新旧存档分键且支持超过单键容量的分块记录，中途中断不破坏可恢复代际
+ok 29 - 微信运营：新旧存档分键且支持超过单键容量的分块记录，中途中断不破坏可恢复代际
+  ---
+  duration_ms: 17.0766
+  type: 'test'
+  ...
+# Subtest: 微信运营：体力广告第五次后限制、下一自然日恢复且不跨日期补领
+ok 30 - 微信运营：体力广告第五次后限制、下一自然日恢复且不跨日期补领
+  ---
+  duration_ms: 3.5543
+  type: 'test'
+  ...
+# Subtest: 微信运营：每个图鉴分类到25种可领徽章和四项道具，重启仍为已领取
+ok 31 - 微信运营：每个图鉴分类到25种可领徽章和四项道具，重启仍为已领取
+  ---
+  duration_ms: 1.7958
+  type: 'test'
+  ...
+# Subtest: 微信：三个优化关卡每一步的棋盘、队列、保留槽、像素归属和胜负与共享引擎一致
+ok 32 - 微信：三个优化关卡每一步的棋盘、队列、保留槽、像素归属和胜负与共享引擎一致
+  ---
+  duration_ms: 158.1484
+  type: 'test'
+  ...
+# Subtest: 微信：五槽占满失败、重试以及退出后继续使用同一份稳定快照
+ok 33 - 微信：五槽占满失败、重试以及退出后继续使用同一份稳定快照
+  ---
+  duration_ms: 4.0564
+  type: 'test'
+  ...
+# Subtest: 微信：四种库存道具在成功使用后扣除，支持撤回、临时槽、随手拿及容量守恒捕捉网
+ok 34 - 微信：四种库存道具在成功使用后扣除，支持撤回、临时槽、随手拿及容量守恒捕捉网
+  ---
+  duration_ms: 7.856
+  type: 'test'
+  ...
+# Subtest: 微信：受损主档恢复备份，写入失败时不提交动作或重复消耗道具
+ok 35 - 微信：受损主档恢复备份，写入失败时不提交动作或重复消耗道具
+  ---
+  duration_ms: 2.2565
+  type: 'test'
+  ...
+# Subtest: 微信：关卡版本升级丢弃过期断点，持续保留已获得的通关记录和收藏
+ok 36 - 微信：关卡版本升级丢弃过期断点，持续保留已获得的通关记录和收藏
+  ---
+  duration_ms: 40.7168
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 323.5272

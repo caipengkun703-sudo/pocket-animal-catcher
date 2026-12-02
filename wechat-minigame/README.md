@@ -1,4 +1,25 @@
-# 动物捕捉器 · 微信小游戏 V0.26.1.1
+# 微信小游戏 V0.26.2
+
+在微信开发者工具选择「小游戏 → 导入」，选择正式目录 `D:\AnimalCatcher\v0262\wechat-minigame\dist`，点击「编译」。测试包为 `D:\AnimalCatcher\v0262\wechat-minigame\dist-test`。从 ZIP 直接导入时分别选择 `wechat-dist` 和 `wechat-dist-test`。两个存档隔离。
+
+从源码构建时在工程根目录安装锁定依赖并执行下列命令。首次配置 AppID，可在 `wechat-minigame/appid.local.txt` 写入自己的正式小游戏 AppID，再构建。该本机文件不进入 Git 历史。
+
+```powershell
+npm ci
+npm run build:wechat
+npm run build:wechat:test
+npm run verify:wechat
+npm run preview:wechat
+npm run preview:wechat:test
+```
+
+两条预览命令调用本机已登录的微信开发者工具；可用 `WECHAT_DEVTOOLS_CLI` 指定其 cli.bat。正式包可体验正常游戏、收藏、体力、道具与签到。独立开发包的“测试广告”支持完整观看、提前关闭与失败，用于道具、补充体力和救援验收。音乐与音效沿用原设置，V1 存档首次打开自动迁移。首批 3 关沿用已确认的优化数据，后续均用上版确认的关卡。
+
+[40项验收与真机试玩路径](../docs/v0262/README.md) · [同屏幕比例对照](../docs/v0262/comparison/README.md) · [存档与故障回退](../docs/v0262/微信本地存档与运营验证.md)
+
+## 既往版本资料
+
+### V0.26.1.1
 
 ## 在本机试玩
 

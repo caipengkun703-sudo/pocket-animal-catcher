@@ -1,0 +1,62 @@
+{
+  "scenario": "ad-grants",
+  "environment": "Windows Chrome 158.0.8127.37; emitted game.js in local file WeChat API Canvas host; simulated touch; network offline; physical phone and official DevTools simulator not represented",
+  "viewport": [
+    390,
+    844
+  ],
+  "crop": {
+    "x": 0,
+    "y": 69,
+    "width": 390,
+    "height": 757
+  },
+  "touches": [
+    "道具背包",
+    "测试广告获取 +1",
+    "完整观看",
+    "补充体力",
+    "测试广告补充体力",
+    "完整观看"
+  ],
+  "fixtures": [
+    "Disposable player snapshot set to zero energy after a genuinely completed development test advert for one undo."
+  ],
+  "screens": [],
+  "movies": [],
+  "errors": [],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0262\\wechat-minigame\\dist-test/game.js",
+    "sha256": "e97f281d71f90aa879df1f732d6791bfd6c992c4dd0a21b14785deaf35605a71"
+  },
+  "grants": {
+    "energy": 2,
+    "inventory": {
+      "undo": 4,
+      "extra": 3,
+      "grab": 3,
+      "net": 3
+    },
+    "ledger": [
+      {
+        "id": "ad-mx5y0im7-1-y1ewkm3xlq",
+        "kind": "ad-tool",
+        "at": 1796204894146,
+        "energy": 0,
+        "tools": {
+          "undo": 1
+        },
+        "badge": null
+      },
+      {
+        "id": "ad-mx5y0mo8-1-bl1cbdxvghc",
+        "kind": "ad-energy",
+        "at": 1796204899382,
+        "energy": 2,
+        "tools": {},
+        "badge": null
+      }
+    ]
+  },
+  "passed": true
+}

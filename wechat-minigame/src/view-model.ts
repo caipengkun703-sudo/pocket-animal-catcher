@@ -1,12 +1,13 @@
 import type { Ball } from '../../packages/core/index.js';
 
-export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'checkin' | 'tutorial' | 'rules' | 'inventory';
+export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'checkin' | 'tutorial' | 'rules' | 'inventory' | 'energy' | 'rewards' | 'rescue' | 'advert' | 'exit-confirm';
 export type Tool = 'undo' | 'extra' | 'grab' | 'net';
 export interface AnimalCard {
   levelId: string;
   animalId: string;
   name: string;
   category: string;
+  categoryId?:string;
   description: string;
   displayNumber: number;
   /** Packaged resource paths, relative to game.js. */
@@ -17,6 +18,15 @@ export interface AnimalCard {
   completed: boolean;
   collected: boolean;
 }
+export type AdScene = Tool | 'energy' | 'revive';
+export type AdState = 'loading'|'playing'|'rewarded'|'closed'|'load-failed'|'play-failed'|'unavailable';
+export interface EconomyPresentation {
+  energy:{enabled:boolean;value:number;maximum:number;remainingMs:number;adAmount:number;adDailyLimit:number;adUsed:number};
+  signIn:{count:number;claimedToday:boolean;rewards:string[]};
+  milestones:{id:string;categoryId:string;name:string;count:number;collected:number;reward:string;status:'locked'|'available'|'claimed'}[];
+  rescue:{used:number;limit:number;chargeable:boolean;available:boolean;reason:string};
+  simulatedAds:boolean;
+}
 export interface ViewModel {
   screen: Screen;
   cards: AnimalCard[];
@@ -24,6 +34,13 @@ export interface ViewModel {
   selectedId: string;
   runtime: { grid: number[]; queue: Ball[][]; slots: (Ball | null)[]; rescueSlots?: (Ball | null)[] } | null;
   inventory: Record<Tool, number>;
+  categoryId?:string;
+  modalBase?:'home'|'album'|'play'|'rescue'|'levels';
+  adReturn?:'home'|'play'|'energy'|'inventory'|'rescue';
+  economy?:EconomyPresentation;
+  adScene?:AdScene;
+  adState?:AdState;
+  adReady?:boolean;
   grabMode: boolean;
   firstCatch: boolean;
   resumable: boolean;
@@ -37,9 +54,12 @@ export interface ViewModel {
 /** Logical pixels. Inset values are distances from each screen edge. Include the capsule in top. */
 export interface Viewport { width: number; height: number; top: number; right: number; bottom: number; left: number; pixelRatio?: number }
 export type ViewAction =
-  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'checkin' | 'tutorial' | 'music' | 'locate' | 'rules' | 'inventory' | 'hint' }
+  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'checkin' | 'tutorial' | 'music' | 'locate' | 'rules' | 'inventory' | 'hint' | 'energy' | 'rewards' | 'claim-signin' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }
+  | { type: 'ad'; scene:AdScene }
+  | { type: 'category';categoryId:string }
+  | { type: 'claim-milestone';id:string }
   | { type: 'pick'; column: number; row: number }
   | { type: 'tool'; tool: Tool };
 export interface FlightEvent { ballId: number; slot: number; color: number; pixel: number; remaining: number }

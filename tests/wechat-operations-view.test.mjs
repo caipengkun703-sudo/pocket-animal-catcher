@@ -1,0 +1,123 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {DEFAULT_CONFIG, rewardText} from '../packages/economy/config.mjs';
+import {readFile} from 'node:fs/promises';
+
+async function source(filename){
+  const {outputFiles}=await build({entryPoints:['wechat-minigame/src/'+filename],bundle:true,write:false,format:'esm',platform:'neutral'});
+  return import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
+}
+const {GameView}=await source('view.ts'),{NetMotion}=await source('net-motion.ts');
+const entry=JSON.parse(await readFile('campaign/v0251/stage1/levels/001.json','utf8'));
+const card={...entry,name:'小鸡',description:'家养动物资料',category:'家养动物',categoryId:'domestic',displayNumber:1,
+  portrait:'art.webp',silhouette:'shadow.webp',collected:false,completed:false,unlocked:true};
+const categories=['家养动物','森林动物','草原动物','海洋动物'];
+// Interleave the four categories as the real campaign does, independently of gallery display numbers.
+const cards=Array.from({length:100},(_,i)=>{
+  const g=i%4,n=Math.floor(i/4);return {...card,category:categories[g],categoryId:'group-'+g,animalId:'animal-'+i,
+    levelId:'level-'+i,displayNumber:g*25+n+1,collected:n<5,
+    portrait:'full-'+i,silhouette:'shadow-'+i,level:{...card.level,order:i+1}};
+});
+const milestones=categories.flatMap((name,g)=>DEFAULT_CONFIG.milestones.map(({count,reward})=>({
+  id:'group-'+g+'-'+count,categoryId:'group-'+g,name,count,collected:5,reward:rewardText(reward),status:count===5?'available':'locked'
+})));
+const economy={energy:{enabled:true,value:2,maximum:5,remainingMs:76000,adAmount:2,adDailyLimit:5,adUsed:1},
+  signIn:{count:0,claimedToday:false,rewards:DEFAULT_CONFIG.signIn.map(rewardText)},milestones,
+  rescue:{used:0,limit:1,chargeable:true,available:true,reason:''},simulatedAds:true};
+const model={cards,selectedId:cards[0].levelId,runtime:{grid:card.level.board.cells,queue:card.level.queue,
+  slots:Array(5).fill(null),rescueSlots:[null,null]},inventory:{...DEFAULT_CONFIG.initialTools},economy,
+  firstCatch:false,resumable:false,sound:true,music:true,grabMode:false};
+const vp={width:390,height:844,top:88,bottom:34,left:0,right:0,pixelRatio:2};
+function mounted(){
+  const labels=[],images=[];
+  const ctx=new Proxy({measureText:s=>({width:[...s].reduce((n,c)=>n+(c.charCodeAt(0)>127?13:7),0)}),
+    fillText:t=>labels.push(t),drawImage:p=>images.push(p),canvas:{width:780,height:1688}},{
+    get(target,k){if(k in target)return target[k];if(['createRadialGradient','createLinearGradient'].includes(k))return undefined;return ()=>{};}
+  });
+  const view=new GameView(ctx,path=>path);
+  return {view,labels,images,draw(screen,extra={},area=vp,now=1000){
+    labels.length=0;images.length=0;view.draw({...model,screen,...extra},area,now);return view.regions.map(r=>r.action);
+  }};
+}
+for(const [width,height,top,bottom] of [[320,568,66,16],[390,844,88,34]]){
+  test('运营弹窗命中范围限定在可见安全区域 '+width,()=>{
+    const {view,draw}=mounted();
+    for(const screen of ['home','album','detail','checkin','energy','inventory','rewards','rescue','advert','exit-confirm']){
+      draw(screen,{adReturn:'rescue',adState:'playing',adReady:true},{width,height,top,bottom,left:0,right:0});
+      for(const r of view.regions){
+        assert.ok(r.x>=0&&r.x+r.w<=width+.01&&r.y>=top-.01&&r.y+r.h<=height-bottom+.01,screen);
+        assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action,screen+' overlapping control');
+      }
+    }
+  });
+}
+test('图鉴独立于关卡顺序，按编号展示，切换分类后只展示本分类立绘与剪影',()=>{
+  const {view,labels,images,draw}=mounted();
+  const all=draw('album');
+  assert.equal(all.filter(a=>a.type==='category').length,5);
+  assert.deepEqual(all.filter(a=>a.type==='detail').slice(0,3).map(a=>a.animalId),['animal-0','animal-4','animal-8']);
+  assert.ok(labels.includes('森林动物 5/25'));
+  assert.ok(all.some(a=>a.type==='rewards'));
+  view.scrollBy(10000);
+  const forest=draw('album',{categoryId:'group-1'}).filter(a=>a.type==='detail');
+  assert.ok(forest.length>3&&forest.every(a=>Number(a.animalId.split('-')[1])%4===1));
+  assert.equal(forest[0].animalId,'animal-1');assert.ok(images.includes('full-1'));
+  view.scrollBy(10000);draw('album',{categoryId:'group-1'});assert.ok(images.includes('shadow-97'));
+});
+test('图鉴详情只允许关闭，首次解锁可继续、查看图鉴和回首页',()=>{
+  const {draw,labels,images}=mounted();
+  assert.deepEqual(draw('detail',{selectedId:'animal-99'}),[{type:'album'}]);
+  assert.equal(images.at(-1),'shadow-99');assert.ok(labels.includes('100 · 小鸡'));
+  assert.deepEqual(draw('win',{firstCatch:true}),[{type:'next'},{type:'album'},{type:'home'}]);
+  assert.ok(images.includes('full-0'));assert.ok(labels.includes('已加入动物图鉴'));
+});
+test('首页和补充对话框使用当前体力与倒计时，已满或今日用尽时没有领奖命中区',()=>{
+  const {draw,labels}=mounted();
+  assert.ok(draw('home').some(a=>a.type==='energy'));assert.ok(labels.includes('1:16 后恢复 1 点'));
+  assert.ok(draw('energy').some(a=>a.scene==='energy'));
+  for(const state of [{value:5},{adUsed:5},{enabled:false}]){
+    const a=draw('energy',{economy:{...economy,energy:{...economy.energy,...state}}});
+    assert.ok(!a.some(a=>a.scene==='energy'));
+  }
+});
+test('四种道具分别提供真实剩余库存和对应的获取入口',()=>{
+  const {draw,labels}=mounted(),actions=draw('inventory',{inventory:{undo:0,extra:1,grab:2,net:3}});
+  assert.deepEqual(actions.filter(a=>a.type==='ad').map(a=>a.scene),['undo','extra','grab','net']);
+  assert.ok(labels.includes('撤销 × 0'));assert.ok(labels.includes('捕捉网 × 3'));
+});
+test('签到与图鉴奖励按真实领取资格提供命中区；可滚动至海洋分类',()=>{
+  const {draw,view,labels}=mounted();
+  assert.ok(draw('checkin').some(a=>a.type==='claim-signin'));
+  assert.ok(!draw('checkin',{economy:{...economy,signIn:{...economy.signIn,claimedToday:true}}}).some(a=>a.type==='claim-signin'));
+  assert.ok(labels.includes('今天已领取'));
+  const rewards=draw('rewards');assert.ok(rewards.some(a=>a.id==='group-0-5'));assert.ok(!rewards.some(a=>a.id==='group-0-10'));
+  assert.ok(view.scrollBy(10000));draw('rewards');assert.ok(labels.some(t=>t.includes('海洋动物')));
+  const claimed=economy.milestones.map(m=>({...m,status:'claimed'}));
+  assert.ok(!draw('rewards',{economy:{...economy,milestones:claimed}}).some(a=>a.type==='claim-milestone'));
+});
+test('救援界面隔离棋盘命中；广告不可用可放弃，广告提前关闭无完成按钮',()=>{
+  const {draw,labels}=mounted();
+  assert.deepEqual(draw('rescue'),[{type:'ad',scene:'revive'},{type:'abandon'}]);
+  assert.deepEqual(draw('rescue',{economy:{...economy,rescue:{...economy.rescue,available:false}}}),[{type:'abandon'}]);
+  const pending=draw('advert',{adReturn:'rescue',adScene:'revive',adState:'playing',adReady:false});
+  assert.ok(labels.includes('捕捉槽位'));assert.ok(labels.includes('挑战受阻 · 失败救援'));
+  assert.deepEqual(pending,[{type:'sim-fail'},{type:'sim-close'}]);
+  assert.ok(draw('advert',{adState:'playing',adReady:true}).some(a=>a.type==='sim-complete'));
+  assert.deepEqual(draw('advert',{adState:'closed',adReady:false}),[{type:'close-ad'}]);
+});
+test('网效果逐次遮显已确认的源像素，可取消且不触碰实际网格',()=>{
+  const net=new NetMotion(),grid=[-1,-1,1,-1];
+  net.begin([0,1,3],4,1000);
+  assert.deepEqual(net.pending(grid,1000),[-1,4,1,4]);
+  assert.deepEqual(net.pending(grid,1086),[-1,-1,1,4]);
+  assert.equal(net.resolvedAt,1255);
+  assert.deepEqual(net.pending(grid,1400),grid);assert.ok(net.active(1400));
+  assert.ok(!net.active(2300));assert.equal(net.pending(grid,2300),grid);
+  net.reset();assert.ok(!net.active(1000));assert.deepEqual(grid,[-1,-1,1,-1]);
+});
+test('救援完成后仍展示两个可见救援槽，和解锁进度使用各自的独立数据',()=>{
+  const {draw,labels}=mounted();
+  draw('play',{economy:{...economy,rescue:{...economy.rescue,used:1}}});
+  assert.ok(labels.includes('救援区'));assert.ok(!labels.some(t=>t.includes('等待')));
+});

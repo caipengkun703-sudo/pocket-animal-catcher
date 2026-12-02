@@ -8,6 +8,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "build:wechat:test": "node wechat-minigame/build.mjs --test-ads",
+    "preview:wechat:test": "node wechat-minigame/preview.mjs --test-ads",
     "build:wechat": "node wechat-minigame/build.mjs",
     "preview:wechat": "node wechat-minigame/preview.mjs",
     "verify:wechat": "node wechat-minigame/verify-build.mjs",

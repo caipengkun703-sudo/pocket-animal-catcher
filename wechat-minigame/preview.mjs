@@ -5,12 +5,12 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {verifyCandidateReceipt} from './verify-preview.mjs';
 
-const root=fileURLToPath(new URL('./',import.meta.url)), dist=join(root,'dist');
+const root=fileURLToPath(new URL('./',import.meta.url)), test=process.argv.includes('--test-ads'),dist=join(root,test?'dist-test':'dist');
 const config=JSON.parse(await readFile(join(dist,'project.config.json'),'utf8'));
 if (config.compileType!=='game'||!/^wx[0-9a-f]{16}$/.test(config.appid??'')) throw Error('请填写本地小游戏 AppID 并重新构建。');
 if(process.platform!=='win32') throw Error('此预览命令适用于 Windows 微信开发者工具。');
-const cli=process.argv[2]||process.env.WECHAT_DEVTOOLS_CLI;
-const folder=join(root,'preview-local');
+const cli=process.argv.slice(2).find(arg=>arg!=='--test-ads')||process.env.WECHAT_DEVTOOLS_CLI;
+const folder=join(root,test?'preview-test-local':'preview-local');
 await mkdir(folder,{recursive:true});
 const work=await mkdtemp(join(folder,'issued-'));
 const raw=join(work,'qr'),info=join(work,'info.json');
@@ -30,7 +30,7 @@ try{
   const ext=bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a'?'png':bytes.subarray(0,3).toString('hex')==='ffd8ff'?'jpg':null;
   const receipt=JSON.parse(await readFile(info,'utf8'));
   if(!ext||!(receipt.size?.total>0))throw Error('预览响应缺少有效图片或包体信息。');
-  await verifyCandidateReceipt(info);
+  await verifyCandidateReceipt(info,dist);
   const image=join(folder,'animal-catcher-preview.'+ext);
   await rename(raw,image);await rename(info,join(folder,'preview-info.json'));
   await writeFile(join(folder,'latest.txt'),image+'\n');

@@ -13,21 +13,21 @@ export interface GameEntry {
 }
 export interface SaveStorage { get(key:string):string|undefined; set(key:string,value:string):void }
 export interface PlayerStats { completed:string[]; collected:string[]; inventory:Record<Tool,number> }
-export interface ActionResult { ok:boolean; message:string; events:CaptureEvent[] }
+export interface ActionResult { ok:boolean; message:string; events:CaptureEvent[]; net?:{pixels:number[];color:number} }
 interface Challenge {
   levelId:string; version:number; fingerprint?:string; state:RuntimeState; history:RuntimeState[];
 }
 interface Save { version:1; stats:PlayerStats; active:Challenge|null }
 export const SAVE_KEY = 'animal-catcher.wechat.player.v1';
 const BACKUP = SAVE_KEY + '.previous';
-const accepted = (events:CaptureEvent[] = [], message=''):ActionResult => ({ok:true,events,message});
-const rejected = (message:string):ActionResult => ({ok:false,events:[],message});
+export const accepted = (events:CaptureEvent[] = [], message=''):ActionResult => ({ok:true,events,message});
+export const rejected = (message:string):ActionResult => ({ok:false,events:[],message});
 const isIdList = (v:unknown):v is string[] => Array.isArray(v) && v.every(id=>typeof id==='string' && id.length>0) && new Set(v).size===v.length;
 const emptySave = ():Save => ({
   version:1, stats:{completed:[],collected:[],inventory:{...DEFAULT_CONFIG.initialTools}}, active:null,
 });
 
-function checkSnapshot(snapshot:RuntimeState,level:Level) {
+export function checkSnapshot(snapshot:RuntimeState,level:Level) {
   assertRuntime(snapshot);
   if (snapshot.grid.length!==level.board.cells.length ||
       snapshot.grid.some((color,i)=>color!==-1 && color!==level.board.cells[i])) throw Error('棋盘与关卡不匹配');
@@ -41,7 +41,7 @@ function checkSnapshot(snapshot:RuntimeState,level:Level) {
   if (!snapshot.completed.every(id=>original.has(id))) throw Error('完成记录与关卡不匹配');
 }
 
-function parseSave(raw:string,entries:readonly GameEntry[]):Save {
+export function parseSave(raw:string,entries:readonly GameEntry[]):Save {
   const save:Save = JSON.parse(raw), stats=save?.stats;
   if (save?.version!==1 || !stats || !isIdList(stats.completed) || !isIdList(stats.collected) ||
     !TOOLS.every(tool=>Number.isSafeInteger(stats.inventory?.[tool]) && stats.inventory[tool]>=0)) throw Error('存档格式无效');
@@ -68,7 +68,7 @@ export class GameSession<T extends GameEntry = GameEntry> {
   private save:Save = emptySave();
   private goodRaw:string|undefined;
   private storageBlocked=false;
-  private rules:Readonly<Rules>|null=null;
+  protected rules:Readonly<Rules>|null=null;
   private total=0;
   entry:T|null=null;
   runtime:RuntimeState|null=null;
@@ -77,9 +77,10 @@ export class GameSession<T extends GameEntry = GameEntry> {
   grabMode=false;
   notice='';
 
-  constructor(entries:readonly T[], storage:SaveStorage) {
+  constructor(entries:readonly T[], storage:SaveStorage, loadLegacy=true) {
     this.entries=entries;
     this.storage=storage;
+    if (!loadLegacy) return;
     try {
       const primary=storage.get(SAVE_KEY);
       if (primary) {
@@ -101,6 +102,7 @@ export class GameSession<T extends GameEntry = GameEntry> {
   }
 
   get stats():PlayerStats { return this.save.stats; }
+  protected get history():RuntimeState[]|undefined { return this.save.active?.history; }
   get resumable():boolean { return !!this.save.active; }
   get resumeLevelId():string|undefined { return this.save.active?.levelId; }
   isUnlocked(levelId:string):boolean {
@@ -120,12 +122,12 @@ export class GameSession<T extends GameEntry = GameEntry> {
     }
   }
 
-  private show(entry:T, state:RuntimeState, rules:Readonly<Rules>) {
+  protected show(entry:T, state:RuntimeState, rules:Readonly<Rules>) {
     this.entry=entry; this.runtime=state; this.rules=rules;
     this.total=entry.level.board.cells.reduce((n,c)=>n+Number(c>=0),0);
     this.outcome=runtimeOutcome(rules,state); this.firstCatch=false; this.grabMode=false;
   }
-  private openNew(entry:T):ActionResult {
+  protected openNew(entry:T):ActionResult {
     const rules=runtimeFor(entry.level), state=initialRuntime(entry.level);
     const active={levelId:entry.levelId,version:entry.version,fingerprint:entry.fingerprint,state,history:[]};
     if (!this.write({...this.save,active})) return rejected(this.notice);
@@ -147,7 +149,7 @@ export class GameSession<T extends GameEntry = GameEntry> {
     return accepted();
   }
 
-  private finish(state:RuntimeState,history:RuntimeState[],tool?:Tool,events:CaptureEvent[]=[]):ActionResult {
+  protected finish(state:RuntimeState,history:RuntimeState[],tool?:Tool,events:CaptureEvent[]=[]):ActionResult {
     const entry=this.entry!, outcome=runtimeOutcome(this.rules!,state);
     const stats={...this.stats,inventory:{...this.stats.inventory}};
     if (tool) stats.inventory[tool]--;
@@ -162,7 +164,7 @@ export class GameSession<T extends GameEntry = GameEntry> {
   private turn(proposed:RuntimeState,tool?:Tool):ActionResult {
     const {state,events}=settleRuntime(this.rules!,proposed);
     activateRuntimeBonds(this.rules!,state,this.total);
-    const history=[...this.save.active!.history,this.runtime!].slice(-20);
+    const history=[...this.history!,this.runtime!].slice(-20);
     return this.finish(state,history,tool,events);
   }
   firstLegalColumn():number|null {
@@ -187,9 +189,9 @@ export class GameSession<T extends GameEntry = GameEntry> {
     return this.turn(proposed,this.grabMode?'grab':undefined);
   }
   tool(tool:Tool):ActionResult {
-    if (this.outcome!=='play' || !this.runtime || !this.rules || !this.save.active) return rejected('请在挑战中使用道具。');
-    if (!this.stats.inventory[tool]) return rejected('道具已用完，当前版本暂无广告补充。');
-    const history=this.save.active.history;
+    if (this.outcome!=='play' || !this.runtime || !this.rules || !this.history) return rejected('请在挑战中使用道具。');
+    if (!this.stats.inventory[tool]) return rejected('道具已用完。');
+    const history=this.history;
     if (tool==='undo') {
       if (!history.length) return rejected('还没有可撤回的捕捉操作。');
       return this.finish(history[history.length-1],history.slice(0,-1),'undo');
@@ -206,12 +208,17 @@ export class GameSession<T extends GameEntry = GameEntry> {
     }
     const state:RuntimeState=structuredClone(this.runtime);
     const available=[...new Set(state.grid.filter((c,i)=>c>=0 && this.rules!.exposed(state.grid,i)))];
-    const plan=this.rules.findBalancedNetPlan(state.grid,state.queue,state.slots,available);
+    const occupied=state.rescueSlots.some(Boolean)?[...state.slots,...state.rescueSlots]:state.slots;
+    const plan=this.rules.findBalancedNetPlan(state.grid,state.queue,occupied,available);
     if (!plan?.pixels.length) return rejected('当前没有可用的捕捉网方案。');
     for (const pixel of plan.pixels) state.grid[pixel]=-1;
     const retained=new Set(plan.slots.map(ball=>ball?.id));
-    for (const b of state.slots) if (b && !retained.has(b.id)) state.completed.push(b.id);
-    state.queue=plan.queue; state.slots=plan.slots;
-    return this.turn(state,'net');
+    for (const b of occupied) if (b && !retained.has(b.id)) state.completed.push(b.id);
+    state.queue=plan.queue;
+    if (occupied!==state.slots) state.rescueSlots=[plan.slots[state.slots.length],plan.slots[state.slots.length+1]];
+    state.slots=plan.slots.slice(0,state.slots.length);
+    const result=this.turn(state,'net');
+    if (result.ok) result.net={pixels:plan.pixels,color:plan.color};
+    return result;
   }
 }

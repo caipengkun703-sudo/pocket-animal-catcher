@@ -26,9 +26,9 @@ export function checkReceipt(invoice, expected) {
   return {total,packages};
 }
 
-export async function verifyCandidateReceipt(invoicePath) {
+export async function verifyCandidateReceipt(invoicePath, directory) {
   const root=fileURLToPath(new URL('./',import.meta.url));
-  const dist=join(root,'dist');
+  const dist=directory??join(root,'dist');
   const game=JSON.parse(await readFile(join(dist,'game.json'),'utf8'));
   const expected=new Map([['main',0],...game.subpackages.map(({name})=>[name,0])]);
   const files=await readdir(dist,{recursive:true,withFileTypes:true});
@@ -51,7 +51,7 @@ export async function verifyCandidateReceipt(invoicePath) {
 async function verify(){
   const invoicePath=fileURLToPath(new URL('./preview-local/preview-info.json',import.meta.url));
   const result=await verifyCandidateReceipt(invoicePath);
-  await writeFile(new URL('../docs/v0261.1/preview-sizes.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
+  await writeFile(new URL('../docs/v0262/preview-sizes.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
   console.log('官方预览已核对 '+result.packages.length+' 个包，合计 '+result.total+' 字节');
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)await verify();

@@ -11,13 +11,13 @@ import {confirmSelection} from '../../game/capture-turn.mjs';
 import {playerRulesPlugin} from '../../scripts/v0250/web-rules.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const d=new URL('../../docs/v0261.1/',import.meta.url);
+const d=new URL('../../docs/v0262/',import.meta.url);
 const bundled=await build({configFile:false,root,logLevel:'error',plugins:[playerRulesPlugin()],
-  build:{target:'es2018',write:false,minify:false,lib:{entry:fileURLToPath(new URL('../src/session.ts',import.meta.url)),formats:['es']}}});
+  build:{target:'es2018',write:false,minify:false,lib:{entry:fileURLToPath(new URL('../src/operations-session.ts',import.meta.url)),formats:['es']}}});
 const compiled=[bundled].flat()[0].output.find(o=>o.type==='chunk');
-const {GameSession}=await import('data:text/javascript;base64,'+Buffer.from(compiled.code).toString('base64'));
+const {OperationsSession}=await import('data:text/javascript;base64,'+Buffer.from(compiled.code).toString('base64'));
 const {entries,images}=await prepareReleaseContent();
-const source=await readReleaseEntries(),session=new GameSession(entries,new Map());
+const source=await readReleaseEntries(),session=new OperationsSession(entries,new Map());
 const rows=[];
 for(const [index,stage] of entries.entries()){
   const {level}=stage,{proof}=source[index],pixels=level.board.cells.filter(v=>v!==-1).length;

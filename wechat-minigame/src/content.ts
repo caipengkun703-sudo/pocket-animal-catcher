@@ -9,6 +9,7 @@ export interface Stage {
   animalId: string;
   name: string;
   category: string;
+  categoryId: string;
   caption: string;
   displayNumber: number;
   collection: string;

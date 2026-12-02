@@ -1,0 +1,205 @@
+import {DEFAULT_CONFIG,assertConfig,rewardText,type EconomyConfig} from '../../packages/economy/config.mjs';
+import {
+  dayKey,energyView,milestoneView,newEconomy,reduceEconomy,type EconomyResult,type ChallengeRecord,
+} from '../../packages/economy/model.mjs';
+import {emptyLibrary,emptyPlayer,type Library} from '../../packages/operations/model.mjs';
+import {runtimeFor,runtimeOutcome,planRescue,type RuntimeState,type CaptureEvent} from '../../packages/runtime-rescue/index.mjs';
+import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type GameEntry,type SaveStorage,type PlayerStats,type Tool} from './session';
+import {SaveJournal,type OperationsSave} from './operations-save';
+import type {EconomyPresentation} from './view-model';
+
+interface Options {config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
+let serial=0;
+const message=(e:unknown)=>e instanceof Error?e.message:String(e);
+type Action=Record<string,unknown>;
+function initial(config:EconomyConfig,now:number):OperationsSave {
+  return {version:2,player:emptyPlayer(),economy:newEconomy(config,now),settlements:{},reviveAds:{},legacyCompleted:[],legacyCollected:[]};
+}
+function readLegacy(entries:readonly GameEntry[],storage:SaveStorage) {
+  const primary=storage.get(SAVE_KEY),backup=storage.get(SAVE_KEY+'.previous');
+  for(const raw of [primary,backup])if(raw){try{return {save:parseSave(raw,entries),recovered:raw!==primary};}catch{/* Use last valid v1. */}}
+  if(primary||backup)throw Error('旧存档及备份无法读取，原数据已保留。');
+}
+
+/** Gameplay still uses the existing platform-neutral pick/tool implementation.
+ * The web reducer commits its runtime, inventory, settlement and collection together. */
+export class OperationsSession<T extends GameEntry=GameEntry> extends GameSession<T> {
+  readonly config:EconomyConfig;
+  private readonly now:()=>number;
+  private readonly makeId:()=>string;
+  private readonly library:Library;
+  private readonly journal:SaveJournal;
+  private data:OperationsSave;
+  private blocked=false;
+  private playerStats:PlayerStats;
+  private viewCache?:{revision:number;second:number;view:EconomyPresentation};
+  constructor(entries:readonly T[],storage:SaveStorage,options:Options={}){
+    super(entries,storage,false);
+    this.config=assertConfig(structuredClone(options.config??{...DEFAULT_CONFIG,simulatedAds:false}));
+    this.now=options.now??Date.now;this.makeId=options.makeId??defaultId;
+    this.journal=new SaveJournal(storage);
+    this.library=emptyLibrary();
+    this.library.entries=entries.map((entry,i)=>({...entry,name:entry.level.name,sortOrder:i+1,enabled:true,archived:false,proof:null,analysisSummary:null}));
+    this.data=initial(this.config,this.now());
+    this.playerStats={completed:[],collected:[],inventory:this.economy.inventory};
+    try{
+      const saved=this.journal.read();
+      if(saved)this.data=saved;
+      else this.migrate(storage);
+      this.apply([{type:'read'}]);
+      if(this.journal.recovered)this.notice='已从上一份有效运营存档恢复进度。';
+    }catch(e){
+      this.blocked=true;this.notice=message(e);
+    }
+    this.syncStats();
+  }
+  private migrate(storage:SaveStorage){
+    const legacy=readLegacy(this.entries,storage);
+    if(!legacy)return;
+    const {stats,active}=legacy.save,now=this.now(),when=new Date(now).toISOString();
+    this.data.economy=newEconomy(this.config,now,stats.inventory);
+    const byAnimal=new Map(this.entries.map(e=>[e.animalId,e]));
+    const byLevel=new Map(this.entries.map(e=>[e.levelId,e]));
+    for(const id of stats.completed){
+      const e=byLevel.get(id);
+      if(e)this.data.player.completed[id]={animalId:e.animalId,version:e.version,firstAt:when};
+      else this.data.legacyCompleted.push(id);
+    }
+    for(const id of stats.collected){
+      const e=byAnimal.get(id);
+      if(e)this.data.player.unlocked[id]={levelId:e.levelId,firstAt:when};
+      else this.data.legacyCollected.push(id);
+    }
+    if(active){
+      const id=this.makeId();
+      const update=reduceEconomy(this.economy,{type:'begin',id,levelId:active.levelId},this.context());
+      const challenge=update.state.sessions[id];
+      challenge.runtime=active.state;challenge.history=active.history;
+      challenge.started=active.state.serial>0||active.history.length>0||active.state.extraMode!==0;
+      this.data.economy=update.state;
+    }
+    if(legacy.recovered)this.notice='已从旧版备份恢复进度。';
+  }
+  private context(player=this.data.player){return {library:this.library,config:this.config,player,now:this.now()};}
+  private syncStats(){
+    const next=this.data.player;
+    const completed=[...Object.keys(next.completed),...this.data.legacyCompleted],collected=[...Object.keys(next.unlocked),...this.data.legacyCollected];
+    const before=this.playerStats;
+    this.playerStats={inventory:this.economy.inventory,
+      completed:completed.length===before.completed.length&&completed.every((v,i)=>v===before.completed[i])?before.completed:completed,
+      collected:collected.length===before.collected.length&&collected.every((v,i)=>v===before.collected[i])?before.collected:collected};
+  }
+  get economy(){return this.data.economy;}
+  get challenge():ChallengeRecord|null {const id=this.economy.activeSessionId;return id?this.economy.sessions[id]:null;}
+  get rescuePending(){return this.challenge?.status==='rescue-pending';}
+  override get stats(){return this.playerStats;}
+  override get resumable(){return !!this.challenge;}
+  override get resumeLevelId(){return this.challenge?.levelId;}
+  protected override get history(){return this.challenge?.history;}
+  getEnergy(){return energyView({clock:this.economy.clock,energy:this.economy.energy},this.config,this.now());}
+  getMilestones(categoryId?:string){
+    return milestoneView(this.economy,this.config,this.library,this.data.player).filter(m=>!categoryId||m.categoryId===categoryId);
+  }
+  presentation():EconomyPresentation{
+    const now=this.now(),second=Math.floor(now/1000),revision=this.economy.revision;
+    if(this.viewCache?.second===second&&this.viewCache.revision===revision)return this.viewCache.view;
+    const day=dayKey(now),c=this.config.energy,v=this.challenge;
+    let available=false,reason='';
+    if(v?.status==='rescue-pending')try{planRescue(runtimeFor(v.level),v.runtime);available=v.revives<v.reviveLimit;}catch(e){reason=message(e);}
+    const view:EconomyPresentation={
+      energy:{...this.getEnergy(),adAmount:c.adAmount,adDailyLimit:c.adDailyLimit,adUsed:this.economy.adDays[day]??0},
+      signIn:{count:this.economy.signIn.count,claimedToday:day<=this.economy.signIn.lastDay,rewards:this.config.signIn.map(rewardText)},
+      milestones:this.getMilestones().map(m=>({...m,reward:rewardText(m.reward)})),
+      simulatedAds:this.config.simulatedAds,rescue:{available,reason,limit:v?.reviveLimit??this.config.reviveLimit,used:v?.revives??0,chargeable:!!v?.chargeable}
+    };
+    this.viewCache={second,revision,view};return view;
+  }
+  private apply(actions:Action[]):EconomyResult{
+    if(this.blocked)throw Error(this.notice);
+    let next={...this.data},result:EconomyResult={};
+    for(const action of actions){
+      const update=reduceEconomy(next.economy,action,this.context(next.player));
+      next={...next,economy:update.state,player:update.player};result=update.result;
+      if(result.warning)throw Error(result.warning);
+      if(action.sessionId && ['won','lost','exited'].includes(result.status??'')){
+        const id=String(action.sessionId),v=next.economy.sessions[id];
+        // The ledger and compact receipt retain lifetime settlement identity. Final boards
+        // cannot resume and would otherwise exhaust WeChat storage after a few dozen games.
+        const {runtime,level,history,...summary}=v;
+        next.settlements={...next.settlements,[id]:summary};delete next.economy.sessions[id];
+        next.reviveAds={...next.reviveAds};
+        for(const [key,ad] of Object.entries(next.economy.ads))if(ad.sessionId===id){
+          next.reviveAds[key]=ad;delete next.economy.ads[key];
+        }
+      }
+    }
+    try{this.journal.write(next);}catch{throw Error('进度保存失败，请检查微信存储空间后重试。');}
+    this.data=next;this.syncStats();
+    return result;
+  }
+  private perform(fn:()=>ActionResult):ActionResult{try{return fn();}catch(e){return rejected(message(e));}}
+  private openBoard(){
+    const v=this.challenge,entry=this.entries.find(e=>e.levelId===v?.levelId);
+    if(!v||!entry)return rejected('没有进行中的挑战。');
+    this.show({...entry,level:v.level,version:v.version},v.runtime,runtimeFor(v.level));return accepted();
+  }
+  override resume(){return this.openBoard();}
+  protected override openNew(entry:T){
+    return this.perform(()=>{
+      if(this.challenge)return rejected('请先继续或结束当前挑战。');
+      const id=this.makeId();
+      if(this.data.settlements[id])return rejected('挑战编号重复，请重试。');
+      this.apply([{type:'begin',id,levelId:entry.levelId}]);return this.openBoard();
+    });
+  }
+  override retry(){
+    if(!this.entry)return rejected('请先选择关卡。');
+    const entry=this.entry,v=this.challenge;
+    if(v){
+      const ended=this.exitChallenge();if(!ended.ok)return ended;
+    }
+    return this.openNew(entry);
+  }
+  exitChallenge(){
+    return this.perform(()=>{
+      const v=this.challenge;
+      if(v)this.apply([{type:'finish',sessionId:v.id,expectedRevision:v.revision,status:v.status==='rescue-pending'?'lost':'exited'}]);
+      return super.home();
+    });
+  }
+  abandonRescue(){
+    return this.perform(()=>{
+      const v=this.challenge;
+      if(!v||v.status!=='rescue-pending')return rejected('没有待救援的挑战。');
+      this.apply([{type:'finish',sessionId:v.id,expectedRevision:v.revision,status:'lost'}]);
+      this.outcome='lose';this.firstCatch=false;return accepted();
+    });
+  }
+  protected override finish(state:RuntimeState,history:RuntimeState[],tool?:Tool,events:CaptureEvent[]=[]){
+    return this.perform(()=>{
+      const v=this.challenge;
+      if(!v||!this.rules)return rejected('本局已结束。');
+      const outcome=runtimeOutcome(this.rules,state);
+      const actions:Action[]=[{type:'checkpoint',sessionId:v.id,expectedRevision:v.revision,
+        started:true,tool,operationId:tool?v.id+'-'+v.revision:undefined,runtime:state,history}];
+      if(outcome!=='play')actions.push({type:outcome==='win'?'finish':'fail',status:'won',sessionId:v.id,expectedRevision:v.revision+1});
+      const result=this.apply(actions);
+      this.runtime=this.challenge?.runtime??state;this.outcome=outcome;this.grabMode=false;this.firstCatch=result.newAnimal===true;
+      return accepted(events);
+    });
+  }
+  signIn(){return this.perform(()=>{const r=this.apply([{type:'sign-in'}]);return accepted([],rewardText(r.reward!));});}
+  claimMilestone(id:string){return this.perform(()=>{const r=this.apply([{type:'milestone',id}]);return accepted([],rewardText(r.reward!));});}
+  readonly adStore={dispatch:async(action:Action)=>{
+    if(!['ad-begin','ad-state','ad-claim'].includes(String(action.type)))throw Error('未知广告操作。');
+    const old=this.data.reviveAds[String(action.id)];
+    if(old){
+      if(action.type==='ad-claim'&&old.claimed)return {state:this.economy,player:this.data.player,result:{alreadyClaimed:true},config:this.config};
+      throw Error('广告流水已结束。');
+    }
+    const result=this.apply([action]);
+    if(result.session && this.entry?.levelId===result.session.levelId)this.openBoard();
+    return {state:this.economy,player:this.data.player,result,config:this.config};
+  }};
+}

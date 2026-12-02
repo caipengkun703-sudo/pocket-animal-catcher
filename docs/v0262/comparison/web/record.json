@@ -1,0 +1,136 @@
+{
+  "environment": "Windows desktop Chrome 158.0.8127.37, real production web build over loopback, emulated touch, 390×757 CSS px",
+  "release": "player-dist",
+  "screens": [
+    {
+      "name": "signin",
+      "sha256": "3102c9a50df5daddad0eb4afe8938b4aea1f1b49a78252710b65829451c407f3"
+    },
+    {
+      "name": "inventory",
+      "sha256": "1417e43e48bbc82f9fdbfc3c93810344c9e761cf56bec223a673a9d1ab4a9165"
+    },
+    {
+      "name": "ad-unavailable",
+      "sha256": "44328535f7858c37581dc6c1cd502d153de46ca4cccfeedad25502ea737ce314"
+    },
+    {
+      "name": "album",
+      "sha256": "8d439ae511a9255ad7ce104520a25b6118d200dbfd87407dd762d72e235a4f5c"
+    },
+    {
+      "name": "detail",
+      "sha256": "6e55f9ccba4bb72f97317e39f02a16f78efb6d8730e700a131acc05824136959"
+    },
+    {
+      "name": "milestones",
+      "sha256": "d83e820ea9ec89f2e00f2fc5bcb475c2e336801784fe1414465fc73aa02cab2a"
+    },
+    {
+      "name": "first-win",
+      "sha256": "1f26edbae302dd686964617bb525bd3d087349606e97a5e9ad39e3818d97d168"
+    },
+    {
+      "name": "rescue",
+      "sha256": "557ff541fff9a973f9033377def6886b07acec54d36543eca35053c87b49dc5d"
+    },
+    {
+      "name": "loss",
+      "sha256": "c8916e710112abf7110e74c53d4a6c660791b374926b95b34fc7e7625e86b996"
+    },
+    {
+      "name": "energy",
+      "sha256": "a58ab75fa1bad54bbc788face79d7501c910b64e3c12c854857017c7bddf8029"
+    }
+  ],
+  "errors": [],
+  "inputs": [
+    {
+      "levelId": "expert-animal-domestic-001",
+      "case": "first win",
+      "columns": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "levelId": "expert-animal-domestic-001",
+      "case": "rescue offered, abandon, loss",
+      "columns": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "screen": "energy",
+      "description": "Isolated validated snapshot, levels 1–5 completed with matching collections, energy 0. Dialog opened by tapping level 6."
+    }
+  ],
+  "productionAd": "道具背包广告暂不可用，可继续游戏。撤销 × 3广告获取 +1增加槽位 × 3广告获取 +1随手拿 × 3广告获取 +1捕捉网 × 3广告获取 +1获取与消耗记录（最近30笔）2026/12/2 17:22:16 · sign-in · {}2026/12/2 17:22:15 · initial-tools · {\"undo\":3,\"extra\":3,\"grab\":3,\"net\":3}关闭",
+  "passed": true
+}

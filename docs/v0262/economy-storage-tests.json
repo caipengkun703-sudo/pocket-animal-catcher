@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-02T09:32:23.852Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.22.0"
+  },
+  "command": "node --test --test-reporter=tap tests/wechat-operations.test.mjs tests/wechat-session.test.mjs tests/rescue-runtime.test.mjs",
+  "exit": 0,
+  "tests": 36,
+  "pass": 36,
+  "fail": 0,
+  "skipped": 0
+}

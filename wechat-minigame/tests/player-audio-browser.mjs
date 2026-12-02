@@ -9,7 +9,8 @@ import {readReleaseEntries} from '../build.mjs';
 import {installCanvasHost} from './canvas-host.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)), dist=join(root,'wechat-minigame/dist');
-const docs=join(root,'docs/v0261.1/audio');await mkdir(docs,{recursive:true});
+const operations=process.argv.includes('--operations');
+const docs=join(root,operations?'docs/v0262/audio':'docs/v0261.1/audio');await mkdir(docs,{recursive:true});
 const bytes=await readFile(join(dist,'game.js')), temp=await mkdtemp(join(tmpdir(),'animal-wx-audio-')), shell=join(temp,'index.html');
 await writeFile(shell,'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+pathToFileURL(dist+'/').href+'"><style>*{margin:0}canvas{display:block;width:100vw;height:100vh;touch-action:none}</style><body><script src="game.js"></script>');
 const browser=await chromium.launch({channel:'chrome'});
@@ -59,6 +60,7 @@ try{
   await label('重开');
   for(let i=0;i<5;i++)await pick(0);
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/fail.mp3')));
+  if(operations)await label('放弃挑战');
   await label('重新挑战');
   const [entry]=await readReleaseEntries();
   for(const column of entry.proof.path)await pick(column);
@@ -70,8 +72,9 @@ try{
   await page.touchscreen.tap(6,6);assert.equal(await page.evaluate(()=>players.filter(p=>!p.paused).length),0);
   await label('音乐关');await page.waitForFunction(()=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused));
   assert.ok(await page.evaluate(()=>testProbe.labels.some(l=>l.t.includes('音效关'))));assert.deepEqual(errors,[]);
-  assert.equal(samples.filter(r=>r.kind==='error').length,0);
-  const metadata={environment:'Windows Chrome with real local MP3 playback via WX API host adapter, offline. Physical device and speaker unverified.',browser:browser.version(),gameJsSha256:createHash('sha256').update(bytes).digest('hex'),
+  assert.deepEqual(samples.filter(r=>r.kind==='error'||r.kind==='rejected'),[]);
+  assert.equal(createHash('sha256').update(await readFile(join(dist,'game.js'))).digest('hex'),createHash('sha256').update(bytes).digest('hex'),'测试期间构建已变更，请重新执行');
+  const metadata={verifiedAt:new Date().toISOString(),environment:'Windows Chrome with real local MP3 playback via WX API host adapter, offline. Physical device and speaker unverified.',browser:browser.version(),gameJsSha256:createHash('sha256').update(bytes).digest('hex'),
     homeSeconds,battleSeconds,sameMusicResource:home,pathsPlayed:[...new Set(samples.filter(x=>x.kind==='playing').map(x=>x.filename))],foregroundMusicResumed:true,firstStageProofMoves:entry.proof.path.length,fullLossAndWin:true,independentSettingsAfterReload:true,pageErrors:errors,mediaEvents:samples};
   await writeFile(join(docs,'player-playback.json'),JSON.stringify(metadata,null,2)+'\n');
   console.log(JSON.stringify({pathsPlayed:metadata.pathsPlayed,homeSeconds,battleSeconds,foregroundMusicResumed:true}));

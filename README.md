@@ -1,4 +1,10 @@
-# 动物捕捉器 · 微信小游戏 V0.26.1.1
+# 动物捕捉器 · 微信小游戏 V0.26.2
+
+微信开发者工具导入 `D:\AnimalCatcher\v0262\wechat-minigame\dist` 即可试玩。测试广告和失败复活使用同级 `dist-test`，该包使用独立存档。100 种卡通动物、体力、道具、七日签到及分类图鉴奖励已接入。
+
+[微信导入说明](wechat-minigame/README.md) · [40 项验收](docs/v0262/README.md) · [运营界面对比与实际录像](docs/v0262/comparison/README.md) · [存档迁移说明](docs/v0262/微信本地存档与运营验证.md)
+
+## 微信小游戏 V0.26.1.1 历史交付
 
 微信开发者工具选择「小游戏 → 导入」，打开 `D:\AnimalCatcher\v0261.1\wechat-minigame\dist`。首次进入显示正式首页。点「开始捕捉」进入正常关卡，旧存档可继续挑战。手机扫码后请重点体验首触播放原曲、连续选球时色块入球，以及微信切后台后的声音恢复。[导入与手机试玩](wechat-minigame/README.md)
 
