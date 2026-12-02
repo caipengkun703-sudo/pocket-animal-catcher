@@ -155,7 +155,7 @@ export class GameSession<T extends GameEntry = GameEntry> {
     if (first) stats.collected=[...stats.collected,entry.animalId];
     if (won && !stats.completed.includes(entry.levelId)) stats.completed=[...stats.completed,entry.levelId];
     const active=outcome==='play'?{levelId:entry.levelId,version:entry.version,fingerprint:entry.fingerprint,state,history}:null;
-    if (!this.write({version:1,stats,active})) return rejected(this.notice);
+    if (!this.write({...this.save,stats,active})) return rejected(this.notice);
     this.runtime=state; this.outcome=outcome; this.firstCatch=first; this.grabMode=false;
     return accepted(events);
   }

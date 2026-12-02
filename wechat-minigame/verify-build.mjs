@@ -1,33 +1,57 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readdir,readFile} from 'node:fs/promises';
-import {prepareContent} from './build.mjs';
+import {join,relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {artPackage,prepareReleaseContent,readReleaseEntries} from './build.mjs';
+import {musicFiles} from './music.mjs';
 
-const out=new URL('./dist/',import.meta.url);
-const {entries,images}=await prepareContent();
-const config=JSON.parse(await readFile(new URL('project.config.json',out),'utf8'));
-const game=JSON.parse(await readFile(new URL('game.json',out),'utf8'));
+const out=fileURLToPath(new URL('./dist/',import.meta.url));
+const {entries,images}=await prepareReleaseContent();
+const music=await musicFiles();
+const source=await readReleaseEntries();
+const read=path=>readFile(join(out,path));
+const json=async path=>JSON.parse(await read(path));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const config=await json('project.config.json'),game=await json('game.json');
 assert.equal(config.compileType,'game');
 assert.equal(game.deviceOrientation,'portrait');
 if(config.appid!==undefined)assert.match(config.appid,/^wx[0-9a-f]{16}$/);
-const files=await readdir(out,{recursive:true,withFileTypes:true});
-const buildFiles=files.filter(file=>file.isFile()&&file.name!=='project.private.config.json');
-assert.equal(buildFiles.length,images.size+3,'构建目录中出现了额外的文件，请将非玩家文件移出后再打包');
-const script=await readFile(new URL('game.js',out),'utf8');
-assert.ok(script.length>0);
+const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order)))];
+assert.equal(packages.length,10);
+assert.deepEqual(game.subpackages,packages.map(name=>({name,root:name+'/'})));
+const members=await readdir(out,{recursive:true,withFileTypes:true});
+const actual=members.filter(item=>item.isFile()).map(item=>relative(out,join(item.parentPath,item.name)).replaceAll('\\','/'))
+  .filter(path=>path!=='project.private.config.json').sort();
+const expected=['game.js','game.json','project.config.json',...images.keys(),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
+assert.deepEqual(actual,expected,'构建目录必须只含已登记的玩家文件');
+const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
 assert.doesNotMatch(script,/\bwx\.(?:request|connectSocket|uploadFile|downloadFile)\s*\(/);
-const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-for(const [path,source] of images)assert.equal(sha(await readFile(new URL(path,out))),sha(source));
+for(const [path,original] of images)assert.equal(sha(await read(path)),sha(original));
+for(const [path,original] of music)assert.equal(sha(await read(path)),sha(original));
 for(const [i,entry] of entries.entries()){
   assert.ok(script.includes(entry.fingerprint),'缺少真实队列指纹 '+entry.levelId);
-  const src=new URL('../campaign/v0251/stage1/levels/'+String(i+1).padStart(3,'0')+'.json',import.meta.url);
-  const {proof}=JSON.parse(await readFile(src,'utf8'));
-  assert.ok(!script.includes(JSON.stringify(proof.path)),'玩家包包含研发证明');
+  assert.ok(!script.includes(JSON.stringify(source[i].proof.path)),'玩家包包含研发证明');
 }
-const gameJsBytes=Buffer.byteLength(script);
-const total=gameJsBytes+[...images.values()].reduce((n,bytes)=>n+bytes.length,0)
-  +(await readFile(new URL('game.json',out))).length+(await readFile(new URL('project.config.json',out))).length;
-assert.ok(total<4*1024*1024);
-console.log(JSON.stringify({gameJsBytes,packageBytes:total,pngFiles:images.size,playerFiles:buildFiles.length,gameJsSha256:sha(script),
-  levels:entries.map(({levelId,animalId,version,name,fingerprint})=>({levelId,animalId,version,name,fingerprint,replayed:true}))},null,2));
+const groups=new Map(['main',...packages].map(name=>[name,0]));
+for(const path of actual){
+  const name=groups.has(path.split('/')[0])?path.split('/')[0]:'main';
+  groups.set(name,groups.get(name)+(await read(path)).length);
+}
+const main=groups.get('main'),total=[...groups.values()].reduce((sum,n)=>sum+n,0);
+assert.ok(main<=4*1024*1024 && total<=30*1024*1024);
+const report={
+  gameJsSha256:sha(script),gameJsBytes:Buffer.byteLength(script),mainPackageBytesIncludingProjectConfig:main,
+  buildBytesIncludingProjectConfig:total,files:actual.length,configuredAppId:Boolean(config.appid),
+  gallery:{files:images.size,bytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Original transparent 512 x 512 PNG'},
+  rawLevelJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(e=>e.level))),
+  levelDataMeasurement:'Canonical compact JSON length of the 100 boards, before TypeScript bundling; already represented in game.js.',
+  mediaAudioBytes:[...music.values()].reduce((sum,b)=>sum+b.length,0),
+  audioMedia:Object.fromEntries([...music].map(([path,b])=>[path,b.length])),
+  audioNote:'Two packaged MP3 loops. Synthesized sound effects and audio driver are counted within game.js.',
+  subpackages:Object.fromEntries([...groups].filter(([name])=>name!=='main')),
+  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-02',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
+  levels:entries.map(({levelId,animalId,version,level,fingerprint})=>({order:level.order,levelId,animalId,version,fingerprint}))
+};
+console.log(JSON.stringify(report,null,2));

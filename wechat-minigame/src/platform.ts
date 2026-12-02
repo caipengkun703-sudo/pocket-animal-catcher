@@ -1,4 +1,5 @@
 import type {Viewport} from './view-model';
+import type {LocalMusicPlayer} from './audio';
 
 interface Area { left:number; top:number; right:number; bottom:number }
 interface WindowInfo { windowWidth:number; windowHeight:number; pixelRatio:number; safeArea?: Area }
@@ -13,8 +14,12 @@ export interface WxPlatform {
   getStorageSync(key:string): unknown;
   setStorageSync(key:string,value:string):void;
   createWebAudioContext?(): AudioContext;
+  createInnerAudioContext?(): LocalMusicPlayer;
+  loadSubpackage?(options:{name:string;success:()=>void;fail:(reason:unknown)=>void}):unknown;
+  onMemoryWarning?(callback:()=>void):void;
   showModal?(options:{title:string;content:string;showCancel:boolean}):void;
   onTouchStart(callback:(event:Touches)=>void):void;
+  onTouchMove?(callback:(event:Touches)=>void):void;
   onTouchEnd(callback:(event:Touches)=>void):void;
   onTouchCancel(callback:(event:Touches)=>void):void;
   onHide(callback:()=>void):void;

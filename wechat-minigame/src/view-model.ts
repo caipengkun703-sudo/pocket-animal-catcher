@@ -1,6 +1,6 @@
 import type { Ball } from '../../packages/core/index.js';
 
-export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose';
+export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'checkin' | 'tutorial';
 export type Tool = 'undo' | 'extra' | 'grab' | 'net';
 export interface AnimalCard {
   levelId: string;
@@ -29,12 +29,13 @@ export interface ViewModel {
   resumable: boolean;
   resumeLevelId?: string;
   sound: boolean;
+  music?: boolean;
   toast?: string;
 }
 /** Logical pixels. Inset values are distances from each screen edge. Include the capsule in top. */
 export interface Viewport { width: number; height: number; top: number; right: number; bottom: number; left: number; pixelRatio?: number }
 export type ViewAction =
-  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' }
+  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'checkin' | 'tutorial' | 'music' | 'locate' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }
   | { type: 'pick'; column: number; row: number }

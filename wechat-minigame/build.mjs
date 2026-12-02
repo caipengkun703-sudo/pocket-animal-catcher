@@ -10,6 +10,7 @@ import {canonical} from '../packages/analysis/index.mjs';
 import {assertLevel} from '../packages/level-format/index.js';
 import {verifyProof} from '../packages/operations/model.mjs';
 import {playerRulesPlugin} from '../scripts/v0250/web-rules.mjs';
+import {musicFiles} from './music.mjs';
 
 const project = fileURLToPath(new URL('./',import.meta.url));
 const root = resolve(project,'..');
@@ -17,7 +18,7 @@ const readJson = async path => JSON.parse(await readFile(path,'utf8'));
 const digest = data => createHash('sha256').update(data).digest('hex');
 const format = value => JSON.stringify(value,null,2)+'\n';
 
-/** Proofs and the difficulty search only run in the build process. */
+/** V0.26.0 compatibility fixture. Its original PNG checks remain part of the regression suite. */
 export async function prepareContent() {
   const source = join(root,'campaign/v0251/stage1');
   const {selected} = await readJson(join(source,'selection.json'));
@@ -57,6 +58,62 @@ export async function prepareContent() {
   return {entries,images};
 }
 
+export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : '100 Challenges V2 / V0.25.0';
+export const artPackage = order => order<=3 ? 'assets' : 'gallery'+String(Math.ceil(order/10)).padStart(2,'0');
+
+/** Pick the shipped boards; never ship paths, candidate data or editor analysis. */
+export async function readReleaseEntries() {
+  const release=await readJson(join(root,'public/expert100-v2/release.json'));
+  const entries=release.payload.entries.filter(row=>row.enabled&&!row.archived).sort((a,b)=>a.sortOrder-b.sortOrder);
+  const stage1=join(root,'campaign/v0251/stage1');
+  const {selected}=await readJson(join(stage1,'selection.json'));
+  assert.equal(entries.length,100);
+  for(let i=0;i<3;i++){
+    const approved=await readJson(join(stage1,'levels',String(i+1).padStart(3,'0')+'.json'));
+    assert.equal(approved.levelId,entries[i].levelId);
+    assert.equal(approved.animalId,entries[i].animalId);
+    assert.equal(approved.previousFingerprint,entries[i].proof.fingerprint);
+    assert.equal(approved.proof.fingerprint,selected[i].fingerprint);
+    entries[i]=approved;
+  }
+  return entries;
+}
+
+export async function prepareReleaseContent(){
+  const gallery=join(root,'assets/cartoon-gallery');
+  const {animals}=await readJson(join(gallery,'catalog.json'));
+  const byAnimal=new Map(animals.map(a=>[a.animalId,a]));
+  const entries=[],images=new Map();
+  const source=await readReleaseEntries();
+  assert.equal(new Set(source.map(e=>e.levelId)).size,100);
+  assert.equal(new Set(source.map(e=>e.animalId)).size,100);
+  for(const [index,entry] of source.entries()){
+    const order=index+1,level=assertLevel(entry.level);
+    assert.equal(order,entry.sortOrder);assert.equal(order,level.order);
+    assert.equal(level.id,entry.levelId);
+    assert.equal(level.referenceSolution,undefined);
+    const fingerprint=digest(canonical(level));
+    assert.equal(fingerprint,entry.proof.fingerprint);
+    assert.ok(await verifyProof(entry));
+    const art=byAnimal.get(entry.animalId);
+    assert.ok(art,'Unknown gallery ID '+entry.animalId);
+    const stage={levelId:entry.levelId,version:entry.version,fingerprint,animalId:art.animalId,
+      name:art.name,category:art.category,caption:art.caption,displayNumber:art.displayNumber,level};
+    for(const role of ['collection','silhouette']){
+      const info=art.assets[role];
+      assert.equal(info.width,512);assert.equal(info.height,512);
+      const bytes=await readFile(join(gallery,art.animalId,role+'.png'));
+      assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+      assert.equal(bytes.readUInt32BE(16),512);assert.equal(bytes.readUInt32BE(20),512);
+      const path=artPackage(order)+'/'+art.animalId+'-'+role+'.png';
+      images.set(path,bytes);stage[role]=path;
+    }
+    entries.push(stage);
+  }
+  assert.equal(images.size,200);
+  return {entries,images};
+}
+
 async function textIfPresent(file) {
   try { return await readFile(file,'utf8'); }
   catch(error) { if(error.code==='ENOENT')return null; throw error; }
@@ -81,8 +138,10 @@ async function emit(file,bytes) {
 }
 
 export async function buildWechat({prepareOnly=false}={}) {
-  const {entries,images} = await prepareContent();
-  await emit(join(project,'generated/catalog.json'),JSON.stringify(entries)+'\n');
+  const legacy=await prepareContent();
+  await emit(join(project,'generated/catalog.json'),JSON.stringify(legacy.entries)+'\n');
+  const {entries,images} = await prepareReleaseContent();
+  await emit(join(project,'generated/campaign.json'),JSON.stringify(entries)+'\n');
   if(prepareOnly)return;
   const out = join(project,'dist');
   const template = await readJson(join(project,'templates/project.config.json'));
@@ -114,15 +173,21 @@ export async function buildWechat({prepareOnly=false}={}) {
   for(const id of modules){
     assert.ok(!/(?:^|\/)(?:analysis|solver|admin|backend|editor|tests|scripts)(?:\/|$)/.test(id),'非玩家模块：'+id);
   }
-  const files = new Map(images);
-  files.set('game.json',await readFile(join(project,'templates/game.json')));
+  const files = new Map([...images,...await musicFiles()]);
+  const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order)))];
+  const game=await readJson(join(project,'templates/game.json'));
+  game.subpackages=packages.map(name=>({name,root:name+'/'}));
+  for(const name of packages)files.set(name+'/game.js',Buffer.from('"use strict";\n'));
+  files.set('game.json',Buffer.from(format(game)));
   files.set('project.config.json',Buffer.from(format(config)));
   files.set('game.js',Buffer.from(chunk.code));
   const bytes=[...files.values()].reduce((sum,value)=>sum+value.length,0);
-  assert.ok(bytes<4*1024*1024,'前三关主包超过工程的 4 MiB 预算');
+  const mainBytes=[...files].filter(([path])=>!packages.includes(path.split('/')[0])).reduce((sum,[,data])=>sum+data.length,0);
+  assert.ok(mainBytes<4*1024*1024,'主包超出 4 MiB');
+  assert.ok(bytes<30*1024*1024,'总包超出 30 MiB');
   for(const [file,data] of files)await emit(join(out,file),data);
   console.log('微信小游戏目录 '+out);
-  console.log('V0.26.0 · 3 关 · 6 张原样 PNG · '+files.size+' 个构建文件 · '+bytes+' 字节');
+  console.log('V0.26.1 · 100 关 · 200 张原样透明 PNG · '+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
   console.log(config.appid?'已采用本地配置的 AppID。':'项目未设置 AppID，请在微信开发者工具中填写自己的小游戏 AppID。');
 }
 

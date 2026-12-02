@@ -1,4 +1,13 @@
 export type SoundEvent = 'tap' | 'capture' | 'full' | 'win' | 'lose' | 'unlock' | 'tool';
+export type MusicScene = 'home' | 'battle';
+export interface LocalMusicPlayer {
+  src:string; loop:boolean; volume:number; play():void; pause():void; destroy():void;
+  onError?(cb:(error:unknown)=>void):void;
+}
+interface AudioPlatform {
+  createWebAudioContext?:()=>AudioContext;
+  createInnerAudioContext?:()=>LocalMusicPlayer;
+}
 type Note = [from: number, to: number, duration: number, gain: number, wave: OscillatorType, delay?: number];
 
 // Pitches and envelopes follow the web game's existing feedback cues.
@@ -15,13 +24,49 @@ const interval: Partial<Record<SoundEvent,number>> = {tap:.055,capture:.130,full
 
 export class GameAudio {
   enabled = true;
+  musicEnabled = true;
   private hidden = false;
-  private readonly platform: {createWebAudioContext?:()=>AudioContext};
+  private unlocked=false;
+  private scene:MusicScene='home';
+  private music?:LocalMusicPlayer;
+  private musicRequested=false;
+  private readonly platform:AudioPlatform;
   private context?: AudioContext;
   private readonly active = new Set<OscillatorNode>();
   private readonly last = new Map<SoundEvent,number>();
 
-  constructor(wx: {createWebAudioContext?:()=>AudioContext}) { this.platform=wx; }
+  constructor(wx:AudioPlatform) { this.platform=wx; }
+
+  private syncMusic():void {
+    try {
+      if(this.hidden||!this.musicEnabled||!this.unlocked){
+        if(this.musicRequested)this.music?.pause();
+        this.musicRequested=false;return;
+      }
+      if(this.musicRequested)return;
+      if(!this.music){
+        const player=this.platform.createInnerAudioContext?.();
+        if(!player)return;
+        this.music=player;player.loop=true;player.volume=this.scene==='home'?.24:.28;
+        player.onError?.(()=>{
+          // A host interruption can be retried on the next foreground gesture.
+          if(this.music===player)this.musicRequested=false;
+        });
+        player.src='assets/audio/'+this.scene+'.mp3';
+      }
+      this.musicRequested=true;this.music.play();
+    }catch{this.musicRequested=false;}
+  }
+
+  unlock():void {this.unlocked=true;this.syncMusic();}
+  setScene(scene:MusicScene):void {
+    if(this.scene===scene)return;
+    this.scene=scene;
+    const old=this.music;this.music=undefined;this.musicRequested=false;
+    try{old?.destroy();}catch{/* Already released by the audio host. */}
+    this.syncMusic();
+  }
+  setMusicEnabled(enabled:boolean):void {this.musicEnabled=enabled;this.syncMusic();}
 
   play(event: SoundEvent): void {
     if(!this.enabled || this.hidden)return;
@@ -59,6 +104,6 @@ export class GameAudio {
   }
 
   setEnabled(on: boolean): void { this.enabled=on;if(!on)this.silence(); }
-  hide(): void { this.hidden=true;this.silence(); }
-  show(): void { this.hidden=false; }
+  hide(): void { this.hidden=true;this.syncMusic();this.silence(); }
+  show(): void { this.hidden=false;this.syncMusic(); }
 }

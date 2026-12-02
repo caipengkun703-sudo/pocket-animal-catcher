@@ -1,0 +1,45 @@
+
+> animal-catcher-editor@0.25.0 test:wechat
+> node --test tests/wechat-*.test.mjs wechat-minigame/tests/build.test.mjs
+
+✔ 微信音效：同时吸附只播放一个提示音，完成和通关仍有独立音效 (1.378ms)
+✔ 微信音效：进入后台或静音时停止音效，恢复后支持新的触摸反馈 (0.4018ms)
+✔ 微信音效：宿主没有原生音频或拒绝启动时可以继续游戏操作 (0.3058ms)
+✔ 微信：三个优化关卡每一步的棋盘、队列、保留槽、像素归属和胜负与共享引擎一致 (324.8204ms)
+✔ 微信：五槽占满失败、重试以及退出后继续使用同一份稳定快照 (6.6584ms)
+✔ 微信：四种库存道具在成功使用后扣除，支持撤回、临时槽、随手拿及容量守恒捕捉网 (31.1257ms)
+✔ 微信：受损主档恢复备份，写入失败时不提交动作或重复消耗道具 (5.3052ms)
+✔ 微信：关卡版本升级丢弃过期断点，持续保留已获得的通关记录和收藏 (90.5058ms)
+✔ 微信教学 Canvas 的真实触区可依次完成五课、失败重试与绑定救援演练 (13.6911ms)
+✔ 从教学目录重玩或跳过不会访问玩家库存和关卡存储 (0.5114ms)
+✔ 微信音乐和音效开关独立，首页与局内切换销毁旧轨，隐藏与关闭均暂停 (0.4396ms)
+✔ 两首音乐来自本地真实 MP3，原版首页音轨和战斗循环分别打包 (9.357ms)
+✔ 微信画布布局及触控 320×568 (5.452ms)
+✔ 微信画布布局及触控 360×640 (2.4071ms)
+✔ 微信画布布局及触控 375×667 (1.1604ms)
+✔ 微信画布布局及触控 390×844 (0.9321ms)
+✔ 微信画布布局及触控 393×852 (1.273ms)
+✔ 微信画布布局及触控 430×932 (0.6251ms)
+✔ 锁定图鉴只请求剪影，展示编号与正式关序相互独立 (0.7621ms)
+✔ 并行飞行动效采用不同球的已确认坐标，结束及退出时回收，渲染不修改规则状态 (0.9018ms)
+✔ 首次捕捉带登场动画，普通通关只绘制一次 (0.571ms)
+✔ 像素画的共享色块边缘贴齐物理像素，避免分数缩放漏出底色 (0.6455ms)
+✔ 百关列表只命中可见卡片，滑到末尾及定位当前关均可操作 (3.5456ms)
+✔ 百种图鉴按需读取可见图片，滚动不改收藏 (0.4483ms)
+✔ 两个已选球飞入槽位并同时开合，在重玩时清除所有旧呈现任务 (0.7165ms)
+✔ 结算遮罩仅保留弹窗的触摸命中区 (0.3995ms)
+✔ 绑定折线连接真实可见球的 ID，伙伴位于第四排时不伪造连线 (0.5979ms)
+✔ the preview receipt gate rejects a subpackage containing only its JS entry point (2.5576ms)
+✔ 100 release boards match the selected sources by content and stable identity (38.212ms)
+✔ every animal uses both shipped, distinct lossless gallery files and resolvable package paths (189.7573ms)
+✔ the mini-game uses the current three reordered boards and gallery IDs, in production order (4.9394ms)
+✔ six original PNGs are packaged without resampling and without source art or answers (6.1977ms)
+✔ shared project template carries no account and malformed local AppIDs are rejected (0.939ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2800.5612

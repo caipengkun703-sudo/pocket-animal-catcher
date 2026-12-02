@@ -1,0 +1,96 @@
+{
+  "method": "Two actual released game.js bundles, same address, same persistent Chrome profile, real touchscreen events and Canvas, wx API shim. Empty initial local storage; no save injection or migration by the harness.",
+  "oldGameJsSha256": "7f7213fbaeae43179f6324b0114dc28bdee29d33c47a9d533f7ed9c6e305499f",
+  "newGameJsSha256": "6f50f1bb3b6e199151c04fef1500de38f3d38e8527176d7e717c3ceda0b6c6a2",
+  "network": [],
+  "errors": [],
+  "checks": [
+    "V0.26.0: first stage won via 62 touches, inventory extra and undo each spent once, second stage four moves in progress",
+    "V0.26.1 upgrade and resume: all local keys, primary and previous backup byte-identical; active board, slots, queues, history, ID, fingerprint, inventory, collections and sound matched",
+    "Closed and relaunched Chrome with the same on-disk profile; every saved byte retained. Continued the second level to a genuine success settlement"
+  ],
+  "browser": "158.0.8127.37",
+  "beforeUpgrade": {
+    "sha256": "07c6d5dbeb356c7c8a3883a855fd746fee3c899fef93511c0e7c2676d3b202d1",
+    "previousSha256": "1aaf0c502aaf1b96fe9cc8ea309d8ccce601fad08bf7d3fb24a64ee57cd895c8",
+    "sound": "off",
+    "levelId": "expert-animal-forest-001",
+    "version": 2,
+    "levelFingerprint": "4d858ca9bbfed49ae2304860987b536cbe249c69815018d8e920d07c37a775ee",
+    "remainingPixels": 492,
+    "historySteps": 4,
+    "completed": [
+      "expert-animal-domestic-001"
+    ],
+    "collected": [
+      "animal-domestic-001"
+    ],
+    "inventory": {
+      "undo": 2,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    }
+  },
+  "afterUpgrade": {
+    "sha256": "07c6d5dbeb356c7c8a3883a855fd746fee3c899fef93511c0e7c2676d3b202d1",
+    "previousSha256": "1aaf0c502aaf1b96fe9cc8ea309d8ccce601fad08bf7d3fb24a64ee57cd895c8",
+    "sound": "off",
+    "levelId": "expert-animal-forest-001",
+    "version": 2,
+    "levelFingerprint": "4d858ca9bbfed49ae2304860987b536cbe249c69815018d8e920d07c37a775ee",
+    "remainingPixels": 492,
+    "historySteps": 4,
+    "completed": [
+      "expert-animal-domestic-001"
+    ],
+    "collected": [
+      "animal-domestic-001"
+    ],
+    "inventory": {
+      "undo": 2,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    }
+  },
+  "afterFirstNewMove": {
+    "sha256": "b4ca0caba80c0e340a3b98e9683f6c2442ef0106f8fa7efc5a504f40c5af6908",
+    "previousSha256": "07c6d5dbeb356c7c8a3883a855fd746fee3c899fef93511c0e7c2676d3b202d1",
+    "sound": "off",
+    "levelId": "expert-animal-forest-001",
+    "version": 2,
+    "levelFingerprint": "4d858ca9bbfed49ae2304860987b536cbe249c69815018d8e920d07c37a775ee",
+    "remainingPixels": 459,
+    "historySteps": 5,
+    "completed": [
+      "expert-animal-domestic-001"
+    ],
+    "collected": [
+      "animal-domestic-001"
+    ],
+    "inventory": {
+      "undo": 2,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    }
+  },
+  "afterRelaunchAndWin": {
+    "completed": [
+      "expert-animal-domestic-001",
+      "expert-animal-forest-001"
+    ],
+    "collected": [
+      "animal-domestic-001",
+      "animal-forest-001"
+    ],
+    "inventory": {
+      "undo": 2,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    }
+  },
+  "passed": true
+}

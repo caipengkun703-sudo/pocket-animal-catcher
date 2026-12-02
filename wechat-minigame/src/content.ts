@@ -1,5 +1,5 @@
 import type { Level } from '../../packages/level-format/index.js';
-import catalog from '../generated/catalog.json';
+import catalog from '../generated/campaign.json';
 
 /** Local, version-pinned player content. Gallery paths are relative to game.js. */
 export interface Stage {

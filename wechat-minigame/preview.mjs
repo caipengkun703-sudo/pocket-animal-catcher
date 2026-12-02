@@ -3,6 +3,7 @@ import {readFile, writeFile, mkdir, stat, rename, mkdtemp, rm, rmdir} from 'node
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {verifyCandidateReceipt} from './verify-preview.mjs';
 
 const root=fileURLToPath(new URL('./',import.meta.url)), dist=join(root,'dist');
 const config=JSON.parse(await readFile(join(dist,'project.config.json'),'utf8'));
@@ -29,6 +30,7 @@ try{
   const ext=bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a'?'png':bytes.subarray(0,3).toString('hex')==='ffd8ff'?'jpg':null;
   const receipt=JSON.parse(await readFile(info,'utf8'));
   if(!ext||!(receipt.size?.total>0))throw Error('预览响应缺少有效图片或包体信息。');
+  await verifyCandidateReceipt(info);
   const image=join(folder,'animal-catcher-preview.'+ext);
   await rename(raw,image);await rename(info,join(folder,'preview-info.json'));
   await writeFile(join(folder,'latest.txt'),image+'\n');

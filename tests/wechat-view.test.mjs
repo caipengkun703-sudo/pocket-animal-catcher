@@ -12,10 +12,11 @@ const cards=entries.map((e,i)=>({...e,name:e.name.split(' · ')[1],category:'',d
 const model={screen:'play',cards,selectedId:cards[0].levelId,runtime:{grid:cards[0].level.board.cells,
   queue:cards[0].level.queue,slots:Array(5).fill(null)},inventory:{undo:3,extra:3,grab:3,net:3},grabMode:false,firstCatch:false,resumable:false,sound:true};
 function canvas(){
-  const text=[],images=[],rects=[];
-  const ctx={save(){},restore(){},clip(){},beginPath(){},moveTo(){},arcTo(){},closePath(){},fill(){},stroke(){},lineTo(){},quadraticCurveTo(){},arc(){},scale(){},translate(){},
+  const text=[],images=[],rects=[],strokes=[];let points=[];
+  const ctx={save(){},restore(){},clip(){},beginPath(){points=[];},moveTo(x,y){points.push([x,y]);},arcTo(){},closePath(){},fill(){},
+    stroke(){strokes.push({color:this.strokeStyle,width:this.lineWidth,points:[...points]});},lineTo(x,y){points.push([x,y]);},quadraticCurveTo(){},arc(){},scale(){},translate(){},
     measureText:s=>({width:s.length*13}),fillText:s=>text.push(s),fillRect:(...r)=>rects.push(r),drawImage:image=>images.push(image)};
-  return {view:new GameView(ctx,path=>path),text,images,rects};
+  return {view:new GameView(ctx,path=>path),text,images,rects,strokes};
 }
 const vp={width:390,height:844,top:90,bottom:34,left:0,right:0};
 for(const [width,height,top,bottom] of [[320,568,66,16],[360,640,70,18],[375,667,76,24],[390,844,91,34],[393,852,94,34],[430,932,95,34]]){
@@ -74,4 +75,63 @@ test('像素画的共享色块边缘贴齐物理像素，避免分数缩放漏�
     const physical=[x1*scale,(x1+w)*scale,y+y1*scale,y+(y1+h)*scale].map(n=>n*viewport.pixelRatio);
     assert.ok(physical.every(n=>Math.abs(n-Math.round(n))<1e-7));
   }
+});
+
+test('百关列表只命中可见卡片，滑到末尾及定位当前关均可操作',()=>{
+  const {view}=canvas();
+  const many=Array.from({length:100},(_,n)=>({...cards[0],levelId:'level-'+n,animalId:'animal-'+n,
+    unlocked:n<=74,completed:n<74,collected:n<74,level:{...cards[0].level,order:n+1}}));
+  const state={...model,screen:'levels',cards:many};
+  view.draw(state,vp,0);
+  const visible=()=>view.regions.filter(r=>r.action.type==='start');
+  assert.ok(visible().length<25);
+  assert.ok(visible().some(r=>r.action.levelId==='level-74'));
+  assert.ok(view.scrollBy(100000));view.draw(state,vp,0);
+  assert.ok(visible().some(r=>r.action.levelId==='level-99'));
+  assert.equal(view.scrollBy(800),false);
+  for(const r of visible())assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action);
+  view.locateCurrent();view.draw(state,vp,0);
+  assert.ok(visible().some(r=>r.action.levelId==='level-74'));
+  assert.ok(view.scrollBy(-100000));view.draw(state,vp,0);
+  assert.equal(visible()[0].action.levelId,'level-0');
+});
+
+test('百种图鉴按需读取可见图片，滚动不改收藏',()=>{
+  const {view,images}=canvas();
+  const many=Array.from({length:100},(_,i)=>({...cards[i%3],animalId:'animal-'+i,silhouette:'shadow-'+i,portrait:'portrait-'+i,collected:i===99}));
+  const state={...model,screen:'album',cards:many};
+  view.draw(state,vp,0);assert.ok(images.length<24);assert.ok(!images.includes('portrait-99'));
+  view.scrollBy(100000);view.draw(state,vp,50);assert.ok(images.includes('portrait-99'));
+  assert.equal(many.filter(a=>a.collected).length,1);
+});
+
+test('两个已选球飞入槽位并同时开合，在重玩时清除所有旧呈现任务',()=>{
+  const {view}=canvas();
+  const first=model.runtime.queue[0][0],second=model.runtime.queue[1][0];
+  const waiting={...model.runtime,queue:model.runtime.queue.map((c,i)=>i<2?c.slice(1):c),slots:[first,second,null,null,null]};
+  view.animatePick(model.runtime,waiting,[],555);
+  assert.equal(view.draw({...model,runtime:waiting},vp,585),true);
+  assert.equal(view.draw({...model,runtime:waiting},vp,800),false);
+  view.animatePick(model.runtime,waiting,[{pixel:32,color:first.c,slot:0,remaining:0,ballId:first.id}],900);
+  view.resetEffects();assert.equal(view.draw({...model,runtime:waiting},vp,901),false);
+});
+
+test('结算遮罩仅保留弹窗的触摸命中区',()=>{
+  const {view}=canvas();view.draw({...model,screen:'win'},vp,0);
+  assert.deepEqual(view.regions.map(r=>r.action.type),['next','album']);
+  view.draw({...model,screen:'lose'},vp,0);
+  assert.deepEqual(view.regions.map(r=>r.action.type),['retry','levels']);
+});
+
+test('绑定折线连接真实可见球的 ID，伙伴位于第四排时不伪造连线',()=>{
+  const {view,strokes}=canvas(),r=structuredClone(model.runtime);
+  const a=r.queue[0][0],b=r.queue[2][1];a.bond=b.id;b.bond=a.id;
+  view.draw({...model,runtime:r},vp,0);
+  const links=()=>strokes.filter(s=>s.color==='#347c78'&&s.width===3&&s.points.length===4);
+  assert.equal(links().length,1);
+  const [start,,,end]=links()[0].points;
+  assert.ok((end[0]-start[0])*(end[1]-start[1])>0);
+  [r.queue[2][1],r.queue[2][3]]=[r.queue[2][3],r.queue[2][1]];
+  strokes.length=0;view.draw({...model,runtime:r},vp,1);
+  assert.equal(links().length,0);
 });

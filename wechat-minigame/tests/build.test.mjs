@@ -3,11 +3,52 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {canonical} from '../../packages/analysis/index.mjs';
-import {prepareContent,makeProjectConfig} from '../build.mjs';
+import {checkReceipt} from '../verify-preview.mjs';
+import {artPackage,prepareContent,prepareReleaseContent,makeProjectConfig} from '../build.mjs';
 
 const fromRoot=path=>new URL('../../'+path,import.meta.url);
 const json=async path=>JSON.parse(await readFile(fromRoot(path),'utf8'));
 const result=await prepareContent(); // also replays the three actual five-slot proofs
+const release=await prepareReleaseContent();
+
+test('the preview receipt gate rejects a subpackage containing only its JS entry point',()=>{
+  const expected=new Map([['main',100],['gallery01',2000]]);
+  const receipt=s=>({size:{total:101+s,packages:[{name:'TOTAL',size:101+s},{name:'main',size:101},{name:'/gallery01/',size:s}]}});
+  assert.throws(()=>checkReceipt(receipt(14),expected),/gallery01/);
+  assert.equal(checkReceipt(receipt(2014),expected).total,2115);
+});
+
+test('100 release boards match the selected sources by content and stable identity',async()=>{
+  const original=(await json('public/expert100-v2/release.json')).payload.entries.sort((a,b)=>a.sortOrder-b.sortOrder);
+  assert.equal(release.entries.length,100);
+  assert.equal(new Set(release.entries.map(s=>s.animalId)).size,100);
+  assert.equal(new Set(release.entries.map(s=>s.levelId)).size,100);
+  for(const [i,stage] of release.entries.entries()){
+    const entry=i<3 ? await json('campaign/v0251/stage1/levels/00'+(i+1)+'.json') : original[i];
+    assert.deepEqual(stage.level,entry.level);assert.equal(stage.level.order,i+1);
+    assert.equal(stage.animalId,original[i].animalId);assert.equal(stage.levelId,original[i].levelId);
+    assert.equal(stage.fingerprint,entry.proof.fingerprint);assert.equal(stage.version,entry.version);
+    assert.equal(stage.proof,undefined);assert.equal(stage.level.referenceSolution,undefined);
+  }
+  assert.deepEqual(await json('wechat-minigame/generated/campaign.json'),release.entries);
+});
+
+test('every animal uses both shipped, distinct lossless gallery files and resolvable package paths',async()=>{
+  const art=(await json('assets/cartoon-gallery/catalog.json')).animals;
+  const paths=new Set();
+  for(const stage of release.entries){
+    const animal=art.find(a=>a.animalId===stage.animalId);
+    assert.equal(stage.displayNumber,animal.displayNumber);assert.equal(stage.name,animal.name);
+    for(const role of ['collection','silhouette']){
+      const path=stage[role],bytes=release.images.get(path);
+      assert.equal(path.split('/')[0],artPackage(stage.level.order));assert.ok(bytes);
+      assert.equal(path.endsWith('.png'),true);
+      assert.deepEqual(bytes,await readFile(fromRoot('assets/cartoon-gallery/'+animal.animalId+'/'+role+'.png')));
+      paths.add(path);
+    }
+  }
+  assert.equal(paths.size,200);assert.equal(release.images.size,200);
+});
 
 test('the mini-game uses the current three reordered boards and gallery IDs, in production order',async()=>{
   assert.equal(result.entries.length,3);

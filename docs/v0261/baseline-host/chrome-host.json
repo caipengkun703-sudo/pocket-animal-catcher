@@ -1,0 +1,42 @@
+{
+  "environment": "Windows Chrome, offline local file, simulated touch and WeChat host API; not WeChat or a phone",
+  "browser": "158.0.8127.37",
+  "viewport": [
+    390,
+    844
+  ],
+  "gameJsSha256": "7f7213fbaeae43179f6324b0114dc28bdee29d33c47a9d533f7ed9c6e305499f",
+  "steps": [
+    {
+      "levelId": "expert-animal-domestic-001",
+      "animalId": "animal-domestic-001",
+      "name": "小鸡",
+      "queueTouches": 62,
+      "firstCapture": true
+    },
+    {
+      "levelId": "expert-animal-forest-001",
+      "animalId": "animal-forest-001",
+      "name": "赤狐",
+      "queueTouches": 44,
+      "firstCapture": true
+    },
+    {
+      "levelId": "expert-animal-grassland-001",
+      "animalId": "animal-grassland-001",
+      "name": "狮子",
+      "queueTouches": 43,
+      "firstCapture": true
+    }
+  ],
+  "checks": [
+    "all three locked cards and details use bundled silhouettes; sound setting survives reload",
+    "five occupied slots cause defeat, no initial animal unlock",
+    "hide/show and full offline host reload followed by touch resume preserve the exact challenge",
+    "three captured portraits and their details rendered from local packaged art; repeat win gives ordinary settlement",
+    "touched all four inventory tools including second-row grab, successful undo, temporary sixth slot and balancing net"
+  ],
+  "httpRequests": [],
+  "errors": [],
+  "accepted": true
+}

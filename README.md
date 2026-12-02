@@ -1,6 +1,14 @@
-# 动物捕捉器 · 动物卡通图鉴
+# 动物捕捉器 · 微信小游戏 V0.26.1
 
-微信小游戏 V0.26.0 首阶段已提供原生 Canvas 前三关。见[开发者工具导入与真机预览](wechat-minigame/README.md)及[移植实测记录](docs/v0260/README.md)。
+微信小游戏已接入 100 个正式关卡。Windows 上从微信开发者工具导入 `D:\AnimalCatcher\v0261\wechat-minigame\dist`，点击「编译」。[构建、手机扫码及试玩说明](wechat-minigame/README.md)
+
+001—003 沿用 V0.26.0 已试玩队列，004—100 采用已发布百关目录。100 关五槽无道具证明已逐步对照网页共享引擎。七个指定关卡已在 Windows 浏览器触控模拟中通关，当前版本的手机体验仍待扫码验收。[关卡来源与百关结果](docs/v0261/content.md) · [七关试玩与截图](docs/v0261/browser/README.md) · [教学操作记录](docs/v0261/tutorial/README.md) · [微信官方预览包体核对](docs/v0261/preview-sizes.json)
+
+## 微信小游戏 V0.26.0 · 前三关技术验证
+
+首阶段的原生 Canvas 移植及验证记录保存在[V0.26.0 移植报告](docs/v0260/README.md)。
+
+## 动物卡通图鉴
 
 美术浏览、分类总览和实测记录见[百种动物图鉴](assets/cartoon-gallery/gallery.html)、[图鉴总览图](assets/cartoon-gallery/sheets/all.png)及[交付说明](docs/cartoon-gallery-full/README.md)。在工程根目录运行 `npm ci` 和 `npm run build:player`，可将带完整卡通图鉴的正式玩家端构建至 `player-dist/`。使用 `npm run build:gallery` 可单独构建配合前十关队列优化的试玩版。
 

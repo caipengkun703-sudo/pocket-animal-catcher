@@ -1,0 +1,42 @@
+import type { Rect } from './view-model';
+
+/** Fixed-size virtual rows. Offset and item coordinates are in the common 360px design space. */
+export class CardList {
+  readonly columns = 3;
+  readonly stride = 119;
+  readonly top = 58;
+  private offset = 0;
+  private count = 0;
+  private bottom = 0;
+
+  resize(count:number,height:number) {
+    this.count=count;this.bottom=height-12;
+    this.offset=Math.min(this.offset,this.maxOffset);
+  }
+  get maxOffset() {
+    return Math.max(0,Math.ceil(this.count/this.columns)*this.stride - (this.bottom-this.top));
+  }
+  get progress() { return this.maxOffset===0?0:this.offset/this.maxOffset; }
+  scroll(distance:number) {
+    if(!Number.isFinite(distance))return false;
+    const next=Math.min(this.maxOffset,Math.max(0,this.offset+distance));
+    const moved=next!==this.offset;this.offset=next;return moved;
+  }
+  locate(index:number) {
+    const row=Math.floor(Math.max(0,index)/this.columns);
+    // The current stage is near the top, with the preceding row providing context.
+    this.offset=Math.min(this.maxOffset,Math.max(0,row-1)*this.stride);
+  }
+  visible() {
+    const result:{index:number;box:Rect;hit:Rect}[]=[];
+    const start=Math.floor(this.offset/this.stride);
+    const end=Math.min(Math.ceil(this.count/this.columns),Math.ceil((this.offset+this.bottom-this.top)/this.stride));
+    for(let row=start;row<end;row++)for(let col=0;col<this.columns;col++){
+      const index=row*this.columns+col;if(index>=this.count)break;
+      const box={x:12+col*113,y:this.top+row*this.stride-this.offset,w:106,h:this.stride-8};
+      const y=Math.max(this.top,box.y),h=Math.min(this.bottom,box.y+box.h)-y;
+      if(h>0)result.push({index,box,hit:{...box,y,h}});
+    }
+    return result;
+  }
+}
