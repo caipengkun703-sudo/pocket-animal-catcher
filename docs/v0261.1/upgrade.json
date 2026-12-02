@@ -1,0 +1,90 @@
+{
+  "environment": "Windows Chrome persistent profile, production JavaScript bundles, WeChat platform adapter and Canvas. Phone OS / storage / process lifecycle remain to be checked.",
+  "oldGameJsSha256": "6f50f1bb3b6e199151c04fef1500de38f3d38e8527176d7e717c3ceda0b6c6a2",
+  "newGameJsSha256": "ea67a9c11864ecd96affaceee1105111eea63541f7230c7a2a51badf309976db",
+  "errors": [],
+  "network": [],
+  "checks": [
+    "后台及恢复：一次真实新选取后，全部本地字段和有效对局保持一致",
+    "粒子正在飞行时重开，透过真实 Canvas 绘制确认旧飞行停止；初始棋盘/队列/空槽与原稿一致",
+    "飞行期间退出、再次续玩：旧轨迹未重现，存档保留已确认的7个像素，余469",
+    "独立全新浏览器存档直接显示首页，一次点击进入正式001，无教学入口、读写或遮罩"
+  ],
+  "browser": "158.0.8127.37",
+  "original": {
+    "step": "V0.26.1 教学记录、设置及首关进行中",
+    "keys": {
+      "animal-catcher.wechat.preferences.sound.v1": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467",
+      "animal-catcher-tutorial-v1:wechat": "cd4442a1a3535948611c7de42422f97e3d92ef684ef004077f01ef7a4ce56e7f",
+      "animal-catcher.wechat.player.v1": "29d639072342c2cdf4ba3974d187661309e356b51ed39b6301fccc0a20360346",
+      "animal-catcher.wechat.preferences.music.v1": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467",
+      "animal-catcher.wechat.player.v1.previous": "6b1fec97262770fcd0192e7203f75e26cb029d4689217f4c7dcdab009895fea6"
+    },
+    "levelId": "expert-animal-domestic-001",
+    "fingerprint": "46ff662ce73a386cd548883e8b2da35668ba3a25f3cca7de37be76f9f3cac476",
+    "historySteps": 2,
+    "queueLength": 60,
+    "remaining": 461,
+    "inventory": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "completed": [],
+    "collected": []
+  },
+  "previousTutorial": {
+    "completed": [
+      "T01"
+    ],
+    "skipped": true
+  },
+  "upgraded": {
+    "step": "V0.26.1.1 首次进入并续玩",
+    "keys": {
+      "animal-catcher.wechat.preferences.sound.v1": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467",
+      "animal-catcher-tutorial-v1:wechat": "cd4442a1a3535948611c7de42422f97e3d92ef684ef004077f01ef7a4ce56e7f",
+      "animal-catcher.wechat.player.v1": "29d639072342c2cdf4ba3974d187661309e356b51ed39b6301fccc0a20360346",
+      "animal-catcher.wechat.preferences.music.v1": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467",
+      "animal-catcher.wechat.player.v1.previous": "6b1fec97262770fcd0192e7203f75e26cb029d4689217f4c7dcdab009895fea6"
+    },
+    "levelId": "expert-animal-domestic-001",
+    "fingerprint": "46ff662ce73a386cd548883e8b2da35668ba3a25f3cca7de37be76f9f3cac476",
+    "historySteps": 2,
+    "queueLength": 60,
+    "remaining": 461,
+    "inventory": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "completed": [],
+    "collected": []
+  },
+  "resumedAfterRestart": {
+    "step": "关闭整个浏览器后再次续玩",
+    "keys": {
+      "animal-catcher.wechat.preferences.sound.v1": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467",
+      "animal-catcher-tutorial-v1:wechat": "cd4442a1a3535948611c7de42422f97e3d92ef684ef004077f01ef7a4ce56e7f",
+      "animal-catcher.wechat.player.v1": "90c58c91b85f77786f3ad1254e58ae56547e79733089ddf35f7501f2053d66f0",
+      "animal-catcher.wechat.preferences.music.v1": "b4dc66dde806261bdda8607d8707aa727d308cd80272381a5583f63899918467",
+      "animal-catcher.wechat.player.v1.previous": "29d639072342c2cdf4ba3974d187661309e356b51ed39b6301fccc0a20360346"
+    },
+    "levelId": "expert-animal-domestic-001",
+    "fingerprint": "46ff662ce73a386cd548883e8b2da35668ba3a25f3cca7de37be76f9f3cac476",
+    "historySteps": 3,
+    "queueLength": 59,
+    "remaining": 453,
+    "inventory": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "completed": [],
+    "collected": []
+  },
+  "passed": true
+}

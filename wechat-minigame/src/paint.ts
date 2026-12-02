@@ -20,7 +20,7 @@ export function line(c: Ctx, points: number[][], color: string, width=2) {
   c.lineCap='round'; c.lineJoin='round'; c.strokeStyle=color; c.lineWidth=width; c.stroke();
 }
 export function label(c: Ctx, text: string, x: number, y: number, size: number, color=ink, weight=500, align: CanvasTextAlign='left') {
-  c.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
+  c.font=weight+' '+size+'px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
   c.fillStyle=color; c.textBaseline='middle'; c.textAlign=align; c.fillText(text,x,y);
 }
 export function star(c: Ctx,x:number,y:number,r:number,color:string) {

@@ -165,6 +165,12 @@ export class GameSession<T extends GameEntry = GameEntry> {
     const history=[...this.save.active!.history,this.runtime!].slice(-20);
     return this.finish(state,history,tool,events);
   }
+  firstLegalColumn():number|null {
+    const state=this.runtime,rules=this.rules;
+    if(!state||!rules||this.outcome!=='play'||state.rescueSlots?.some(Boolean))return null;
+    const column=state.queue.findIndex((_,index)=>Boolean(rules.selection(state.queue,state.slots,index)?.length));
+    return column<0?null:column;
+  }
   pick(column:number,row=0):ActionResult {
     if (this.outcome!=='play' || !this.runtime || !this.rules) return rejected('本局已结束。');
     const before=this.runtime;

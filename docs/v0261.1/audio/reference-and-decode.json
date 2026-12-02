@@ -1,0 +1,209 @@
+{
+  "environment": "Windows Chrome desktop, real HTMLMediaElement and Web Audio; WX host shim, no physical speaker or WX device",
+  "errors": [],
+  "browser": "158.0.8127.37",
+  "web": {
+    "home": [
+      {
+        "path": "/play/media/home.mp3",
+        "paused": false,
+        "t": 0.10582,
+        "volume": 0.0798859017391332
+      }
+    ],
+    "battle": [
+      {
+        "path": "/play/media/home.mp3",
+        "paused": true,
+        "t": 0.560109,
+        "volume": 0
+      }
+    ],
+    "oscillatorsAfterOneLegalPick": 3,
+    "sourceSha256": "1fee3238e1481f35635bf6a86382e23831bc29328cdf0bdd7b9f664002831a77"
+  },
+  "baseline": {
+    "gameJs": "6f50f1bb3b6e199151c04fef1500de38f3d38e8527176d7e717c3ceda0b6c6a2",
+    "innerContextsAfterFirstTouchOnNonButton": 0,
+    "choices": [
+      {
+        "track": "home.mp3",
+        "seconds": 0,
+        "paused": true
+      },
+      {
+        "track": "battle.mp3",
+        "seconds": 0.055333,
+        "paused": false
+      }
+    ]
+  },
+  "repair": {
+    "assets": [
+      {
+        "name": "assets/audio/home.mp3",
+        "bytes": 721649,
+        "sha256": "1fee3238e1481f35635bf6a86382e23831bc29328cdf0bdd7b9f664002831a77",
+        "seconds": 30,
+        "channels": 2,
+        "peak": 0.8314652442932129,
+        "rms": 0.08800656150738687
+      },
+      {
+        "name": "assets/audio/sfx/click.mp3",
+        "bytes": 2238,
+        "sha256": "dab49d8277274d09d45906ed76655ec273809c39fdcc3bb275ed5fd954e26136",
+        "seconds": 0.10587301587301587,
+        "channels": 1,
+        "peak": 0.018610600382089615,
+        "rms": 0.0024006069228156776
+      },
+      {
+        "name": "assets/audio/sfx/land.mp3",
+        "bytes": 2551,
+        "sha256": "275e615d5d95652aca13ebc2e983dc369a7a3aa54df65e295d6655dab080102f",
+        "seconds": 0.14596371882086168,
+        "channels": 1,
+        "peak": 0.034843772649765015,
+        "rms": 0.0042557277801103695
+      },
+      {
+        "name": "assets/audio/sfx/open.mp3",
+        "bytes": 3805,
+        "sha256": "31e74d834d062ba3fe5612d8be7c70b4cb4c049f1bdff3340865dcaf0e820e0a",
+        "seconds": 0.2409750566893424,
+        "channels": 1,
+        "peak": 0.017428679391741753,
+        "rms": 0.003600583231685679
+      },
+      {
+        "name": "assets/audio/sfx/suck-1.mp3",
+        "bytes": 3178,
+        "sha256": "5748f3f9f792ca8ef048ab4cda705569a899853e20e770a1db7b56c2dfe836ae",
+        "seconds": 0.2009750566893424,
+        "channels": 1,
+        "peak": 0.007612275425344706,
+        "rms": 0.001913109854188987
+      },
+      {
+        "name": "assets/audio/sfx/suck-2.mp3",
+        "bytes": 3178,
+        "sha256": "4eea270cc2a4c26d0ca55c4718100228833332ec5bb7c4163c21eb3d7c96eb37",
+        "seconds": 0.2009750566893424,
+        "channels": 1,
+        "peak": 0.007626427337527275,
+        "rms": 0.001915280875614388
+      },
+      {
+        "name": "assets/audio/sfx/suck-3.mp3",
+        "bytes": 3178,
+        "sha256": "78325c2080542b7181de567ae85584ad0e7c5fbc425075c3738106d832d45ecc",
+        "seconds": 0.2009750566893424,
+        "channels": 1,
+        "peak": 0.007596619427204132,
+        "rms": 0.0019149273337007871
+      },
+      {
+        "name": "assets/audio/sfx/hit-1.mp3",
+        "bytes": 2238,
+        "sha256": "5ec46dc8c26dd91c45059eb6a2593b6ba5e553c26780ee1772c59a77d83ee359",
+        "seconds": 0.10596371882086168,
+        "channels": 1,
+        "peak": 0.008397414349019527,
+        "rms": 0.0011561478503512
+      },
+      {
+        "name": "assets/audio/sfx/hit-2.mp3",
+        "bytes": 2238,
+        "sha256": "528c7c1b30dfd73cbc8e657e3f86c2ac2688f9d56f56747a85e36270bc1e883b",
+        "seconds": 0.10596371882086168,
+        "channels": 1,
+        "peak": 0.008286767639219761,
+        "rms": 0.0011512325734162735
+      },
+      {
+        "name": "assets/audio/sfx/hit-3.mp3",
+        "bytes": 2238,
+        "sha256": "066b54400e8d25231e72e4b29a8c39ff5b4ec6b7218377d9f5d2c599c569b31e",
+        "seconds": 0.10587301587301587,
+        "channels": 1,
+        "peak": 0.008302497677505016,
+        "rms": 0.001153664092463035
+      },
+      {
+        "name": "assets/audio/sfx/close.mp3",
+        "bytes": 2551,
+        "sha256": "0ad0b4394932d5c5514585ddbf15a2ed001484325f23521ef05ce0543fda6718",
+        "seconds": 0.1509750566893424,
+        "channels": 1,
+        "peak": 0.018133532255887985,
+        "rms": 0.0028688418638335303
+      },
+      {
+        "name": "assets/audio/sfx/full.mp3",
+        "bytes": 3805,
+        "sha256": "d304009e8cc9c8d07cafaf8090c13153d68e615562324352fe228e84297308e0",
+        "seconds": 0.2409750566893424,
+        "channels": 1,
+        "peak": 0.047728318721055984,
+        "rms": 0.008483371902533858
+      },
+      {
+        "name": "assets/audio/sfx/win.mp3",
+        "bytes": 8194,
+        "sha256": "901c633835a466151a8f9d11380a5d0bafd3cf25fed0b009a36d04f53d03a5ad",
+        "seconds": 0.6259637188208617,
+        "channels": 1,
+        "peak": 0.08589895069599152,
+        "rms": 0.01790032305410613
+      },
+      {
+        "name": "assets/audio/sfx/warning.mp3",
+        "bytes": 5373,
+        "sha256": "d37342dbd50f674c49060c745c9e1197200e421ed9efbf409e7abe813197d384",
+        "seconds": 0.3709750566893424,
+        "channels": 1,
+        "peak": 0.04311775043606758,
+        "rms": 0.005081056345364404
+      },
+      {
+        "name": "assets/audio/sfx/danger.mp3",
+        "bytes": 7253,
+        "sha256": "eb1d8b2951dff12ac9d339dc02176b4fbd49c2d729bbe2c3d7114a87fe2c4500",
+        "seconds": 0.5309750566893424,
+        "channels": 1,
+        "peak": 0.05939207971096039,
+        "rms": 0.006131743172972639
+      },
+      {
+        "name": "assets/audio/sfx/fail.mp3",
+        "bytes": 5059,
+        "sha256": "5a49b420c1775811bed5bd5710ad441822a38ed0051a0498c8676cb4edb98337",
+        "seconds": 0.3509750566893424,
+        "channels": 1,
+        "peak": 0.017849043011665344,
+        "rms": 0.004483783933550471
+      },
+      {
+        "name": "assets/audio/sfx/bond.mp3",
+        "bytes": 3178,
+        "sha256": "74eab07bffbf074baff9aa2cb0467c32d84daa040095271e9fa4963021d99b72",
+        "seconds": 0.20596371882086167,
+        "channels": 1,
+        "peak": 0.03461345657706261,
+        "rms": 0.005741741353894754
+      },
+      {
+        "name": "assets/audio/sfx/unlock.mp3",
+        "bytes": 11015,
+        "sha256": "b5c0c39ad5e43456d2575ac7ec72cc2bc2330d41490130e0296f4c55590a5b15",
+        "seconds": 0.8409750566893424,
+        "channels": 1,
+        "peak": 0.05724663659930229,
+        "rms": 0.008693508581205177
+      }
+    ],
+    "composedBattleIncluded": false,
+    "sourceFileCount": 18
+  }
+}

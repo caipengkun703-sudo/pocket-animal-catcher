@@ -111,23 +111,24 @@ test('两个已选球飞入槽位并同时开合，在重玩时清除所有旧�
   const waiting={...model.runtime,queue:model.runtime.queue.map((c,i)=>i<2?c.slice(1):c),slots:[first,second,null,null,null]};
   view.animatePick(model.runtime,waiting,[],555);
   assert.equal(view.draw({...model,runtime:waiting},vp,585),true);
-  assert.equal(view.draw({...model,runtime:waiting},vp,800),false);
+  assert.equal(view.draw({...model,runtime:waiting},vp,800),true); // Web queue refill is still running at 245 ms.
+  assert.equal(view.draw({...model,runtime:waiting},vp,815),false);
   view.animatePick(model.runtime,waiting,[{pixel:32,color:first.c,slot:0,remaining:0,ballId:first.id}],900);
   view.resetEffects();assert.equal(view.draw({...model,runtime:waiting},vp,901),false);
 });
 
 test('结算遮罩仅保留弹窗的触摸命中区',()=>{
   const {view}=canvas();view.draw({...model,screen:'win'},vp,0);
-  assert.deepEqual(view.regions.map(r=>r.action.type),['next','album']);
+  assert.deepEqual(view.regions.map(r=>r.action.type),['next','retry','home']);
   view.draw({...model,screen:'lose'},vp,0);
-  assert.deepEqual(view.regions.map(r=>r.action.type),['retry','levels']);
+  assert.deepEqual(view.regions.map(r=>r.action.type),['retry','retry','home']);
 });
 
 test('绑定折线连接真实可见球的 ID，伙伴位于第四排时不伪造连线',()=>{
   const {view,strokes}=canvas(),r=structuredClone(model.runtime);
   const a=r.queue[0][0],b=r.queue[2][1];a.bond=b.id;b.bond=a.id;
   view.draw({...model,runtime:r},vp,0);
-  const links=()=>strokes.filter(s=>s.color==='#347c78'&&s.width===3&&s.points.length===4);
+  const links=()=>strokes.filter(s=>s.color==='#855020'&&s.width===2.5&&s.points.length===4);
   assert.equal(links().length,1);
   const [start,,,end]=links()[0].points;
   assert.ok((end[0]-start[0])*(end[1]-start[1])>0);

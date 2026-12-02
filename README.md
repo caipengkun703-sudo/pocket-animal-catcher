@@ -1,8 +1,14 @@
-# 动物捕捉器 · 微信小游戏 V0.26.1
+# 动物捕捉器 · 微信小游戏 V0.26.1.1
+
+微信开发者工具选择「小游戏 → 导入」，打开 `D:\AnimalCatcher\v0261.1\wechat-minigame\dist`。首次进入显示正式首页。点「开始捕捉」进入正常关卡，旧存档可继续挑战。手机扫码后请重点体验首触播放原曲、连续选球时色块入球，以及微信切后台后的声音恢复。[导入与手机试玩](wechat-minigame/README.md)
+
+[网页与微信八组画面对照](docs/v0261.1/comparison/README.md) · [吸附录屏](docs/v0261.1/motion/README.md) · [六种屏幕模拟及编辑器检查](docs/v0261.1/screen-checks/README.md) · [本版验收记录](docs/v0261.1/README.md)
+
+## 微信小游戏 V0.26.1 · 百关版历史
 
 微信小游戏已接入 100 个正式关卡。Windows 上从微信开发者工具导入 `D:\AnimalCatcher\v0261\wechat-minigame\dist`，点击「编译」。[构建、手机扫码及试玩说明](wechat-minigame/README.md)
 
-001—003 沿用 V0.26.0 已试玩队列，004—100 采用已发布百关目录。100 关五槽无道具证明已逐步对照网页共享引擎。七个指定关卡已在 Windows 浏览器触控模拟中通关，当前版本的手机体验仍待扫码验收。[关卡来源与百关结果](docs/v0261/content.md) · [七关试玩与截图](docs/v0261/browser/README.md) · [教学操作记录](docs/v0261/tutorial/README.md) · [微信官方预览包体核对](docs/v0261/preview-sizes.json)
+001—003 沿用 V0.26.0 已试玩队列，004—100 采用已发布百关目录。100 关五槽无道具证明已逐步对照网页共享引擎。七个指定关卡已在 Windows 浏览器触控模拟中通关，策划随后在手机上试玩此百关版并反馈了本次修复的体验问题。[关卡来源与百关结果](docs/v0261/content.md) · [七关试玩与截图](docs/v0261/browser/README.md) · [教学操作记录](docs/v0261/tutorial/README.md) · [微信官方预览包体核对](docs/v0261/preview-sizes.json)
 
 ## 微信小游戏 V0.26.0 · 前三关技术验证
 

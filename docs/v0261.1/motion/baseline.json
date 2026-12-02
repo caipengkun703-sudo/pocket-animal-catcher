@@ -1,0 +1,49 @@
+{
+  "engine": "baseline",
+  "source": "D:\\AnimalCatcher\\v0261\\wechat-minigame\\dist",
+  "environment": "Windows desktop Chrome; touch emulation; native game.js uses Canvas WeChat API host. Videos are real captured frames. No physical phone.",
+  "browser": "158.0.8127.37",
+  "videos": [
+    {
+      "name": "baseline-single",
+      "frames": 47,
+      "viewport": "390x844",
+      "durationSeconds": 0.9784970760345459,
+      "sha256": "62ae69b5a1f0fc402854734ef6da82455312d8f8f05fbea192b58dc949fccfae",
+      "columns": [
+        3
+      ],
+      "removed": 7,
+      "render": {
+        "sampledCallbacks": 68,
+        "cpuMedianMs": 0.3999999985098839,
+        "cpuP95Ms": 0.5999999977648258,
+        "frameGapMedianMs": 6.900000000000091,
+        "frameGapP95Ms": 7
+      }
+    },
+    {
+      "name": "baseline-parallel",
+      "frames": 75,
+      "viewport": "390x844",
+      "durationSeconds": 1.2622108936309815,
+      "sha256": "a9a53ac3c9bcede53691b43707903ce4a362710b13805890f8d73dcbee3474d0",
+      "columns": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "removed": 25,
+      "render": {
+        "sampledCallbacks": 110,
+        "cpuMedianMs": 0.30000000074505806,
+        "cpuP95Ms": 0.5,
+        "frameGapMedianMs": 6.900000000000091,
+        "frameGapP95Ms": 7
+      }
+    }
+  ],
+  "gameJsSha256": "6f50f1bb3b6e199151c04fef1500de38f3d38e8527176d7e717c3ceda0b6c6a2",
+  "errors": []
+}

@@ -7,6 +7,7 @@ export interface TouchPoint {identifier:number;clientX:number;clientY:number}
 export interface Touches {touches:TouchPoint[];changedTouches:TouchPoint[]}
 export interface WxPlatform {
   createCanvas(): HTMLCanvasElement;
+  createOffscreenCanvas?(options:{type:'2d';width:number;height:number}):HTMLCanvasElement;
   createImage(): HTMLImageElement;
   getWindowInfo?(): WindowInfo;
   getSystemInfoSync?(): WindowInfo;

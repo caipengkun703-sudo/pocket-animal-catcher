@@ -1,0 +1,169 @@
+/** WX native playback of the actual web player's soundtrack and pre-rendered effects. */
+export interface LocalPlayer {
+  src:string; volume:number; loop:boolean;
+  paused?:boolean; obeyMuteSwitch?:boolean;
+  play():void; pause():void; stop?():void; seek?(position:number):void; destroy():void;
+  onPlay?(fn:()=>void):void; onPause?(fn:()=>void):void; onStop?(fn:()=>void):void;
+  onCanplay?(fn:()=>void):void; onEnded?(fn:()=>void):void; onError?(fn:(error:unknown)=>void):void;
+}
+type AudioTrace = {ms:number; event:string; file?:string; code?:string|number};
+declare const GameGlobal:Record<string,unknown>;
+interface NativeAudioHost {
+  getStorageSync?:(key:string)=>unknown;
+  createInnerAudioContext?:()=>LocalPlayer;
+  setInnerAudioOption?:(options:{obeyMuteSwitch:boolean; fail:(error:unknown)=>void})=>void;
+  onAudioInterruptionBegin?:(fn:()=>void)=>void;
+  onAudioInterruptionEnd?:(fn:()=>void)=>void;
+}
+const originalCue = {
+  tap:'click', click:'click', bond:'bond', tool:'open', capture:'suck', suck:'suck',
+  hit:'hit', land:'land', open:'open', close:'close', full:'full',
+  win:'win', lose:'fail', fail:'fail', unlock:'unlock', warning:'warning', danger:'danger'
+} as const;
+export type SoundEvent = keyof typeof originalCue;
+type Cue = typeof originalCue[SoundEvent];
+const timing:Partial<Record<Cue,[string,number]>> = {
+  click:['pick',55], bond:['pick',55], suck:['suction',130], hit:['suction',130],
+  open:['shell',110], close:['shell',110], land:['shell',110], full:['complete',115]
+};
+interface Voice {player:LocalPlayer;path:string;busy:boolean;playing:boolean;started:number}
+export class GameAudio {
+  enabled=true;
+  musicEnabled=true;
+  private hidden=false;
+  private interrupted=false;
+  private unlocked=false;
+  private music?:LocalPlayer;
+  private requestedAt=-Infinity;
+  private musicPlaying=false;
+  private readonly voices:Voice[]=[];
+  private readonly last=new Map<string,number>();
+  private readonly reported=new Set<string>();
+  private trace?:AudioTrace[];
+  private traceSince=0;
+  private record(event:string,file?:string,code?:string|number){
+    if(!this.trace)return;
+    if(this.trace.length===80)this.trace.shift();
+    this.trace.push({ms:this.now()-this.traceSince,event,file,code});
+  }
+  constructor(private readonly host:NativeAudioHost, private readonly now:()=>number=Date.now){
+    try{
+      if(host.getStorageSync?.('animal-catcher.wechat.diagnostics.audio.v1')==='on'){
+        this.trace=[];this.traceSince=this.now();
+        const scope=typeof GameGlobal==='undefined'?globalThis as Record<string,unknown>:GameGlobal;
+        scope.__animalCatcherAudioTrace=this.trace;this.record('init');
+      }
+    }catch{/* Private diagnostics are optional when storage is unavailable. */}
+    try {
+      host.setInnerAudioOption?.({obeyMuteSwitch:false,fail:error=>this.warn('option',error)});
+      host.onAudioInterruptionBegin?.(()=>{this.record('interruption-begin');this.interrupted=true;this.pauseAll();});
+      host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;this.syncMusic();});
+    } catch(error){this.warn('session',error);}
+  }
+  private warn(key:string,error:unknown){
+    const code=(error as {errCode?:number}|null)?.errCode;
+    this.record('error',key,code);
+    if(this.reported.has(key))return;
+    this.reported.add(key);
+    console.warn('微信音频 '+key,error instanceof Error?error.message:error);
+  }
+  private get allowed(){return this.unlocked&&!this.hidden&&!this.interrupted;}
+  private create():LocalPlayer|undefined {
+    try {
+      const p=this.host.createInnerAudioContext?.();
+      if(p){try{p.obeyMuteSwitch=false;}catch{/* Host-wide option is preferred on newer hosts. */}}
+      return p;
+    } catch(error){this.warn('create',error);return undefined;}
+  }
+  private syncMusic(){
+    if(!this.allowed||!this.musicEnabled)return;
+    if(!this.music){
+      const p=this.create();
+      if(!p)return;
+      this.music=p;
+      p.loop=true;p.volume=.24;
+      p.onPlay?.(()=>{this.record('onPlay','home.mp3');this.musicPlaying=true;if(!this.allowed||!this.musicEnabled)this.pauseMusic();});
+      const stopped=()=>{this.musicPlaying=false;this.requestedAt=-Infinity;};
+      p.onPause?.(()=>{this.record('onPause','home.mp3');stopped();});p.onStop?.(stopped);p.onEnded?.(stopped);
+      p.onCanplay?.(()=>{this.record('onCanplay','home.mp3');if(!this.musicPlaying)this.requestMusic(true);});
+      p.onError?.(error=>{stopped();this.warn('assets/audio/home.mp3',error);});
+      try{p.src='assets/audio/home.mp3';}catch(error){this.warn('music source',error);this.music=undefined;try{p.destroy();}catch{}return;}
+    }
+    this.requestMusic(false);
+  }
+  private requestMusic(ready:boolean){
+    const p=this.music;
+    if(!p||!this.allowed||!this.musicEnabled)return;
+    if(this.musicPlaying&&p.paused!==true)return;
+    if(!ready&&this.now()-this.requestedAt<650)return;
+    this.requestedAt=this.now();
+    try{this.record('request','home.mp3');p.play();if(!p.onPlay)this.musicPlaying=p.paused!==true;}
+    catch(error){this.requestedAt=-Infinity;this.warn('music play',error);}
+  }
+  private pauseMusic(){
+    const p=this.music, wasActive=this.musicPlaying||Number.isFinite(this.requestedAt);
+    this.musicPlaying=false;this.requestedAt=-Infinity;
+    if(p&&wasActive){try{p.pause();}catch(error){this.warn('music pause',error);}}
+  }
+  /** The production webpage has a single original cue. Both screens share one native loop. */
+  setScene(_scene:'home'|'battle'){}
+  unlock(){if(!this.unlocked)this.record('first touch');this.unlocked=true;this.syncMusic();}
+  setMusicEnabled(on:boolean){this.musicEnabled=on;if(on)this.syncMusic();else this.pauseMusic();}
+  setEnabled(on:boolean){this.enabled=on;if(!on)this.stopEffects();}
+  private discard(voice:Voice){
+    const index=this.voices.indexOf(voice);
+    if(index>=0)this.voices.splice(index,1);
+    try{voice.player.destroy();}catch{}
+  }
+  private voiceFor(path:string,important:boolean):Voice|undefined {
+    const now=this.now();
+    // The longest sound is under a second. A lost platform end callback must not drain the pool.
+    for(const v of this.voices)if(v.busy&&now-v.started>2000){try{v.player.stop?.();}catch{}v.busy=false;}
+    const warm=this.voices.find(v=>!v.busy&&v.path===path);
+    if(warm){try{warm.player.seek?.(0);}catch{/* Some hosts rewind automatically. */}return warm;}
+    if(this.voices.length>=6){
+      const oldest=(list:Voice[])=>list.reduce((a,b)=>a.started<=b.started?a:b);
+      const idle=this.voices.filter(v=>!v.busy);
+      if(idle.length)this.discard(oldest(idle));
+      else if(important)this.discard(oldest(this.voices));
+      else return;
+    }
+    const p=this.create();if(!p)return;
+    const v:Voice={player:p,path,busy:false,playing:false,started:now};
+    const ended=()=>{v.busy=false;v.playing=false;};
+    p.onPlay?.(()=>{this.record('onPlay',path);v.playing=true;if(!v.busy||!this.enabled||!this.allowed){try{p.stop?.();}catch{}}});
+    p.onCanplay?.(()=>{
+      if(v.busy&&!v.playing&&this.enabled&&this.allowed&&this.now()-v.started<400){
+        try{p.play();}catch(error){ended();this.warn(path,error);}
+      }
+    });
+    p.onEnded?.(ended);p.onStop?.(ended);
+    p.onError?.(error=>{this.discard(v);this.warn(path,error);});
+    p.loop=false;p.volume=1;
+    this.voices.push(v);
+    try{p.src=path;}catch(error){this.discard(v);this.warn(path,error);return;}
+    return v;
+  }
+  play(event:SoundEvent){
+    if(!this.enabled||!this.allowed)return;
+    const cue=originalCue[event], now=this.now(), group=timing[cue];
+    if(group&&now-(this.last.get(group[0])??-Infinity)<group[1])return;
+    const variant=cue==='suck'||cue==='hit'?'-'+(1+Math.floor(Math.random()*3)):'';
+    const path='assets/audio/sfx/'+cue+variant+'.mp3';
+    try{
+      const v=this.voiceFor(path,['win','fail','unlock','full'].includes(cue));
+      if(!v)return;
+      if(v.busy)return;
+      v.busy=true;v.playing=false;v.started=now;
+      if(group)this.last.set(group[0],now);
+      this.record('request',path);v.player.play();
+    } catch(error){this.warn(path,error);}
+  }
+  private stopEffects(){
+    this.last.clear();
+    for(const v of this.voices)if(v.busy){v.busy=false;try{if(v.player.stop)v.player.stop();else v.player.pause();}catch{}}
+  }
+  private pauseAll(){this.pauseMusic();this.stopEffects();}
+  hide(){this.record('hide');this.hidden=true;this.pauseAll();}
+  show(){this.record('show');this.hidden=false;this.syncMusic();}
+}

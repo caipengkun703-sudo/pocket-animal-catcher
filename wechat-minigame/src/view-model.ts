@@ -1,6 +1,6 @@
 import type { Ball } from '../../packages/core/index.js';
 
-export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'checkin' | 'tutorial';
+export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'checkin' | 'tutorial' | 'rules' | 'inventory';
 export type Tool = 'undo' | 'extra' | 'grab' | 'net';
 export interface AnimalCard {
   levelId: string;
@@ -22,12 +22,14 @@ export interface ViewModel {
   cards: AnimalCard[];
   /** Active level or animal detail ID; the first card is used when absent. */
   selectedId: string;
-  runtime: { grid: number[]; queue: Ball[][]; slots: (Ball | null)[] } | null;
+  runtime: { grid: number[]; queue: Ball[][]; slots: (Ball | null)[]; rescueSlots?: (Ball | null)[] } | null;
   inventory: Record<Tool, number>;
   grabMode: boolean;
   firstCatch: boolean;
   resumable: boolean;
   resumeLevelId?: string;
+  lastAnimalId?:string;
+  hintColumn?:number|null;
   sound: boolean;
   music?: boolean;
   toast?: string;
@@ -35,7 +37,7 @@ export interface ViewModel {
 /** Logical pixels. Inset values are distances from each screen edge. Include the capsule in top. */
 export interface Viewport { width: number; height: number; top: number; right: number; bottom: number; left: number; pixelRatio?: number }
 export type ViewAction =
-  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'checkin' | 'tutorial' | 'music' | 'locate' }
+  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'checkin' | 'tutorial' | 'music' | 'locate' | 'rules' | 'inventory' | 'hint' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }
   | { type: 'pick'; column: number; row: number }

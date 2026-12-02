@@ -4,11 +4,11 @@ import {readdir,readFile} from 'node:fs/promises';
 import {join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {artPackage,prepareReleaseContent,readReleaseEntries} from './build.mjs';
-import {musicFiles} from './music.mjs';
+import {playerAudioFiles} from './music.mjs';
 
 const out=fileURLToPath(new URL('./dist/',import.meta.url));
 const {entries,images}=await prepareReleaseContent();
-const music=await musicFiles();
+const music=await playerAudioFiles();
 const source=await readReleaseEntries();
 const read=path=>readFile(join(out,path));
 const json=async path=>JSON.parse(await read(path));
@@ -28,6 +28,7 @@ assert.deepEqual(actual,expected,'构建目录必须只含已登记的玩家文�
 const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
 assert.doesNotMatch(script,/\bwx\.(?:request|connectSocket|uploadFile|downloadFile)\s*\(/);
+assert.doesNotMatch(script,/跳过教学|重新体验教学|animal-catcher-tutorial-v1|T05 绑定/,'正式小游戏不得载入历史教学');
 for(const [path,original] of images)assert.equal(sha(await read(path)),sha(original));
 for(const [path,original] of music)assert.equal(sha(await read(path)),sha(original));
 for(const [i,entry] of entries.entries()){
@@ -49,7 +50,7 @@ const report={
   levelDataMeasurement:'Canonical compact JSON length of the 100 boards, before TypeScript bundling; already represented in game.js.',
   mediaAudioBytes:[...music.values()].reduce((sum,b)=>sum+b.length,0),
   audioMedia:Object.fromEntries([...music].map(([path,b])=>[path,b.length])),
-  audioNote:'Two packaged MP3 loops. Synthesized sound effects and audio driver are counted within game.js.',
+  audioNote:'The original web MP3 is shared by home and battle; 17 local sound clips render all 13 web cues, including tone variants.',
   subpackages:Object.fromEntries([...groups].filter(([name])=>name!=='main')),
   limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-02',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
   levels:entries.map(({levelId,animalId,version,level,fingerprint})=>({order:level.order,levelId,animalId,version,fingerprint}))

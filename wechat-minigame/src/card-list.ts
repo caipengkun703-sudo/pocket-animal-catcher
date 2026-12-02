@@ -3,9 +3,15 @@ import type { Rect } from './view-model';
 /** Fixed-size virtual rows. Offset and item coordinates are in the common 360px design space. */
 export class CardList {
   readonly columns = 3;
-  readonly stride = 119;
-  readonly top = 58;
+  stride = 119;
+  top = 58;
   private offset = 0;
+  private left = 12;
+  private cardWidth = 106;
+  private gap = 7;
+  configure(left:number,top:number,cardWidth:number,stride:number,gap:number){
+    this.left=left;this.top=top;this.cardWidth=cardWidth;this.stride=stride;this.gap=gap;
+  }
   private count = 0;
   private bottom = 0;
 
@@ -33,7 +39,7 @@ export class CardList {
     const end=Math.min(Math.ceil(this.count/this.columns),Math.ceil((this.offset+this.bottom-this.top)/this.stride));
     for(let row=start;row<end;row++)for(let col=0;col<this.columns;col++){
       const index=row*this.columns+col;if(index>=this.count)break;
-      const box={x:12+col*113,y:this.top+row*this.stride-this.offset,w:106,h:this.stride-8};
+      const box={x:this.left+col*(this.cardWidth+this.gap),y:this.top+row*this.stride-this.offset,w:this.cardWidth,h:this.stride-this.gap};
       const y=Math.max(this.top,box.y),h=Math.min(this.bottom,box.y+box.h)-y;
       if(h>0)result.push({index,box,hit:{...box,y,h}});
     }

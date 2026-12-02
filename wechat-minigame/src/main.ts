@@ -1,10 +1,8 @@
 import {stages} from './content';
 import {GameSession, type ActionResult} from './session';
 import {GameView} from './view';
-import {WechatTutorial} from './tutorial';
-import {tutorialProgress} from '../../game/tutorial-model.mjs';
 import {GalleryImages} from './gallery-images';
-import {GameAudio} from './audio';
+import {GameAudio} from './player-audio';
 import {ensureRuntimeCompatibility, readDisplay, wxStorage, type Touches, type WxPlatform} from './platform';
 import type {ViewAction, ViewModel, Screen, AnimalCard} from './view-model';
 
@@ -25,18 +23,14 @@ function startGame(host:WxPlatform) {
   try { audio.setMusicEnabled(storage.get(MUSIC)!=='off'); } catch { audio.setMusicEnabled(true); }
   let screen:Screen='home',selectedId=stages[0].levelId;
   let toast=session.notice??'',toastUntil=Date.now()+4000;
-  let visible=true,terminalAt=0,frameId:number|null=null,toastTimer:ReturnType<typeof setTimeout>|undefined;
+  let visible=true,settling=false,frameId:number|null=null,toastTimer:ReturnType<typeof setTimeout>|undefined;
   let display=readDisplay(host);
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;
   const cancelFrame=(id:number)=>typeof cancelAnimationFrame==='function'?cancelAnimationFrame(id):clearTimeout(id);
   const images=new GalleryImages(host,invalidate);
-  const view=new GameView(ctx,path=>images.get(path));
-  let tutorialReturn:Screen='home';
-  const progress=tutorialProgress({getItem:storage.get,setItem:storage.set},'wechat');
-  const tutorial=new WechatTutorial(ctx,{
-    progress:progress.read, complete:progress.complete, skip:progress.skip,
-    close:()=>{screen=tutorialReturn;},sound:event=>audio.play(event)
-  });
+  const view=new GameView(ctx,path=>images.get(path),cue=>audio.play(cue),
+    (width,height)=>host.createOffscreenCanvas?.({type:'2d',width,height})??null);
+  let inventoryReturn:Screen='home',hintColumn:number|null=null;
   let cards:AnimalCard[]=[],lastCompleted:string[]|null=null,lastCollected:string[]|null=null;
   function resize(){
     display=readDisplay(host);
@@ -57,21 +51,24 @@ function startGame(host:WxPlatform) {
     }
     return {screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
-      music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
+      lastAnimalId:stats.collected[stats.collected.length-1],hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
   function redraw(){
     if(!visible)return;
     const now=Date.now();
-    if(terminalAt&&now>=terminalAt){
-      terminalAt=0;
-      if(session.outcome==='win'){screen='win';audio.play(session.firstCatch?'unlock':'win');}
-      if(session.outcome==='lose'){screen='lose';audio.play('lose');}
-    }
-    audio.setScene(screen==='tutorial'||screen==='play'?'battle':'home');
+    // The engine has committed the turn. Present its final flight and exit before opening the result.
     images.beginFrame();
-    const animating=screen==='tutorial'?tutorial.draw(display.view,now):view.draw(model(),display.view,now);
+    let animating=view.draw(model(),display.view,now);
+    if(settling&&!view.effectsActive(now)){
+      settling=false;
+      screen=session.outcome==='win'?'win':'lose';
+      audio.play(screen==='win'?'win':'lose');
+      if(screen==='win'&&session.firstCatch)audio.play('unlock');
+      animating=view.draw(model(),display.view,now);
+    }
     images.endFrame();
-    if(animating||terminalAt)invalidate();
+    audio.setScene(screen==='play'?'battle':'home');
+    if(animating||settling)invalidate();
   }
   function invalidate(){
     if(visible&&frameId===null)frameId=requestFrame(()=>{frameId=null;redraw();});
@@ -82,13 +79,14 @@ function startGame(host:WxPlatform) {
   }
   function enter(action:ActionResult){
     if(!action.ok){note(action.message);return;}
-    selectedId=session.entry!.levelId;screen='play';terminalAt=0;toast='';view.resetEffects();
+    hintColumn=null;selectedId=session.entry!.levelId;screen='play';settling=false;toast='';view.resetEffects();
   }
   function leave(target:Screen){
-    session.home();terminalAt=0;view.resetEffects();toast='';screen=target;
+    session.home();settling=false;view.resetEffects();toast='';screen=target;
   }
   function handle(action:ViewAction){
-    if(terminalAt)return;
+    if(settling)return;
+    if(!['pick','tool','sound'].includes(action.type))audio.play('click');
     switch(action.type){
       case 'music': {
         const enabled=!audio.musicEnabled;
@@ -96,10 +94,13 @@ function startGame(host:WxPlatform) {
         catch{note('音乐设置保存失败，请重试。');}
         break;
       }
-      case 'tutorial':
-        tutorialReturn=screen==='settings'?'settings':'home';
-        tutorial.open(tutorialReturn==='settings'?'picker':'resume');
-        screen='tutorial';break;
+      case 'hint': {
+        if(view.effectsActive(Date.now())||session.grabMode)break;
+        hintColumn=session.firstLegalColumn();
+        note(hintColumn===null?'当前没有可选的球':'金框标出当前可选的球');break;
+      }
+      case 'rules': leave('rules');break;
+      case 'inventory': inventoryReturn=screen;screen='inventory';break;
       case 'locate':view.locateCurrent();break;
       case 'settings': case 'checkin': leave(action.type);break;
       case 'sound': {
@@ -116,21 +117,28 @@ function startGame(host:WxPlatform) {
         if(index>=0&&index+1<stages.length)enter(session.start(stages[index+1].levelId));else leave('home');
         break;
       }
-      case 'back': leave(screen==='detail'?'album':screen==='play'?'levels':'home');break;
+      case 'back': if(screen==='inventory'){screen=inventoryReturn;break;} leave(screen==='detail'?'album':screen==='play'?'levels':'home');break;
       case 'home': case 'levels': case 'album': leave(action.type);break;
       case 'detail': selectedId=action.animalId;screen='detail';toast='';break;
       case 'pick': case 'tool': {
         if(screen!=='play')return;
+        if(action.type==='tool'&&(action.tool==='extra'||action.tool==='net')&&view.effectsActive(Date.now())){
+          note('请等本次捕捉完成');break;
+        }
         const before=session.runtime;
         const result=action.type==='pick'?session.pick(action.column,action.row):session.tool(action.tool);
         if(!result.ok){note(result.message);break;}
-        toast='';
-        if(action.type==='tool'&&action.tool==='undo')view.resetEffects();
+        hintColumn=null;toast='';
+        if(action.type==='tool'&&(action.tool==='undo'||action.tool==='net'))view.resetEffects();
         if(action.type==='pick'&&before&&session.runtime)view.animatePick(before,session.runtime,result.events,Date.now());
         else view.animate(result.events,Date.now());
-        audio.play(action.type==='tool'?'tool':!result.events.length?'tap':result.events.some(e=>e.remaining===0)?'full':'capture');
+        if(action.type==='tool')audio.play('tool');
+        else {
+          const paired=before&&session.runtime&&before.queue.flat().length-session.runtime.queue.flat().length===2;
+          audio.play(paired?'bond':'tap');
+        }
         if(result.message)note(result.message);
-        if(session.outcome==='win'||session.outcome==='lose')terminalAt=Date.now()+(result.events.length?560:100);
+        if(session.outcome==='win'||session.outcome==='lose')settling=true;
         break;
       }
     }
@@ -138,11 +146,12 @@ function startGame(host:WxPlatform) {
     redraw();
   }
   function hit(x:number,y:number){
-    return screen==='tutorial'?tutorial.hit(x,y):view.hit(x,y);
+    return view.hit(x,y);
   }
   let touch:{id:number;x:number;y:number;lastY:number;key:string;dragged:boolean}|null=null;
   host.onTouchStart((event:Touches)=>{
     if(!visible||event.touches.length!==1){touch=null;return;}
+    audio.unlock();
     const point=event.touches[0];
     touch={id:point.identifier,x:point.clientX,y:point.clientY,lastY:point.clientY,key:JSON.stringify(hit(point.clientX,point.clientY)),dragged:false};
   });
@@ -163,11 +172,7 @@ function startGame(host:WxPlatform) {
     const action=hit(point.clientX,point.clientY);
     if(!action||JSON.stringify(action)!==down.key)return;
     audio.unlock();
-    if(typeof action==='string'){
-      try{tutorial.handle(action,Date.now());}
-      catch(error){console.warn('教学进度保存失败',error);host.showModal?.({title:'教学记录',content:'本地存储不可用，请重试。',showCancel:false});}
-      redraw();
-    }else handle(action);
+    handle(action);
   });
   host.onTouchCancel(()=>{touch=null;});
   host.onHide(()=>{

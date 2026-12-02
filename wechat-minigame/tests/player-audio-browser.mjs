@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdtemp,unlink,rmdir,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {chromium} from 'playwright-core';
+import {readReleaseEntries} from '../build.mjs';
+import {installCanvasHost} from './canvas-host.mjs';
+
+const root=fileURLToPath(new URL('../../',import.meta.url)), dist=join(root,'wechat-minigame/dist');
+const docs=join(root,'docs/v0261.1/audio');await mkdir(docs,{recursive:true});
+const bytes=await readFile(join(dist,'game.js')), temp=await mkdtemp(join(tmpdir(),'animal-wx-audio-')), shell=join(temp,'index.html');
+await writeFile(shell,'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+pathToFileURL(dist+'/').href+'"><style>*{margin:0}canvas{display:block;width:100vw;height:100vh;touch-action:none}</style><body><script src="game.js"></script>');
+const browser=await chromium.launch({channel:'chrome'});
+try{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,offline:true});
+  const page=await context.newPage();page.setDefaultTimeout(10000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(installCanvasHost,{prefix:'animal-catcher.wechat.player.v1',packages:[]});
+  await page.addInitScript(()=>{
+    window.audioLog=[];window.players=[];
+    // Instrument the real media element behind each native context including canplay/play/ended and pause.
+    window.wx.createInnerAudioContext=()=>{
+      const e=new Audio();players.push(e);let filename='';
+      for(const kind of ['playing','pause','ended','error'])e.addEventListener(kind,()=>audioLog.push({kind,filename,time:Math.round(e.currentTime*1000),clock:Math.round(performance.now())}));
+      const api={get paused(){return e.paused;},set src(v){filename=v;e.src=new URL(v,document.baseURI).href;},
+        set loop(v){e.loop=v;},set volume(v){e.volume=v;},
+        play(){e.play().catch(err=>audioLog.push({kind:'rejected',filename,error:err.message}));},pause(){e.pause();},
+        stop(){e.pause();e.currentTime=0;},seek(t){e.currentTime=t;},destroy(){e.pause();e.removeAttribute('src');e.load();},
+        onPlay(f){e.addEventListener('playing',f);},onPause(f){e.addEventListener('pause',f);},onCanplay(f){e.addEventListener('canplay',f);},
+        onEnded(f){e.addEventListener('ended',f);},onError(f){e.addEventListener('error',f);}};
+      return api;
+    };
+  });
+  await page.goto(pathToFileURL(shell).href);
+  const label=async(part)=>{await page.waitForFunction(q=>testProbe.labels.some(l=>l.t.includes(q)),part);
+    const {x,y}=await page.evaluate(q=>testProbe.labels.filter(l=>l.t.includes(q)).at(-1),part);await page.touchscreen.tap(Math.round(x),Math.round(y));};
+  await page.waitForFunction(()=>testProbe.labels.some(l=>l.t.includes('开始捕捉')));
+  const home='assets/audio/home.mp3';
+  await page.touchscreen.tap(6,6);
+  const time=()=>page.evaluate(()=>players.find(p=>p.src.endsWith('/home.mp3')).currentTime);
+  await page.waitForFunction(()=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused&&p.currentTime>.1));
+  const homeSeconds=await time();
+  await label('开始捕捉');await page.waitForFunction(()=>testProbe.labels.some(l=>l.t.includes('捕捉槽位')));
+  await page.waitForFunction(t=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused&&p.currentTime>t+.1),homeSeconds);
+  const battleSeconds=await time();
+  const row=await page.evaluate(()=>{
+    const queue=testProbe.labels.filter(l=>/^\d+$/.test(l.t)&&l.y>innerHeight*.55);
+    const y=Math.min(...queue.map(l=>l.y));
+    return [...new Map(queue.filter(l=>Math.abs(l.y-y)<2).map(l=>[l.x,l])).values()].sort((a,b)=>a.x-b.x).map(({x,y})=>({x:Math.round(x),y:Math.round(y)}));
+  });
+  assert.equal(row.length,4);const pick=col=>page.touchscreen.tap(row[col].x,row[col].y);await pick(2);
+  await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&/\/(hit|suck)-\d/.test(e.filename)));
+  await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('full.mp3')));
+  await page.evaluate(()=>testProbe.hide.forEach(fn=>fn()));await page.waitForFunction(()=>players.find(p=>p.src.endsWith('/home.mp3')).paused);
+  await page.evaluate(()=>testProbe.show.forEach(fn=>fn()));await page.waitForFunction(()=>!players.find(p=>p.src.endsWith('/home.mp3')).paused);
+  // Capture both outcome sounds from actual first-stage decisions, including a genuine failed run.
+  await label('重开');
+  for(let i=0;i<5;i++)await pick(0);
+  await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/fail.mp3')));
+  await label('重新挑战');
+  const [entry]=await readReleaseEntries();
+  for(const column of entry.proof.path)await pick(column);
+  await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/win.mp3')),null,{timeout:45000});
+  await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/unlock.mp3')));
+  const samples=await page.evaluate(()=>audioLog);
+  await label('返回首页');await label('音乐开');await label('音效开');
+  await page.reload();await page.waitForFunction(()=>testProbe.labels.some(l=>l.t.includes('音乐关'))&&testProbe.labels.some(l=>l.t.includes('音效关')));
+  await page.touchscreen.tap(6,6);assert.equal(await page.evaluate(()=>players.filter(p=>!p.paused).length),0);
+  await label('音乐关');await page.waitForFunction(()=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused));
+  assert.ok(await page.evaluate(()=>testProbe.labels.some(l=>l.t.includes('音效关'))));assert.deepEqual(errors,[]);
+  assert.equal(samples.filter(r=>r.kind==='error').length,0);
+  const metadata={environment:'Windows Chrome with real local MP3 playback via WX API host adapter, offline. Physical device and speaker unverified.',browser:browser.version(),gameJsSha256:createHash('sha256').update(bytes).digest('hex'),
+    homeSeconds,battleSeconds,sameMusicResource:home,pathsPlayed:[...new Set(samples.filter(x=>x.kind==='playing').map(x=>x.filename))],foregroundMusicResumed:true,firstStageProofMoves:entry.proof.path.length,fullLossAndWin:true,independentSettingsAfterReload:true,pageErrors:errors,mediaEvents:samples};
+  await writeFile(join(docs,'player-playback.json'),JSON.stringify(metadata,null,2)+'\n');
+  console.log(JSON.stringify({pathsPlayed:metadata.pathsPlayed,homeSeconds,battleSeconds,foregroundMusicResumed:true}));
+}finally{await browser.close();await unlink(shell);await rmdir(temp);}

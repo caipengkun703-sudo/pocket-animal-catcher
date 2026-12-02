@@ -1,0 +1,59 @@
+
+> animal-catcher-editor@0.25.0 test:wechat
+> node --test tests/wechat-*.test.mjs wechat-minigame/tests/build.test.mjs
+
+✔ 微信音效：同时吸附只播放一个提示音，完成和通关仍有独立音效 (0.9538ms)
+✔ 微信音效：进入后台或静音时停止音效，恢复后支持新的触摸反馈 (0.3221ms)
+✔ 微信音效：宿主没有原生音频或拒绝启动时可以继续游戏操作 (0.2695ms)
+✔ 每个已确认像素从真实位置起飞，两颗一批；数字只在抵达时扣减，退场后才空槽 (4.7262ms)
+✔ 连续两次逻辑第0槽即时清空的取球，在两个独立槽中同时飞行 (0.5183ms)
+✔ 普通五槽与救援两槽并行共用12粒子上限，同色不合并，七条轨迹全部完成 (3.5853ms)
+✔ 满槽时新的合法选择等可见球完成退场，绑定双球同步抵达 (0.623ms)
+✔ 色块以网页浅弧线精确抵达对应球中心 (0.3461ms)
+微信音频 create audio device unavailable
+✔ 玩家首页与战斗循环同一份正式网页原曲；首次触摸和加载回调运行，快点不重新播放 (23.7273ms)
+✔ 未收到播放回调的请求可在下一次触摸重试；关闭音乐与微信中断不复播 (0.3692ms)
+✔ 正式微信运行对没有振荡器的宿主播放17种本地音效变体，16毫秒内的五条吸附轨迹共用一次音效 (0.4779ms)
+✔ 复用已播完的原生音效，池上限6路，保留结算音效，后台立即停响 (0.3966ms)
+✔ 应用内音频实现不可用或初始化抛错时仍可继续选球与切换页面 (0.4596ms)
+✔ 真机音频诊断须主动启用，只保存最近80个宿主回调，无持久化或联网写入 (0.3589ms)
+✔ 微信：三个优化关卡每一步的棋盘、队列、保留槽、像素归属和胜负与共享引擎一致 (170.6ms)
+✔ 微信：五槽占满失败、重试以及退出后继续使用同一份稳定快照 (4.2342ms)
+✔ 微信：四种库存道具在成功使用后扣除，支持撤回、临时槽、随手拿及容量守恒捕捉网 (10.7481ms)
+✔ 微信：受损主档恢复备份，写入失败时不提交动作或重复消耗道具 (2.2113ms)
+✔ 微信：关卡版本升级丢弃过期断点，持续保留已获得的通关记录和收藏 (43.069ms)
+✔ 微信教学 Canvas 的真实触区可依次完成五课、失败重试与绑定救援演练 (11.874ms)
+✔ 从教学目录重玩或跳过不会访问玩家库存和关卡存储 (0.4952ms)
+✔ 微信音乐和音效开关独立，首页与局内切换销毁旧轨，隐藏与关闭均暂停 (0.3962ms)
+✔ 两首音乐来自本地真实 MP3，原版首页音轨和战斗循环分别打包 (6.7448ms)
+✔ 微信画布布局及触控 320×568 (6.4001ms)
+✔ 微信画布布局及触控 360×640 (1.7788ms)
+✔ 微信画布布局及触控 375×667 (0.8897ms)
+✔ 微信画布布局及触控 390×844 (1.555ms)
+✔ 微信画布布局及触控 393×852 (0.7058ms)
+✔ 微信画布布局及触控 430×932 (1.0399ms)
+✔ 锁定图鉴只请求剪影，展示编号与正式关序相互独立 (0.6811ms)
+✔ 并行飞行动效采用不同球的已确认坐标，结束及退出时回收，渲染不修改规则状态 (1.8855ms)
+✔ 首次捕捉带登场动画，普通通关只绘制一次 (2.0185ms)
+✔ 像素画的共享色块边缘贴齐物理像素，避免分数缩放漏出底色 (0.8879ms)
+✔ 百关列表只命中可见卡片，滑到末尾及定位当前关均可操作 (0.5823ms)
+✔ 百种图鉴按需读取可见图片，滚动不改收藏 (0.2657ms)
+✔ 两个已选球飞入槽位并同时开合，在重玩时清除所有旧呈现任务 (1.4672ms)
+✔ 结算遮罩仅保留弹窗的触摸命中区 (0.7187ms)
+✔ 绑定折线连接真实可见球的 ID，伙伴位于第四排时不伪造连线 (1.3953ms)
+✔ 新微信棋盘对齐正式网页的实际 DOM 几何，触摸点位于球的中心 (1.6894ms)
+✔ 原生棋盘缓存复用纹理，只重绘改变及其新暴露的格子 (0.4554ms)
+✔ the preview receipt gate rejects a subpackage containing only its JS entry point (1.4014ms)
+✔ 100 release boards match the selected sources by content and stable identity (15.9096ms)
+✔ every animal uses both shipped, distinct lossless gallery files and resolvable package paths (49.9182ms)
+✔ the mini-game uses the current three reordered boards and gallery IDs, in production order (4.2395ms)
+✔ six original PNGs are packaged without resampling and without source art or answers (2.4112ms)
+✔ shared project template carries no account and malformed local AppIDs are rejected (0.5799ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.5706

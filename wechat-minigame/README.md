@@ -1,13 +1,41 @@
-# 动物捕捉器 · 微信小游戏 V0.26.1
+# 动物捕捉器 · 微信小游戏 V0.26.1.1
 
-## 导入开发者工具
+## 在本机试玩
+
+1. 打开微信开发者工具，选择「小游戏 → 导入」。工程目录为 `D:\AnimalCatcher\v0261.1\wechat-minigame\dist`。移动或解压后选择同时含有 `game.js`、`game.json` 和 `project.config.json` 的小游戏构建目录。
+2. 用已获授权的微信账号登录，保留项目正式 AppID，点击「编译」。第一次启动显示首页，点「开始捕捉」直接进入第一关。已有进度的玩家可以继续挑战。
+3. 点击「预览」并用手机微信扫码。首触后检查音乐；在设置中分别开关音乐与音效。连续点击可以选取的球，观察色块飞向对应槽位、容量递减及球完成退场。切后台再返回，检查对局和声音是否恢复。记录手机型号、微信版本及观察结果。[真机待验与整体验收](../docs/v0261.1/README.md)
+4. 本版沿用网页原曲，进入战斗后继续循环。小游戏内有独立音乐与音效开关。网页仅提供一首原曲和实时合成的音效。[音频来源与实测](../docs/v0261.1/audio/README.md)
+
+## 本版构建及复验
+
+需要 Windows 本机 Node.js 22.12 或更新版本。从工程根目录执行：
+
+```powershell
+cd D:\AnimalCatcher\v0261.1
+npm ci
+npm run build:wechat
+npm run verify:wechat
+npm run test:wechat
+node wechat-minigame/tests/campaign-replay.mjs
+```
+
+编译输出位于 `wechat-minigame/dist`。新机器可将正式 AppID 单独写入 `wechat-minigame/appid.local.txt`。登录开发者工具并开启服务端口后，运行 `npm run preview:wechat` 重新获取微信预览码。预览命令可接受开发者工具 `cli.bat` 的完整路径。本机最近一次生成的码可以从 `wechat-minigame/preview-local/latest.txt` 查找。
+
+[八组同尺寸画面对照](../docs/v0261.1/comparison/README.md) · [单球及多球录屏](../docs/v0261.1/motion/README.md) · [六种竖屏触控与编辑器实测](../docs/v0261.1/screen-checks/README.md) · [视图测试变更与旧版复跑](../docs/v0261.1/ui-reference/test-history.md)
+
+## V0.26.1 百关版历史记录
+
+以下导入路径、独立教学、音轨及验收说明均对应此前交付的 V0.26.1。
+
+### 导入开发者工具
 
 1. 本机打开微信开发者工具，选择「小游戏 → 导入项目」，选中 `D:\AnimalCatcher\v0261\wechat-minigame\dist`。解压至其他位置时，选择对应的 `wechat-minigame\dist`。该目录下可以同时看到 `game.js`、`game.json` 和 `project.config.json`。
 2. 使用有项目权限的微信账号和本机已配置的正式小游戏 AppID，点击「编译」。首页「开始捕捉」进入当前关，「选择关卡」可滚动查看全部 100 关。已通关关卡支持重玩。
 3. 在开发者工具点击「预览」，或使用本机生成的[微信官方预览码](preview-local/animal-catcher-preview.jpg)。手机首次获取主包或后续未安装的图鉴分包时需要连接微信。所有关卡数据随主包安装，运行与存档均在本机完成。
 4. 预览码过期后重新生成。Windows 安装目录、微信账号和工具端口可能因设备而异。命令行预览、回执核对及有效预览码的位置见下节。
 
-## 重新构建及预览
+### 重新构建及预览
 
 在 Windows 安装 Node.js 22.12 或更新版本。从完整工程根目录执行以下命令，构建产物写入 `wechat-minigame/dist`。
 
@@ -28,7 +56,7 @@ npm run preview:wechat
 
 如果命令未找到工具，可显式指定本机的 `cli.bat`。本电脑使用 `npm run preview:wechat -- "D:\微信\小游戏\微信web开发者工具\cli.bat"`。以上命令仅申请开发预览。
 
-## 本版内容与数据来源
+### 本版内容与数据来源
 
 - 001—003 使用 V0.26.0 的队列、稳定 ID 与指纹。004—100 读取 `public/expert100-v2/release.json` 中启用的正式关卡。004—010 的独立候选优化成果仍保留在研发工程中。[正式数据来源](../docs/v0261/content.md)
 - 棋盘、三行四列选球区、普通五槽、绑定球和胜负沿用共享引擎。每步只为引擎确认的吸附事件播放表现。关卡回放合计 4,576 次取球，核对了 54,184 个像素的吸附归属。[百关逐步报告](../docs/v0261/campaign-replay.json)
@@ -36,7 +64,7 @@ npm run preview:wechat
 - 首页「新手教学」可体验或重玩五个教学场景。正式关卡支持继续挑战、收集动物、查看图鉴和设置独立音乐、音效开关。微信正式体力与签到尚待 V0.26.2 适配，首页标出当前状态。教学中的救援可直接体验。[五课操作记录](../docs/v0261/tutorial/README.md)
 - V0.26.0 的通关、收藏及进行中的对局继续使用同一套微信本地存储。网页版及编辑器分别通过 `npm run build:player` 与 `npm run build` 构建。[旧版实档升级复验](../docs/v0261/upgrade.json)
 
-## 试玩记录与真机验收
+### 试玩记录与真机验收
 
 微信开发者工具实际画面包括[小游戏首页](../docs/v0261/devtools-home.jpg)、[关卡列表](../docs/v0261/devtools-levels.jpg)、[列表滚动](../docs/v0261/devtools-scroll.jpg)、[第一关棋盘](../docs/v0261/devtools-stage-001.jpg)及[捕捉过程](../docs/v0261/devtools-capture.jpg)。
 
@@ -49,6 +77,6 @@ V0.26.0 的手机试玩已有策划反馈。本版新增百关、图鉴分包与
 3. 在对局中切到微信会话、再返回游戏，检查声音与棋盘。退出小游戏后重新打开，使用「继续上次挑战」核对剩余像素、球列、库存及收藏。
 4. 已安装图鉴分包后断网再挑战，检查关卡操作、已缓存图鉴及存档。首次加载后续图鉴的体验也请在有网时检查。
 
-## V0.26.0 历史记录
+### V0.26.0 历史记录
 
 原版工程位于 `D:\AnimalCatcher\v0260`，原导入目录为 `D:\AnimalCatcher\v0260\wechat-minigame\dist`。其范围是小鸡、赤狐和狮子前三关、六张 PNG、微信本地存档与基础音效。若需复现旧结果，在该历史工程运行旧版构建及预览命令。[V0.26.0 测试记录与截图](../docs/v0260/README.md)
