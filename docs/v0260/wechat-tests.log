@@ -1,0 +1,33 @@
+
+> animal-catcher-editor@0.25.0 test:wechat
+> node --test tests/wechat-*.test.mjs wechat-minigame/tests/build.test.mjs
+
+✔ 微信音效：同时吸附只播放一个提示音，完成和通关仍有独立音效 (1.3119ms)
+✔ 微信音效：进入后台或静音时停止音效，恢复后支持新的触摸反馈 (0.3383ms)
+✔ 微信音效：宿主没有原生音频或拒绝启动时可以继续游戏操作 (0.3613ms)
+✔ 微信：三个优化关卡每一步的棋盘、队列、保留槽、像素归属和胜负与共享引擎一致 (368.8544ms)
+✔ 微信：五槽占满失败、重试以及退出后继续使用同一份稳定快照 (7.2805ms)
+✔ 微信：四种库存道具在成功使用后扣除，支持撤回、临时槽、随手拿及容量守恒捕捉网 (25.8107ms)
+✔ 微信：受损主档恢复备份，写入失败时不提交动作或重复消耗道具 (4.0375ms)
+✔ 微信：关卡版本升级丢弃过期断点，持续保留已获得的通关记录和收藏 (90.3912ms)
+✔ 微信画布布局及触控 320×568 (4.3261ms)
+✔ 微信画布布局及触控 360×640 (1.1811ms)
+✔ 微信画布布局及触控 375×667 (0.8115ms)
+✔ 微信画布布局及触控 390×844 (1.9061ms)
+✔ 微信画布布局及触控 393×852 (0.7969ms)
+✔ 微信画布布局及触控 430×932 (0.5518ms)
+✔ 锁定图鉴只请求剪影，展示编号与正式关序相互独立 (0.7217ms)
+✔ 并行飞行动效采用不同球的已确认坐标，结束及退出时回收，渲染不修改规则状态 (0.8973ms)
+✔ 首次捕捉带登场动画，普通通关只绘制一次 (0.2899ms)
+✔ 像素画的共享色块边缘贴齐物理像素，避免分数缩放漏出底色 (0.7471ms)
+✔ the mini-game uses the current three reordered boards and gallery IDs, in production order (19.422ms)
+✔ six original PNGs are packaged without resampling and without source art or answers (10.0994ms)
+✔ shared project template carries no account and malformed local AppIDs are rejected (1.4539ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 926.3107

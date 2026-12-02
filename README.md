@@ -1,5 +1,7 @@
 # 动物捕捉器 · 动物卡通图鉴
 
+微信小游戏 V0.26.0 首阶段已提供原生 Canvas 前三关。见[开发者工具导入与真机预览](wechat-minigame/README.md)及[移植实测记录](docs/v0260/README.md)。
+
 美术浏览、分类总览和实测记录见[百种动物图鉴](assets/cartoon-gallery/gallery.html)、[图鉴总览图](assets/cartoon-gallery/sheets/all.png)及[交付说明](docs/cartoon-gallery-full/README.md)。在工程根目录运行 `npm ci` 和 `npm run build:player`，可将带完整卡通图鉴的正式玩家端构建至 `player-dist/`。使用 `npm run build:gallery` 可单独构建配合前十关队列优化的试玩版。
 
 ## 动物捕捉器 V0.25.1 · 前十关难度试玩

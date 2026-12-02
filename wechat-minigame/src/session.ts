@@ -1,0 +1,211 @@
+import type {Rules} from '../../packages/core/index.js';
+import type {Level} from '../../packages/level-format/index.js';
+import {DEFAULT_CONFIG, TOOLS} from '../../packages/economy/config.mjs';
+import {
+  activateRuntimeBonds, assertRuntime, initialRuntime, runtimeFor, runtimeOutcome,
+  settleRuntime, type CaptureEvent, type RuntimeState,
+} from '../../packages/runtime-rescue/index.mjs';
+
+export type Tool = 'undo' | 'extra' | 'grab' | 'net';
+export type Outcome = 'play' | 'win' | 'lose';
+export interface GameEntry {
+  levelId:string; animalId:string; version:number; fingerprint?:string; level:Level;
+}
+export interface SaveStorage { get(key:string):string|undefined; set(key:string,value:string):void }
+export interface PlayerStats { completed:string[]; collected:string[]; inventory:Record<Tool,number> }
+export interface ActionResult { ok:boolean; message:string; events:CaptureEvent[] }
+interface Challenge {
+  levelId:string; version:number; fingerprint?:string; state:RuntimeState; history:RuntimeState[];
+}
+interface Save { version:1; stats:PlayerStats; active:Challenge|null }
+export const SAVE_KEY = 'animal-catcher.wechat.player.v1';
+const BACKUP = SAVE_KEY + '.previous';
+const accepted = (events:CaptureEvent[] = [], message=''):ActionResult => ({ok:true,events,message});
+const rejected = (message:string):ActionResult => ({ok:false,events:[],message});
+const isIdList = (v:unknown):v is string[] => Array.isArray(v) && v.every(id=>typeof id==='string' && id.length>0) && new Set(v).size===v.length;
+const emptySave = ():Save => ({
+  version:1, stats:{completed:[],collected:[],inventory:{...DEFAULT_CONFIG.initialTools}}, active:null,
+});
+
+function checkSnapshot(snapshot:RuntimeState,level:Level) {
+  assertRuntime(snapshot);
+  if (snapshot.grid.length!==level.board.cells.length ||
+      snapshot.grid.some((color,i)=>color!==-1 && color!==level.board.cells[i])) throw Error('棋盘与关卡不匹配');
+  const original = new Map(level.queue.flat().map(ball=>[ball.id,ball]));
+  const live = [...snapshot.queue.flat(),...snapshot.slots,...snapshot.rescueSlots];
+  for (const ball of live) {
+    if (!ball) continue;
+    const source=original.get(ball.id);
+    if (!source || ball.c!==source.c || ball.n>source.n) throw Error('捕捉球与关卡不匹配');
+  }
+  if (!snapshot.completed.every(id=>original.has(id))) throw Error('完成记录与关卡不匹配');
+}
+
+function parseSave(raw:string,entries:readonly GameEntry[]):Save {
+  const save:Save = JSON.parse(raw), stats=save?.stats;
+  if (save?.version!==1 || !stats || !isIdList(stats.completed) || !isIdList(stats.collected) ||
+    !TOOLS.every(tool=>Number.isSafeInteger(stats.inventory?.[tool]) && stats.inventory[tool]>=0)) throw Error('存档格式无效');
+  if (entries.some(e=>stats.completed.includes(e.levelId) && !stats.collected.includes(e.animalId))) throw Error('收藏与通关记录不一致');
+  if (save.active!==null) {
+    const active=save.active;
+    if (!active || typeof active.levelId!=='string' || !Number.isInteger(active.version)) throw Error('挑战记录无效');
+    const entry=entries.find(e=>e.levelId===active.levelId);
+    if (!entry || entry.version!==active.version || entry.fingerprint!==active.fingerprint) {
+      // A content revision can expire the unfinished board independently of permanent collections.
+      save.active=null;
+    } else {
+      if (!Array.isArray(active.history) || active.history.length>20) throw Error('撤销记录无效');
+      for (const snap of [active.state,...active.history]) checkSnapshot(snap,entry.level);
+    }
+  }
+  return save;
+}
+
+/** Every completed turn is one synchronous save containing the board, consumed tool and rewards. */
+export class GameSession<T extends GameEntry = GameEntry> {
+  readonly entries:readonly T[];
+  private readonly storage:SaveStorage;
+  private save:Save = emptySave();
+  private goodRaw:string|undefined;
+  private storageBlocked=false;
+  private rules:Readonly<Rules>|null=null;
+  private total=0;
+  entry:T|null=null;
+  runtime:RuntimeState|null=null;
+  outcome:Outcome|null=null;
+  firstCatch=false;
+  grabMode=false;
+  notice='';
+
+  constructor(entries:readonly T[], storage:SaveStorage) {
+    this.entries=entries;
+    this.storage=storage;
+    try {
+      const primary=storage.get(SAVE_KEY);
+      if (primary) {
+        try { this.save=parseSave(primary,entries); this.goodRaw=primary; return; }
+        catch { storage.set(SAVE_KEY+'.unreadable',primary); }
+      }
+      const backup=storage.get(BACKUP);
+      if (backup) {
+        try {
+          this.save=parseSave(backup,entries); this.goodRaw=backup;
+          this.notice='已从上一份有效存档恢复进度。'; return;
+        } catch { storage.set(BACKUP+'.unreadable',backup); }
+      }
+      if (primary || backup) this.notice='原存档无法读取，已单独保留。';
+    } catch {
+      this.storageBlocked=true;
+      this.notice='本地存储不可用，请检查微信存储空间后重新打开。';
+    }
+  }
+
+  get stats():PlayerStats { return this.save.stats; }
+  get resumable():boolean { return !!this.save.active; }
+  get resumeLevelId():string|undefined { return this.save.active?.levelId; }
+  isUnlocked(levelId:string):boolean {
+    const index=this.entries.findIndex(e=>e.levelId===levelId);
+    return index===0 || index>0 && (this.stats.completed.includes(levelId) || this.stats.completed.includes(this.entries[index-1].levelId));
+  }
+
+  private write(next:Save):boolean {
+    if (this.storageBlocked) return false;
+    try {
+      const raw=JSON.stringify(next);
+      if (this.goodRaw) this.storage.set(BACKUP,this.goodRaw);
+      this.storage.set(SAVE_KEY,raw);
+      this.save=next; this.goodRaw=raw; this.notice=''; return true;
+    } catch {
+      this.notice='进度保存失败，请检查微信存储空间后重试。'; return false;
+    }
+  }
+
+  private show(entry:T, state:RuntimeState, rules:Readonly<Rules>) {
+    this.entry=entry; this.runtime=state; this.rules=rules;
+    this.total=entry.level.board.cells.reduce((n,c)=>n+Number(c>=0),0);
+    this.outcome=runtimeOutcome(rules,state); this.firstCatch=false; this.grabMode=false;
+  }
+  private openNew(entry:T):ActionResult {
+    const rules=runtimeFor(entry.level), state=initialRuntime(entry.level);
+    const active={levelId:entry.levelId,version:entry.version,fingerprint:entry.fingerprint,state,history:[]};
+    if (!this.write({...this.save,active})) return rejected(this.notice);
+    this.show(entry,state,rules); return accepted();
+  }
+  start(levelId:string):ActionResult {
+    const entry=this.entries.find(e=>e.levelId===levelId);
+    if (!entry || !this.isUnlocked(levelId)) return rejected('请先完成上一关。');
+    return this.resumeLevelId===levelId ? this.resume() : this.openNew(entry);
+  }
+  resume():ActionResult {
+    const active=this.save.active,entry=this.entries.find(e=>e.levelId===active?.levelId);
+    if (!active || !entry) return rejected('没有进行中的挑战。');
+    this.show(entry,active.state,runtimeFor(entry.level)); return accepted();
+  }
+  retry():ActionResult { return this.entry ? this.openNew(this.entry) : rejected('请先选择关卡。'); }
+  home():ActionResult {
+    this.entry=null; this.runtime=null; this.rules=null; this.outcome=null; this.firstCatch=false; this.grabMode=false;
+    return accepted();
+  }
+
+  private finish(state:RuntimeState,history:RuntimeState[],tool?:Tool,events:CaptureEvent[]=[]):ActionResult {
+    const entry=this.entry!, outcome=runtimeOutcome(this.rules!,state);
+    const stats={...this.stats,inventory:{...this.stats.inventory}};
+    if (tool) stats.inventory[tool]--;
+    const won=outcome==='win', first=won && !stats.collected.includes(entry.animalId);
+    if (first) stats.collected=[...stats.collected,entry.animalId];
+    if (won && !stats.completed.includes(entry.levelId)) stats.completed=[...stats.completed,entry.levelId];
+    const active=outcome==='play'?{levelId:entry.levelId,version:entry.version,fingerprint:entry.fingerprint,state,history}:null;
+    if (!this.write({version:1,stats,active})) return rejected(this.notice);
+    this.runtime=state; this.outcome=outcome; this.firstCatch=first; this.grabMode=false;
+    return accepted(events);
+  }
+  private turn(proposed:RuntimeState,tool?:Tool):ActionResult {
+    const {state,events}=settleRuntime(this.rules!,proposed);
+    activateRuntimeBonds(this.rules!,state,this.total);
+    const history=[...this.save.active!.history,this.runtime!].slice(-20);
+    return this.finish(state,history,tool,events);
+  }
+  pick(column:number,row=0):ActionResult {
+    if (this.outcome!=='play' || !this.runtime || !this.rules) return rejected('本局已结束。');
+    const before=this.runtime;
+    const choices=this.rules.selection(before.queue,before.slots,column,row,this.grabMode);
+    if (!choices?.length) return rejected(row>0 && !this.grabMode?'请先选取每列最前面的球。':'当前无法选取这颗球。');
+    const proposed:RuntimeState=structuredClone(before);
+    for (const pick of choices) {
+      const slot=proposed.slots.indexOf(null);
+      if (slot<0) return rejected('捕捉槽位不足。');
+      const [ball]=proposed.queue[pick.c].splice(pick.row,1);
+      proposed.slots[slot]={...ball,serial:++proposed.serial,ready:true,running:false,display:ball.n};
+      if (slot===5 && proposed.extraMode===1) proposed.extraMode=2;
+    }
+    return this.turn(proposed,this.grabMode?'grab':undefined);
+  }
+  tool(tool:Tool):ActionResult {
+    if (this.outcome!=='play' || !this.runtime || !this.rules || !this.save.active) return rejected('请在挑战中使用道具。');
+    if (!this.stats.inventory[tool]) return rejected('道具已用完，当前版本暂无广告补充。');
+    const history=this.save.active.history;
+    if (tool==='undo') {
+      if (!history.length) return rejected('还没有可撤回的捕捉操作。');
+      return this.finish(history[history.length-1],history.slice(0,-1),'undo');
+    }
+    if (tool==='extra') {
+      if (this.runtime.extraMode!==0) return rejected('第六槽正在使用中。');
+      const state:RuntimeState={...this.runtime,extraMode:1,slots:[...this.runtime.slots,null]};
+      return this.finish(state,history,'extra');
+    }
+    if (tool==='grab') {
+      if (!this.runtime.slots.includes(null) || !this.runtime.queue.some(c=>c.length)) return rejected('暂无可选捕捉球。');
+      this.grabMode=!this.grabMode;
+      return accepted([],this.grabMode?'选择三排中任意一颗可用球。':'已取消随手拿。');
+    }
+    const state:RuntimeState=structuredClone(this.runtime);
+    const available=[...new Set(state.grid.filter((c,i)=>c>=0 && this.rules!.exposed(state.grid,i)))];
+    const plan=this.rules.findBalancedNetPlan(state.grid,state.queue,state.slots,available);
+    if (!plan?.pixels.length) return rejected('当前没有可用的捕捉网方案。');
+    for (const pixel of plan.pixels) state.grid[pixel]=-1;
+    const retained=new Set(plan.slots.map(ball=>ball?.id));
+    for (const b of state.slots) if (b && !retained.has(b.id)) state.completed.push(b.id);
+    state.queue=plan.queue; state.slots=plan.slots;
+    return this.turn(state,'net');
+  }
+}
