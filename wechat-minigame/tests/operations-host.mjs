@@ -27,8 +27,8 @@ function observeParticles(){
     return fill.apply(this,args);
   };
 }
-export async function openHost(browser,{dev=false,seed,output,report}){
-  const dist=resolve('wechat-minigame/'+(dev?'dist-test':'dist')),prefix=dev?'test-0262:':'';
+export async function openHost(browser,{dev=false,seed,output,report,directory}){
+  const dist=resolve(directory??('wechat-minigame/'+(dev?'dist-test':'dist'))),prefix=dev?'test-0262:':'';
   const config=JSON.parse(await readFile(join(dist,'game.json')));
   const dir=await mkdtemp(join(tmpdir(),'ac-operations-'));
   const shell=join(dir,'host.html');

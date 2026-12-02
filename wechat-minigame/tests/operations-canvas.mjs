@@ -10,7 +10,7 @@ import {readReleaseEntries} from '../build.mjs';
 const scenario=process.argv[2]||'screens';
 assert.ok(['screens','result','tools','rescue','rewards','ad-grants'].includes(scenario));
 const dev=['rescue','ad-grants'].includes(scenario);
-const dest=resolve('docs/v0262/comparison/'+(dev?'wechat-development':'wechat'));
+const dest=resolve(process.env.AC_QA_OUTPUT??'docs/v0262','comparison',dev?'wechat-development':'wechat');
 await mkdir(dest,{recursive:true});
 const browser=await chromium.launch({channel:'chrome'});
 const report={scenario,environment:'Windows Chrome '+browser.version()+'; emitted game.js in local file WeChat API Canvas host; simulated touch; network offline; physical phone and official DevTools simulator not represented',viewport:[390,844],crop,touches:[],fixtures:[],screens:[],movies:[],errors:[]};

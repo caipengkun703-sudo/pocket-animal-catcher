@@ -205,7 +205,17 @@ function startGame(host:WxPlatform) {
         }
         const before=session.runtime;
         const result=action.type==='pick'?session.pick(action.column,action.row):session.tool(action.tool);
-        if(!result.ok){note(result.message);break;}
+        if(!result.ok){
+          const ball=action.type==='pick'?before?.queue[action.column]?.[action.row]:null;
+          let detail='';
+          if(ball?.bond!=null&&before){
+            for(const [col,balls] of before.queue.entries()){
+              const row=balls.findIndex(b=>b.id===ball.bond&&b.bond===ball.id);
+              if(row>=0){detail='伙伴在第'+(col+1)+'列第'+(row+1)+'排，需双列首位及两空槽';break;}
+            }
+          }
+          note(detail||result.message);break;
+        }
         hintColumn=null;toast='';
         if(action.type==='tool'&&(action.tool==='undo'||action.tool==='net'))view.resetEffects();
         if(action.type==='pick'&&before&&session.runtime)view.animatePick(before,session.runtime,result.events,Date.now());

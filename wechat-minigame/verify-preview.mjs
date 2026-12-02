@@ -51,7 +51,7 @@ export async function verifyCandidateReceipt(invoicePath, directory) {
 async function verify(){
   const invoicePath=fileURLToPath(new URL('./preview-local/preview-info.json',import.meta.url));
   const result=await verifyCandidateReceipt(invoicePath);
-  await writeFile(new URL('../docs/v0262/preview-sizes.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
+  await writeFile(new URL('../docs/v0262.1/preview-sizes.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
   console.log('官方预览已核对 '+result.packages.length+' 个包，合计 '+result.total+' 字节');
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)await verify();

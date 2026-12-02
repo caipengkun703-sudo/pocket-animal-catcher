@@ -1,5 +1,6 @@
 // Editor-only, immutable queue operations. No changes to runtime protocol.
 import {editRules} from './rule-edit.mjs';
+import {indexQueueBonds} from '../../packages/runtime-rescue/queue-bonds.mjs';
 export function editLevelQueue(level,action){return editRules({...level,queue:editQueue(level.queue,action)},{}).queue;}
 const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 export function editQueue(queue,action){
@@ -25,7 +26,7 @@ export function editQueue(queue,action){
  case 'merge':{const [tc,tr]=locate(action.other),other=q[tc][tr];if(other.id===b.id||other.c!==b.c||other.n+b.n>12)throw Error('仅可合并不同的同色球，容量不得超过12');guard(b);guard(other);b.n+=other.n;q[tc].splice(tr,1);break;}
  default:throw Error('未知队列操作');
  }}
- const ids=new Map();q.forEach((col,c)=>{if(col.length>1000)throw Error('列长度超限');col.forEach(b=>{if(ids.has(b.id))throw Error('球ID重复');ids.set(b.id,{b,c});});});
- for(const {b,c} of ids.values())if(b.bond!==undefined){const mate=ids.get(b.bond);if(!mate||mate.c===c||mate.b.bond!==b.id)throw Error('操作将破坏跨列双向绑定');}
+ if(q.some(col=>col.length>1000))throw Error('列长度超限');
+ indexQueueBonds(q);
  return q;
 }

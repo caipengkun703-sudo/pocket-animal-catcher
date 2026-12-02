@@ -1,0 +1,2219 @@
+{
+  "levelId": "expert-animal-forest-003",
+  "buildVersion": "after",
+  "platform": "Windows Chrome, emitted offline WeChat game.js using Canvas 2D and touch platform adapter",
+  "size": {
+    "x": 0,
+    "y": 69,
+    "width": 390,
+    "height": 757
+  },
+  "fixture": "Prior four completions and the screenshot inventory (3/3/2/0) are seeded in an isolated local profile. Game starts with the actual released 005 board and performs each selected action normally.",
+  "touches": [
+    "开始捕捉",
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 0,
+      "row": 0,
+      "x": 60,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 0,
+      "row": 0,
+      "x": 60,
+      "y": 645
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    {
+      "column": 3,
+      "row": 0,
+      "x": 330,
+      "y": 645
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 1,
+      "x": 150,
+      "y": 695
+    },
+    "继续上次挑战",
+    "撤回",
+    "重开"
+  ],
+  "screens": [
+    {
+      "name": "005-opening",
+      "sha256": "c93c01ce4dbd4ead3daa1c6b5dfeab50397aa99a45cb02154d1cdce74aba1b3a"
+    },
+    {
+      "name": "005-progress",
+      "sha256": "f4688cce6f65f9379eaf9c6da6c881e18d49f71c85acc787e4eeaa5984ae4c9a"
+    },
+    {
+      "name": "005-partner-hint",
+      "sha256": "8a979a2bb822a5c3ce8dbe62a3a775bbd2c2f09ef362a3a14197d1798b76dade"
+    },
+    {
+      "name": "005-resume",
+      "sha256": "f8408fa4ea95f146b5ab5f20964ca5eca560bba8078967e259c7d9da0d9bb4ea"
+    },
+    {
+      "name": "005-undo",
+      "sha256": "61c23df3ce9558d663fa717d51c943667565e218f34cc2a77d3278e47f5b43fa"
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "revision": 0,
+      "queueCount": 44,
+      "pixelsCaptured": 0,
+      "slots": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bindings": [
+        {
+          "id": 5,
+          "column": 1,
+          "row": 1,
+          "bond": 4,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 33,
+          "column": 1,
+          "row": 9,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 4,
+          "column": 2,
+          "row": 3,
+          "bond": 5,
+          "color": 2,
+          "capacity": 11
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 6,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 7,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 14,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 5,
+          "column": 1,
+          "row": 1,
+          "bond": 4,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 29,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 1,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 4,
+          "capacity": 9
+        },
+        {
+          "id": 2,
+          "column": 2,
+          "row": 2,
+          "bond": null,
+          "color": 3,
+          "capacity": 9
+        },
+        {
+          "id": 4,
+          "column": 2,
+          "row": 3,
+          "bond": 5,
+          "color": 2,
+          "capacity": 11
+        },
+        {
+          "id": 8,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "queueCount": 43,
+      "pixelsCaptured": 0,
+      "slots": [
+        {
+          "id": 1,
+          "c": 4,
+          "n": 9
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      "bindings": [
+        {
+          "id": 5,
+          "column": 1,
+          "row": 1,
+          "bond": 4,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 33,
+          "column": 1,
+          "row": 9,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 4,
+          "column": 2,
+          "row": 2,
+          "bond": 5,
+          "color": 2,
+          "capacity": 11
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 5,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 6,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 14,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 5,
+          "column": 1,
+          "row": 1,
+          "bond": 4,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 29,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 2,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 3,
+          "capacity": 9
+        },
+        {
+          "id": 4,
+          "column": 2,
+          "row": 2,
+          "bond": 5,
+          "color": 2,
+          "capacity": 11
+        },
+        {
+          "id": 6,
+          "column": 2,
+          "row": 3,
+          "bond": null,
+          "color": 3,
+          "capacity": 9
+        },
+        {
+          "id": 8,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "queueCount": 42,
+      "pixelsCaptured": 0,
+      "slots": [
+        {
+          "id": 1,
+          "c": 4,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        null,
+        null,
+        null
+      ],
+      "bindings": [
+        {
+          "id": 5,
+          "column": 1,
+          "row": 1,
+          "bond": 4,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 33,
+          "column": 1,
+          "row": 9,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 4,
+          "column": 2,
+          "row": 1,
+          "bond": 5,
+          "color": 2,
+          "capacity": 11
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 4,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 5,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 14,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 5,
+          "column": 1,
+          "row": 1,
+          "bond": 4,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 29,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 4,
+          "column": 2,
+          "row": 1,
+          "bond": 5,
+          "color": 2,
+          "capacity": 11
+        },
+        {
+          "id": 6,
+          "column": 2,
+          "row": 2,
+          "bond": null,
+          "color": 3,
+          "capacity": 9
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 8,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "queueCount": 40,
+      "pixelsCaptured": 30,
+      "slots": [
+        null,
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        null,
+        {
+          "id": 4,
+          "c": 2,
+          "n": 1
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 8,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 3,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 4,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 14,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 29,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 6,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 3,
+          "capacity": 9
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 3,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 8,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 4,
+      "queueCount": 39,
+      "pixelsCaptured": 30,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        null,
+        {
+          "id": 4,
+          "c": 2,
+          "n": 1
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 8,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 14,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 29,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 3,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 8,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 5,
+      "queueCount": 38,
+      "pixelsCaptured": 30,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 29,
+          "c": 1,
+          "n": 10
+        },
+        {
+          "id": 4,
+          "c": 2,
+          "n": 1
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 7,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 14,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 3,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 28,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 8,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 6,
+      "queueCount": 37,
+      "pixelsCaptured": 42,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 29,
+          "c": 1,
+          "n": 10
+        },
+        null,
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 7,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 13,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 3,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 28,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 9,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 13,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 7,
+      "queueCount": 36,
+      "pixelsCaptured": 42,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 29,
+          "c": 1,
+          "n": 10
+        },
+        {
+          "id": 9,
+          "c": 1,
+          "n": 10
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 7,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 12,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 3,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 28,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 13,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 14,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 15,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 8,
+      "queueCount": 35,
+      "pixelsCaptured": 53,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 29,
+          "c": 1,
+          "n": 10
+        },
+        {
+          "id": 9,
+          "c": 1,
+          "n": 10
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 7,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 12,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 3,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 28,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 12,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 11
+        },
+        {
+          "id": 13,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 14,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 40,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 9,
+      "queueCount": 34,
+      "pixelsCaptured": 64,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 29,
+          "c": 1,
+          "n": 10
+        },
+        {
+          "id": 9,
+          "c": 1,
+          "n": 10
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 7,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 11,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 3,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 28,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 11,
+          "column": 2,
+          "row": 1,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 2,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 3,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 13,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 14,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 17,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 40,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "revision": 10,
+      "queueCount": 33,
+      "pixelsCaptured": 74,
+      "slots": [
+        {
+          "id": 6,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 2,
+          "c": 3,
+          "n": 9
+        },
+        {
+          "id": 29,
+          "c": 1,
+          "n": 10
+        },
+        {
+          "id": 9,
+          "c": 1,
+          "n": 10
+        },
+        null
+      ],
+      "bindings": [
+        {
+          "id": 33,
+          "column": 1,
+          "row": 7,
+          "bond": 34,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 1,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 2,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 25,
+          "column": 3,
+          "row": 11,
+          "bond": 26,
+          "color": 2,
+          "capacity": 12
+        }
+      ],
+      "visible": [
+        {
+          "id": 3,
+          "column": 1,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 10
+        },
+        {
+          "id": 7,
+          "column": 1,
+          "row": 2,
+          "bond": null,
+          "color": 5,
+          "capacity": 10
+        },
+        {
+          "id": 28,
+          "column": 1,
+          "row": 3,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 26,
+          "column": 2,
+          "row": 1,
+          "bond": 25,
+          "color": 4,
+          "capacity": 10
+        },
+        {
+          "id": 34,
+          "column": 2,
+          "row": 2,
+          "bond": 33,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 13,
+          "column": 3,
+          "row": 1,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 14,
+          "column": 3,
+          "row": 2,
+          "bond": null,
+          "color": 2,
+          "capacity": 12
+        },
+        {
+          "id": 17,
+          "column": 3,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 11
+        },
+        {
+          "id": 38,
+          "column": 4,
+          "row": 1,
+          "bond": null,
+          "color": 1,
+          "capacity": 11
+        },
+        {
+          "id": 39,
+          "column": 4,
+          "row": 2,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        },
+        {
+          "id": 40,
+          "column": 4,
+          "row": 3,
+          "bond": null,
+          "color": 0,
+          "capacity": 12
+        }
+      ]
+    }
+  ],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0262.1\\wechat-minigame\\dist/game.js",
+    "sha256": "90d4eed156cf61a16a2bb06e3bd076c8f73b61faf19122871412d33ac2171515"
+  },
+  "renderedLabels": [
+    "动物捕捉器",
+    "⌂ 首页",
+    "音效：开",
+    "重开",
+    "第 5 / 100 关 · 005 · 黑熊",
+    "74 / 488 像素",
+    "捕捉槽位",
+    "4/5",
+    "9",
+    "9",
+    "10",
+    "10",
+    "+",
+    "道具",
+    "撤回",
+    "库存 3",
+    "+1槽",
+    "库存 3",
+    "随手拿",
+    "库存 2",
+    "捕捉网",
+    "库存 0",
+    "背包",
+    "捕捉球",
+    "剩余捕捉球：33 个",
+    "→3",
+    "1←",
+    "选择合适颜色的捕捉球",
+    "提示"
+  ],
+  "undo": {
+    "revision": 11,
+    "queueCount": 34,
+    "pixelsCaptured": 64,
+    "slots": [
+      {
+        "id": 6,
+        "c": 3,
+        "n": 9
+      },
+      {
+        "id": 2,
+        "c": 3,
+        "n": 9
+      },
+      {
+        "id": 29,
+        "c": 1,
+        "n": 10
+      },
+      {
+        "id": 9,
+        "c": 1,
+        "n": 10
+      },
+      null
+    ],
+    "bindings": [
+      {
+        "id": 33,
+        "column": 1,
+        "row": 7,
+        "bond": 34,
+        "color": 1,
+        "capacity": 10
+      },
+      {
+        "id": 26,
+        "column": 2,
+        "row": 2,
+        "bond": 25,
+        "color": 4,
+        "capacity": 10
+      },
+      {
+        "id": 34,
+        "column": 2,
+        "row": 3,
+        "bond": 33,
+        "color": 0,
+        "capacity": 12
+      },
+      {
+        "id": 25,
+        "column": 3,
+        "row": 11,
+        "bond": 26,
+        "color": 2,
+        "capacity": 12
+      }
+    ],
+    "visible": [
+      {
+        "id": 3,
+        "column": 1,
+        "row": 1,
+        "bond": null,
+        "color": 1,
+        "capacity": 10
+      },
+      {
+        "id": 7,
+        "column": 1,
+        "row": 2,
+        "bond": null,
+        "color": 5,
+        "capacity": 10
+      },
+      {
+        "id": 28,
+        "column": 1,
+        "row": 3,
+        "bond": null,
+        "color": 2,
+        "capacity": 12
+      },
+      {
+        "id": 11,
+        "column": 2,
+        "row": 1,
+        "bond": null,
+        "color": 5,
+        "capacity": 10
+      },
+      {
+        "id": 26,
+        "column": 2,
+        "row": 2,
+        "bond": 25,
+        "color": 4,
+        "capacity": 10
+      },
+      {
+        "id": 34,
+        "column": 2,
+        "row": 3,
+        "bond": 33,
+        "color": 0,
+        "capacity": 12
+      },
+      {
+        "id": 13,
+        "column": 3,
+        "row": 1,
+        "bond": null,
+        "color": 0,
+        "capacity": 11
+      },
+      {
+        "id": 14,
+        "column": 3,
+        "row": 2,
+        "bond": null,
+        "color": 2,
+        "capacity": 12
+      },
+      {
+        "id": 17,
+        "column": 3,
+        "row": 3,
+        "bond": null,
+        "color": 0,
+        "capacity": 11
+      },
+      {
+        "id": 38,
+        "column": 4,
+        "row": 1,
+        "bond": null,
+        "color": 1,
+        "capacity": 11
+      },
+      {
+        "id": 39,
+        "column": 4,
+        "row": 2,
+        "bond": null,
+        "color": 0,
+        "capacity": 12
+      },
+      {
+        "id": 40,
+        "column": 4,
+        "row": 3,
+        "bond": null,
+        "color": 0,
+        "capacity": 12
+      }
+    ]
+  },
+  "retry": {
+    "revision": 0,
+    "queueCount": 44,
+    "pixelsCaptured": 0,
+    "slots": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "bindings": [
+      {
+        "id": 5,
+        "column": 1,
+        "row": 1,
+        "bond": 4,
+        "color": 0,
+        "capacity": 11
+      },
+      {
+        "id": 33,
+        "column": 1,
+        "row": 9,
+        "bond": 34,
+        "color": 1,
+        "capacity": 10
+      },
+      {
+        "id": 4,
+        "column": 2,
+        "row": 3,
+        "bond": 5,
+        "color": 2,
+        "capacity": 11
+      },
+      {
+        "id": 26,
+        "column": 2,
+        "row": 6,
+        "bond": 25,
+        "color": 4,
+        "capacity": 10
+      },
+      {
+        "id": 34,
+        "column": 2,
+        "row": 7,
+        "bond": 33,
+        "color": 0,
+        "capacity": 12
+      },
+      {
+        "id": 25,
+        "column": 3,
+        "row": 14,
+        "bond": 26,
+        "color": 2,
+        "capacity": 12
+      }
+    ],
+    "visible": [
+      {
+        "id": 5,
+        "column": 1,
+        "row": 1,
+        "bond": 4,
+        "color": 0,
+        "capacity": 11
+      },
+      {
+        "id": 29,
+        "column": 1,
+        "row": 2,
+        "bond": null,
+        "color": 1,
+        "capacity": 10
+      },
+      {
+        "id": 3,
+        "column": 1,
+        "row": 3,
+        "bond": null,
+        "color": 1,
+        "capacity": 10
+      },
+      {
+        "id": 1,
+        "column": 2,
+        "row": 1,
+        "bond": null,
+        "color": 4,
+        "capacity": 9
+      },
+      {
+        "id": 2,
+        "column": 2,
+        "row": 2,
+        "bond": null,
+        "color": 3,
+        "capacity": 9
+      },
+      {
+        "id": 4,
+        "column": 2,
+        "row": 3,
+        "bond": 5,
+        "color": 2,
+        "capacity": 11
+      },
+      {
+        "id": 8,
+        "column": 3,
+        "row": 1,
+        "bond": null,
+        "color": 0,
+        "capacity": 11
+      },
+      {
+        "id": 9,
+        "column": 3,
+        "row": 2,
+        "bond": null,
+        "color": 1,
+        "capacity": 10
+      },
+      {
+        "id": 12,
+        "column": 3,
+        "row": 3,
+        "bond": null,
+        "color": 5,
+        "capacity": 11
+      },
+      {
+        "id": 15,
+        "column": 4,
+        "row": 1,
+        "bond": null,
+        "color": 0,
+        "capacity": 11
+      },
+      {
+        "id": 38,
+        "column": 4,
+        "row": 2,
+        "bond": null,
+        "color": 1,
+        "capacity": 11
+      },
+      {
+        "id": 39,
+        "column": 4,
+        "row": 3,
+        "bond": null,
+        "color": 0,
+        "capacity": 12
+      }
+    ]
+  },
+  "passed": true
+}

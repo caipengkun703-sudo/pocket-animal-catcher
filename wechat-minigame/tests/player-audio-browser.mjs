@@ -10,7 +10,7 @@ import {installCanvasHost} from './canvas-host.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)), dist=join(root,'wechat-minigame/dist');
 const operations=process.argv.includes('--operations');
-const docs=join(root,operations?'docs/v0262/audio':'docs/v0261.1/audio');await mkdir(docs,{recursive:true});
+const docs=join(root,process.env.AC_QA_OUTPUT??(operations?'docs/v0262':'docs/v0261.1'),'audio');await mkdir(docs,{recursive:true});
 const bytes=await readFile(join(dist,'game.js')), temp=await mkdtemp(join(tmpdir(),'animal-wx-audio-')), shell=join(temp,'index.html');
 await writeFile(shell,'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+pathToFileURL(dist+'/').href+'"><style>*{margin:0}canvas{display:block;width:100vw;height:100vh;touch-action:none}</style><body><script src="game.js"></script>');
 const browser=await chromium.launch({channel:'chrome'});

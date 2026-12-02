@@ -1,0 +1,915 @@
+{
+  "seeds": "0x261021 + order * 1009 + trial, trial 0..99",
+  "games": 10000,
+  "totals": {
+    "turns": 119504,
+    "wins": 511,
+    "losses": 9489,
+    "jointPicks": 5108,
+    "dynamicActivations": 103
+  },
+  "violations": [],
+  "levels": [
+    {
+      "levelId": "expert-animal-domestic-001",
+      "order": 1,
+      "turns": 3667,
+      "wins": 31,
+      "losses": 69,
+      "dynamicActivations": 0,
+      "jointPicks": 0
+    },
+    {
+      "levelId": "expert-animal-forest-001",
+      "order": 2,
+      "turns": 3244,
+      "wins": 46,
+      "losses": 54,
+      "dynamicActivations": 0,
+      "jointPicks": 0
+    },
+    {
+      "levelId": "expert-animal-grassland-001",
+      "order": 3,
+      "turns": 2396,
+      "wins": 18,
+      "losses": 82,
+      "dynamicActivations": 0,
+      "jointPicks": 0
+    },
+    {
+      "levelId": "expert-animal-ocean-004",
+      "order": 4,
+      "turns": 1343,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 72
+    },
+    {
+      "levelId": "expert-animal-forest-003",
+      "order": 5,
+      "turns": 1853,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 120
+    },
+    {
+      "levelId": "expert-animal-forest-012",
+      "order": 6,
+      "turns": 1054,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 98
+    },
+    {
+      "levelId": "expert-animal-forest-002",
+      "order": 7,
+      "turns": 1563,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-forest-013",
+      "order": 8,
+      "turns": 650,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-ocean-005",
+      "order": 9,
+      "turns": 861,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 78
+    },
+    {
+      "levelId": "expert-animal-grassland-013",
+      "order": 10,
+      "turns": 1600,
+      "wins": 4,
+      "losses": 96,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-grassland-018",
+      "order": 11,
+      "turns": 1114,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-grassland-020",
+      "order": 12,
+      "turns": 1192,
+      "wins": 1,
+      "losses": 99,
+      "dynamicActivations": 0,
+      "jointPicks": 26
+    },
+    {
+      "levelId": "expert-animal-forest-020",
+      "order": 13,
+      "turns": 1003,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 19
+    },
+    {
+      "levelId": "expert-animal-domestic-017",
+      "order": 14,
+      "turns": 1211,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 53
+    },
+    {
+      "levelId": "expert-animal-grassland-021",
+      "order": 15,
+      "turns": 1388,
+      "wins": 3,
+      "losses": 97,
+      "dynamicActivations": 3,
+      "jointPicks": 59
+    },
+    {
+      "levelId": "expert-animal-grassland-017",
+      "order": 16,
+      "turns": 659,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 91
+    },
+    {
+      "levelId": "expert-animal-domestic-020",
+      "order": 17,
+      "turns": 1676,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 51
+    },
+    {
+      "levelId": "expert-animal-forest-017",
+      "order": 18,
+      "turns": 789,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 78
+    },
+    {
+      "levelId": "expert-animal-domestic-023",
+      "order": 19,
+      "turns": 897,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 76
+    },
+    {
+      "levelId": "expert-animal-grassland-025",
+      "order": 20,
+      "turns": 1712,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 64
+    },
+    {
+      "levelId": "expert-animal-forest-025",
+      "order": 21,
+      "turns": 900,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 4
+    },
+    {
+      "levelId": "expert-animal-ocean-021",
+      "order": 22,
+      "turns": 1362,
+      "wins": 6,
+      "losses": 94,
+      "dynamicActivations": 7,
+      "jointPicks": 121
+    },
+    {
+      "levelId": "expert-animal-domestic-018",
+      "order": 23,
+      "turns": 1035,
+      "wins": 14,
+      "losses": 86,
+      "dynamicActivations": 14,
+      "jointPicks": 44
+    },
+    {
+      "levelId": "expert-animal-forest-021",
+      "order": 24,
+      "turns": 957,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-domestic-019",
+      "order": 25,
+      "turns": 1395,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 3,
+      "jointPicks": 53
+    },
+    {
+      "levelId": "expert-animal-ocean-022",
+      "order": 26,
+      "turns": 640,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-ocean-002",
+      "order": 27,
+      "turns": 1110,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 85
+    },
+    {
+      "levelId": "expert-animal-forest-014",
+      "order": 28,
+      "turns": 1634,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-grassland-016",
+      "order": 29,
+      "turns": 937,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-domestic-009",
+      "order": 30,
+      "turns": 1827,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 124
+    },
+    {
+      "levelId": "expert-animal-domestic-006",
+      "order": 31,
+      "turns": 730,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 101
+    },
+    {
+      "levelId": "expert-animal-ocean-001",
+      "order": 32,
+      "turns": 1019,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 65
+    },
+    {
+      "levelId": "expert-animal-grassland-005",
+      "order": 33,
+      "turns": 1444,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-ocean-015",
+      "order": 34,
+      "turns": 979,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 57
+    },
+    {
+      "levelId": "expert-animal-domestic-010",
+      "order": 35,
+      "turns": 1639,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 51
+    },
+    {
+      "levelId": "expert-animal-forest-023",
+      "order": 36,
+      "turns": 516,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 23
+    },
+    {
+      "levelId": "expert-animal-ocean-023",
+      "order": 37,
+      "turns": 896,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 100
+    },
+    {
+      "levelId": "expert-animal-ocean-016",
+      "order": 38,
+      "turns": 1399,
+      "wins": 18,
+      "losses": 82,
+      "dynamicActivations": 14,
+      "jointPicks": 64
+    },
+    {
+      "levelId": "expert-animal-forest-011",
+      "order": 39,
+      "turns": 1035,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-forest-019",
+      "order": 40,
+      "turns": 1422,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 95
+    },
+    {
+      "levelId": "expert-animal-forest-010",
+      "order": 41,
+      "turns": 731,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 0
+    },
+    {
+      "levelId": "expert-animal-forest-008",
+      "order": 42,
+      "turns": 951,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 42
+    },
+    {
+      "levelId": "expert-animal-domestic-011",
+      "order": 43,
+      "turns": 1499,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 96
+    },
+    {
+      "levelId": "expert-animal-ocean-003",
+      "order": 44,
+      "turns": 752,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 6
+    },
+    {
+      "levelId": "expert-animal-domestic-002",
+      "order": 45,
+      "turns": 1167,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-forest-024",
+      "order": 46,
+      "turns": 1419,
+      "wins": 18,
+      "losses": 82,
+      "dynamicActivations": 18,
+      "jointPicks": 54
+    },
+    {
+      "levelId": "expert-animal-domestic-008",
+      "order": 47,
+      "turns": 998,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-ocean-020",
+      "order": 48,
+      "turns": 1362,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 1,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-domestic-014",
+      "order": 49,
+      "turns": 702,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 34
+    },
+    {
+      "levelId": "expert-animal-forest-015",
+      "order": 50,
+      "turns": 1163,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-grassland-002",
+      "order": 51,
+      "turns": 1491,
+      "wins": 17,
+      "losses": 83,
+      "dynamicActivations": 0,
+      "jointPicks": 54
+    },
+    {
+      "levelId": "expert-animal-ocean-006",
+      "order": 52,
+      "turns": 822,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 26
+    },
+    {
+      "levelId": "expert-animal-grassland-014",
+      "order": 53,
+      "turns": 1334,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 53
+    },
+    {
+      "levelId": "expert-animal-domestic-013",
+      "order": 54,
+      "turns": 631,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 49
+    },
+    {
+      "levelId": "expert-animal-grassland-012",
+      "order": 55,
+      "turns": 1185,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 81
+    },
+    {
+      "levelId": "expert-animal-ocean-011",
+      "order": 56,
+      "turns": 1755,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-domestic-004",
+      "order": 57,
+      "turns": 759,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 35
+    },
+    {
+      "levelId": "expert-animal-domestic-007",
+      "order": 58,
+      "turns": 1461,
+      "wins": 8,
+      "losses": 92,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-grassland-008",
+      "order": 59,
+      "turns": 1058,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 0
+    },
+    {
+      "levelId": "expert-animal-ocean-012",
+      "order": 60,
+      "turns": 934,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 48
+    },
+    {
+      "levelId": "expert-animal-ocean-017",
+      "order": 61,
+      "turns": 1710,
+      "wins": 13,
+      "losses": 87,
+      "dynamicActivations": 16,
+      "jointPicks": 66
+    },
+    {
+      "levelId": "expert-animal-grassland-022",
+      "order": 62,
+      "turns": 903,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 117
+    },
+    {
+      "levelId": "expert-animal-domestic-022",
+      "order": 63,
+      "turns": 1255,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-forest-016",
+      "order": 64,
+      "turns": 501,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 1
+    },
+    {
+      "levelId": "expert-animal-forest-018",
+      "order": 65,
+      "turns": 1164,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-grassland-019",
+      "order": 66,
+      "turns": 1809,
+      "wins": 5,
+      "losses": 95,
+      "dynamicActivations": 2,
+      "jointPicks": 30
+    },
+    {
+      "levelId": "expert-animal-domestic-016",
+      "order": 67,
+      "turns": 644,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-domestic-021",
+      "order": 68,
+      "turns": 1299,
+      "wins": 4,
+      "losses": 96,
+      "dynamicActivations": 0,
+      "jointPicks": 43
+    },
+    {
+      "levelId": "expert-animal-ocean-024",
+      "order": 69,
+      "turns": 1469,
+      "wins": 17,
+      "losses": 83,
+      "dynamicActivations": 22,
+      "jointPicks": 67
+    },
+    {
+      "levelId": "expert-animal-domestic-025",
+      "order": 70,
+      "turns": 848,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-grassland-004",
+      "order": 71,
+      "turns": 1277,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 54
+    },
+    {
+      "levelId": "expert-animal-ocean-010",
+      "order": 72,
+      "turns": 722,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-grassland-010",
+      "order": 73,
+      "turns": 1166,
+      "wins": 1,
+      "losses": 99,
+      "dynamicActivations": 0,
+      "jointPicks": 36
+    },
+    {
+      "levelId": "expert-animal-forest-004",
+      "order": 74,
+      "turns": 1602,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-grassland-011",
+      "order": 75,
+      "turns": 951,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 28
+    },
+    {
+      "levelId": "expert-animal-forest-009",
+      "order": 76,
+      "turns": 1533,
+      "wins": 1,
+      "losses": 99,
+      "dynamicActivations": 0,
+      "jointPicks": 125
+    },
+    {
+      "levelId": "expert-animal-ocean-008",
+      "order": 77,
+      "turns": 723,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 41
+    },
+    {
+      "levelId": "expert-animal-domestic-003",
+      "order": 78,
+      "turns": 1084,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 66
+    },
+    {
+      "levelId": "expert-animal-domestic-012",
+      "order": 79,
+      "turns": 1655,
+      "wins": 12,
+      "losses": 88,
+      "dynamicActivations": 0,
+      "jointPicks": 125
+    },
+    {
+      "levelId": "expert-animal-grassland-007",
+      "order": 80,
+      "turns": 838,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 36
+    },
+    {
+      "levelId": "expert-animal-grassland-003",
+      "order": 81,
+      "turns": 1353,
+      "wins": 13,
+      "losses": 87,
+      "dynamicActivations": 0,
+      "jointPicks": 57
+    },
+    {
+      "levelId": "expert-animal-grassland-015",
+      "order": 82,
+      "turns": 522,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 12
+    },
+    {
+      "levelId": "expert-animal-grassland-024",
+      "order": 83,
+      "turns": 892,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 102
+    },
+    {
+      "levelId": "expert-animal-grassland-023",
+      "order": 84,
+      "turns": 1417,
+      "wins": 2,
+      "losses": 98,
+      "dynamicActivations": 2,
+      "jointPicks": 55
+    },
+    {
+      "levelId": "expert-animal-domestic-015",
+      "order": 85,
+      "turns": 674,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 79
+    },
+    {
+      "levelId": "expert-animal-ocean-009",
+      "order": 86,
+      "turns": 1204,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 83
+    },
+    {
+      "levelId": "expert-animal-forest-005",
+      "order": 87,
+      "turns": 570,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 1
+    },
+    {
+      "levelId": "expert-animal-ocean-007",
+      "order": 88,
+      "turns": 896,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-forest-022",
+      "order": 89,
+      "turns": 1476,
+      "wins": 1,
+      "losses": 99,
+      "dynamicActivations": 1,
+      "jointPicks": 51
+    },
+    {
+      "levelId": "expert-animal-grassland-009",
+      "order": 90,
+      "turns": 907,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 0
+    },
+    {
+      "levelId": "expert-animal-ocean-018",
+      "order": 91,
+      "turns": 1198,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 25
+    },
+    {
+      "levelId": "expert-animal-ocean-014",
+      "order": 92,
+      "turns": 1722,
+      "wins": 25,
+      "losses": 75,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-forest-007",
+      "order": 93,
+      "turns": 924,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 18
+    },
+    {
+      "levelId": "expert-animal-ocean-013",
+      "order": 94,
+      "turns": 1419,
+      "wins": 2,
+      "losses": 98,
+      "dynamicActivations": 0,
+      "jointPicks": 50
+    },
+    {
+      "levelId": "expert-animal-domestic-024",
+      "order": 95,
+      "turns": 664,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 1
+    },
+    {
+      "levelId": "expert-animal-ocean-019",
+      "order": 96,
+      "turns": 1030,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 111
+    },
+    {
+      "levelId": "expert-animal-grassland-006",
+      "order": 97,
+      "turns": 1848,
+      "wins": 6,
+      "losses": 94,
+      "dynamicActivations": 0,
+      "jointPicks": 100
+    },
+    {
+      "levelId": "expert-animal-domestic-005",
+      "order": 98,
+      "turns": 842,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 68
+    },
+    {
+      "levelId": "expert-animal-forest-006",
+      "order": 99,
+      "turns": 1387,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 52
+    },
+    {
+      "levelId": "expert-animal-ocean-025",
+      "order": 100,
+      "turns": 484,
+      "wins": 0,
+      "losses": 100,
+      "dynamicActivations": 0,
+      "jointPicks": 83
+    }
+  ],
+  "scope": "Deterministic 5-slot choices, no tools. Positions of dynamic pairs are checked at creation, column/identity invariants after every choice."
+}

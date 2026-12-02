@@ -1,4 +1,5 @@
 import {context,replayPath} from '../../packages/analysis/index.mjs';
+import {indexQueueBonds} from '../../packages/runtime-rescue/queue-bonds.mjs';
 
 function originalGroups(entry){
   const byId=new Map(entry.level.queue.flat().map(b=>[b.id,b]));
@@ -40,9 +41,11 @@ export function deal(groups,random,jitter){
     const columns=q.map((lane,c)=>({c,cost:lane.length+random()*4})).sort((a,b)=>a.cost-b.cost);
     balls.forEach((b,i)=>q[columns[i].c].push(b));
   }
+  indexQueueBonds(q);
   return q;
 }
 export function mutate(queue,random){
+  const positions=indexQueueBonds(queue);
   const q=queue.map(a=>a.slice()),pick=n=>Math.floor(random()*n),nonempty=q.map((a,i)=>a.length?i:-1).filter(i=>i>=0);
   const a=nonempty[pick(nonempty.length)],i=pick(q[a].length),method=pick(5);
   const others=q.map((_,c)=>c).filter(c=>c!==a);
@@ -51,9 +54,15 @@ export function mutate(queue,random){
     [q[a][i],q[a][j]]=[q[a][j],q[a][i]];
   }else if(method===2){
     const other=others.filter(c=>q[c].length);if(!other.length)return q;
-    const b=other[pick(other.length)],j=pick(q[b].length);[q[a][i],q[b][j]]=[q[b][j],q[a][i]];
+    const b=other[pick(other.length)],j=pick(q[b].length);
+    const left=q[a][i],right=q[b][j];
+    // Swapping the two partners together still leaves them in separate columns.
+    if(left.bond!==right.id && (positions.get(left.bond)?.column===b || positions.get(right.bond)?.column===a))return queue;
+    [q[a][i],q[b][j]]=[right,left];
   }else if(method===3){
-    const b=others[pick(others.length)];q[b].splice(pick(q[b].length+1),0,...q[a].splice(i,1));
+    const b=others[pick(others.length)],j=pick(q[b].length+1);
+    if(positions.get(q[a][i].bond)?.column===b)return queue;
+    q[b].splice(j,0,...q[a].splice(i,1));
   }else{
     const paired=q.flat().filter(b=>b.bond);if(!paired.length)return q;
     const one=paired[pick(paired.length)],pair=[one,q.flat().find(b=>b.id===one.bond)];

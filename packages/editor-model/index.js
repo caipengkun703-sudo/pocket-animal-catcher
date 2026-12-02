@@ -1,5 +1,6 @@
 // Editor-only structure validation stays separate from strict runtime admission.
 import {assertLevel} from '../level-format/index.js';
+import {indexQueueBonds} from '../runtime-rescue/queue-bonds.mjs';
 export const DRAFT_FORMAT = 'animal-catcher-editor-draft';
 export const clone = value => JSON.parse(JSON.stringify(value));
 const int = (v,min,max) => Number.isInteger(v)&&v>=min&&v<=max;
@@ -40,12 +41,16 @@ export function ruleFingerprint(l){return JSON.stringify([l.board,l.rules,l.gene
 export function createDraft({order=31,size=28,name=`新动物 ${order}`,level,source=null,animalId=null,id=`draft-${crypto.randomUUID()}`,now=new Date().toISOString()}={}) {
  const content=level?clone(level):{schemaVersion:'1.0.0',id,order,name,emoji:'🐾',board:{width:size,height:size,cells:Array(size*size).fill(-1)},palette:['#264e3b','#538a59','#94b76d','#d1dda2','#fff0cf','#26332a'],queue:[[],[],[],[]],rules:{ruleset:'animal-catcher-v0229',slotCapacity:5,queueColumns:4,visibleRows:3,legacyLevelIndex:order-1,bondMilestones:order<4?[]:order===4?[.25,.5]:[.25,.5,.7]},generation:{algorithm:'legacy-v0229',seed:20261124,difficulty:2}};
  content.id=id;content.order=order;content.name=name;
- return assertDraft({format:DRAFT_FORMAT,draftVersion:1,id,createdAt:now,updatedAt:now,revision:0,...(animalId==null?{}:{animalId}),source:clone(source),targetPixels:{min:500,max:600},queueBasis:level?ruleFingerprint(content):null,pendingJson:null,level:content});
+ const draft=assertDraft({format:DRAFT_FORMAT,draftVersion:1,id,createdAt:now,updatedAt:now,revision:0,...(animalId==null?{}:{animalId}),source:clone(source),targetPixels:{min:500,max:600},queueBasis:level?ruleFingerprint(content):null,pendingJson:null,level:content});
+ indexQueueBonds(content.queue);
+ return draft;
 }
 export function changeDraft(draft,patch,now=new Date().toISOString()) {
  const next={...clone(draft),...clone(patch),id:draft.id,createdAt:draft.createdAt,revision:draft.revision+1,updatedAt:now};
  next.level.id=draft.id;
- if(ruleFingerprint(draft.level)!==ruleFingerprint(next.level)||JSON.stringify(draft.level.queue)!==JSON.stringify(next.level.queue))delete next.level.referenceSolution;
+ const queueChanged=JSON.stringify(draft.level.queue)!==JSON.stringify(next.level.queue);
+ if(queueChanged)indexQueueBonds(next.level.queue);
+ if(queueChanged||ruleFingerprint(draft.level)!==ruleFingerprint(next.level))delete next.level.referenceSolution;
  return assertDraft(next);
 }
 export function queueNeedsUpdate(draft){return !draft.level.queue.some(c=>c.length)||draft.queueBasis!==ruleFingerprint(draft.level);}
@@ -63,6 +68,7 @@ export function parseDraftJson(draft,text,occupiedOrders=[]) {
  if(content?.id===draft.source?.id&&content?.order===draft.source?.order)content.order=draft.level.order;
  if(content&&typeof content==='object')content.id=draft.id;
  assertDraftLevel(content);
+ indexQueueBonds(content.queue);
  if(content.order!==draft.level.order&&occupiedOrders.includes(content.order))throw Error('JSON 编号已占用，请使用未占用编号');
  return content;
 }

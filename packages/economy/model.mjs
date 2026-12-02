@@ -1,6 +1,7 @@
 import {TOOLS,DEFAULT_CONFIG,assertConfig,copy,ensure,integer} from './config.mjs';
 import {levelAccess,completeLevel} from '../operations/model.mjs';
 import {assertLevel} from '../level-format/index.js';
+import {indexQueueBonds,assertQueueLineage} from '../runtime-rescue/queue-bonds.mjs';
 import {runtimeFor,initialRuntime,assertRuntime,settleRuntime,runtimeOutcome,planRescue,applyRescue} from '../runtime-rescue/index.mjs';
 
 export const FINAL = ['won','lost','exited'];
@@ -29,8 +30,8 @@ export function assertEconomy(s){
   ensure(ledgerIds.has('initial'),'初始发放/迁移记录缺失');
   for(const [id,v] of Object.entries(s.sessions)){
     ensure(keyValid(id)&&record(v)&&v.id===id&&keyValid(v.levelId)&&keyValid(v.animalId)&&integer(v.version,1)&&['playing','rescue-pending','revived',...FINAL].includes(v.status)&&integer(v.revision)&&integer(v.revives,0,1)&&integer(v.reviveLimit,0,1)&&v.revives<=v.reviveLimit&&['started','chargeable','usedTools'].every(k=>typeof v[k]==='boolean')&&timestamp(v.createdAt)&&v.createdAt<=s.clock,'挑战记录无效');
-    assertLevel(v.level);ensure(v.level.id===v.levelId,'挑战关卡身份不一致');assertRuntime(v.runtime);ensure(v.runtime.grid.length===v.level.board.cells.length,'挑战棋盘尺寸不一致');
-    ensure(Array.isArray(v.history)&&v.history.length<=20,'撤销快照无效');for(const item of v.history){assertRuntime(item);ensure(item.grid.length===v.runtime.grid.length,'撤销棋盘尺寸不一致');}
+    assertLevel(v.level);ensure(v.level.id===v.levelId,'挑战关卡身份不一致');assertRuntime(v.runtime);const originalPositions=indexQueueBonds(v.level.queue);assertQueueLineage(v.runtime,v.level,originalPositions);ensure(v.runtime.grid.length===v.level.board.cells.length,'挑战棋盘尺寸不一致');
+    ensure(Array.isArray(v.history)&&v.history.length<=20,'撤销快照无效');for(const item of v.history){assertRuntime(item);assertQueueLineage(item,v.level,originalPositions);ensure(item.grid.length===v.runtime.grid.length,'撤销棋盘尺寸不一致');}
     if(FINAL.includes(v.status))ensure(timestamp(v.settledAt)&&v.settledAt<=s.clock&&integer(v.energyCharged,0,1)&&ledgerIds.has('settle-'+id),'最终结算记录不完整');
   }
   const pending=Object.values(s.sessions).filter(v=>!FINAL.includes(v.status));

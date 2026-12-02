@@ -4,6 +4,7 @@ import {mountPlayerSave} from './player-save-ui.mjs';
 import {DATABASE,EXPERT_DATABASE} from '../packages/operations/player-store.mjs';
 import {analyticsFor,installAnalyticsLifecycle} from './analytics.mjs';
 import './polish.css';
+import {queueBondDisplay,bondRoute,roundedBond,partnerMarker} from './bond-display.mjs';
 import './cartoon-gallery.css';
 import {confirmSelection,playableSlots} from './capture-turn.mjs';
 import {browserFeedback} from './browser-feedback.mjs';
@@ -321,52 +322,43 @@ function drawBondLines(){
  const q=$('queue');q.querySelector('.bond-lines')?.remove();
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.classList.add('bond-lines');svg.setAttribute('aria-hidden','true');svg.setAttribute('width','100%');svg.setAttribute('height','100%');
- const seen=new Set(),fresh=freshBondIds,links=[];
- for(let i=0;i<12;i++){
-  const node=q.children[i],ball=queue[i%4]?.[Math.floor(i/4)];
-  if(!ball?.bond||seen.has(ball.id))continue;
-  let other=-1;
-  for(let k=0;k<12;k++)if(queue[k%4]?.[Math.floor(k/4)]?.id===ball.bond){other=k;break;}
-  if(other<0)continue;
-  const mate=q.children[other];if(!node||!mate)continue;
+ const nodes=new Map([...q.querySelectorAll('button[data-pick]')].map(node=>[Number(node.dataset.pick),node]));
+ const {pairs,hidden}=queueBondDisplay(queue),links=[];
+ for(const node of nodes.values()){delete node.dataset.bondHint;node.removeAttribute('title');}
+ for(const {from,to} of hidden){
+  const node=nodes.get(from.ball.id);if(!node)continue;
+  node.dataset.bondHint=partnerMarker(from,to);
+  node.title='绑定伙伴在第'+(to.column+1)+'列第'+(to.row+1)+'排';
+ }
+ for(const {from,to} of pairs){
+  if(!nodes.has(from.ball.id)||!nodes.has(to.ball.id))continue;
   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
   path.setAttribute('pathLength','100');
-  if(fresh.has(ball.id)||fresh.has(ball.bond))path.classList.add('bond-new');
+  if(freshBondIds.has(from.ball.id)||freshBondIds.has(to.ball.id))path.classList.add('bond-new');
   svg.append(path);
   const dots=[];
   for(let n=0;n<2;n++){
    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
    dot.setAttribute('r','2.4');svg.append(dot);dots.push(dot);
   }
-  links.push({node,mate,path,dots});seen.add(ball.id);seen.add(ball.bond);
+  links.push({ids:[from.ball.id,to.ball.id],path,dots});
  }
  freshBondIds.clear();if(!links.length)return;
  q.append(svg);
  function reflow(){
   if(svg.parentNode!==q)return;
-  const box=svg.getBoundingClientRect();
-  function pos(node){const r=node.getBoundingClientRect();return{x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2,w:r.width,h:r.height};}
-  for(const {node,mate,path,dots} of links){
-   const a=pos(node),b=pos(mate),dx=b.x-a.x,dy=b.y-a.y;
-   let from,to,d;
-   if(Math.abs(dy)<Math.min(a.h,b.h)*.25){
-    // Both bonded balls are now in the same row.
-    const left=a.x<b.x?a:b,right=left===a?b:a;
-    from=[left.x+left.w*.36,left.y];to=[right.x-right.w*.36,right.y];
-    d=`M ${from[0]} ${from[1]} L ${to[0]} ${to[1]}`;
-   }else if(Math.abs(dx)<Math.min(a.w,b.w)*.25){
-    const up=a.y<b.y?a:b,down=up===a?b:a;
-    from=[up.x,up.y+up.h*.36];to=[down.x,down.y-down.h*.36];
-    d=`M ${from[0]} ${from[1]} L ${to[0]} ${to[1]}`;
-   }else{
-    const up=a.y<b.y?a:b,down=up===a?b:a;
-    from=[up.x,up.y+up.h*.36];to=[down.x,down.y-down.h*.36];
-    const my=(from[1]+to[1])/2,dir=down.x>=up.x?1:-1;
-    const radius=Math.max(0,Math.min(6,(to[1]-from[1])/4,Math.abs(to[0]-from[0])/4));
-    d=`M ${from[0]} ${from[1]} L ${from[0]} ${my-radius} Q ${from[0]} ${my} ${from[0]+dir*radius} ${my} L ${to[0]-dir*radius} ${my} Q ${to[0]} ${my} ${to[0]} ${my+radius} L ${to[0]} ${to[1]}`;
-   }
-   path.setAttribute('d',d);
-   for(let j=0;j<2;j++){dots[j].setAttribute('cx',(j?to:from)[0]);dots[j].setAttribute('cy',(j?to:from)[1]);}
+  const box=svg.getBoundingClientRect(),visible=new Map();
+  for(const [id,node] of nodes){
+   if(node.parentNode!==q||Number(node.dataset.pick)!==id)continue;
+   const r=node.getBoundingClientRect();
+   visible.set(id,{id,x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2,r:Math.min(r.width,r.height)/2});
+  }
+  const painted=[...visible.values()];
+  for(const {ids,path,dots} of links){
+   const a=visible.get(ids[0]),b=visible.get(ids[1]);if(!a||!b)continue;
+   const points=bondRoute(a,b,painted);
+   path.setAttribute('d',roundedBond(points).map(cmd=>cmd.join(' ')).join(' '));
+   [points[0],points[points.length-1]].forEach((p,i)=>{dots[i].setAttribute('cx',p.x);dots[i].setAttribute('cy',p.y);});
   }
  }
  const begin=performance.now();

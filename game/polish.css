@@ -46,6 +46,8 @@ html body.screen-game main .queue-heading h2{font-size:12px;margin:0}
 html body.screen-game main #queue{grid-template-rows:repeat(3,var(--ball-side));gap:4px 7px;margin:0}
 html body.screen-game main #queue .crate,.screen-game main #queue .empty{width:var(--ball-side);height:var(--ball-side)}
 html body.screen-game main #queue .bond-lines path{stroke:#855020;stroke-width:2.5;filter:drop-shadow(0 0 1px white)}
+html body.screen-game main #queue .crate[data-bond-hint]::after{content:attr(data-bond-hint);position:absolute;z-index:3;inset:0 auto auto 0;transform:translate(-12%,-12%);display:grid;place-items:center;min-width:18px;height:12px;padding:0 1px;border:1px solid #855020;border-radius:5px;background:#fff4cf;color:#613d17;font:700 9px/1 system-ui;pointer-events:none}
+html body.screen-game main #queue .crate[data-bond-hint^="→"]::after{left:auto;right:0;transform:translate(12%,-12%)}
 html body.screen-game main #queue .bond-lines circle{fill:#fff3cf;stroke:#805321}
 html body.screen-game main .actions{gap:8px}
 html body.screen-game main .actions button{min-height:30px;padding:3px 16px;font-size:12px}

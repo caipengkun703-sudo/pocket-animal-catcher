@@ -1,0 +1,19 @@
+✔ black bear uses three cross-column static pairs and has no dynamic triggers (3.0163ms)
+✔ new dynamic vertical proposal cannot reach live data (0.5759ms)
+✔ new dynamic horizontal proposal cannot reach live data (0.1894ms)
+✔ new dynamic distant proposal cannot reach live data (0.1847ms)
+✔ new dynamic self proposal cannot reach live data (0.1863ms)
+✔ tentative dynamic candidate cannot change an unrelated pair (0.26ms)
+✔ post-activation audit rejects nonreciprocal references without committing the other half (0.2211ms)
+✔ correct diagonal can advance to both fronts; two free ordinary slots are required (0.6742ms)
+✔ source-column and relative order survive a grab or net; corrupt reorder is rejected (0.5085ms)
+✔ malformed v2 snapshot or undo history restores previous valid checkpoint (19.0426ms)
+✔ unavailable diagonal leaves queue and milestone count intact and retains original retry signature (0.7703ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.9292

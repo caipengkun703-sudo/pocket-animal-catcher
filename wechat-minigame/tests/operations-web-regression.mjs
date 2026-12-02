@@ -5,7 +5,7 @@ import {preview} from 'vite';
 import {chromium} from 'playwright-core';
 import {servePlayer} from '../../scripts/v0242/serve-player.mjs';
 
-const dest=resolve('docs/v0262/web-regression');
+const dest=resolve(process.env.AC_QA_OUTPUT??'docs/v0262','web-regression');
 await mkdir(dest,{recursive:true});
 const site=await servePlayer({port:0}), editor=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0,open:false}});
 const browser=await chromium.launch({channel:'chrome'});

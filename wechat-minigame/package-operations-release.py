@@ -61,13 +61,13 @@ def sensitive(name):
             name.startswith(("wechat-minigame/dist/", "wechat-minigame/dist-test/")))
 
 
-def verify_receipt(directory, previews, report_name):
+def verify_receipt(directory, previews, report_name, report_dir=REPORT):
     receipt = previews / "preview-info.json"
     actual = json.loads(run("node", "--input-type=module", "-e",
         "import {verifyCandidateReceipt} from './wechat-minigame/verify-preview.mjs';"
         "console.log(JSON.stringify(await verifyCandidateReceipt(process.argv[1],process.argv[2])));",
         str(receipt), str(directory)))
-    require(actual == data(REPORT / report_name), f"官方回执和验收报告不符 {report_name}")
+    require(actual == data(report_dir / report_name), f"官方回执和验收报告不符 {report_name}")
     qr = Path((previews / "latest.txt").read_text("utf-8-sig").strip()).resolve()
     require(qr.parent == previews and qr.name in {"animal-catcher-preview.jpg", "animal-catcher-preview.png"},
             f"预览码路径未指向本包 {previews.name}")
@@ -146,9 +146,9 @@ def check_evidence(sizes, binaries):
     return int(totals["pass"])
 
 
-def inspect(acceptance):
+def inspect_builds(report_dir):
     sizes = json.loads(run("node", "wechat-minigame/verify-build.mjs"))
-    require(sizes == data(REPORT / "package-sizes.json"), "正式构建与包体报告不一致")
+    require(sizes == data(report_dir / "package-sizes.json"), "正式构建与包体报告不一致")
     local_id = (GAME / "appid.local.txt").read_text("utf-8-sig").strip()
     require(re.fullmatch(r"wx[0-9a-f]{16}", local_id), "本机正式 AppID 缺失")
     additions = {}
@@ -159,7 +159,7 @@ def inspect(acceptance):
         require(len(files) == sizes["files"] and data(files["project.config.json"])["appid"] == local_id,
                 f"微信导入目录文件数或 AppID 不符 {dirname}")
         hashes = {key: sha(path) for key, path in files.items()}
-        qr, receipt = verify_receipt(directory, GAME / qr_dir, report)
+        qr, receipt = verify_receipt(directory, GAME / qr_dir, report, report_dir)
         additions.update({dest + "/" + k: path for k, path in files.items()})
         additions[qr_dest + "/" + qr.name] = qr
         additions[qr_dest + "/preview-info.json"] = receipt
@@ -169,6 +169,12 @@ def inspect(acceptance):
             first["game.js"] != second["game.js"], "两套构建内容或模式不符")
     require(all(first[k] == second[k] for k in first if k not in {"game.js", "project.config.json"}),
             "测试广告包与正式包的资源出现差异")
+    return sizes, additions, outputs
+
+
+def inspect(acceptance):
+    sizes, additions, outputs = inspect_builds(REPORT)
+    first, second = outputs
     count = check_evidence(sizes, [first["game.js"], second["game.js"]])
     report = relative_file(REPORT, acceptance).read_text("utf-8-sig")
     require("40" in report and "真机" in report and ("待验" in report or "待策划" in report),
@@ -181,7 +187,20 @@ def write(archive, file, name):
     archive.write(file, name, compress_type=zipfile.ZIP_STORED if file.suffix.lower() in compressed else zipfile.ZIP_DEFLATED)
 
 
-def package(output, acceptance):
+def operations_introduction(acceptance, count, branch, head):
+    return f"""# 动物捕捉器 V0.26.2 微信小游戏
+
+微信开发者工具导入 `wechat-dist` 进行正式包试玩，或导入 `wechat-dist-test` 验证明确标记的模拟广告。两套导入工程分别使用独立的存档空间。预览码及官方签发回执分别在 `preview/`、`preview-test/`。预览码过期后，请按研发工程内的说明重新预览。
+
+本次构建位置为 `{GAME / 'dist'}` 与 `{GAME / 'dist-test'}`。移至其他电脑时请选取解压后的对应目录。研发源码及全部已提交的验收资产在 `project/`，包括 [40 项验收与真机待验说明](project/docs/v0262/{acceptance})、[网页和小游戏对照截图及实际操作录屏](project/docs/v0262/comparison/)、[100 关证明](project/docs/v0262/campaign-replay.json)、[100 种动物立绘与剪影映射](project/docs/v0262/gallery.json)和 [全量测试记录](project/docs/v0262/tests.log)。
+
+本次全量测试通过 {count} 项。手机扫码、实体触控、扬声器及后台恢复体验请由策划在本版本真机验收中确认。
+
+Git 提交为 `{head}`。可从当前目录运行 `git clone -b {branch} git-history/project.bundle working-copy` 恢复研发版本及提交历史。`wechat-files-sha256.json` 列出两套导入目录、预览码和预览回执的逐文件 SHA-256。
+"""
+
+
+def package(output, acceptance, *, report_dir=REPORT, inspect_release=inspect, introduction=operations_introduction):
     def committed_head():
         require(not run("git", "status", "--porcelain", "--untracked-files=normal"), "请先提交当前发行工程。")
         return run("git", "rev-parse", "HEAD").decode().strip()
@@ -192,9 +211,9 @@ def package(output, acceptance):
     history_names = run("git", "log", head, "--name-only", "--format=", "-z").decode("utf-8").split("\0")
     for name in set(tracked).union(history_names) - {""}:
         require(not sensitive(name), f"Git 跟踪的研发文件包含本地敏感文件 {name}")
-    evidence = {p.relative_to(ROOT).as_posix() for p in REPORT.rglob("*") if p.is_file()}
+    evidence = {p.relative_to(ROOT).as_posix() for p in report_dir.rglob("*") if p.is_file()}
     require(evidence <= set(tracked), f"以下验收资产尚未提交 {sorted(evidence - set(tracked))}")
-    additions, outputs, count = inspect(acceptance)
+    additions, outputs, count = inspect_release(acceptance)
     digests = {name: sha(path) for name, path in additions.items()}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".v0262-release-") as tmp:
@@ -212,16 +231,7 @@ def package(output, acceptance):
             write(archive, bundle, "git-history/project.bundle")
             archive.writestr("git-history/log.txt", run("git", "log", "--date=iso-strict", "--format=%H %ad %s", head))
             archive.writestr("wechat-files-sha256.json", json.dumps(digests, indent=2) + "\n")
-            archive.writestr("README.md", f"""# 动物捕捉器 V0.26.2 微信小游戏
-
-微信开发者工具导入 `wechat-dist` 进行正式包试玩，或导入 `wechat-dist-test` 验证明确标记的模拟广告。两套导入工程分别使用独立的存档空间。预览码及官方签发回执分别在 `preview/`、`preview-test/`。预览码过期后，请按研发工程内的说明重新预览。
-
-本次构建位置为 `{GAME / 'dist'}` 与 `{GAME / 'dist-test'}`。移至其他电脑时请选取解压后的对应目录。研发源码及全部已提交的验收资产在 `project/`，包括 [40 项验收与真机待验说明](project/docs/v0262/{acceptance})、[网页和小游戏对照截图及实际操作录屏](project/docs/v0262/comparison/)、[100 关证明](project/docs/v0262/campaign-replay.json)、[100 种动物立绘与剪影映射](project/docs/v0262/gallery.json)和 [全量测试记录](project/docs/v0262/tests.log)。
-
-本次全量测试通过 {count} 项。手机扫码、实体触控、扬声器及后台恢复体验请由策划在本版本真机验收中确认。
-
-Git 提交为 `{head}`。可从当前目录运行 `git clone -b {branch} git-history/project.bundle working-copy` 恢复研发版本及提交历史。`wechat-files-sha256.json` 列出两套导入目录、预览码和预览回执的逐文件 SHA-256。
-""")
+            archive.writestr("README.md", introduction(acceptance, count, branch, head))
         with zipfile.ZipFile(staged) as archive:
             names = archive.namelist()
             require(archive.testzip() is None and len(names) == len(set(names)), "ZIP CRC 或条目唯一性校验失败")

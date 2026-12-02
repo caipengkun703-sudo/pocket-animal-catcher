@@ -1,3 +1,4 @@
+import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
 import {BallAtlas} from './ball-atlas';
 import {BoardTexture,type LayerFactory} from './board-texture';
 import {drawSymbol} from './web-symbols';
@@ -240,7 +241,8 @@ export class GameView {
     surface(c,g.queuePanel,13,'#fffef6','#ced9c7');
     label(c,'捕捉球',inner,g.queuePanel.y+panelPad+7,12,'#234337',700);
     label(c,'剩余捕捉球：'+r.queue.reduce((n,col)=>n+col.length,0)+' 个',inner+innerWidth,g.queuePanel.y+panelPad+7,11,'#506457',400,'right');
-    const visible=new Map<number,{x:number;y:number;mate:number}>();
+    const visible=new Map<number,PaintedBall>();
+    const links=queueBondDisplay(r.queue);
     const topIds=new Set(r.queue.map(col=>col[0]?.id));
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const ball=r.queue[col]?.[row];if(!ball)continue;
@@ -251,24 +253,35 @@ export class GameView {
       this.spheres.draw(c,p.x,p.y,g.ballRadius,a.level.palette[ball.c],ball.n,this.ratio);
       if(row===0&&col===m.hintColumn){c.beginPath();c.arc(p.x,p.y,g.ballRadius+5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#e6b94d';c.stroke();}
       c.restore();
-      if(ball.bond)visible.set(ball.id,{...p,mate:ball.bond});this.target(box,{type:'pick',column:col,row});
+      visible.set(ball.id,{...p,id:ball.id,r:g.ballRadius});this.target(box,{type:'pick',column:col,row});
     }
-    for(const [id,p] of visible){const q=visible.get(p.mate);if(!q||p.mate<=id)continue;this.link(p,q,g.ballRadius);}
+    const painted=[...visible.values()];
+    for(const {from,to} of links.pairs){
+      const points=bondRoute(visible.get(from.ball.id)!,visible.get(to.ball.id)!,painted);
+      this.link(points);
+    }
+    for(const {from,to} of links.hidden){
+      const p=visible.get(from.ball.id)!,dir=to.column>from.column?1:-1;
+      const x=p.x+dir*p.r*.72,y=p.y-p.r*.70;
+      surface(c,rect(x-9,y-6,18,12),5,'#fff4cf','#855020',1);
+      label(c,partnerMarker(from,to),x,y+1,9,'#613d17',700,'center');
+    }
     label(c,m.grabMode?'随手拿：选择可见捕捉球':visual.active?'捕捉中 · 可继续选择':'选择合适颜色的捕捉球',8,g.footer+15,11,'#234337',700);
     this.button(rect(w-64,g.footer,56,30),'提示',{type:'hint'},'#fff','#273a30',12);
     drawCaptureMotion(c,visual,{...g,width:a.level.board.width,height:a.level.board.height},a.level.palette,webBall);
     this.net.draw(c,g.board,a.level.board.width,a.level.board.height,a.level.palette,now,()=>this.sound?.('capture'));
     return visual.active||this.net.active(now);
   }
-  private link(p:{x:number;y:number},q:{x:number;y:number},r:number){
-    const c=this.ctx,flat=Math.abs(p.y-q.y)<r*.5;
-    const [a,b]=flat?(p.x<q.x?[p,q]:[q,p]):(p.y<q.y?[p,q]:[q,p]);
-    const u={x:a.x+(flat?r*.72:0),y:a.y+(flat?0:r*.72)},v={x:b.x-(flat?r*.72:0),y:b.y-(flat?0:r*.72)};
-    c.beginPath();c.moveTo(u.x,u.y);
-    if(flat||Math.abs(u.x-v.x)<r*.5)c.lineTo(v.x,v.y);
-    else{const y=(u.y+v.y)/2,d=Math.sign(v.x-u.x),k=Math.max(0,Math.min(6,(v.y-u.y)/4,Math.abs(v.x-u.x)/4));
-      c.lineTo(u.x,y-k);c.quadraticCurveTo(u.x,y,u.x+d*k,y);c.lineTo(v.x-d*k,y);c.quadraticCurveTo(v.x,y,v.x,y+k);c.lineTo(v.x,v.y);}
-    c.lineCap='round';c.lineJoin='round';c.strokeStyle='#855020';c.lineWidth=2.5;c.stroke();for(const e of [u,v])circle(c,e.x,e.y,2.4,'#fff3cf','#805321');
+  private link(points:{x:number;y:number}[]){
+    const c=this.ctx;
+    c.beginPath();
+    for(const cmd of roundedBond(points)){
+      if(cmd[0]==='M')c.moveTo(cmd[1],cmd[2]);
+      else if(cmd[0]==='Q')c.quadraticCurveTo(cmd[1],cmd[2],cmd[3],cmd[4]);
+      else c.lineTo(cmd[1],cmd[2]);
+    }
+    c.lineCap='round';c.lineJoin='round';c.strokeStyle='#855020';c.lineWidth=2.5;c.stroke();
+    for(const p of [points[0],points[points.length-1]])circle(c,p.x,p.y,2.4,'#fff3cf','#805321');
   }
   private result(m:ViewModel,a:AnimalCard,now:number){
     const {ctx:c,w,h}=this;this.battle(m,a,now);this.targets=[];

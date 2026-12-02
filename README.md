@@ -1,4 +1,10 @@
-# 动物捕捉器 · 微信小游戏 V0.26.2
+# 动物捕捉器 V0.26.2.1 · 微信绑定修复
+
+正式微信开发者工具导入目录为 `D:\AnimalCatcher\v0262.1\wechat-minigame\dist`。测试广告与救援使用同级 `dist-test`。构建命令为 `npm run build:wechat` 和 `npm run build:wechat:test`。新包沿用原 AppID 和存档空间。
+
+[黑熊关卡根因、19 项验收及真机复验路径](docs/v0262.1/README.md) · [新旧画面对照](docs/v0262.1/ui/compare.html)
+
+## 动物捕捉器 · 微信小游戏 V0.26.2
 
 微信开发者工具导入 `D:\AnimalCatcher\v0262\wechat-minigame\dist` 即可试玩。测试广告和失败复活使用同级 `dist-test`，该包使用独立存档。100 种卡通动物、体力、道具、七日签到及分类图鉴奖励已接入。
 

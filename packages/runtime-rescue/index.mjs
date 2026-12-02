@@ -1,4 +1,5 @@
 import {createRules} from '../core/index.js';
+import {indexQueueBonds,checkedActivation} from './queue-bonds.mjs';
 import {assertLevel} from '../level-format/index.js';
 import {confirmCaptures} from '../../game/capture-animation.mjs';
 
@@ -62,6 +63,7 @@ export function assertRuntime(state, {allowCompletedSlots = false} = {}) {
     ids.add(ball.id);
     counts[ball.c] -= ball.n;
   }
+  indexQueueBonds(state.queue);
   for (const ball of state.queue.flat()) inspect(ball, false);
   for (const ball of [...state.slots, ...state.rescueSlots]) {
     check(ball === null || object(ball), '捕捉槽必须为球或null');
@@ -119,7 +121,7 @@ export function runtimeOutcome(rules, state) {
 export function activateRuntimeBonds(rules, state, total) {
   if (state.rescueSlots.some(ball => ball && ball.n > 0)) return {activated:false, deferred:true, bondsActivated:state.bondsActivated, bondTrySignature:state.bondTrySignature, freshBondIds:[], proof:null, probeVisits:0};
   const all = [...state.slots, ...state.rescueSlots].filter(Boolean);
-  const result = rules.activateBonds({
+  const result = checkedActivation(rules,{
     grid:state.grid, queue:state.queue, slots:state.slots, total,
     bondsActivated:state.bondsActivated, bondTrySignature:state.bondTrySignature,
     done:state.done ?? false, active:state.active ?? all.filter(ball => ball.running).length,

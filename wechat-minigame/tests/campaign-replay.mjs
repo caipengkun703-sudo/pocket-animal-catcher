@@ -11,7 +11,7 @@ import {confirmSelection} from '../../game/capture-turn.mjs';
 import {playerRulesPlugin} from '../../scripts/v0250/web-rules.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const d=new URL('../../docs/v0262/',import.meta.url);
+const d=new URL('../../docs/v0262.1/',import.meta.url);
 const bundled=await build({configFile:false,root,logLevel:'error',plugins:[playerRulesPlugin()],
   build:{target:'es2018',write:false,minify:false,lib:{entry:fileURLToPath(new URL('../src/operations-session.ts',import.meta.url)),formats:['es']}}});
 const compiled=[bundled].flat()[0].output.find(o=>o.type==='chunk');

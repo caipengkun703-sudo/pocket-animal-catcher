@@ -1,3 +1,4 @@
+import {assertQueueLineage} from '../../packages/runtime-rescue/queue-bonds.mjs';
 import type {Rules} from '../../packages/core/index.js';
 import type {Level} from '../../packages/level-format/index.js';
 import {DEFAULT_CONFIG, TOOLS} from '../../packages/economy/config.mjs';
@@ -29,6 +30,7 @@ const emptySave = ():Save => ({
 
 export function checkSnapshot(snapshot:RuntimeState,level:Level) {
   assertRuntime(snapshot);
+  assertQueueLineage(snapshot,level);
   if (snapshot.grid.length!==level.board.cells.length ||
       snapshot.grid.some((color,i)=>color!==-1 && color!==level.board.cells[i])) throw Error('棋盘与关卡不匹配');
   const original = new Map(level.queue.flat().map(ball=>[ball.id,ball]));

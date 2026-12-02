@@ -1,0 +1,33 @@
+
+> animal-catcher-editor@0.25.0 preview:wechat:test
+> node wechat-minigame/preview.mjs --test-ads
+
+- 初始化
+
+(node:2448) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `微信开发者工具 --trace-deprecation ...` to show where the warning was created)
+√ IDE 已启动，HTTP 服务地址 http://127.0.0.1:33054
+- 准备中
+- 获取 AppID () 权限信息
+√ 使用 AppID: [本地正式 AppID 已隐去]
+- 预览
+
+√ preview
+┌─────────────┬───────────┬─────────────┐
+│ (index)     │ size      │ size (Byte) │
+├─────────────┼───────────┼─────────────┤
+│ TOTAL       │ '26.5 MB' │ 27765423    │
+│ main        │ '2.0 MB'  │ 2098380     │
+│ /gallery01/ │ '2.0 MB'  │ 2090708     │
+│ /gallery02/ │ '2.2 MB'  │ 2327654     │
+│ /gallery03/ │ '2.6 MB'  │ 2691476     │
+│ /gallery04/ │ '2.5 MB'  │ 2623807     │
+│ /gallery05/ │ '2.7 MB'  │ 2800381     │
+│ /gallery06/ │ '2.4 MB'  │ 2520000     │
+│ /gallery07/ │ '2.7 MB'  │ 2780211     │
+│ /gallery08/ │ '2.6 MB'  │ 2692220     │
+│ /gallery09/ │ '2.4 MB'  │ 2489953     │
+│ /gallery10/ │ '2.5 MB'  │ 2650633     │
+└─────────────┴───────────┴─────────────┘
+
+D:\AnimalCatcher\v0262.1\wechat-minigame\preview-test-local\animal-catcher-preview.jpg
