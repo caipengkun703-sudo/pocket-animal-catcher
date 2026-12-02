@@ -1,5 +1,5 @@
 import {defineConfig} from 'vite';
 import {createPlayerConfig} from './vite.player.config';
-import {galleryContentFiles} from './scripts/cartoon-gallery/content.mjs';
+import {fullGalleryContentFiles} from './scripts/cartoon-gallery/content.mjs';
 
-export default defineConfig(createPlayerConfig('gallery',galleryContentFiles));
+export default defineConfig(createPlayerConfig('gallery',fullGalleryContentFiles));

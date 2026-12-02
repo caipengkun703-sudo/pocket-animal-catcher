@@ -23,7 +23,10 @@ export async function loadCampaign(){
     : usesOnlineContent(location.search)
     ? await (await import('./remote-campaign.mjs')).openOnlineCampaign()
     : await (await import('./expert-content.mjs')).openCampaignContent(new URLSearchParams(location.search).get('campaign'));
-  const {store,library,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled}=content;
+  const {store,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled}=content;
+  const library=!publicPlayer && expert && !remote
+    ? await (await import('./local-cartoon-gallery.mjs')).withBuiltInGallery(content.library)
+    : content.library;
   const testStore=internalTest?await openEconomy({name:databaseName,catalogKey}):null;
   const testProfile=await testStore?.playtest.readProfile();
   let player=await store.readPlayer(),category='';
@@ -94,7 +97,10 @@ export async function loadCampaign(){
     firstPanel.classList.toggle('cartoon-capture',Boolean(animal.galleryArt));
     if(animal.galleryArt){
       const stage=element('div','','reveal-stage'),art=picture(library,animal);
-      art.loading='eager';
+      art.loading='eager';art.fetchPriority='high';
+      const reveal=()=>stage.classList.add('art-ready');
+      art.addEventListener('load',reveal,{once:true});
+      if(art.complete&&art.naturalWidth)reveal();
       stage.append(art);
       for(let i=0;i<3;i++){const spark=element('i','','reveal-spark');spark.setAttribute('aria-hidden','true');stage.append(spark);}
       firstPanel.replaceChildren(stage,element('h3',animal.name),element('p',`图鉴 ${String(animal.displayNumber).padStart(3,'0')} · ${c.name} ${c.collected} / ${c.planned}`));

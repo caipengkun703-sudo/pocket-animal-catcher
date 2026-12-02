@@ -1,4 +1,8 @@
-# 动物捕捉器 V0.25.1 · 前十关难度试玩
+# 动物捕捉器 · 动物卡通图鉴
+
+美术浏览、分类总览和实测记录见[百种动物图鉴](assets/cartoon-gallery/gallery.html)、[图鉴总览图](assets/cartoon-gallery/sheets/all.png)及[交付说明](docs/cartoon-gallery-full/README.md)。在工程根目录运行 `npm ci` 和 `npm run build:player`，可将带完整卡通图鉴的正式玩家端构建至 `player-dist/`。使用 `npm run build:gallery` 可单独构建配合前十关队列优化的试玩版。
+
+## 动物捕捉器 V0.25.1 · 前十关难度试玩
 
 使用 `npm ci` 和 `npm run build:stage1` 生成阶段一静态玩家包，然后运行 `node scripts/v0242/serve-player.mjs 8251 stage1-dist`，打开[本机独立测试档](http://127.0.0.1:8251/play/?campaign=internal)。第 11—100 关继续沿用 V0.25.0。原版构建仍可用 `npm run build:player`。
 
@@ -6,7 +10,7 @@
 
 ## 图鉴卡通立绘 · 首批美术评审
 
-打开[八种动物立绘与剪影](assets/cartoon-gallery/preview.html)可切换预览。用 `npm run build:gallery` 构建独立游戏美术预览。构建、试玩和验收记录见[首批交付说明](docs/cartoon-gallery/README.md)。
+首批确认样张和当时的验收记录已归档，可查阅[八种动物立绘与剪影](assets/cartoon-gallery/preview.html)及[首批交付说明](docs/cartoon-gallery/README.md)。
 
 # 动物捕捉器 V0.25.0 · 网页测试版
 

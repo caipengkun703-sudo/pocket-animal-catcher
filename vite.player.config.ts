@@ -1,3 +1,4 @@
+import {fullGalleryContentFiles} from './scripts/cartoon-gallery/content.mjs';
 import {GAME_VERSION} from './game/web-version.mjs';
 import {stageContentFiles} from './scripts/v0251/player-content.mjs';
 import {playerRulesPlugin} from './scripts/v0250/web-rules.mjs';
@@ -79,7 +80,7 @@ self.addEventListener('fetch', event => {
           );
           writeFileSync(process.env.PLAYER_MODULE_REPORT,JSON.stringify(rows,null,2)+'\n');
         }
-        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await playerContentFiles();
+        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await fullGalleryContentFiles(playerContentFiles);
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
     }}
@@ -90,7 +91,7 @@ export function createPlayerConfig(mode: string, gallery?: typeof stageContentFi
   base: './',
   publicDir: false,
   define: { __STAGE_PREVIEW__: JSON.stringify(mode==='stage1' || !!gallery), __PUBLIC_PLAYER__: 'true', __ONLINE_PLAYER__: JSON.stringify(mode==='online') },
-  plugins: [playerRulesPlugin(),gameMusic(gallery?'0.25.1 图鉴美术预览':mode==='stage1'?'0.25.1 阶段一':GAME_VERSION),offlinePlayerShell(mode!=='online',mode==='stage1',gallery)],
+  plugins: [playerRulesPlugin(),gameMusic(gallery?'0.25.1 动物图鉴':mode==='stage1'?'0.25.1 阶段一':GAME_VERSION),offlinePlayerShell(mode!=='online',mode==='stage1',gallery)],
   build: { outDir: fileURLToPath(new URL(gallery?'./gallery-dist/':mode==='online'?'./online-player-dist/':mode==='stage1'?'./stage1-dist/':'./player-dist/', import.meta.url)), emptyOutDir: true }
 }; }
 export default defineConfig(({mode})=>createPlayerConfig(mode));

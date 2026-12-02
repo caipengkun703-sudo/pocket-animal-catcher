@@ -1,4 +1,4 @@
-// Regenerate delivery derivatives from the eight approved-for-review original PNGs.
+// Normalize generated originals without changing the eight approved illustrations.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -10,14 +10,34 @@ const root=new URL('../../assets/cartoon-gallery/',import.meta.url);
 const json=async url=>JSON.parse(await readFile(url,'utf8'));
 const {animals,categories}= (await json(new URL('../../public/expert100-v2/release.json',import.meta.url))).payload;
 const production=await json(new URL('production.json',root));
+const approved=await json(new URL('manifest.json',root));
+const availableOnly=process.argv.includes('--available');
 const records=[];
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+async function readOptional(url, read=readFile){
+  try{return await read(url);}catch(error){if(error.code==='ENOENT')return null;throw error;}
+}
+assert.equal(new Set(production.animals.map(a=>a.id)).size,animals.length);
+assert.equal(production.animals.length,animals.length);
 const browser=await chromium.launch({channel:'chrome'});
 try {
   const page=await browser.newPage();
   for(const {id,name,caption} of production.animals){
     const animal=animals.find(a=>a.animalId===id);
     assert.equal(animal?.name,name);
-    const source=await readFile(new URL(id+'/original.png',root));
+    const source=await readOptional(new URL(id+'/original.png',root));
+    if(!source&&availableOnly)continue;
+    assert.ok(source,'Missing original: '+id);
+    const sourceHash=sha(source),recordFile=new URL(id+'/record.json',root);
+    const fixed=approved.animals.find(a=>a.animalId===id);
+    if(fixed){assert.equal(sourceHash,fixed.originalSha256);records.push(fixed);continue;}
+    const previous=await readOptional(recordFile,json);
+    if(previous?.originalSha256===sourceHash && previous.caption===caption){
+      const files=await Promise.all(Object.values(previous.assets).map(a=>readOptional(new URL(a.path,root))));
+      if(files.every((file,i)=>file && sha(file)===Object.values(previous.assets)[i].sha256)){
+        records.push(previous);continue;
+      }
+    }
     const result=await page.evaluate(async encoded=>{
       const img=new Image();img.src='data:image/png;base64,'+encoded;await img.decode();
       function canvas(w,h){
@@ -52,7 +72,11 @@ try {
       const bytes=await readFile(webp);
       record.assets[role]={path:id+'/'+role+'.webp',sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,width:512,height:512,mime:'image/webp'};
     }
+    await writeFile(recordFile,JSON.stringify(record,null,2)+'\n');
     records.push(record);
   }
 }finally{await browser.close();}
-await writeFile(new URL('manifest.json',root),JSON.stringify({version:'cartoon-v1',animals:records},null,2)+'\n');
+if(records.length===animals.length){
+  await writeFile(new URL('catalog.json',root),JSON.stringify({version:'cartoon-v1',animals:records},null,2)+'\n');
+}
+console.log('Prepared '+records.length+'/'+animals.length+' portraits and silhouettes');

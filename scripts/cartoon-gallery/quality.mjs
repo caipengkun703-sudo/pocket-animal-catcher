@@ -4,13 +4,24 @@ import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {stageContentFiles} from '../v0251/player-content.mjs';
-import {galleryContentFiles} from './content.mjs';
+import {fullGalleryContentFiles} from './content.mjs';
 import {manifestPath,pointerPath} from '../../packages/offline-content/layout.mjs';
 import {verifyProof} from '../../packages/operations/model.mjs';
 import {canonical} from '../../packages/analysis/index.mjs';
 const base='assets/cartoon-gallery/';
-const {animals}=JSON.parse(await readFile(base+'manifest.json'));
-const report={scope:'首批八种，PNG 与无损 WebP 均实际解码。所有坐标由左上角起算。',animals:[]};
+const availableOnly=process.argv.includes('--available');
+async function availableRecords(){
+ const approved=JSON.parse(await readFile(base+'manifest.json')).animals;
+ const result=[...approved];
+ for(const folder of await readdir(base,{withFileTypes:true})){
+   if(!folder.isDirectory()||!folder.name.startsWith('animal-'))continue;
+   try{result.push(JSON.parse(await readFile(base+folder.name+'/record.json','utf8')));}
+   catch(error){if(error.code!=='ENOENT')throw error;}
+ }
+ return result.sort((a,b)=>a.displayNumber-b.displayNumber);
+}
+const animals=availableOnly?await availableRecords():JSON.parse(await readFile(base+'catalog.json')).animals;
+const report={scope:'四类百种，PNG 与无损 WebP 均实际解码。所有坐标由左上角起算。',animals:[]};
 function raw(path){
  const result=spawnSync('ffmpeg',['-loglevel','error','-i',path,'-frames:v','1','-f','rawvideo','-pix_fmt','rgba','pipe:1'],{maxBuffer:8*1024*1024});assert.equal(result.status,0,result.stderr.toString());assert.equal(result.stdout.length,512*512*4);return result.stdout;
 }
@@ -30,7 +41,21 @@ for(const animal of animals){
  assert.ok(partial>0&&visible>20000&&x0>=25&&x1<=486&&y0>=25&&y1<=486);
  report.animals.push({id:animal.animalId,name:animal.name,number:animal.displayNumber,sourceSize:animal.sourceSize,width:512,height:512,visible,transparent:512*512-visible,partial,extent:[x0,y0,x1,y1],alphaDifferences,visibleRgbDifferences,nonMonochrome,portraitBytes:animal.assets.collection.bytes,silhouetteBytes:animal.assets.silhouette.bytes});
 }
-const before=await stageContentFiles(),after=await galleryContentFiles(),manifest=files=>JSON.parse(files.get(manifestPath(JSON.parse(files.get(pointerPath)).releaseId))).manifest;
+if(availableOnly){
+ report.scope='已完成素材逐像素校验';
+ const ids=new Set(animals.map(a=>a.animalId));
+ assert.equal(ids.size,animals.length);
+ const db=JSON.parse(await readFile('public/expert100-v2/release.json')).payload.animals;
+ report.missing=db.filter(a=>!ids.has(a.animalId)).map(({animalId,name})=>({animalId,name}));
+ await writeFile('docs/cartoon-gallery-full/work/quality.json',JSON.stringify(report,null,2)+'\n');
+ console.log('Verified '+animals.length+' pairs; '+report.missing.length+' pending');
+ process.exit(0);
+}
+assert.equal(report.animals.length,100);
+assert.equal(new Set(report.animals.map(a=>a.id)).size,100);
+assert.equal(new Set(animals.map(a=>a.originalSha256)).size,100);
+assert.equal(new Set(animals.flatMap(a=>Object.values(a.assets).map(asset=>asset.sha256))).size,200);
+const before=await stageContentFiles(),after=await fullGalleryContentFiles(),manifest=files=>JSON.parse(files.get(manifestPath(JSON.parse(files.get(pointerPath)).releaseId))).manifest;
 const old=manifest(before),fresh=manifest(after);
 assert.deepEqual(old.levels,fresh.levels);
 const catalog=JSON.parse(await readFile('public/expert100-v2/release.json','utf8')).payload.entries;
@@ -41,14 +66,24 @@ for(const [i,row] of fresh.levels.entries()){
  assert.equal(row.animalId,entry.animalId);assert.ok(await verifyProof(entry));
  replay.push({levelId:row.levelId,animalId:row.animalId,boardSha256:row.sha256,slots:entry.proof.capacity,usesTools:entry.proof.usesTools,steps:entry.proof.path.length});
 }
-await writeFile('docs/cartoon-gallery/replay.json',JSON.stringify(replay,null,2)+'\n');
+await writeFile('docs/cartoon-gallery-full/replay.json',JSON.stringify(replay,null,2)+'\n');
 report.boardCount=fresh.levels.length;report.boardHashesUnchanged=true;
-report.originalAnimalCount=fresh.animals.length;report.unchangedPixelGalleryAnimals=92;
+report.originalAnimalCount=fresh.animals.length;report.pixelGalleryAnimals=fresh.animals.filter(a=>!a.galleryArt).length;assert.equal(report.pixelGalleryAnimals,0);
 report.newArtBytes=report.animals.reduce((s,a)=>s+a.portraitBytes+a.silhouetteBytes,0);
 const oldIds=new Set(old.animals.filter(a=>animals.some(r=>r.animalId===a.animalId)).flatMap(a=>Object.values(a.assets)));
-report.oldEightAssetBytes=old.assets.filter(a=>oldIds.has(a.sha256)).reduce((s,a)=>s+a.bytes,0);
+report.oldGalleryAssetBytes=old.assets.filter(a=>oldIds.has(a.sha256)).reduce((s,a)=>s+a.bytes,0);
+const catalogBoardRows=manifest(await fullGalleryContentFiles((await import('../v0243/player-content.mjs')).playerContentFiles)).levels;
+for(const row of catalogBoardRows){
+ const e=catalog.find(entry=>entry.levelId===row.levelId);
+ assert.equal(row.animalId,e.animalId);
+ assert.equal(row.sha256,createHash('sha256').update(canonical(e.level)).digest('hex'));
+ assert.ok(await verifyProof(e));
+}
+report.standardReleaseReplayed=catalogBoardRows.length;
 async function tree(path){let list=[];for(const row of await readdir(path,{withFileTypes:true})){const file=resolve(path,row.name);if(row.isDirectory())list.push(...await tree(file));else list.push(file);}return list;}
-const player=await tree('gallery-dist');
+const player=await tree('player-dist');
+assert.equal(player.filter(p=>p.endsWith('.webp')).length,200);
+assert.equal(player.filter(p=>p.endsWith('.png')).length,0);
 report.playerFileCount=player.length;report.playerBytes=0;for(const f of player)report.playerBytes+=(await readFile(f)).length;
 const pixelFiles=(await tree('assets/animal-library')).filter(f=>/[/\\](?:small|medium|large|collection|silhouette)\.png$/.test(f));
 assert.equal(pixelFiles.length,500);
@@ -57,4 +92,4 @@ const tracked=spawnSync('git',['ls-tree','-r','4194c9a','assets/animal-library']
 const blobShas=new Map(tracked.stdout.trimEnd().split(/\r?\n/).map(line=>{const [header,path]=line.split('\t');return [path,header.split(' ')[2]];}));
 for(const path of pixelFiles){const bytes=await readFile(path);const actual=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');assert.equal(actual,blobShas.get(gitPath(path)));}
 report.checkedOriginalPixelPngs=pixelFiles.length;
-await writeFile('docs/cartoon-gallery/quality.json',JSON.stringify(report,null,2)+'\n');
+await writeFile('docs/cartoon-gallery-full/quality.json',JSON.stringify(report,null,2)+'\n');

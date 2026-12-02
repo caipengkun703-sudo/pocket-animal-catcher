@@ -1,0 +1,33 @@
+{
+  "browser": "158.0.8127.37",
+  "viewport": [
+    390,
+    844
+  ],
+  "platform": "Windows, simulated touch, Chromium",
+  "checks": [
+    "old public player win and unchanged IDB collection after full cartoon gallery same-origin upgrade",
+    "all four categories, 100 cards, 100 locked silhouettes and 100 details",
+    "first capture after real queue clicks, animated portrait, opt-in detail and category progress",
+    "repeat win stays ordinary, offline reload restores portrait and collection, 320px page fits",
+    "separate full-collection fixture displayed all 100 portrait SHA-256 values correctly"
+  ],
+  "errors": [],
+  "albumTiming": {
+    "firstNineImagesAfterLocalInstallMs": [
+      44.7,
+      13.8,
+      14,
+      13.9,
+      13.8,
+      17.7,
+      15,
+      9,
+      14,
+      13.8
+    ],
+    "medianMs": 14
+  },
+  "stepsPerWin": 62,
+  "accepted": true
+}

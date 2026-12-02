@@ -22,6 +22,15 @@ export default defineConfig({
       });
     },
     generateBundle() {
+      const galleryRoot = 'assets/cartoon-gallery/';
+      const catalogBytes = readFileSync(resolve(root,galleryRoot,'catalog.json'));
+      const gallery = JSON.parse(catalogBytes.toString('utf8'));
+      this.emitFile({type:'asset',fileName:galleryRoot+'catalog.json',source:catalogBytes});
+      for(const animal of gallery.animals)for(const role of ['collection','silhouette']){
+        const path=animal.assets[role].path;
+        if(!/^animal-[a-z]+-\d{3}\/(collection|silhouette)\.webp$/.test(path))throw Error('图鉴素材路径无效');
+        this.emitFile({type:'asset',fileName:galleryRoot+path,source:readFileSync(resolve(root,galleryRoot,path))});
+      }
       const artRoot = 'assets/animal-library/';
       const manifestBytes = readFileSync(resolve(root,artRoot,'manifest.json'));
       const manifest = JSON.parse(manifestBytes.toString('utf8')) as {animals:{files:Record<string,string>}[]};

@@ -8,11 +8,13 @@ import {assetPath,manifestPath,pointerPath} from '../../packages/offline-content
 const root=new URL('../../assets/cartoon-gallery/',import.meta.url);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const encode=value=>Buffer.from(canonical(value));
-export async function galleryContentFiles(){
-  const files=await stageContentFiles();
+export const galleryContentFiles=()=>applyGallery(stageContentFiles,'manifest.json',1);
+export const fullGalleryContentFiles=(source=stageContentFiles)=>applyGallery(source,'catalog.json',3);
+async function applyGallery(source,catalog,versionIncrement){
+  const files=await source();
   const prior=JSON.parse(files.get(pointerPath)),priorPath=manifestPath(prior.releaseId);
   const {manifest}=JSON.parse(files.get(priorPath));
-  const art=JSON.parse(await readFile(new URL('manifest.json',root),'utf8'));
+  const art=JSON.parse(await readFile(new URL(catalog,root),'utf8'));
   const seen=new Set();
   for(const row of art.animals){
     const animal=manifest.animals.find(a=>a.animalId===row.animalId);
@@ -26,10 +28,11 @@ export async function galleryContentFiles(){
     }
     animal.galleryArt=art.version;animal.galleryCaption=row.caption;
   }
+  if(catalog==='catalog.json')assert.equal(seen.size,manifest.animals.length);
   const used=new Set(manifest.animals.flatMap(a=>Object.values(a.assets)));
   for(const asset of manifest.assets)if(!used.has(asset.sha256))files.delete(assetPath(asset.sha256,asset.mime));
   manifest.assets=manifest.assets.filter(a=>used.has(a.sha256));
-  manifest.releaseId=prior.releaseId+1;
+  manifest.releaseId=prior.releaseId+versionIncrement;
   const pointer={releaseId:manifest.releaseId,sha256:digest(encode(manifest))};
   files.delete(priorPath);files.set(pointerPath,encode(pointer));
   files.set(manifestPath(pointer.releaseId),encode({...pointer,manifest}));
