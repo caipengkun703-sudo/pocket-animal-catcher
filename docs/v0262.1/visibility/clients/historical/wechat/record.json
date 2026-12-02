@@ -1,0 +1,569 @@
+{
+  "mode": "historical",
+  "platform": "wechat",
+  "levelId": "expert-animal-forest-003",
+  "version": 2,
+  "levelFingerprint": "119f7d209a7225dbcb6c81bec826f1913517d6d96fb48455dc778a8bc2f459db",
+  "started": "2026-12-02T16:30:21.084Z",
+  "browser": "Windows Chrome 158.0.8127.37",
+  "device": "390 logical pixels, emulated touch; no physical device",
+  "fixture": "Only the first four completions/collections are seeded to unlock level 005. All 005 choices use touchscreen taps.",
+  "touches": [
+    "开始捕捉",
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 0,
+      "row": 0,
+      "x": 60,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    {
+      "column": 0,
+      "row": 0,
+      "x": 60,
+      "y": 645
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    {
+      "column": 3,
+      "row": 0,
+      "x": 330,
+      "y": 645
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    },
+    "继续上次挑战",
+    {
+      "column": 1,
+      "row": 0,
+      "x": 150,
+      "y": 645
+    }
+  ],
+  "screens": [
+    {
+      "name": "opening",
+      "sha256": "c93c01ce4dbd4ead3daa1c6b5dfeab50397aa99a45cb02154d1cdce74aba1b3a"
+    },
+    {
+      "name": "74-of-488",
+      "sha256": "f4688cce6f65f9379eaf9c6da6c881e18d49f71c85acc787e4eeaa5984ae4c9a"
+    }
+  ],
+  "steps": [
+    {
+      "turn": 0,
+      "selectedColumn": null,
+      "confirmed": 0,
+      "queueCount": 44,
+      "occupied": 0,
+      "visibleLinks": [
+        [
+          4,
+          2,
+          3,
+          5,
+          1,
+          1
+        ]
+      ],
+      "hiddenLinks": [],
+      "secondColumn": [
+        {
+          "id": 1,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 2,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 4,
+          "active": 5,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "selectedColumn": 2,
+      "confirmed": 0,
+      "queueCount": 43,
+      "occupied": 1,
+      "visibleLinks": [
+        [
+          4,
+          2,
+          2,
+          5,
+          1,
+          1
+        ]
+      ],
+      "hiddenLinks": [],
+      "secondColumn": [
+        {
+          "id": 2,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 4,
+          "active": 5,
+          "pending": null
+        },
+        {
+          "id": 6,
+          "active": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "selectedColumn": 2,
+      "confirmed": 0,
+      "queueCount": 42,
+      "occupied": 2,
+      "visibleLinks": [
+        [
+          4,
+          2,
+          1,
+          5,
+          1,
+          1
+        ]
+      ],
+      "hiddenLinks": [],
+      "secondColumn": [
+        {
+          "id": 4,
+          "active": 5,
+          "pending": null
+        },
+        {
+          "id": 6,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "selectedColumn": 1,
+      "confirmed": 30,
+      "queueCount": 40,
+      "occupied": 2,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          3,
+          25,
+          3,
+          14
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 6,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "selectedColumn": 2,
+      "confirmed": 30,
+      "queueCount": 39,
+      "occupied": 3,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          2,
+          25,
+          3,
+          14
+        ],
+        [
+          34,
+          2,
+          3,
+          33,
+          1,
+          8
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "selectedColumn": 1,
+      "confirmed": 30,
+      "queueCount": 38,
+      "occupied": 4,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          2,
+          25,
+          3,
+          14
+        ],
+        [
+          34,
+          2,
+          3,
+          33,
+          1,
+          7
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "selectedColumn": 3,
+      "confirmed": 42,
+      "queueCount": 37,
+      "occupied": 3,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          2,
+          25,
+          3,
+          13
+        ],
+        [
+          34,
+          2,
+          3,
+          33,
+          1,
+          7
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "selectedColumn": 3,
+      "confirmed": 42,
+      "queueCount": 36,
+      "occupied": 4,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          2,
+          25,
+          3,
+          12
+        ],
+        [
+          34,
+          2,
+          3,
+          33,
+          1,
+          7
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "selectedColumn": 4,
+      "confirmed": 53,
+      "queueCount": 35,
+      "occupied": 4,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          2,
+          25,
+          3,
+          12
+        ],
+        [
+          34,
+          2,
+          3,
+          33,
+          1,
+          7
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "selectedColumn": 3,
+      "confirmed": 64,
+      "queueCount": 34,
+      "occupied": 4,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          2,
+          25,
+          3,
+          11
+        ],
+        [
+          34,
+          2,
+          3,
+          33,
+          1,
+          7
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 11,
+          "active": null,
+          "pending": null
+        },
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "selectedColumn": 2,
+      "confirmed": 74,
+      "queueCount": 33,
+      "occupied": 4,
+      "visibleLinks": [],
+      "hiddenLinks": [
+        [
+          26,
+          2,
+          1,
+          25,
+          3,
+          11
+        ],
+        [
+          34,
+          2,
+          2,
+          33,
+          1,
+          7
+        ]
+      ],
+      "secondColumn": [
+        {
+          "id": 26,
+          "active": 25,
+          "pending": null
+        },
+        {
+          "id": 34,
+          "active": 33,
+          "pending": null
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0262.1\\wechat-minigame\\dist/game.js",
+    "sha256": "90d4eed156cf61a16a2bb06e3bd076c8f73b61faf19122871412d33ac2171515"
+  },
+  "resume": true,
+  "finalLabels": [
+    "动物捕捉器",
+    "⌂ 首页",
+    "音效：开",
+    "重开",
+    "第 5 / 100 关 · 005 · 黑熊",
+    "74 / 488 像素",
+    "捕捉槽位",
+    "4/5",
+    "9",
+    "9",
+    "10",
+    "10",
+    "+",
+    "道具",
+    "撤回",
+    "库存 3",
+    "+1槽",
+    "库存 3",
+    "随手拿",
+    "库存 2",
+    "捕捉网",
+    "库存 0",
+    "背包",
+    "捕捉球",
+    "剩余捕捉球：33 个",
+    "→3",
+    "1←",
+    "选择合适颜色的捕捉球",
+    "提示",
+    "伙伴在第3列第11排，需双列首位及两空槽"
+  ],
+  "passed": true,
+  "finished": "2026-12-02T16:30:34.280Z"
+}

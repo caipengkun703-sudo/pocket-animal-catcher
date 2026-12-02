@@ -1,10 +1,9 @@
-import {fullGalleryContentFiles} from './scripts/cartoon-gallery/content.mjs';
+import {visiblePlayerFiles} from './scripts/visible-bonds/content.mjs';
 import {GAME_VERSION} from './game/web-version.mjs';
 import {stageContentFiles} from './scripts/v0251/player-content.mjs';
 import {playerRulesPlugin} from './scripts/v0250/web-rules.mjs';
 import { defineConfig, type Plugin } from 'vite';
 import { createHash } from 'node:crypto';
-import { playerContentFiles } from './scripts/v0243/player-content.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -80,7 +79,7 @@ self.addEventListener('fetch', event => {
           );
           writeFileSync(process.env.PLAYER_MODULE_REPORT,JSON.stringify(rows,null,2)+'\n');
         }
-        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await fullGalleryContentFiles(playerContentFiles);
+        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await visiblePlayerFiles();
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
     }}

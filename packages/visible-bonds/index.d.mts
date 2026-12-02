@@ -1,0 +1,10 @@
+import type {Level} from '../level-format/index.js';
+import type {Ball, Rules} from '../core/index.js';
+export const VISIBLE_BOND_POLICY: 'visible-distance-3-v1';
+export type PolicyLevel=Omit<Level,'rules'>&{rules:Level['rules']&{bondPolicy?:typeof VISIBLE_BOND_POLICY}};
+export type QueueBall=Ball&{pendingBond?:number};
+export function rulesForLevel(level:PolicyLevel):Rules & {bondPolicy?:string,syncBonds?:(queue:QueueBall[][], slots?:(QueueBall|null)[])=>void};
+export function initialQueue(level:PolicyLevel):QueueBall[][];
+export function syncVisibleBonds(queue:QueueBall[][],slots?:(QueueBall|null)[]):void;
+export function validatePresetDistances(queue:Ball[][]):string[];
+export function canActivatePositions(a:{row:number,column:number},b:{row:number,column:number}):boolean;

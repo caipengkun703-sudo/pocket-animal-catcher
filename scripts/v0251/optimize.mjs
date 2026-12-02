@@ -3,7 +3,8 @@ import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {context,seededRandom,replayPath,analyzeDecision,createBudget} from '../../packages/analysis/index.mjs';
-import {validateLevel} from '../../packages/level-format/index.js';
+import {VISIBLE_BOND_POLICY,validatePresetDistances} from '../../packages/visible-bonds/policy.mjs';
+import {validateLevel} from '../../packages/visible-bonds/protocol.mjs';
 import {analyze} from '../expert/measure.mjs';
 import {measureEvidence} from '../../packages/difficulty-v2/metrics.mjs';
 import {scoreV2} from '../../packages/difficulty-v2/score.mjs';
@@ -37,16 +38,18 @@ for(let i=0;i<max;i++){
   else {
     const groups=sequence(rng,i%6!==3);
     queue=deal(groups,rng,i===0?0:Math.pow(rng(),1.4)*30);
+    if(!queue){trace.push({attempt:i+1,status:'invalid',errors:['没有满足绑定距离的列']});continue;}
     if(i%9===6){
       const start=Math.floor(rng()*groups.length*.65),end=Math.min(groups.length,start+4+Math.floor(rng()*groups.length*.45));
       const ids=new Set(groups.slice(start,end).flat().map(b=>b.id)),prefix=new Set(groups.slice(0,start).flat().map(b=>b.id));
       queue=queue.map((lane,c)=>[...lane.filter(b=>prefix.has(b.id)),...entry.level.queue[c].filter(b=>ids.has(b.id)),...lane.filter(b=>!prefix.has(b.id)&&!ids.has(b.id))]);
     }
   }
-  const level={...entry.level,queue},fp=digest(level);
+  const level={...entry.level,rules:{...entry.level.rules,bondPolicy:VISIBLE_BOND_POLICY},queue},fp=digest(level);
   const row={attempt:i+1,fingerprint:fp};trace.push(row);
   if(seen.has(fp)||fp===entry.proof.fingerprint){row.status='duplicate';continue;}seen.add(fp);
-  invariant(entry.level,level);const validation=validateLevel(level);
+  const distances=validatePresetDistances(queue);if(distances.length){row.status='invalid';row.errors=distances;continue;}
+  invariant({...entry.level,rules:{...entry.level.rules,bondPolicy:VISIBLE_BOND_POLICY}},level);const validation=validateLevel(level);
   if(!validation.valid){row.status='invalid';row.errors=validation.errors;continue;}
   const ctx=context(level),sol=ctx.rules.solveLevel(ctx.initial,{budget,capacity:5,total:ctx.total});
   row.status=sol.verified?'solved':sol.status==='budget'?'unknown':'unsolvable';row.visits=sol.visits;

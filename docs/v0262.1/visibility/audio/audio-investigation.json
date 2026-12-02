@@ -1,0 +1,24 @@
+{
+  "scope": "Diagnostic extract from first build; Windows browser WX host, prior to harness adjustment.",
+  "observation": "The game called stop() in the hide handler while the platform bridge had a pending HTMLMediaElement.play() request.",
+  "events": [
+    {
+      "kind": "stop",
+      "filename": "assets/audio/sfx/close.mp3",
+      "clock": 1761.8000000044703,
+      "stack": "Error\n    at Object.stop (<anonymous>:11:82)\n    at Pe.stopEffects (file:///D:/AnimalCatcher/v0262.1-visible/wechat-minigame/dist/game.js:2:101720)\n    at Pe.pauseAll (file:///D:/AnimalCatcher/v0262.1-visible/wechat-minigame/dist/game.js:2:101790)\n    at Pe.hide (file:///D:/AnimalCatcher/v0262.1-visible/wechat-minigame/dist/game.js:2:101851)\n    at file:///D:/AnimalCatcher/v0262.1-visible/wechat-minigame/dist/game.js:2:110853\n    at eval (eval at evaluate (:370:30), <anonymous>:1:32)\n    at Array.forEach (<anonymous>)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "kind": "pause",
+      "filename": "assets/audio/sfx/close.mp3",
+      "time": 0,
+      "clock": 1762
+    },
+    {
+      "kind": "rejected",
+      "filename": "assets/audio/sfx/close.mp3",
+      "error": "The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22",
+      "clock": 1762
+    }
+  ]
+}

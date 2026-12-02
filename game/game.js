@@ -16,8 +16,8 @@ import {campaignStorage} from './scoped-storage.mjs';
 import {loadCampaign} from './campaign.mjs';
 import {publicPlayer,bundledPlayer,usesOnlineContent} from './content-mode.mjs';
 import {confirmCaptures,createCaptureAnimator} from './capture-animation.mjs';
-import {createRules} from '../packages/core/index.js';
-import {loadCatalog,assertLevel} from '../packages/level-format/index.js';
+import {rulesForLevel,initialQueue,VISIBLE_BOND_POLICY} from '../packages/visible-bonds/index.mjs';
+import {loadCatalog,assertLevel} from '../packages/visible-bonds/protocol.mjs';
 import {loadLegacyStorage,saveProgress as persistProgress,saveInventory as persistInventory,exportSave,importSave} from '../packages/storage/index.js';
 if(publicPlayer && 'serviceWorker' in navigator){
  window.playerWorkerRegistration=navigator.serviceWorker.register(new URL('./player-sw.js',document.baseURI),{scope:'./',updateViaCache:'none'}).catch(()=>{});
@@ -39,7 +39,7 @@ const browserStorage=campaignStorage(legacyStorage,fallbackStorage,isOfficial,in
 const gameStorage=isPreview?fallbackStorage:browserStorage;
 if(isOfficial && !internalTest) {
  const edition=new URLSearchParams(location.search).get('campaign');
- const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2';
+ const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2' || edition==='visible-bonds';
  const ready=await mountPlayerSave({databaseName:bundled?EXPERT_DATABASE:DATABASE,storage:legacyStorage});
  if(!ready)await new Promise(()=>{}); // Recovery controls own the page until the player restores and reloads.
 }
@@ -219,11 +219,12 @@ function rng(...args){return rules.rng(...args);}
 function generate(...args){return rules.generate(...args);}
 let bondsActivated=0,bondTrySignature='',freshBondIds=new Set();
 let seed=20261124,difficulty=2,report,hintIndex=-1;let busy=false,epoch=0;const pause=ms=>new Promise(r=>setTimeout(r,ms));function startBase(l,frozenLevel=null){if(!levelData[l]||(!frozenLevel&&campaign&&!campaign.access(l)))return;usedTools=false;animationAudit={peakBalls:0,peakParticles:0,duplicatePixels:0,events:[],observations:[]};campaign?.reset();if(isOfficial)seed=20261124;$('endOverlay').hidden=true;clearMotion();busy=false;document.querySelectorAll(".flight,.pixel-flight,.suction-ray,.net-effect").forEach(x=>x.remove());document.querySelector("main").classList.remove("busy");level=l;capturePriorityCounter=0;const data=frozenLevel??levelData[l];N=data.board.width;palettes[l]=data.palette;
-rules=createRules({size:N,levelIndex:data.rules.legacyLevelIndex,seed:frozenLevel?data.generation.seed:(data.generation.seed+seed-20261124)>>>0,bondMilestones:data.rules.bondMilestones});
+const ruleLevel={...data,generation:{...data.generation,seed:frozenLevel?data.generation.seed:(data.generation.seed+seed-20261124)>>>0}};
+rules=rulesForLevel(ruleLevel);
 grid=data.board.cells.slice();total=grid.filter(v=>v>=0).length;
 report=isOfficial||frozenLevel||(seed===20261124&&difficulty===2)?{q:structuredClone(data.queue)}:generate(grid,(data.generation.seed+seed-20261124+data.rules.legacyLevelIndex)>>>0,difficulty);
 bondsActivated=0;bondTrySignature='';freshBondIds.clear();
-queue=report.q.map(col=>col.slice());slots=Array(5).fill(null);rescueSlots=[null,null];completedBalls=[];extraMode=0;grabMode=false;netBusy=false;undoHistory=[];pendingAd=null;if($('adPrompt'))$('adPrompt').hidden=true;active=0;arrivals=0;pressureLevel=0;done=false;highlight=false;hintIndex=-1;render();}function ballFace(node,n){node.replaceChildren();for(const cls of ["ball-light","ball-top","ball-bottom","ball-num"]){let el=document.createElement("span");el.className=cls;if(cls==="ball-num")el.textContent=n;else el.setAttribute("aria-hidden","true");node.append(el);}}
+queue=initialQueue({...ruleLevel,queue:report.q});slots=Array(5).fill(null);rescueSlots=[null,null];completedBalls=[];extraMode=0;grabMode=false;netBusy=false;undoHistory=[];pendingAd=null;if($('adPrompt'))$('adPrompt').hidden=true;active=0;arrivals=0;pressureLevel=0;done=false;highlight=false;hintIndex=-1;render();}function ballFace(node,n){node.replaceChildren();for(const cls of ["ball-light","ball-top","ball-bottom","ball-num"]){let el=document.createElement("span");el.className=cls;if(cls==="ball-num")el.textContent=n;else el.setAttribute("aria-hidden","true");node.append(el);}}
 async function start(l,resuming=null,testOptions={}){
  if(operationPending||economy?.busy||!economy)return;
  operationPending=true;
@@ -251,7 +252,7 @@ async function start(l,resuming=null,testOptions={}){
    // Only the isolated test catalog receives a materialized generated queue.
    // The original loaded level and all official catalog entries stay unchanged.
    const testLevel=structuredClone(levelData[l]);
-   testLevel.queue=structuredClone(queue);testLevel.generation.seed=rules.seed;delete testLevel.referenceSolution;
+   testLevel.queue=structuredClone(report.q);testLevel.generation.seed=rules.seed;delete testLevel.referenceSolution;
    session=await economy.begin(l,testLevel);
   }else{
    session??=await economy.begin(l);
@@ -314,8 +315,7 @@ function updatePressure(){
 }
 
 // Recalculate bond geometry from the real rendered ball positions, including
-// the 260ms column-slide transition. When two mates share a row, use a straight
-// line instead of leaving an obsolete diagonal/elbow on the screen.
+// the 260ms column-slide transition and both endpoints of a paired pick.
 let bondLineRaf=0;
 function drawBondLines(){
  cancelAnimationFrame(bondLineRaf);
@@ -353,10 +353,11 @@ function drawBondLines(){
    const r=node.getBoundingClientRect();
    visible.set(id,{id,x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2,r:Math.min(r.width,r.height)/2});
   }
-  const painted=[...visible.values()];
+  const painted=[...visible.values()],routes=[];
   for(const {ids,path,dots} of links){
    const a=visible.get(ids[0]),b=visible.get(ids[1]);if(!a||!b)continue;
-   const points=bondRoute(a,b,painted);
+   const points=bondRoute(a,b,painted,routes,rules.bondPolicy===VISIBLE_BOND_POLICY);routes.push(points);
+   path.dataset.from=String(a.id);path.dataset.to=String(b.id);
    path.setAttribute('d',roundedBond(points).map(cmd=>cmd.join(' ')).join(' '));
    [points[0],points[points.length-1]].forEach((p,i)=>{dots[i].setAttribute('cx',p.x);dots[i].setAttribute('cy',p.y);});
   }
@@ -366,11 +367,10 @@ function drawBondLines(){
  reflow();bondLineRaf=requestAnimationFrame(track);
 }
 window.addEventListener('resize',()=>{if($('queue').querySelector('.bond-lines'))drawBondLines();});
-function updateQueue(bump=-1){
+function updateQueue(bumps=[]){
  let p=palettes[level],q=$('queue');const rows=3;
  q.classList.toggle('grab-active',grabMode);
  const usable=playableSlots(slots,extraMode);
- const st={q:queue,ss:usable.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))};
  for(let j=0;j<rows*4;j++){
    const col=j%4,row=Math.floor(j/4),s=queue[col][row];
    let d=q.children[j];
@@ -382,9 +382,8 @@ function updateQueue(bump=-1){
      d=next;
    }
    if(!s){d.className='empty';continue;}
-   const validPair=row===0?topPairColumns(st,col,usable.length):null;
-   const allowed=!!validPair || (grabMode&&row>0&&!s.bond&&usable.some(x=>!x));
-   d.className='crate'+(highlight&&row===0&&col===hintIndex?' hint':'')+(grabMode?' grab-choice':'')+(s.bond?' bonded':'')+(s.bond&&!validPair?' bond-locked':'')+(freshBondIds.has(s.id)?' bond-bloom':'');
+   const allowed=!!rules.selection(queue,usable,col,row,grabMode)?.length;
+   d.className='crate'+(highlight&&row===0&&col===hintIndex?' hint':'')+(grabMode?' grab-choice':'')+(s.bond?' bonded':'')+(s.bond&&!allowed?' bond-locked':'')+(freshBondIds.has(s.id)?' bond-bloom':'');
    d.style.setProperty('--ball',p[s.c]);
    if(!d.firstChild)ballFace(d,s.n);
    else if(d.dataset.capacity!==String(s.n))ballNumber(d,s.n);
@@ -395,7 +394,7 @@ function updateQueue(bump=-1){
      const id=s.id;
      d.dataset.pick=String(id);d.onclick=()=>requestPick(col,row,id);
    }
-   if(col===bump&&row===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.animate([{transform:'translateY(24px)'},{transform:'translateY(-5px)',offset:.8},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
+   if(bumps.some(pick=>pick.c===col&&pick.row===row)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.animate([{transform:'translateY(24px)'},{transform:'translateY(-5px)',offset:.8},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
  }
  drawBondLines();
  $('remaining').textContent=`剩余捕捉球：${queue.reduce((n,c)=>n+c.length,0)} 个`;
@@ -419,7 +418,7 @@ async function showEnd(result,alreadySettled=false){
  if(first){sfx('unlock');$('endTitle').textContent='新动物解锁！';if(campaign.firstCapture(level)&&!saveError)$('endMessage').textContent='已加入动物图鉴';$('endRetry').textContent=level<levels.length-1?'继续挑战':'再次挑战';$('endSecondary').textContent='查看图鉴';$('endSecondary').onclick=()=>{clearMotion();showPage('collection');campaign.focusCapturedAnimal(level);};}
  $('endOverlay').hidden=false;$('endRescue').hidden=true;updateTools();
 }
-function refresh(){inspectRuntime();updatePressure();const usable=playableSlots(slots,extraMode);let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4),ball=queue[col]?.[row];if(d?.tagName==='BUTTON')d.disabled=done||!(row===0?topPairColumns({q:queue,ss:usable.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},col,usable.length):(grabMode&&!ball?.bond&&usable.some(x=>!x)));}if(active||arrivals||pickWriting){$('status').textContent='捕捉中 · 可继续选择';return;}let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'捕捉完成！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}
+function refresh(){inspectRuntime();updatePressure();const usable=playableSlots(slots,extraMode);let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4);if(d?.tagName==='BUTTON')d.disabled=done||!rules.selection(queue,usable,col,row,grabMode)?.length;}if(active||arrivals||pickWriting){$('status').textContent='捕捉中 · 可继续选择';return;}let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'捕捉完成！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}
 // Engine confirmation is serial; only presentation runs in independent ball lanes.
 function pump(){
  if(done||!grid||pickWriting)return;
@@ -498,7 +497,7 @@ async function pick(i,row=0){
   const source=$('queue').children[r*4+c],target=$('slots').children[j];
   const from=source.getBoundingClientRect(),to=target.getBoundingClientRect();
   const box=queue[c].splice(r,1)[0];
-  const t={...box,display:box.n,ready:false,running:false,serial:++capturePriorityCounter};slots[j]=t;
+  const t={...box,display:box.n,ready:false,running:false,serial:++capturePriorityCounter};delete t.pendingBond;slots[j]=t;
   target.classList.add('arriving');
   moves.push({box,t,from,to,target});
  }
@@ -522,7 +521,7 @@ async function pick(i,row=0){
  if(economy.session)analytics.record('ball_select',{column:i,row,ballIds:moves.map(m=>m.box.id),bound:moves.length===2},economy.session,'pick-'+economy.session.revision);
  if(inspection)animationAudit.events.push(...turn.events);
  if(turn.events.length)captureAnimator.enqueue(turn.events);
- operationPending=false;pickWriting=false;updatePressure();updateQueue(i);updateTools();
+ operationPending=false;pickWriting=false;updatePressure();updateQueue(selections);updateTools();
  queueMicrotask(drainPicks);
  $('hint').disabled=true;$('status').textContent='捕捉中 · 可继续选择';
  await Promise.all(moves.map(async({box,t,from,to,target})=>{

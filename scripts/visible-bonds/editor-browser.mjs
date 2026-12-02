@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright-core';
+import {createServer} from 'vite';
+import {context,replayPath} from '../../packages/analysis/index.mjs';
+import {assertLevel} from '../../packages/visible-bonds/protocol.mjs';
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const out=new URL('../../docs/v0262.1/visibility/editor/',import.meta.url);
+const file=name=>fileURLToPath(new URL(name,out));
+const sourcePath=join(root,'campaign/v0262.1-visible/entries/005.json');
+const source=await readFile(sourcePath,'utf8'),entry=JSON.parse(source);
+await mkdir(out,{recursive:true});
+const cache=await mkdtemp(join(tmpdir(),'animal-editor-vite-'));
+const server=await createServer({root,cacheDir:cache,logLevel:'error',server:{host:'127.0.0.1',port:0,strictPort:false}});
+let browser;
+try {
+  await server.listen();
+  browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL??'chrome',headless:true});
+  const page=await browser.newPage({viewport:{width:1760,height:1120},deviceScaleFactor:1,reducedMotion:'reduce',acceptDownloads:true});
+  page.setDefaultTimeout(25000);
+  const errors=[],workers=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('worker',worker=>workers.push(new URL(worker.url()).pathname));
+  const tab=name=>page.getByRole('tab',{name,exact:true}).click();
+  const button=name=>page.getByRole('button',{name,exact:true});
+  const json=page.getByLabel('关卡 JSON 源数据');
+  const readJson=async()=>{await tab('JSON 编辑');return JSON.parse(await json.inputValue());};
+  const screen=(name)=>page.screenshot({path:file(name)});
+  await page.goto(server.resolvedUrls.local[0]+'editor/');
+  await page.getByLabel('导入草稿或正式关卡').setInputFiles({
+    name:'005-black-bear.level.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(entry.level))});
+  await page.getByRole('heading',{name:/黑熊/}).first().waitFor();
+  const imported=await readJson();
+  assert.deepEqual(imported.queue,entry.level.queue);
+  assert.equal(imported.rules.bondPolicy,'visible-distance-3-v1');
+  await tab('捕捉球队列');
+  const all=page.locator('.qe-ball'),ball=id=>page.locator('.qe-ball[data-ball-id="'+id+'"]');
+  const presetLabels=await all.evaluateAll(nodes=>nodes.filter(n=>/开局激活|待激活/.test(n.textContent)).map(n=>({id:Number(n.dataset.ballId),text:n.textContent.trim()})));
+  assert.deepEqual(presetLabels.filter(b=>b.text.includes('开局激活')).map(b=>b.id).sort((a,b)=>a-b),[4,5]);
+  assert.deepEqual(presetLabels.filter(b=>b.text.includes('待激活')).map(b=>b.id).sort((a,b)=>a-b),[25,26,33,34]);
+  await page.locator('.qe').scrollIntoViewIfNeeded();
+  await screen('01-active-queue.png');
+  await ball(25).scrollIntoViewIfNeeded();
+  await screen('02-pending-presets.png');
+  await page.getByLabel('绑定编辑模式（暂停拖拽）').check();
+  await ball(29).click();await ball(40).click();
+  const alert=page.locator('[role=alert]').filter({hasText:/3 格|3格/});
+  await alert.waitFor();
+  const rejection=await alert.innerText();await alert.scrollIntoViewIfNeeded();
+  await screen('03-distance-rejected.png');
+  const rejected=await readJson();
+  assert.deepEqual(rejected,imported);
+  const edited=structuredClone(imported);
+  // Two adjacent unbound balls; the change is made through the real JSON editor.
+  const target=edited.queue[3];[target[0],target[1]]=[target[1],target[0]];
+  assertLevel(edited);
+  await json.fill(JSON.stringify(edited,null,2));await page.locator('.json-actions').getByRole('button',{name:'应用 JSON'}).click();
+  await tab('捕捉球队列');
+  const order=await page.locator('.qe-columns > section').nth(3).locator('.qe-ball').evaluateAll(ns=>ns.map(n=>Number(n.dataset.ballId)));
+  assert.deepEqual(order,edited.queue[3].map(b=>b.id));
+  const budget=page.locator('.budget-field input');
+  await budget.fill('50000');await button('使用共享规则求解').click();
+  await page.getByText('已找到可重放的通关路径',{exact:true}).waitFor({timeout:90000});
+  const proof=page.locator('.check-result');
+  await proof.locator('summary').click();const path=(await proof.locator('.solution-path').innerText()).split('·').map(n=>Number(n.trim())-1);
+  const ctx=context(edited);
+  assert.ok(ctx.rules.validateSolution(ctx.initial,path).valid);
+  const independent=replayPath(edited,path);
+  await proof.scrollIntoViewIfNeeded();await screen('04-solver.png');
+  await tab('关卡分析');
+  await button('载入当前通关证明').click();
+  await page.getByLabel('回放完整队列').waitFor({timeout:90000});
+  const details=page.locator('details:has(.analysis-json)');
+  await details.locator('summary').click();
+  const frame=async()=>JSON.parse(await page.getByLabel('当前引擎状态 JSON').innerText());
+  assert.deepEqual((await frame()).state,ctx.initial);
+  await button('下一步').click();
+  assert.deepEqual((await frame()).state,independent.frames[1].state);
+  await page.getByLabel('回放完整队列').scrollIntoViewIfNeeded();
+  await screen('05-worker-replay.png');
+  await button('跳至通关').click();const won=await frame();
+  assert.equal(won.status,'win');assert.deepEqual(won.state,independent.frames.at(-1).state);
+  assert.equal(won.remainingPixels,0);
+  await button('开始分析').waitFor({timeout:90000});
+  const dl=page.waitForEvent('download');await button('导出分析报告').click();
+  const report=JSON.parse(await readFile(await (await dl).path(),'utf8'));
+  assert.equal(report.status,'complete');
+  assert.ok(workers.some(w=>w.includes('solver.worker')));
+  assert.ok(workers.some(w=>w.includes('analysis.worker')));
+  assert.deepEqual(errors,[]);
+  assert.equal(await readFile(sourcePath,'utf8'),source);
+  await writeFile(file('report.json'),JSON.stringify({browser:browser.version(),viewport:{width:1760,height:1120},
+    mode:'Headless Chrome, temporary browser profile, local Vite editor',levelId:entry.levelId,sourceFingerprint:entry.proof.fingerprint,
+    policy:imported.rules.bondPolicy,presetLabels,rejected:{ids:[29,40],distance:5,message:rejection,entireDraftUnchanged:true},
+    legalEdit:{column:4,before:imported.queue[3].map(b=>b.id),after:order},workers,proofPath:path,
+    replayedFramesCompared:[0,1,path.length],remainingPixels:won.remainingPixels,analysisStatus:report.status,
+    analysisFingerprint:report.level.fingerprint,pageErrors:errors,sourceFileVerifiedUnchanged:true},null,2)+'\n');
+  console.log('PASS: black bear imported, 6 preset endpoints verified, illegal D5 rejected, real queue edit solved and replayed in workers ('+path.length+' steps)');
+} finally {await browser?.close();await server.close();await rm(cache,{recursive:true,force:true});}

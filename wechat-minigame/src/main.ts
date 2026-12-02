@@ -10,6 +10,7 @@ import {GameView} from './view';
 import {GalleryImages} from './gallery-images';
 import {GameAudio} from './player-audio';
 import {ensureRuntimeCompatibility, readDisplay, wxStorage, type Touches, type WxPlatform} from './platform';
+import {VISIBLE_BOND_POLICY} from '../../packages/visible-bonds/index.mjs';
 import type {ViewAction, ViewModel, Screen, AnimalCard} from './view-model';
 
 declare const wx: WxPlatform;
@@ -72,8 +73,8 @@ function startGame(host:WxPlatform) {
         :presentation;
       cachedLedger=session.economy;tick=second;
     }
-    return {economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
-      grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
+    return {visibleBondPolicy:session.entry?.level.rules.bondPolicy===VISIBLE_BOND_POLICY,economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+      canSelect:(column,row)=>session.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
   function redraw(){

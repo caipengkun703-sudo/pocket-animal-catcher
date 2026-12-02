@@ -1,0 +1,2615 @@
+{
+  "seed": "0x261021 + order*1009 + trial",
+  "games": 10000,
+  "wins": 666,
+  "totals": {
+    "steps": 132094,
+    "joint": 5097,
+    "starts": 10464,
+    "cancelled": 2509,
+    "dynamic": 108
+  },
+  "violations": [],
+  "levels": [
+    {
+      "order": 1,
+      "levelId": "expert-animal-domestic-001",
+      "fingerprint": "46ff662ce73a386cd548883e8b2da35668ba3a25f3cca7de37be76f9f3cac476",
+      "proof": {
+        "levelId": "expert-animal-domestic-001",
+        "trial": -1,
+        "seed": 2495505,
+        "prefix": 62,
+        "steps": 62,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "926064da36215566d408e40a00dd9e31e4cbafdbc3b71501ace7caddb2e7a5ac"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 3667,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 2,
+      "levelId": "expert-animal-forest-001",
+      "fingerprint": "4d858ca9bbfed49ae2304860987b536cbe249c69815018d8e920d07c37a775ee",
+      "proof": {
+        "levelId": "expert-animal-forest-001",
+        "trial": -1,
+        "seed": 2496514,
+        "prefix": 44,
+        "steps": 44,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "438074bb1a2b5ae5b2f1bbe9cc6ae6a076cc51514c515fb060edb851dc9f0655"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 3244,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 3,
+      "levelId": "expert-animal-grassland-001",
+      "fingerprint": "2da5e27bcc3dec380b23ca77d0539044a23ea566ea1efd5ea281c866ddda3fb0",
+      "proof": {
+        "levelId": "expert-animal-grassland-001",
+        "trial": -1,
+        "seed": 2497523,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "b1b89848440ff895e06a78f421450a2e6f8552aab4fe47a6d3958827f9f52d22"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 2396,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 4,
+      "levelId": "expert-animal-ocean-004",
+      "fingerprint": "b7b054b565d0eb6a5428f6fa99f3e513fd9c240aa21bcd6dee4ed1529a6d46b1",
+      "proof": {
+        "levelId": "expert-animal-ocean-004",
+        "trial": -1,
+        "seed": 2498532,
+        "prefix": 39,
+        "steps": 39,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "9d75ed4e4b62c58ffea1a2879eb6971f9022ac22e057a47470f40f69c2b666b0"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1343,
+        "joint": 72,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 5,
+      "levelId": "expert-animal-forest-003",
+      "fingerprint": "1942d340c161f56d9d32c7dd57b689e0a1d25568070669307fa06b87d3292a76",
+      "proof": {
+        "levelId": "expert-animal-forest-003",
+        "trial": -1,
+        "seed": 2499541,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "2d2c88709cdce2a98ba34c9748c9db014afc4e62d35cb1112291fde892b73bff"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1913,
+        "joint": 70,
+        "starts": 108,
+        "cancelled": 56,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 6,
+      "levelId": "expert-animal-forest-012",
+      "fingerprint": "9ca952fe4e36204ddb64d39f2b768a491f0c762ae78ae9647b326cc5d735c39d",
+      "proof": {
+        "levelId": "expert-animal-forest-012",
+        "trial": -1,
+        "seed": 2500550,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "119f973b3764e8897c428f64e6b1eab315cfc99ea88f07d814292704f92834d4"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 2809,
+        "joint": 113,
+        "starts": 116,
+        "cancelled": 41,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 7,
+      "levelId": "expert-animal-forest-002",
+      "fingerprint": "4d6e4442de916d8f7e496f9721269e2722f6f435928729da6cef86912329576e",
+      "proof": {
+        "levelId": "expert-animal-forest-002",
+        "trial": -1,
+        "seed": 2501559,
+        "prefix": 44,
+        "steps": 44,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "dda523038770b93013af151f7156174e80e5fdb28fe0f0b1939ea33dc7ed3891"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1397,
+        "joint": 32,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 8,
+      "levelId": "expert-animal-forest-013",
+      "fingerprint": "bb98b2fb5a58e09b25a732a32e52c64ee5478a5244d95d737887cb5b4948d5ea",
+      "proof": {
+        "levelId": "expert-animal-forest-013",
+        "trial": -1,
+        "seed": 2502568,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 3,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "15574123ccd0aecbbaa46fed869ce00f28067af07fb99b989ac32ed638b85c38"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1590,
+        "joint": 10,
+        "starts": 86,
+        "cancelled": 91,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 9,
+      "levelId": "expert-animal-ocean-005",
+      "fingerprint": "1c99c5bdf103d5e713d008fecd4b2bcf36fa1207031faad1344b3e5c39d9e76e",
+      "proof": {
+        "levelId": "expert-animal-ocean-005",
+        "trial": -1,
+        "seed": 2503577,
+        "prefix": 38,
+        "steps": 38,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "370a3e6b94309b4ac87cf62870d645c5e1c101a516489fd8a111bd93f716ba26"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 900,
+        "joint": 74,
+        "starts": 143,
+        "cancelled": 72,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 10,
+      "levelId": "expert-animal-grassland-013",
+      "fingerprint": "61ecf58c1f6426d76efbc92e308421cae8ed0603e3697f6c2a6c8025266a642f",
+      "proof": {
+        "levelId": "expert-animal-grassland-013",
+        "trial": -1,
+        "seed": 2504586,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "3e45d35415010b62444405b7e7950f4cc636ae481d1856e9fa3a6502e06872e6"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1624,
+        "joint": 46,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 11,
+      "levelId": "expert-animal-grassland-018",
+      "fingerprint": "b418607e5c743cd1abfefebf2b5608dbfaefb707f9722ea340147243fd2d1ed7",
+      "proof": {
+        "levelId": "expert-animal-grassland-018",
+        "trial": -1,
+        "seed": 2505595,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "7369427f117bcd56116833484dacb464026e9ddf462438be3cd5de5d820af7eb"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 2306,
+        "joint": 95,
+        "starts": 147,
+        "cancelled": 17,
+        "dynamic": 9
+      }
+    },
+    {
+      "order": 12,
+      "levelId": "expert-animal-grassland-020",
+      "fingerprint": "acfd47133acd143036b6326b19e213a563b9feed821edf572c6a19e7b4edbf3f",
+      "proof": {
+        "levelId": "expert-animal-grassland-020",
+        "trial": -1,
+        "seed": 2506604,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "8e191d2336d73bbc171eed7163ad67c93ba833d6be75863ef0aa24483d53fba8"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1473,
+        "joint": 45,
+        "starts": 150,
+        "cancelled": 46,
+        "dynamic": 17
+      }
+    },
+    {
+      "order": 13,
+      "levelId": "expert-animal-forest-020",
+      "fingerprint": "5fc0bd6018377735c632a7146c7cb92dfcd483b865d6f63e794d415c366d09e7",
+      "proof": {
+        "levelId": "expert-animal-forest-020",
+        "trial": -1,
+        "seed": 2507613,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "51bba1181e58c178b822689b717e5c22fa32f58d72c6b1ee046dbec42ea13ded"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1017,
+        "joint": 25,
+        "starts": 77,
+        "cancelled": 17,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 14,
+      "levelId": "expert-animal-domestic-017",
+      "fingerprint": "ff35ca632f0c954070e8c45c1eab9ad5034ba9c5dcb2b70d60597b5d17aa8995",
+      "proof": {
+        "levelId": "expert-animal-domestic-017",
+        "trial": -1,
+        "seed": 2508622,
+        "prefix": 44,
+        "steps": 44,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "b966eae5cfa868c67e933e987685ae06dd867a75bfecf476372ef7012b0bb822"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1285,
+        "joint": 38,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 15,
+      "levelId": "expert-animal-grassland-021",
+      "fingerprint": "c3928640996b9d818397aa90c3c784da30e3846a0b6908835b9e0a8a2ddb401c",
+      "proof": {
+        "levelId": "expert-animal-grassland-021",
+        "trial": -1,
+        "seed": 2509631,
+        "prefix": 44,
+        "steps": 44,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "7d961287c75a8e178250a50efb014503b97dd27bef321bb6e9f15312e4503f5d"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1458,
+        "joint": 45,
+        "starts": 187,
+        "cancelled": 25,
+        "dynamic": 12
+      }
+    },
+    {
+      "order": 16,
+      "levelId": "expert-animal-grassland-017",
+      "fingerprint": "74637858834823db88667b95ff7af0209524a6fc1bbc12bbb929bd572cae6c2b",
+      "proof": {
+        "levelId": "expert-animal-grassland-017",
+        "trial": -1,
+        "seed": 2510640,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "e68f0495bd5bb3be5fb538af9932688778318014437f274a370a23f2f62cdbfe"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 674,
+        "joint": 91,
+        "starts": 100,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 17,
+      "levelId": "expert-animal-domestic-020",
+      "fingerprint": "b3a057f9b9575f62939b23261be2c8946e20780a16e817462cc28880cdc1e73a",
+      "proof": {
+        "levelId": "expert-animal-domestic-020",
+        "trial": -1,
+        "seed": 2511649,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "d16efcbe8da77b3fc679f36e4b8c68fd204a3592304b71bc2fefc125ca742843"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1390,
+        "joint": 2,
+        "starts": 32,
+        "cancelled": 93,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 18,
+      "levelId": "expert-animal-forest-017",
+      "fingerprint": "425a9ffebef259b947fca462a15b32b9d03e8c57fd06e8f8e049583123a3f622",
+      "proof": {
+        "levelId": "expert-animal-forest-017",
+        "trial": -1,
+        "seed": 2512658,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "0b6f85270b3c231ffabb9cec3e7224c2b5f15e95b89c02d90348f2db758a5e33"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 794,
+        "joint": 78,
+        "starts": 100,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 19,
+      "levelId": "expert-animal-domestic-023",
+      "fingerprint": "8f049dbe127abd3f12067e2cfefd9a5b1cac2887b96228993f8c7061d144c405",
+      "proof": {
+        "levelId": "expert-animal-domestic-023",
+        "trial": -1,
+        "seed": 2513667,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "a4981c114458eb8fa4569fb702205056de79890c4dfee07d482eb3a87df849fe"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 915,
+        "joint": 76,
+        "starts": 100,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 20,
+      "levelId": "expert-animal-grassland-025",
+      "fingerprint": "bfe4ff5e62e28d83f52f93bf643223b4b72d4c3950205d27c8aed78b36da6a33",
+      "proof": {
+        "levelId": "expert-animal-grassland-025",
+        "trial": -1,
+        "seed": 2514676,
+        "prefix": 41,
+        "steps": 41,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "8debd413c8e5621a62b376cf152d803c509a09fc24967b73b4d8538f98bcced4"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1635,
+        "joint": 100,
+        "starts": 196,
+        "cancelled": 4,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 21,
+      "levelId": "expert-animal-forest-025",
+      "fingerprint": "7b7fea150c45ab7e1a25b325ada2082eb8c46cdcc7e7e31a5f28e6b852a9409f",
+      "proof": {
+        "levelId": "expert-animal-forest-025",
+        "trial": -1,
+        "seed": 2515685,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "34f705b52239481d1fe930359672b37744177aed4dd42e1b0df74a888c42dcd5"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1563,
+        "joint": 26,
+        "starts": 61,
+        "cancelled": 80,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 22,
+      "levelId": "expert-animal-ocean-021",
+      "fingerprint": "32055646afa1f3c6e834ce103088f14149cbd641fe7b2f6a95127bcb5bce8615",
+      "proof": {
+        "levelId": "expert-animal-ocean-021",
+        "trial": -1,
+        "seed": 2516694,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "363fc5075243ca7557f17916dc085c20551d97531327a91f76659a35b7d5c349"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1362,
+        "joint": 121,
+        "starts": 207,
+        "cancelled": 0,
+        "dynamic": 7
+      }
+    },
+    {
+      "order": 23,
+      "levelId": "expert-animal-domestic-018",
+      "fingerprint": "5f64bc2fc1ae9853485712322c2c7fc808857051e8320cd511e687adecea6551",
+      "proof": {
+        "levelId": "expert-animal-domestic-018",
+        "trial": -1,
+        "seed": 2517703,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "1d0f6d3a728745e2d02b97396dd9334c6552f8af4764e5561d7a93ad6c41b762"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1081,
+        "joint": 0,
+        "starts": 69,
+        "cancelled": 35,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 24,
+      "levelId": "expert-animal-forest-021",
+      "fingerprint": "ed5c7042bed5f0179c119de6a547437e3510976730721dd5edae34487390393a",
+      "proof": {
+        "levelId": "expert-animal-forest-021",
+        "trial": -1,
+        "seed": 2518712,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "f2dc331a205f253d25300e003a98c38807fe57d7fa060fc55e49f40c4007feb1"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1158,
+        "joint": 0,
+        "starts": 14,
+        "cancelled": 74,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 25,
+      "levelId": "expert-animal-domestic-019",
+      "fingerprint": "3496d2e5a076d87def492180ad8d9756c986c434a0916eb96684b49699521480",
+      "proof": {
+        "levelId": "expert-animal-domestic-019",
+        "trial": -1,
+        "seed": 2519721,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "b86973cb03ff4982e9718b3e7ddadf7878e42bacc2bf2f617c7cce2aebaec818"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1453,
+        "joint": 0,
+        "starts": 47,
+        "cancelled": 55,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 26,
+      "levelId": "expert-animal-ocean-022",
+      "fingerprint": "0d466524c209901e7a8acf0e3902c9709aaafb7c6e5b4993c60979b0ce34f424",
+      "proof": {
+        "levelId": "expert-animal-ocean-022",
+        "trial": -1,
+        "seed": 2520730,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "d335680e356911d2f83d0b407f276d00ce61c0f634782f297afd1fb23183fc47"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 800,
+        "joint": 0,
+        "starts": 8,
+        "cancelled": 42,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 27,
+      "levelId": "expert-animal-ocean-002",
+      "fingerprint": "e81ef9392ef386812a9a485d33968ddaf0bee7eedd45aaeb49cf47e130b16e58",
+      "proof": {
+        "levelId": "expert-animal-ocean-002",
+        "trial": -1,
+        "seed": 2521739,
+        "prefix": 41,
+        "steps": 41,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "2afe57befeb5d4f9bf8a17eac36fbb6f1780b1b24ed684e799c82143c6b4c90c"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1115,
+        "joint": 74,
+        "starts": 151,
+        "cancelled": 28,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 28,
+      "levelId": "expert-animal-forest-014",
+      "fingerprint": "bada96f9d99108dffc68a8f5588fbff3bef18bdb29d13e5e2639e51b8a891155",
+      "proof": {
+        "levelId": "expert-animal-forest-014",
+        "trial": -1,
+        "seed": 2522748,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "8f0098af21ac3e9ad3e2429ade7d499560170f82f5c1070b74a857094c5d9a20"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1667,
+        "joint": 25,
+        "starts": 60,
+        "cancelled": 31,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 29,
+      "levelId": "expert-animal-grassland-016",
+      "fingerprint": "cc3c28324306adcacfb4729a70d6a22f14bfa8466ec484398433f5803736cd30",
+      "proof": {
+        "levelId": "expert-animal-grassland-016",
+        "trial": -1,
+        "seed": 2523757,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "65995ac020b911a3a5ab86570c4d6243d0e8132ab6b3eb1ca810d482d043bf4e"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 944,
+        "joint": 25,
+        "starts": 31,
+        "cancelled": 9,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 30,
+      "levelId": "expert-animal-domestic-009",
+      "fingerprint": "c8608550c38ce3f9ddbeab635a969d99d29b6817262484eb1d2dd972cd99c8cb",
+      "proof": {
+        "levelId": "expert-animal-domestic-009",
+        "trial": -1,
+        "seed": 2524766,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "33e7ec4c9edb99d4901e6d4488379b5063eb23ee2cabfc25b0951086ff09484a"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1882,
+        "joint": 121,
+        "starts": 152,
+        "cancelled": 28,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 31,
+      "levelId": "expert-animal-domestic-006",
+      "fingerprint": "3f8e626464237d116692c303c492f4295553f5296c5efe5057af13423b2bf911",
+      "proof": {
+        "levelId": "expert-animal-domestic-006",
+        "trial": -1,
+        "seed": 2525775,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "8d5672760af91c1972126341473f00315db0abada85435a4f21e10b073858a28"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 718,
+        "joint": 160,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 32,
+      "levelId": "expert-animal-ocean-001",
+      "fingerprint": "9b06a152f263078b67e336b54071c0f71e11e44353f7f20221df9a663f13aa0f",
+      "proof": {
+        "levelId": "expert-animal-ocean-001",
+        "trial": -1,
+        "seed": 2526784,
+        "prefix": 36,
+        "steps": 36,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "f8d6618a8745c6e85cbf8f5ea72be4a5de0c6aab2e3a4b76a4ef01bb1f3e2740"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1365,
+        "joint": 91,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 33,
+      "levelId": "expert-animal-grassland-005",
+      "fingerprint": "53d1e35274d4eddad84d53471f06d71e42a98efc6a9483296da28bd5799c21c9",
+      "proof": {
+        "levelId": "expert-animal-grassland-005",
+        "trial": -1,
+        "seed": 2527793,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "620725a27505a413609a210b97b9492a417a597b461fb3cd6c8180e0601e5591"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 2171,
+        "joint": 85,
+        "starts": 124,
+        "cancelled": 56,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 34,
+      "levelId": "expert-animal-ocean-015",
+      "fingerprint": "9ea5f2d5aee6a8fc1f81cf99b12e860a93ee23f756cab5379adb624de07d9b71",
+      "proof": {
+        "levelId": "expert-animal-ocean-015",
+        "trial": -1,
+        "seed": 2528802,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6ba906e7b19094bb33c71fc08f540f158914d93d13ca84b058d5f7c163da41d7"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1014,
+        "joint": 49,
+        "starts": 134,
+        "cancelled": 3,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 35,
+      "levelId": "expert-animal-domestic-010",
+      "fingerprint": "ec69fd1e00fea5959dd3b49fb1252c44b0b663f460e8b3abeb0523ec113a17bc",
+      "proof": {
+        "levelId": "expert-animal-domestic-010",
+        "trial": -1,
+        "seed": 2529811,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "ed6de4d76a9621482a648d288965b33f93f0cadb84447a750e390f15e772c702"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1446,
+        "joint": 25,
+        "starts": 46,
+        "cancelled": 26,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 36,
+      "levelId": "expert-animal-forest-023",
+      "fingerprint": "26cd5cf4f490f2062d72e66808b64966fff9efe6c1e4346cc8312d144ae735fd",
+      "proof": {
+        "levelId": "expert-animal-forest-023",
+        "trial": -1,
+        "seed": 2530820,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "cc69f9947138513807898fdf03e9ffba566ab18e123a9a05c5e44fb0ab3ebd44"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 687,
+        "joint": 36,
+        "starts": 180,
+        "cancelled": 17,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 37,
+      "levelId": "expert-animal-ocean-023",
+      "fingerprint": "c03d168c6fe8ca1a38e911e86d84fc964a2069ec29f2d5666649c80e3816177d",
+      "proof": {
+        "levelId": "expert-animal-ocean-023",
+        "trial": -1,
+        "seed": 2531829,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "a989b048206e30cf9621c5d1acdc447baa5a78a818ee0bc3b3ce6fb373fa9589"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1001,
+        "joint": 125,
+        "starts": 158,
+        "cancelled": 34,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 38,
+      "levelId": "expert-animal-ocean-016",
+      "fingerprint": "08eebf9e5c4be01ec2dbfc5df42f1021b7ddfa922b85b8c9655b39add78f0e5d",
+      "proof": {
+        "levelId": "expert-animal-ocean-016",
+        "trial": -1,
+        "seed": 2532838,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "cb65551b719401cf6d6b0a4ccaa83a64228a2729bb776e0a6432a498c4991d43"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1408,
+        "joint": 68,
+        "starts": 139,
+        "cancelled": 0,
+        "dynamic": 14
+      }
+    },
+    {
+      "order": 39,
+      "levelId": "expert-animal-forest-011",
+      "fingerprint": "4cc1f89bcc00f9fb02c2e3eb50fe66d4a4b7cca43fb7e61c235528d7ab70b55c",
+      "proof": {
+        "levelId": "expert-animal-forest-011",
+        "trial": -1,
+        "seed": 2533847,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "4480ed7c2954860f819f1d750063c7c46afcd9a66801e4a62bf44f152a23d5b8"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1482,
+        "joint": 200,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 40,
+      "levelId": "expert-animal-forest-019",
+      "fingerprint": "72607d589f069d4c0dcbc0950f7e9ae2a470d46596b2c635c423d8e5ee6d6335",
+      "proof": {
+        "levelId": "expert-animal-forest-019",
+        "trial": -1,
+        "seed": 2534856,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "a998cfef2fa5126bcbedd7f911293f271133bc1f3b21d0d09b7d6f2e3b5b774e"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1371,
+        "joint": 89,
+        "starts": 146,
+        "cancelled": 20,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 41,
+      "levelId": "expert-animal-forest-010",
+      "fingerprint": "cbcb2c28b5e2ac790e5a260b2f1c049493353be40250215a4ae0cd5da165c7c1",
+      "proof": {
+        "levelId": "expert-animal-forest-010",
+        "trial": -1,
+        "seed": 2535865,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "0c22d91cdffb977c25c12d0ec7c09b0606fddda6f7b1b573df8eb22f73ee968d"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 603,
+        "joint": 61,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 42,
+      "levelId": "expert-animal-forest-008",
+      "fingerprint": "282d55921c1ad0030d89189913644c89447deedcb2aabfcc570e2640e834494a",
+      "proof": {
+        "levelId": "expert-animal-forest-008",
+        "trial": -1,
+        "seed": 2536874,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6aa978967709306d0ef424a8bd7af56ee403ab29ee5caa708afc33eb532ee98c"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1388,
+        "joint": 108,
+        "starts": 152,
+        "cancelled": 70,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 43,
+      "levelId": "expert-animal-domestic-011",
+      "fingerprint": "0ca82474004da275b45fa4becd2ec884cd287001b8882c75eb25591eaee66331",
+      "proof": {
+        "levelId": "expert-animal-domestic-011",
+        "trial": -1,
+        "seed": 2537883,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "1cc7a2110e7b34869c646e08168426da2fc3fb9eb8e4c60eae095d15b52fc16f"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1518,
+        "joint": 131,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 44,
+      "levelId": "expert-animal-ocean-003",
+      "fingerprint": "4731543f497aeb1ad5612400e5dc16bc1d16c4f47837fc4f82e82892f72cface",
+      "proof": {
+        "levelId": "expert-animal-ocean-003",
+        "trial": -1,
+        "seed": 2538892,
+        "prefix": 40,
+        "steps": 40,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "52c15fda794897fb9b6fa8641a83d7ca9981017585b499fa9866d19385ee6378"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 929,
+        "joint": 0,
+        "starts": 44,
+        "cancelled": 65,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 45,
+      "levelId": "expert-animal-domestic-002",
+      "fingerprint": "bcfd001a2bf190a6b4638bebae4bb70cf894ccf5917e692cbaebec34d45cde3a",
+      "proof": {
+        "levelId": "expert-animal-domestic-002",
+        "trial": -1,
+        "seed": 2539901,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "1fc0dfac63a6cbda1df3425565a541bc167c82d729badb00fbcb04addfcbc4ab"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1192,
+        "joint": 67,
+        "starts": 105,
+        "cancelled": 8,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 46,
+      "levelId": "expert-animal-forest-024",
+      "fingerprint": "cd80f6afbb172b1adbc33232a79b023fcba33f9a3d6e56422baaa9ab7fbc3558",
+      "proof": {
+        "levelId": "expert-animal-forest-024",
+        "trial": -1,
+        "seed": 2540910,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "3dfde2995ffe49558be35ad147b2fbe304ec5f456a54892ae0559822b0995731"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1422,
+        "joint": 34,
+        "starts": 100,
+        "cancelled": 18,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 47,
+      "levelId": "expert-animal-domestic-008",
+      "fingerprint": "d7a9f905dfcc2873d780f0e8c00bdd4a98deb66254f936e8f42afa15882ce603",
+      "proof": {
+        "levelId": "expert-animal-domestic-008",
+        "trial": -1,
+        "seed": 2541919,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "21ef0e6ea084319135d2353f2370e674465f159b325cd36a27637f4c52be1cfb"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 934,
+        "joint": 0,
+        "starts": 76,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 48,
+      "levelId": "expert-animal-ocean-020",
+      "fingerprint": "c329d4e434affde3d3f1d8bf0b824462d61342de515fa23f26fedb94af241dce",
+      "proof": {
+        "levelId": "expert-animal-ocean-020",
+        "trial": -1,
+        "seed": 2542928,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "92fc5f8a10606024c37510ee3eef082f28e84169dc83fe842c234e2788d6b764"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1492,
+        "joint": 4,
+        "starts": 21,
+        "cancelled": 54,
+        "dynamic": 1
+      }
+    },
+    {
+      "order": 49,
+      "levelId": "expert-animal-domestic-014",
+      "fingerprint": "b1f8f37efda1bde501077d4e0fc12ab965059c40a22be44d715bcecf2ead83e9",
+      "proof": {
+        "levelId": "expert-animal-domestic-014",
+        "trial": -1,
+        "seed": 2543937,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "3c287b4fff7448ab2edbe72957913744d88161bb32d2b4514f022e5996de4a7f"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1206,
+        "joint": 46,
+        "starts": 104,
+        "cancelled": 32,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 50,
+      "levelId": "expert-animal-forest-015",
+      "fingerprint": "a34deb21ad508582efe85ee8517cf6b37a2ca775b06e16e3e6f47b309dcab7b5",
+      "proof": {
+        "levelId": "expert-animal-forest-015",
+        "trial": -1,
+        "seed": 2544946,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "a8c6c7760cdcc207af97bf66d8997ad9169512260a406688b69343c091f9b7a8"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1165,
+        "joint": 54,
+        "starts": 125,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 51,
+      "levelId": "expert-animal-grassland-002",
+      "fingerprint": "1c9c82b6d828953fd223ff8165d8014451a6f6bffe2d9c0eabc59ba89c7681b5",
+      "proof": {
+        "levelId": "expert-animal-grassland-002",
+        "trial": -1,
+        "seed": 2545955,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "3e532e7bcde258dc5dee5d6d5c52e1a4bb16110b1e0ea93316226f39ac722bb9"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1491,
+        "joint": 54,
+        "starts": 125,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 52,
+      "levelId": "expert-animal-ocean-006",
+      "fingerprint": "0e1470455b2e0002e5065eb72d87b842932a89c6eb16a7dc326f2cf613f3a5a4",
+      "proof": {
+        "levelId": "expert-animal-ocean-006",
+        "trial": -1,
+        "seed": 2546964,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "9f40169d408b008c30a5f11ccfcf51d856208ffb448d92145a6890d29e6b0f8b"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 933,
+        "joint": 6,
+        "starts": 75,
+        "cancelled": 26,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 53,
+      "levelId": "expert-animal-grassland-014",
+      "fingerprint": "be32342255a3b331f42682e0f666dbfff87d6ad427b3504cf73aa93ccc33866a",
+      "proof": {
+        "levelId": "expert-animal-grassland-014",
+        "trial": -1,
+        "seed": 2547973,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "13193d251d0d051a3c5da1289dd2b392188a4fb0600d1001320f518a7b863591"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1349,
+        "joint": 28,
+        "starts": 100,
+        "cancelled": 26,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 54,
+      "levelId": "expert-animal-domestic-013",
+      "fingerprint": "a1bcca6bd0f182d90c3cdf20653f5592e6f546e75019716a4e2d3e829496242a",
+      "proof": {
+        "levelId": "expert-animal-domestic-013",
+        "trial": -1,
+        "seed": 2548982,
+        "prefix": 46,
+        "steps": 46,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "173bf02f55b8ce597e66825870582dd9bea2dcd5d98519831007153c05480f93"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 633,
+        "joint": 49,
+        "starts": 127,
+        "cancelled": 7,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 55,
+      "levelId": "expert-animal-grassland-012",
+      "fingerprint": "20dc7e930025109e7647056ccb8edfae85e23883144ff90213813febfd54c5e5",
+      "proof": {
+        "levelId": "expert-animal-grassland-012",
+        "trial": -1,
+        "seed": 2549991,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "64a92ff4c5689c7658e589054f584503d96d832b3ed19e686b4cd60192a85814"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1604,
+        "joint": 88,
+        "starts": 108,
+        "cancelled": 28,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 56,
+      "levelId": "expert-animal-ocean-011",
+      "fingerprint": "3aa12507bca2c7f3cc86a2ef996621df265b0e0bed629a646446d725b0e657e5",
+      "proof": {
+        "levelId": "expert-animal-ocean-011",
+        "trial": -1,
+        "seed": 2551000,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6441f414e6d9baacc1feab392c0ee5aecd6143c44b6c02ae1eadf4e6d5d5c43a"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1854,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 50,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 57,
+      "levelId": "expert-animal-domestic-004",
+      "fingerprint": "389a7f749bc456e818c1752c59064eb49ad11ef4fe94d0cabfb60159e06b8d39",
+      "proof": {
+        "levelId": "expert-animal-domestic-004",
+        "trial": -1,
+        "seed": 2552009,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "c380e5c8cd3c01b3f00d3a672b34dcf85298582cdd83f3d3f2054ef2f1382e34"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 869,
+        "joint": 78,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 58,
+      "levelId": "expert-animal-domestic-007",
+      "fingerprint": "3a1543d809d9ec06ccd621459bb1dbab0639f6980205c3647794578742e01a73",
+      "proof": {
+        "levelId": "expert-animal-domestic-007",
+        "trial": -1,
+        "seed": 2553018,
+        "prefix": 52,
+        "steps": 52,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "3972510bdffe0447d91487da060753e7b48f7277fa89d36351cab7753820ce4c"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1708,
+        "joint": 0,
+        "starts": 11,
+        "cancelled": 78,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 59,
+      "levelId": "expert-animal-grassland-008",
+      "fingerprint": "0aeb854965b11b837162703264c3cd99bae4e5bd635e89e3e5d67bea142b7281",
+      "proof": {
+        "levelId": "expert-animal-grassland-008",
+        "trial": -1,
+        "seed": 2554027,
+        "prefix": 52,
+        "steps": 52,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "39c785dde9d2df101aae0d1b09799e1399906967090b3d6581d0a5ddf77a3044"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1749,
+        "joint": 25,
+        "starts": 43,
+        "cancelled": 37,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 60,
+      "levelId": "expert-animal-ocean-012",
+      "fingerprint": "0542b593674fa75220451d9587e0fe314d1513fee1aeedac6b7c79a21bb2c72e",
+      "proof": {
+        "levelId": "expert-animal-ocean-012",
+        "trial": -1,
+        "seed": 2555036,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "a47d470888c9003ee2bc8a9c12dbc8aa553cf84345f1648cbbe7a9aa268287bd"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1002,
+        "joint": 46,
+        "starts": 123,
+        "cancelled": 20,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 61,
+      "levelId": "expert-animal-ocean-017",
+      "fingerprint": "f7a8f0e647c93a060f63528b9389801aba5fd5b67a2d7d486a3d01311abcaeb1",
+      "proof": {
+        "levelId": "expert-animal-ocean-017",
+        "trial": -1,
+        "seed": 2556045,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "4cc035c052173c7dc3a7b8ba1040f0724701b939d11ccb0e4dd3902b1cd6b2e6"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1776,
+        "joint": 2,
+        "starts": 38,
+        "cancelled": 88,
+        "dynamic": 1
+      }
+    },
+    {
+      "order": 62,
+      "levelId": "expert-animal-grassland-022",
+      "fingerprint": "4b82873a9626dc032c79441faea64c06da556f862d59510e4540130068ca0457",
+      "proof": {
+        "levelId": "expert-animal-grassland-022",
+        "trial": -1,
+        "seed": 2557054,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "a6c8ef893c3485c9e734456ebafbf12256b51b36056115d4fd5662b033269c07"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 903,
+        "joint": 117,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 63,
+      "levelId": "expert-animal-domestic-022",
+      "fingerprint": "a5d2c3541fa756af4e748303c379647f51ee6aa44d7d7feb472cfbc4b3142e65",
+      "proof": {
+        "levelId": "expert-animal-domestic-022",
+        "trial": -1,
+        "seed": 2558063,
+        "prefix": 48,
+        "steps": 48,
+        "joint": 3,
+        "starts": 3,
+        "cancelled": 0,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "ce0f56dad1647b46cc5d7ad0a006a21beb0f2ab58ad59ddeb54212f9745d2b35"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1493,
+        "joint": 51,
+        "starts": 59,
+        "cancelled": 15,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 64,
+      "levelId": "expert-animal-forest-016",
+      "fingerprint": "6151577c4dbe3c6a01e1963751d93ad889d2df6994213addf00f63383051c783",
+      "proof": {
+        "levelId": "expert-animal-forest-016",
+        "trial": -1,
+        "seed": 2559072,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "7b5af909f0124e612e6c66abc38f6592b46dfa033edb530963ab4ac67331508a"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 501,
+        "joint": 1,
+        "starts": 100,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 65,
+      "levelId": "expert-animal-forest-018",
+      "fingerprint": "e0122b78bead36dc18c1d32472a51ff53681214624a9dc038d6836bf2d812ef4",
+      "proof": {
+        "levelId": "expert-animal-forest-018",
+        "trial": -1,
+        "seed": 2560081,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6cbb21216775b5e2a10be71fa4bf41537cf8da3fbe072e69e9fb69770dfa28ac"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1126,
+        "joint": 0,
+        "starts": 53,
+        "cancelled": 55,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 66,
+      "levelId": "expert-animal-grassland-019",
+      "fingerprint": "f822eebbf46b0518227080322b93f1d68a74f5db062637fab123996f4c6a3763",
+      "proof": {
+        "levelId": "expert-animal-grassland-019",
+        "trial": -1,
+        "seed": 2561090,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "0e537eb44f1efa90a65affef952a21dc9be3597807fb90782aea6b2373d0dc77"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1685,
+        "joint": 90,
+        "starts": 171,
+        "cancelled": 15,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 67,
+      "levelId": "expert-animal-domestic-016",
+      "fingerprint": "f1cdee92d1cfea876cb45bad3cdd2d69c9d0542614e8e8b508088633fe01edb2",
+      "proof": {
+        "levelId": "expert-animal-domestic-016",
+        "trial": -1,
+        "seed": 2562099,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "a280264462cf4b2266ea2f47cecf8271570f23fd4f01c295e1f11b756c621145"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 756,
+        "joint": 8,
+        "starts": 100,
+        "cancelled": 12,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 68,
+      "levelId": "expert-animal-domestic-021",
+      "fingerprint": "5a8b1ee48409d99556ea97acd756693159816882885384014995ef34f7889b7f",
+      "proof": {
+        "levelId": "expert-animal-domestic-021",
+        "trial": -1,
+        "seed": 2563108,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6d223e293dcbdc39c94507e816bdcd6ed9f3f80c2505d699c9e5ed152a073cc0"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1241,
+        "joint": 126,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 69,
+      "levelId": "expert-animal-ocean-024",
+      "fingerprint": "f408d3702b1e9b40f247dedcc77cfa1c6540d5df9df502c6d81435c26eaef6c6",
+      "proof": {
+        "levelId": "expert-animal-ocean-024",
+        "trial": -1,
+        "seed": 2564117,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "8fd21baeb22a09bf57a3c545ae5ab494618aaa13d9a2c2881ede7f84c3c13d73"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1537,
+        "joint": 23,
+        "starts": 59,
+        "cancelled": 51,
+        "dynamic": 22
+      }
+    },
+    {
+      "order": 70,
+      "levelId": "expert-animal-domestic-025",
+      "fingerprint": "c443548da541e70262eff960229762ee637d584be7d71fca681e8bd148ed8a45",
+      "proof": {
+        "levelId": "expert-animal-domestic-025",
+        "trial": -1,
+        "seed": 2565126,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "9cb9581205590c58084011f478d1bb4c9d923166aae21007005f433f9d539e2d"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1168,
+        "joint": 50,
+        "starts": 76,
+        "cancelled": 5,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 71,
+      "levelId": "expert-animal-grassland-004",
+      "fingerprint": "3b546b5fb78d4599d74d07add5ad0c69aaa217a692609aa394da86997fa1dd73",
+      "proof": {
+        "levelId": "expert-animal-grassland-004",
+        "trial": -1,
+        "seed": 2566135,
+        "prefix": 37,
+        "steps": 37,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6ffbd99510db85ab31ac39a230be89cfa43ea8e48d6ea3a1828762db1fd5e4be"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1218,
+        "joint": 46,
+        "starts": 155,
+        "cancelled": 40,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 72,
+      "levelId": "expert-animal-ocean-010",
+      "fingerprint": "9b0c00d590ea2b63b226359a1541dfedf8f915b83bcad93c4b0ccea269a9e65e",
+      "proof": {
+        "levelId": "expert-animal-ocean-010",
+        "trial": -1,
+        "seed": 2567144,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "bf79d7ef5dfe810e0f714e046eb33c742d879ae3bf9feb6456f5587438cdb7fa"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 829,
+        "joint": 0,
+        "starts": 42,
+        "cancelled": 24,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 73,
+      "levelId": "expert-animal-grassland-010",
+      "fingerprint": "30e9f0461aed77f3b9f963f43c1e7c5017435e65a01e94fee761b04a6912771d",
+      "proof": {
+        "levelId": "expert-animal-grassland-010",
+        "trial": -1,
+        "seed": 2568153,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "c4b1a15da258ce54011f5b19376f11137c4bf559fd2d09a788f45cec5232d9d6"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1168,
+        "joint": 39,
+        "starts": 128,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 74,
+      "levelId": "expert-animal-forest-004",
+      "fingerprint": "40253a56436328a042350af40fd902916429b8d41e687b8081cc0f86592e2561",
+      "proof": {
+        "levelId": "expert-animal-forest-004",
+        "trial": -1,
+        "seed": 2569162,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "932d058c1e1ef8563ebfbd5b3c4839f325e3e992c5a54d9ab03637117a19a77b"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1601,
+        "joint": 58,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 75,
+      "levelId": "expert-animal-grassland-011",
+      "fingerprint": "a2337c540fc0828d120572a8f0ce0f16a6ea357885878d8d359bf773a78ce06a",
+      "proof": {
+        "levelId": "expert-animal-grassland-011",
+        "trial": -1,
+        "seed": 2570171,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "cfe5af23e16b194aa0e18e5224562140ba892fcfba2e9ff498672da4d3fdd532"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1186,
+        "joint": 80,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 76,
+      "levelId": "expert-animal-forest-009",
+      "fingerprint": "bad713c5ce9d73ef95fe9ddd5c167000e7578331f211402cfe6d7e680fa32407",
+      "proof": {
+        "levelId": "expert-animal-forest-009",
+        "trial": -1,
+        "seed": 2571180,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "ccd48355b485856f91cb34c5f10f9da777cee898230f91d8ca2e602b68bd6968"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1548,
+        "joint": 100,
+        "starts": 101,
+        "cancelled": 26,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 77,
+      "levelId": "expert-animal-ocean-008",
+      "fingerprint": "3e362c13eff09c640c3b3f15eab0fc7260bff2fbebaa37d3106e1543aa7163ae",
+      "proof": {
+        "levelId": "expert-animal-ocean-008",
+        "trial": -1,
+        "seed": 2572189,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "05358897b572bcc15b36d7efec2f76a2a44c56064cec77372186a1ef5e836762"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 678,
+        "joint": 7,
+        "starts": 75,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 78,
+      "levelId": "expert-animal-domestic-003",
+      "fingerprint": "0393facd1128d1f0484cbb33b3043c96b4c2401d3bb8022423f822138f21a61d",
+      "proof": {
+        "levelId": "expert-animal-domestic-003",
+        "trial": -1,
+        "seed": 2573198,
+        "prefix": 42,
+        "steps": 42,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "7551607a249c04ca754d4ea7bb2d36ea7532511b93c3baf96436edca7c4c056d"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1109,
+        "joint": 94,
+        "starts": 200,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 79,
+      "levelId": "expert-animal-domestic-012",
+      "fingerprint": "1479478c0c4d818b5fbd862b11f4c5700e205d4ead52cd6b76aefa034d2a19fc",
+      "proof": {
+        "levelId": "expert-animal-domestic-012",
+        "trial": -1,
+        "seed": 2574207,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "e466e65318ccc5fe8e7eb5247bab3bc1420d19247bd6069aeba5450fe98d105b"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1661,
+        "joint": 100,
+        "starts": 100,
+        "cancelled": 28,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 80,
+      "levelId": "expert-animal-grassland-007",
+      "fingerprint": "68fa561bb3d6854077e9ff02ff6af0ab2cb0d1b26c1c4bf55d994f136fee2d8a",
+      "proof": {
+        "levelId": "expert-animal-grassland-007",
+        "trial": -1,
+        "seed": 2575216,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "e5cb7e4d11a9898e339034bffce3373bd596466f97314d80f63e60f6eb4182bd"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 920,
+        "joint": 32,
+        "starts": 100,
+        "cancelled": 1,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 81,
+      "levelId": "expert-animal-grassland-003",
+      "fingerprint": "bf619e3cf1d640c78dc3d45c7112824d9488816ded592976bf37cb4a4084d427",
+      "proof": {
+        "levelId": "expert-animal-grassland-003",
+        "trial": -1,
+        "seed": 2576225,
+        "prefix": 40,
+        "steps": 40,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "b6369343b41013512961bb7ff135613315af8605960f35496449ce6363777800"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1310,
+        "joint": 33,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 82,
+      "levelId": "expert-animal-grassland-015",
+      "fingerprint": "87377839bbc38931ed4071f9b1ab2b92b14acdaf10a6227868ff449617f15fbb",
+      "proof": {
+        "levelId": "expert-animal-grassland-015",
+        "trial": -1,
+        "seed": 2577234,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "dbda33493843ff5cd8e979a65d362a4fbfdf883a385680f278320bc23e4eb516"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1516,
+        "joint": 22,
+        "starts": 65,
+        "cancelled": 65,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 83,
+      "levelId": "expert-animal-grassland-024",
+      "fingerprint": "05f0fa34823202aa9fc3c034f5a66ee59eddefdae2c69dc73af3cfed139d12c1",
+      "proof": {
+        "levelId": "expert-animal-grassland-024",
+        "trial": -1,
+        "seed": 2578243,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "8728ce1d4941137375fc17651becc18fa99e59360d4ab2bd4b06d10fa747bfd2"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 914,
+        "joint": 77,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 84,
+      "levelId": "expert-animal-grassland-023",
+      "fingerprint": "777847b18528806135b97c6a81e523555b66ff3bd9b79d33e412a92e475c1257",
+      "proof": {
+        "levelId": "expert-animal-grassland-023",
+        "trial": -1,
+        "seed": 2579252,
+        "prefix": 47,
+        "steps": 47,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "1a3ecc41db65e8dc1549a2bf2d8b26f032cae42d0ed2b9178101851c32b03939"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1517,
+        "joint": 51,
+        "starts": 125,
+        "cancelled": 25,
+        "dynamic": 25
+      }
+    },
+    {
+      "order": 85,
+      "levelId": "expert-animal-domestic-015",
+      "fingerprint": "8d59d63920bff006ba881a40b72481e02ac93089c588b5f3981c8b99abbc6e8e",
+      "proof": {
+        "levelId": "expert-animal-domestic-015",
+        "trial": -1,
+        "seed": 2580261,
+        "prefix": 52,
+        "steps": 52,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "59f8c31dd7ab995506da3eb127204533f6963f44ce38369d244d0424443bbf8e"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 675,
+        "joint": 79,
+        "starts": 100,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 86,
+      "levelId": "expert-animal-ocean-009",
+      "fingerprint": "0609f67efb17c69532fbc45ab87685e06961602e34dc420349ce870394349481",
+      "proof": {
+        "levelId": "expert-animal-ocean-009",
+        "trial": -1,
+        "seed": 2581270,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "7ca40cafa6b8496b7468242911ef6d544e19a99bbdcfe6659c6a571dfada2374"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1274,
+        "joint": 80,
+        "starts": 101,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 87,
+      "levelId": "expert-animal-forest-005",
+      "fingerprint": "44031f033e82dd5b3d2a613ca5f105ac572639901c7652148907bf16c2b1e90d",
+      "proof": {
+        "levelId": "expert-animal-forest-005",
+        "trial": -1,
+        "seed": 2582279,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6ca024eeb8f6a75c082f346c15deb14ec62e5dc5aff90316c6ded2081833bc53"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 575,
+        "joint": 12,
+        "starts": 157,
+        "cancelled": 6,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 88,
+      "levelId": "expert-animal-ocean-007",
+      "fingerprint": "cae9beed2ce0ff3bde99a074397eec0f59719fe36f665ad862ad08bebeefa420",
+      "proof": {
+        "levelId": "expert-animal-ocean-007",
+        "trial": -1,
+        "seed": 2583288,
+        "prefix": 46,
+        "steps": 46,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "df9232cbaaef41e73e01cb192e32e5000a3f46a9796c1acbeba71cd05b129dab"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1009,
+        "joint": 81,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 89,
+      "levelId": "expert-animal-forest-022",
+      "fingerprint": "df79fce27dfe69c284322d0169fd4677554ff0c833f826d25b2707bdcdf181f1",
+      "proof": {
+        "levelId": "expert-animal-forest-022",
+        "trial": -1,
+        "seed": 2584297,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "2ba979168715d4de6f2a51841c71ec086ce76a8e9debd30e256ee64b1de43bd3"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1523,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 50,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 90,
+      "levelId": "expert-animal-grassland-009",
+      "fingerprint": "bc20d5a3b60ab43dd1f04b3216b61ab21c14ca1f0f546cb42c411c0ae76732e3",
+      "proof": {
+        "levelId": "expert-animal-grassland-009",
+        "trial": -1,
+        "seed": 2585306,
+        "prefix": 46,
+        "steps": 46,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "d245a250c64ec6999ce60ee7915a8af7c6a0248a3ca078d57f007354d38eccc4"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 873,
+        "joint": 12,
+        "starts": 158,
+        "cancelled": 18,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 91,
+      "levelId": "expert-animal-ocean-018",
+      "fingerprint": "d129389a16ce3599f07902709693de878adee2f0db2f836b9c13ba2e24d9f5ea",
+      "proof": {
+        "levelId": "expert-animal-ocean-018",
+        "trial": -1,
+        "seed": 2586315,
+        "prefix": 52,
+        "steps": 52,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 2,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "9f9a95a15c54648d3935ab21914ff16c161997b4de50bfcb8baefcb0dcf77b9b"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1199,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 52,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 92,
+      "levelId": "expert-animal-ocean-014",
+      "fingerprint": "41196dd4ab5e8b19827199ff2a4efbcda3a1912cf5051ed709d5c22097aae3a4",
+      "proof": {
+        "levelId": "expert-animal-ocean-014",
+        "trial": -1,
+        "seed": 2587324,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "994a02eeee272a67e4a24f7576cb949755bd895fa056bda84dac1b37e81e7bd3"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1682,
+        "joint": 0,
+        "starts": 25,
+        "cancelled": 52,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 93,
+      "levelId": "expert-animal-forest-007",
+      "fingerprint": "57b716e2c396ac6d44699728e192324024d0ecb7cf3ebf2b363b46f04c552f7e",
+      "proof": {
+        "levelId": "expert-animal-forest-007",
+        "trial": -1,
+        "seed": 2588333,
+        "prefix": 49,
+        "steps": 49,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "d79bb5c681027b3536ec78ea0764df696c65e1334355635e6cd5eea869c06705"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 910,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 17,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 94,
+      "levelId": "expert-animal-ocean-013",
+      "fingerprint": "4593c488789636a1d4f9284973a738942a76bc5bf456b33c44dc953f18798a09",
+      "proof": {
+        "levelId": "expert-animal-ocean-013",
+        "trial": -1,
+        "seed": 2589342,
+        "prefix": 46,
+        "steps": 46,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "829707d6ace5f13f1978a1d980dc78d7978b0b91bfbbcac77689151618124159"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1475,
+        "joint": 45,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 95,
+      "levelId": "expert-animal-domestic-024",
+      "fingerprint": "c7b55b9af0dd5dab14d445371cee8f941d5041b78b986fab19bc4e2183b7240c",
+      "proof": {
+        "levelId": "expert-animal-domestic-024",
+        "trial": -1,
+        "seed": 2590351,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 0,
+        "starts": 0,
+        "cancelled": 2,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "5019747498ce4a90598f8921c79f7523e84343194d91ad75ff5ee20f2623c42e"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1157,
+        "joint": 7,
+        "starts": 39,
+        "cancelled": 43,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 96,
+      "levelId": "expert-animal-ocean-019",
+      "fingerprint": "d8bddeec722d862eb9773258b6dc57ffed284666ffde24db06a26b755ecada62",
+      "proof": {
+        "levelId": "expert-animal-ocean-019",
+        "trial": -1,
+        "seed": 2591360,
+        "prefix": 45,
+        "steps": 45,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "fc7962a9ebef3188965e84f97e14246fb2ae332b9bf2c9bab6a25e28e5b82173"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1133,
+        "joint": 86,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 97,
+      "levelId": "expert-animal-grassland-006",
+      "fingerprint": "68ca1d59b2b3af9a399261987e8aa9295a160e987edbc5925f4294f5d9bfc077",
+      "proof": {
+        "levelId": "expert-animal-grassland-006",
+        "trial": -1,
+        "seed": 2592369,
+        "prefix": 52,
+        "steps": 52,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6509af08d1cd03e217296390572e00b4d0e209a6f0e81591dc09347f65b668a5"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1893,
+        "joint": 75,
+        "starts": 104,
+        "cancelled": 27,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 98,
+      "levelId": "expert-animal-domestic-005",
+      "fingerprint": "b6316c6569bd743c1e13fd999504a7592482bedefcbb5a3975bafea80c43c679",
+      "proof": {
+        "levelId": "expert-animal-domestic-005",
+        "trial": -1,
+        "seed": 2593378,
+        "prefix": 43,
+        "steps": 43,
+        "joint": 1,
+        "starts": 1,
+        "cancelled": 1,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "aff442229f56a934c0b1f1beaf1eb20e9244714507dcc750ee08d226e64de6dc"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 857,
+        "joint": 68,
+        "starts": 100,
+        "cancelled": 25,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 99,
+      "levelId": "expert-animal-forest-006",
+      "fingerprint": "197b3458b56a711066a931538bf74085f06b3aac37010305309b45e98bcf4151",
+      "proof": {
+        "levelId": "expert-animal-forest-006",
+        "trial": -1,
+        "seed": 2594387,
+        "prefix": 51,
+        "steps": 51,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 0,
+        "dynamic": 0,
+        "outcome": "win",
+        "trace": "6b9c52ad0594278e1b5512e3b58536737ac7f11210cfb28b53620fe300739831"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 1450,
+        "joint": 50,
+        "starts": 125,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    },
+    {
+      "order": 100,
+      "levelId": "expert-animal-ocean-025",
+      "fingerprint": "38ed0d2a5da6d248adc6b2046c80584e965d1f140b230e89e527f766f64a4f8b",
+      "proof": {
+        "levelId": "expert-animal-ocean-025",
+        "trial": -1,
+        "seed": 2595396,
+        "prefix": 50,
+        "steps": 50,
+        "joint": 2,
+        "starts": 2,
+        "cancelled": 1,
+        "dynamic": 1,
+        "outcome": "win",
+        "trace": "24c1f66a7f09b2e9d2698c80a39fce3a944b9636dd6f440bbeecd3aa1db4cbc8"
+      },
+      "simulations": 100,
+      "totals": {
+        "steps": 489,
+        "joint": 84,
+        "starts": 100,
+        "cancelled": 0,
+        "dynamic": 0
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {runtimeFor,initialRuntime,assertRuntime,activateRuntimeBonds} from '../packages/runtime-rescue/index.mjs';
 import {checkedActivation,indexQueueBonds,assertQueueLineage} from '../packages/runtime-rescue/queue-bonds.mjs';
-import {readReleaseEntries} from '../wechat-minigame/build.mjs';
+import {readAcceptedEntries as readReleaseEntries} from '../scripts/visible-bonds/release-entries.mjs';
 
 const stages=await readReleaseEntries();
 const blackBear=stages[4],level=blackBear.level;

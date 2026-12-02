@@ -92,13 +92,18 @@ test('invalid save import is rejected before any write',()=>{
   assert.throws(()=>importSave(target,{format:'other',values:{}}));
 });
 
-test('game retains the original embedded music and uses the external core/data/storage adapters',()=>{
+test('game retains the original embedded music and uses the external core/data/storage adapters',async()=>{
   const original=fs.readFileSync(new URL('../backup/animal-catcher-v0229-levels-15-30.html',import.meta.url),'utf8');
   const game=fs.readFileSync(new URL('../game/index.html',import.meta.url),'utf8');
   const script=fs.readFileSync(new URL('../game/game.js',import.meta.url),'utf8');
   const music=html=>html.match(/<audio[^>]*id="homeBgm"[\s\S]*?<\/audio>/)?.[0];
   assert.ok(music(original));assert.equal(music(game),music(original));
-  assert.ok(script.includes("../packages/core/index.js"));
+  // Follow the actual browser imports through the versioned rule selector.
+  const {build}=await import('esbuild');
+  const {metafile}=await build({entryPoints:['game/game.js'],bundle:true,format:'esm',platform:'browser',external:['*.css'],write:false,metafile:true});
+  const imports=id=>metafile.inputs[id].imports.map(i=>i.path);
+  assert.ok(imports('game/game.js').includes('packages/visible-bonds/index.mjs'));
+  assert.ok(imports('packages/visible-bonds/index.mjs').includes('packages/core/index.js'));
   assert.ok(script.includes("../levels/index.json"));
   assert.ok(script.includes('loadLegacyStorage(gameStorage,levels.length)'));
   assert.ok(script.includes('isPreview?fallbackStorage:browserStorage'));

@@ -1,6 +1,6 @@
-import {createRules} from '../core/index.js';
+import {rulesForLevel,initialQueue} from '../visible-bonds/index.mjs';
 import {indexQueueBonds,checkedActivation} from './queue-bonds.mjs';
-import {assertLevel} from '../level-format/index.js';
+import {assertLevel} from '../visible-bonds/protocol.mjs';
 import {confirmCaptures} from '../../game/capture-animation.mjs';
 
 const clone = value => structuredClone(value);
@@ -15,12 +15,12 @@ export const live = state => [...state.slots, ...state.rescueSlots].filter(ball 
 
 export function runtimeFor(level) {
   assertLevel(level);
-  return createRules({size:level.board.width, levelIndex:level.rules.legacyLevelIndex, seed:level.generation.seed, bondMilestones:level.rules.bondMilestones});
+  return rulesForLevel(level);
 }
 
 export function initialRuntime(level) {
   assertLevel(level);
-  return {grid:level.board.cells.slice(), queue:clone(level.queue), slots:Array(5).fill(null), rescueSlots:[null,null], completed:[], extraMode:0, bondsActivated:0, bondTrySignature:'', serial:0};
+  return {grid:level.board.cells.slice(), queue:initialQueue(level), slots:Array(5).fill(null), rescueSlots:[null,null], completed:[], extraMode:0, bondsActivated:0, bondTrySignature:'', serial:0};
 }
 
 function assertBoard(grid) {
@@ -58,6 +58,8 @@ export function assertRuntime(state, {allowCompletedSlots = false} = {}) {
   for (const value of state.grid) if (value >= 0) counts[value]++;
   function inspect(ball, area) {
     assertBall(ball, {allowZero:area && allowCompletedSlots});
+    if (ball.pendingBond!==undefined)
+      check(!area && ballId(ball.pendingBond) && ball.bond===undefined,'Invalid pending bond in runtime');
     check(!ids.has(ball.id), '运行球ID重复');
     check(!completed.has(ball.id) || area && allowCompletedSlots && ball.n === 0, '已完成球记录与当前球冲突');
     ids.add(ball.id);
@@ -95,8 +97,9 @@ export function confirmRuntime(rules, state) {
 
 /** Stable snapshot projection; does not mutate the animated client state. */
 export function settleRuntime(rules, source) {
-  assertRuntime(source, {allowCompletedSlots:true});
   const state = clone(source);
+  rules.syncBonds?.(state.queue,[...state.slots,...state.rescueSlots]);
+  assertRuntime(state, {allowCompletedSlots:true});
   state.serial = Math.max(state.serial, ...[...state.slots, ...state.rescueSlots].filter(Boolean).map(ball => ball.serial ?? 0));
   for (const ball of live(state)) {ball.ready = true; ball.running = false;}
   const events = confirmRuntime(rules, state);
@@ -119,6 +122,7 @@ export function runtimeOutcome(rules, state) {
 }
 
 export function activateRuntimeBonds(rules, state, total) {
+  rules.syncBonds?.(state.queue,[...state.slots,...state.rescueSlots]);
   if (state.rescueSlots.some(ball => ball && ball.n > 0)) return {activated:false, deferred:true, bondsActivated:state.bondsActivated, bondTrySignature:state.bondTrySignature, freshBondIds:[], proof:null, probeVisits:0};
   const all = [...state.slots, ...state.rescueSlots].filter(Boolean);
   const result = checkedActivation(rules,{

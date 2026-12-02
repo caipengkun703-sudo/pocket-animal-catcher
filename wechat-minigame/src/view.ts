@@ -247,7 +247,7 @@ export class GameView {
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const ball=r.queue[col]?.[row];if(!ball)continue;
       const box=g.queue[col][row],p=center(box);p.y+=visual.queueOffset(col,row);
-      const can=row===0?(!ball.bond||(topIds.has(ball.bond)&&r.slots.filter(b=>!b).length>=2)):m.grabMode&&!ball.bond;
+      const can=m.canSelect?.(col,row)??(row===0?(!ball.bond||(topIds.has(ball.bond)&&r.slots.filter(b=>!b).length>=2)):m.grabMode&&!ball.bond);
       c.save();if(!can)c.globalAlpha=.60;
       if(can||ball.bond){c.beginPath();c.arc(p.x,p.y,g.ballRadius+(can?3:1),0,Math.PI*2);c.lineWidth=can?2:1.5;c.strokeStyle=can?'#83a68a':'#e7c47f';c.stroke();}
       this.spheres.draw(c,p.x,p.y,g.ballRadius,a.level.palette[ball.c],ball.n,this.ratio);
@@ -255,10 +255,10 @@ export class GameView {
       c.restore();
       visible.set(ball.id,{...p,id:ball.id,r:g.ballRadius});this.target(box,{type:'pick',column:col,row});
     }
-    const painted=[...visible.values()];
+    const painted=[...visible.values()],routes:ReturnType<typeof bondRoute>[]=[];
     for(const {from,to} of links.pairs){
-      const points=bondRoute(visible.get(from.ball.id)!,visible.get(to.ball.id)!,painted);
-      this.link(points);
+      const points=bondRoute(visible.get(from.ball.id)!,visible.get(to.ball.id)!,painted,routes,m.visibleBondPolicy);
+      routes.push(points);this.link(points);
     }
     for(const {from,to} of links.hidden){
       const p=visible.get(from.ball.id)!,dir=to.column>from.column?1:-1;

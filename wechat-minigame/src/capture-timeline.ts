@@ -44,7 +44,7 @@ export class CaptureTimeline {
   private flights:Flight[]=[];
   private workers:Flight[][]=Array.from({length:MOTION.pool},()=>[]);
   private cues:{time:number;kind:CaptureCue;ball?:number}[]=[];
-  private bumps=new Map<number,number>();
+  private bumps=new Map<number,{row:number;at:number}>();
   private tail=-Infinity;
   // Each visible particle borrows one of twelve records; queued events have no canvas objects.
   private pool:Airborne[]=Array.from({length:MOTION.pool},()=>({pixel:0,color:0,ballId:0,slot:0,zone:'normal',t:0}));
@@ -71,7 +71,7 @@ export class CaptureTimeline {
       return false;
     });
     for(const [id,lane] of this.lanes)if(lane.depart<=now)this.lanes.delete(id);
-    for(const [col,at] of this.bumps)if(at+MOTION.shift<=now)this.bumps.delete(col);
+    for(const [col,bump] of this.bumps)if(bump.at+MOTION.shift<=now)this.bumps.delete(col);
   }
   private adopt(ball:Ball,slot:number,zone:Zone){
     const lane:Lane={id:ball.id,color:ball.c,zone,slot,capacity:ball.n,start:-Infinity,land:-Infinity,
@@ -114,7 +114,7 @@ export class CaptureTimeline {
       if(!target||!Number.isFinite(groupStart))throw Error('已确认选取缺少呈现槽位');
       const lane=this.adopt(ball,target.slot,'normal');lane.start=groupStart;lane.land=groupStart+MOTION.land;
       lane.origin={column,row};this.cues.push({time:lane.land,kind:'land'});
-      this.tail=Math.max(this.tail,lane.land,now+MOTION.shift);this.bumps.set(column,now);
+      this.tail=Math.max(this.tail,lane.land,now+MOTION.shift);this.bumps.set(column,{row,at:now});
     });
     this.schedule(events,now);
   }
@@ -217,8 +217,8 @@ export class CaptureTimeline {
     }
     return {grid:cells,remaining,slots,rescueSlots,arrivals,flights:this.visible,active:this.active(now),
       queueOffset:(col,row)=>{
-        const start=this.bumps.get(col);if(start===undefined||row!==0)return 0;
-        const t=exitEase((now-start)/MOTION.shift);
+        const bump=this.bumps.get(col);if(!bump||row!==bump.row)return 0;
+        const t=exitEase((now-bump.at)/MOTION.shift);
         return t<.8?lerp(24,-5,t/.8):lerp(-5,0,(t-.8)/.2);
       }};
   }

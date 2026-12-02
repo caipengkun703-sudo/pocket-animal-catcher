@@ -23,12 +23,16 @@ try{
     window.audioLog=[];window.players=[];
     // Instrument the real media element behind each native context including canplay/play/ended and pause.
     window.wx.createInnerAudioContext=()=>{
-      const e=new Audio();players.push(e);let filename='';
+      const e=new Audio();players.push(e);let filename='',stopRevision=0;
       for(const kind of ['playing','pause','ended','error'])e.addEventListener(kind,()=>audioLog.push({kind,filename,time:Math.round(e.currentTime*1000),clock:Math.round(performance.now())}));
       const api={get paused(){return e.paused;},set src(v){filename=v;e.src=new URL(v,document.baseURI).href;},
         set loop(v){e.loop=v;},set volume(v){e.volume=v;},
-        play(){e.play().catch(err=>audioLog.push({kind:'rejected',filename,error:err.message}));},pause(){e.pause();},
-        stop(){e.pause();e.currentTime=0;},seek(t){e.currentTime=t;},destroy(){e.pause();e.removeAttribute('src');e.load();},
+        play(){const started=stopRevision;e.play().catch(err=>{
+          // HTMLMediaElement reports a pending play() cancelled by our own hide/stop as AbortError.
+          const cancelled=err.name==='AbortError'&&stopRevision!==started;
+          audioLog.push({kind:cancelled?'cancelled-by-host':'rejected',filename,error:err.message});
+        });},pause(){stopRevision++;e.pause();},
+        stop(){stopRevision++;e.pause();e.currentTime=0;},seek(t){e.currentTime=t;},destroy(){stopRevision++;e.pause();e.removeAttribute('src');e.load();},
         onPlay(f){e.addEventListener('playing',f);},onPause(f){e.addEventListener('pause',f);},onCanplay(f){e.addEventListener('canplay',f);},
         onEnded(f){e.addEventListener('ended',f);},onError(f){e.addEventListener('error',f);}};
       return api;
@@ -54,7 +58,7 @@ try{
   assert.equal(row.length,4);const pick=col=>page.touchscreen.tap(row[col].x,row[col].y);await pick(2);
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&/\/(hit|suck)-\d/.test(e.filename)));
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('full.mp3')));
-  await page.evaluate(()=>testProbe.hide.forEach(fn=>fn()));await page.waitForFunction(()=>players.find(p=>p.src.endsWith('/home.mp3')).paused);
+  await page.evaluate(()=>testProbe.hide.forEach(fn=>fn()));await page.waitForFunction(()=>players.every(p=>p.paused));
   await page.evaluate(()=>testProbe.show.forEach(fn=>fn()));await page.waitForFunction(()=>!players.find(p=>p.src.endsWith('/home.mp3')).paused);
   // Capture both outcome sounds from actual first-stage decisions, including a genuine failed run.
   await label('重开');

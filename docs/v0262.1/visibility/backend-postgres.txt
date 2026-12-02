@@ -1,0 +1,42 @@
+
+> animal-catcher-api@0.24.1 test:db
+> npm run build && node --env-file-if-exists=.env --test tests/postgres.test.mjs tests/content-postgres.test.mjs
+
+
+> animal-catcher-api@0.24.1 build
+> tsc -p tsconfig.png.json && tsc -p tsconfig.json
+
+.env not found. Continuing without it.
+.env not found. Continuing without it.
+✔ anonymous and viewer mutations, missing CSRF and private proof reads are rejected (1159.5173ms)
+✔ published projections omit private fields and have independently recomputable level and manifest digests (6.8199ms)
+✔ batch import is atomic; false solved, stale fingerprints, illegal capacity and missing proof report the offending ID (71.3485ms)
+✔ concurrent edits with the same dashboard revision admit one writer (49.4846ms)
+✔ draft levels cannot be fetched publicly; a version restore appends history (33.9108ms)
+✔ bad uploads cannot overwrite existing bytes; valid replacements obtain private versions until publication (42.7574ms)
+✔ disabled associated animal or corrupt bytes abort publication without switching the active release (24.5898ms)
+✔ whole release, idempotent retry and audited rollback retain both fixed snapshots (35.6087ms)
+✔ empty enabled catalog and reorder validation preserve stable IDs and old public reads (30.7762ms)
+✔ private release manifests retain operator and animal catalog version; player sees the filtered document only (3.3838ms)
+✔ content OpenAPI matches the shipped document; invalid integer and missing version errors are not cached (2.2277ms)
+✔ real HTTP release, immutable reads and rollback use the appropriate visible-bond rules (60.0363ms)
+.env not found. Continuing without it.
+✔ live PostgreSQL readiness succeeds over a real TCP HTTP listener (860.8427ms)
+✔ loopback health checks and application requests have independent budgets on a real listener (39.8638ms)
+✔ concurrent reruns do not reapply migrations or produce duplicate ledger rows (6.7712ms)
+✔ migration drift is refused; failed DDL rolls back as one transaction (12.5276ms)
+✔ duplicate provisioning cannot replace or reset an existing account (327.0999ms)
+✔ session, cookie and audit storage exclude raw credentials (158.8912ms)
+✔ valid session sees live overview; viewer role cannot read audit, admin can (314.1325ms)
+✔ CSRF rejection preserves session, valid logout revokes it and clears cookie (303.3764ms)
+✔ account throttle persists across HTTP service instances and recovers after its window (478.7059ms)
+✔ simultaneous bad logins cannot bypass configured account cap (311.8948ms)
+✔ disabled accounts and expired sessions are rejected immediately (456.4965ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3578.2883

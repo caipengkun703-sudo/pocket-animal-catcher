@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { Level } from '../../packages/level-format/index.js'
+import type { Level } from '../../packages/visible-bonds/protocol.mjs'
 
 export type { Level }
 export const assetKinds = ['small','medium','large','collection','silhouette'] as const
@@ -51,11 +51,12 @@ export const dataHash = (value:unknown) => createHash('sha256').update(canonical
 // In particular, optional referenceSolution and arbitrary nested metadata stay private.
 export function playerLevel(l:Level):Level {
   const {schemaVersion,id,order,name,emoji,palette,board,rules,generation,queue}=l
-  const {ruleset,slotCapacity,queueColumns,visibleRows,legacyLevelIndex,bondMilestones}=rules
+  const {ruleset,slotCapacity,queueColumns,visibleRows,legacyLevelIndex,bondMilestones,bondPolicy}=rules
   const {algorithm,seed,difficulty}=generation
   return {schemaVersion,id,order,name,emoji,palette,
     board:{width:board.width,height:board.height,cells:board.cells},
-    rules:{ruleset,slotCapacity,queueColumns,visibleRows,legacyLevelIndex,bondMilestones},
+    rules:{ruleset,slotCapacity,queueColumns,visibleRows,legacyLevelIndex,bondMilestones,
+      ...(bondPolicy===undefined?{}:{bondPolicy})},
     generation:{algorithm,seed,difficulty},
     queue:queue.map(column=>column.map(({id,c,n,bond})=>bond===undefined?{id,c,n}:{id,c,n,bond}))}
 }

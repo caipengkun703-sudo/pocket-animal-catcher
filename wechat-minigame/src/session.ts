@@ -1,6 +1,6 @@
 import {assertQueueLineage} from '../../packages/runtime-rescue/queue-bonds.mjs';
 import type {Rules} from '../../packages/core/index.js';
-import type {Level} from '../../packages/level-format/index.js';
+import type {PolicyLevel as Level} from '../../packages/visible-bonds/index.mjs';
 import {DEFAULT_CONFIG, TOOLS} from '../../packages/economy/config.mjs';
 import {
   activateRuntimeBonds, assertRuntime, initialRuntime, runtimeFor, runtimeOutcome,
@@ -169,6 +169,9 @@ export class GameSession<T extends GameEntry = GameEntry> {
     const history=[...this.history!,this.runtime!].slice(-20);
     return this.finish(state,history,tool,events);
   }
+  canSelect(column:number,row:number):boolean {
+    return this.outcome==='play' && !!this.runtime && !!this.rules?.selection(this.runtime.queue,this.runtime.slots,column,row,this.grabMode)?.length;
+  }
   firstLegalColumn():number|null {
     const state=this.runtime,rules=this.rules;
     if(!state||!rules||this.outcome!=='play'||state.rescueSlots?.some(Boolean))return null;
@@ -185,6 +188,7 @@ export class GameSession<T extends GameEntry = GameEntry> {
       const slot=proposed.slots.indexOf(null);
       if (slot<0) return rejected('捕捉槽位不足。');
       const [ball]=proposed.queue[pick.c].splice(pick.row,1);
+      delete (ball as typeof ball & {pendingBond?:number}).pendingBond;
       proposed.slots[slot]={...ball,serial:++proposed.serial,ready:true,running:false,display:ball.n};
       if (slot===5 && proposed.extraMode===1) proposed.extraMode=2;
     }

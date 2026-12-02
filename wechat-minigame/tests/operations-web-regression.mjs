@@ -4,6 +4,8 @@ import {resolve,join} from 'node:path';
 import {preview} from 'vite';
 import {chromium} from 'playwright-core';
 import {servePlayer} from '../../scripts/v0242/serve-player.mjs';
+import {readReleaseEntries} from '../build.mjs';
+import {initialQueue} from '../../packages/visible-bonds/index.mjs';
 
 const dest=resolve(process.env.AC_QA_OUTPUT??'docs/v0262','web-regression');
 await mkdir(dest,{recursive:true});
@@ -23,8 +25,8 @@ try{
   const state=async()=>JSON.parse(await game.locator('#runtimeInspection').textContent());
   const initial=await state();assert.equal(initial.levelId,id);assert.equal(initial.scope,'official');assert.equal(initial.slots.length,5);
   const queue=initial.queue.flat().length;
-  const source=JSON.parse(await readFile('public/expert100-v2/release.json','utf8')).payload.entries.find(e=>e.levelId===id);
-  assert.deepEqual(initial.grid,source.level.board.cells);assert.deepEqual(initial.queue,source.level.queue);
+  const source=(await readReleaseEntries()).find(e=>e.levelId===id);
+  assert.deepEqual(initial.grid,source.level.board.cells);assert.deepEqual(initial.queue,initialQueue(source.level));
   let after=initial;const columns=[];
   for(const col of source.proof.path){
     const count=after.queue.flat().length;

@@ -1,9 +1,15 @@
-import { assertLevel } from '../../packages/level-format/index.js'
+import { assertLevel } from '../../packages/visible-bonds/protocol.mjs'
 
 // These JS modules are also used by the offline editor and its proof verifier.
 const model = import(new URL('../../packages/operations/model.mjs', import.meta.url).href) as Promise<{
   verifyProof(entry: { level: unknown; proof: unknown }): Promise<boolean>
 }>
+
+import {assertPublicationBonds} from '../../packages/visible-bonds/authoring.mjs'
+
+export function checkForPublication(value:unknown){
+  assertPublicationBonds(assertLevel(value))
+}
 
 export async function verifyLevel(value: unknown, proof: unknown) {
   const level = assertLevel(value)

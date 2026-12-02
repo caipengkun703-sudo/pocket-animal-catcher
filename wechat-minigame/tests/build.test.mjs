@@ -24,7 +24,14 @@ test('100 release boards match the selected sources by content and stable identi
   assert.equal(new Set(release.entries.map(s=>s.animalId)).size,100);
   assert.equal(new Set(release.entries.map(s=>s.levelId)).size,100);
   for(const [i,stage] of release.entries.entries()){
-    const entry=i<3 ? await json('campaign/v0251/stage1/levels/00'+(i+1)+'.json') : original[i];
+    const entry=i<3 ? await json('campaign/v0251/stage1/levels/00'+(i+1)+'.json') : await json('campaign/v0262.1-visible/entries/'+String(i+1).padStart(3,'0')+'.json');
+    if(i>=3){
+      assert.equal(entry.previousFingerprint,original[i].proof.fingerprint);
+      assert.deepEqual(entry.level.board,original[i].level.board);
+      assert.deepEqual(entry.level.palette,original[i].level.palette);
+      const sorted=q=>q.flat().sort((a,b)=>a.id-b.id);
+      assert.deepEqual(sorted(entry.level.queue),sorted(original[i].level.queue));
+    }
     assert.deepEqual(stage.level,entry.level);assert.equal(stage.level.order,i+1);
     assert.equal(stage.animalId,original[i].animalId);assert.equal(stage.levelId,original[i].levelId);
     assert.equal(stage.fingerprint,entry.proof.fingerprint);assert.equal(stage.version,entry.version);

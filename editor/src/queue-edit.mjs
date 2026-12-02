@@ -1,6 +1,6 @@
 // Editor-only, immutable queue operations. No changes to runtime protocol.
+import {assertPresetQueue} from '../../packages/visible-bonds/authoring.mjs';
 import {editRules} from './rule-edit.mjs';
-import {indexQueueBonds} from '../../packages/runtime-rescue/queue-bonds.mjs';
 export function editLevelQueue(level,action){return editRules({...level,queue:editQueue(level.queue,action)},{}).queue;}
 const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 export function editQueue(queue,action){
@@ -27,6 +27,6 @@ export function editQueue(queue,action){
  default:throw Error('未知队列操作');
  }}
  if(q.some(col=>col.length>1000))throw Error('列长度超限');
- indexQueueBonds(q);
+ assertPresetQueue(q);
  return q;
 }

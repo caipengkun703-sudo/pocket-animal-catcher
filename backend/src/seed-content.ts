@@ -17,6 +17,8 @@ async function main() {
   if (base.integrity?.digest !== '3ddee4494e3be4b6af2133163e0d5690c26eec7ae8a18c9766f9cfd796c78233') throw Error('基础包与指定 V2 基线不同')
   const {importPackage} = await import(new URL('../../packages/operations/model.mjs', import.meta.url).href)
   const payload = await importPackage(base)
+  const {readVisibleEntries,releaseDigest} = await import(new URL('../../scripts/visible-bonds/release-entries.mjs', import.meta.url).href)
+  payload.entries = await readVisibleEntries()
   const library = await json('assets/animal-library/manifest.json')
   const source = new Map<string,Art>(library.animals.map((row:Art) => [row.animalId,row]))
   if (source.size !== 100 || library.animals.length !== 100 || payload.entries.length !== 100 ||
@@ -43,7 +45,7 @@ async function main() {
       animals.push({...animal,assets})
     }
     const result = await seedFoundation(pool,{categories:payload.categories,animals,entries:payload.entries,blobs:[...blobs.values()]},null)
-    console.log(JSON.stringify({...result,sourceSHA256:base.integrity.digest,sourceImages:animals.length*kinds.length,uniqueBlobs:blobs.size}))
+    console.log(JSON.stringify({...result,baselineSHA256:base.integrity.digest,sourceSHA256:releaseDigest(payload.entries),sourceImages:animals.length*kinds.length,uniqueBlobs:blobs.size}))
   } finally { await pool.end() }
 }
 main().catch(error => { console.error('初始化失败：'+error.message);process.exitCode=1 })

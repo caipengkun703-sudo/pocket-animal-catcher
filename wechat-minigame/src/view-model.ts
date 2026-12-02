@@ -41,6 +41,8 @@ export interface ViewModel {
   adScene?:AdScene;
   adState?:AdState;
   adReady?:boolean;
+  visibleBondPolicy?:boolean;
+  canSelect?:(column:number,row:number)=>boolean;
   grabMode: boolean;
   firstCatch: boolean;
   resumable: boolean;

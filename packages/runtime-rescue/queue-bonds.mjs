@@ -1,3 +1,5 @@
+import {VISIBLE_BOND_POLICY,canActivatePositions,isDynamicGeometry} from '../visible-bonds/policy.mjs';
+
 /** Queue coordinates are zero-based and describe the current checkpoint.
  * Slot balls may keep a historical bond to an already completed slot ball.
  * They are not members of this queue graph. */
@@ -13,6 +15,11 @@ export function indexQueueBonds(queue) {
     }
   }
   for (const {column,ball} of positions.values()) {
+    if (ball.pendingBond !== undefined) {
+      const mate=positions.get(ball.pendingBond);
+      if (!mate || mate.ball.pendingBond!==ball.id || mate.column===column || ball.bond!==undefined)
+        throw Error('Invalid pending bond '+ball.id+' / '+ball.pendingBond);
+    }
     if (ball.bond === undefined) continue;
     const partner = positions.get(ball.bond);
     if (ball.bond === ball.id) throw Error('球 '+ball.id+' 不能绑定自身');
@@ -26,8 +33,8 @@ export function indexQueueBonds(queue) {
  * when attaching a NEW dynamic bond. */
 export function isNewDiagonal(a,b) {
   return !!a && !!b && a.ball.id !== b.ball.id &&
-    a.ball.bond === undefined && b.ball.bond === undefined &&
-    Math.abs(a.column-b.column) === 1 && Math.min(a.row,b.row) === 0 && Math.max(a.row,b.row) === 1;
+    a.ball.bond === undefined && b.ball.bond === undefined && a.ball.pendingBond === undefined && b.ball.pendingBond === undefined &&
+    isDynamicGeometry(a,b);
 }
 
 const pairKey=(a,b)=>Math.min(a,b)+':'+Math.max(a,b);
@@ -69,6 +76,7 @@ export function checkedActivation(rules,context) {
 export function assertQueueLineage(state,level,source=indexQueueBonds(level.queue)) {
   if (state.bondsActivated>level.rules.bondMilestones.length)
     throw Error('绑定存档中的触发次数超过关卡上限');
+  const visible=level.rules.bondPolicy===VISIBLE_BOND_POLICY;
   const rows=new Map();
   for (const column of state.queue) for(const [row,ball] of column.entries()) rows.set(ball.id,row);
   for (const [column,balls] of state.queue.entries()) {
@@ -78,8 +86,16 @@ export function assertQueueLineage(state,level,source=indexQueueBonds(level.queu
       if (!original || original.column!==column || original.row<=previous)
         throw Error('绑定存档中队列球的位置与关卡不符：'+ball.id);
       previous=original.row;
-      if (original.ball.bond!==undefined && rows.has(original.ball.bond) && ball.bond!==original.ball.bond)
+      if (original.ball.bond!==undefined && rows.has(original.ball.bond) && (ball.bond??ball.pendingBond)!==original.ball.bond)
         throw Error('绑定存档改变了仍在队列中的静态伙伴：'+ball.id);
+      if (ball.pendingBond!==undefined) {
+        const mate=source.get(ball.pendingBond);
+        if (!visible || ball.pendingBond!==original.ball.bond || !mate || !rows.has(ball.pendingBond) ||
+            canActivatePositions({column,row:rows.get(ball.id)},{column:mate.column,row:rows.get(ball.pendingBond)}))
+          throw Error('Invalid pending static bond in checkpoint: '+ball.id);
+      }
+      if (visible && ball.bond!==undefined && rows.get(ball.id)>=3)
+        throw Error('Active checkpoint bond outside visible rows: '+ball.id);
       if (ball.bond!==undefined && ball.bond!==original.ball.bond) {
         const partner=source.get(ball.bond);
         const row=rows.get(ball.id),mateRow=rows.get(ball.bond);

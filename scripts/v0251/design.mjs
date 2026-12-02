@@ -1,4 +1,5 @@
 import {context,replayPath} from '../../packages/analysis/index.mjs';
+import {validatePresetDistances} from '../../packages/visible-bonds/policy.mjs';
 import {indexQueueBonds} from '../../packages/runtime-rescue/queue-bonds.mjs';
 
 function originalGroups(entry){
@@ -39,7 +40,14 @@ export function deal(groups,random,jitter){
   const q=[[],[],[],[]];
   for(const {balls} of scheduled){
     const columns=q.map((lane,c)=>({c,cost:lane.length+random()*4})).sort((a,b)=>a.cost-b.cost);
-    balls.forEach((b,i)=>q[columns[i].c].push(b));
+    if(balls.length===2){
+      // Keep the scheduler's first choices whenever the two insertion positions fit.
+      const feasible=columns.flatMap(left=>columns.filter(right=>right.c!==left.c&&
+        Math.abs(q[left.c].length-q[right.c].length)+Math.abs(left.c-right.c)<=3)
+        .map(right=>[left,right]));
+      if(!feasible.length)return null;
+      balls.forEach((b,i)=>q[feasible[0][i].c].push(b));
+    }else balls.forEach((b,i)=>q[columns[i].c].push(b));
   }
   indexQueueBonds(q);
   return q;
@@ -69,5 +77,5 @@ export function mutate(queue,random){
     for(const ball of pair){const lane=q.find(l=>l.includes(ball));lane.splice(lane.indexOf(ball),1);}
     const b=others[pick(others.length)];[a,b].forEach((c,k)=>q[c].splice(pick(q[c].length+1),0,pair[k]));
   }
-  return q;
+  return validatePresetDistances(q).length ? queue : q;
 }

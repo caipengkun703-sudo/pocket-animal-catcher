@@ -5,9 +5,11 @@ import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {verifyProof} from '../../packages/operations/model.mjs'
 import {readPng} from '../../backend/dist/content-assets.js'
+import {dataHash,playerLevel} from '../../backend/dist/content-model.js'
 const root=new URL('../../',import.meta.url)
 const json=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'))
-const baseline=(await json('public/expert100-v2/release.json')).payload
+const historical=(await json('public/expert100-v2/release.json')).payload
+const {readVisibleEntries}=await import('../visible-bonds/release-entries.mjs')
 const library=await json('assets/animal-library/manifest.json')
 const {Client}=createRequire(new URL('../../backend/package.json',import.meta.url))('pg')
 const db=new Client({connectionString:process.env.DATABASE_URL})
@@ -18,6 +20,11 @@ try{
   const {rows}=await db.query('SELECT v.* FROM level_versions v JOIN release_levels r USING(level_id,version) WHERE r.release_id=$1',[seed.id])
   assert.equal(rows.length,100)
   const index=new Map(rows.map(r=>[r.level_id,r]))
+  const publicIndex=new Map(seed.manifest.levels.map(r=>[r.levelId,r]))
+  // Verify either the immutable earlier installation or a fresh visible-bond edition.
+  const revised=await readVisibleEntries();
+  const installedVisible=index.get(revised[3].levelId)?.fingerprint===revised[3].proof.fingerprint;
+  const baseline={entries:installedVisible?revised:historical.entries};
   const replay=[]
   for(const entry of baseline.entries){
     const v=index.get(entry.levelId)
@@ -27,6 +34,7 @@ try{
     assert.deepEqual(v.level_data,entry.level)
     assert.deepEqual(v.proof,entry.proof)
     assert.deepEqual(v.analysis_summary,entry.analysisSummary)
+    assert.equal(publicIndex.get(entry.levelId)?.sha256,dataHash(playerLevel(v.level_data)))
     await verifyProof({level:v.level_data,proof:v.proof})
     replay.push({levelId:entry.levelId,animalId:v.animal_id,version:v.version,fingerprint:v.fingerprint,steps:v.proof.path.length,pixels:v.pixels,balls:v.balls,won:true})
   }
@@ -47,5 +55,6 @@ try{
   }
   assert.equal(profiles.size,100);assert.equal(assets.length,500)
   await db.query('COMMIT')
-  console.log(JSON.stringify({source:'expert100-v2',releaseId:seed.id,animals:profiles.size,images:assets.length,categories:seed.manifest.categories.length,replays:replay.length,proofs:replay,assets},null,2))
+  const summary={source:installedVisible?'visible-distance-3-v1':'expert100-v2',releaseId:seed.id,animals:profiles.size,images:assets.length,categories:seed.manifest.categories.length,replays:replay.length}
+  console.log(JSON.stringify(process.argv.includes('--summary')?summary:{...summary,proofs:replay,assets},null,2))
 }finally{await db.end()}

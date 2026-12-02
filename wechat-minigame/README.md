@@ -1,8 +1,10 @@
-# 动物捕捉器 V0.26.2.1 · 微信绑定修复
+# 动物捕捉器 V0.26.2.1 · 三格可视绑定修复
 
-正式微信开发者工具导入目录为 `D:\AnimalCatcher\v0262.1\wechat-minigame\dist`。测试广告与救援使用同级 `dist-test`。构建命令为 `npm run build:wechat` 和 `npm run build:wechat:test`。新包沿用原 AppID 和存档空间。
+本机微信开发者工具导入 `D:/AnimalCatcher/v0262.1-visible/wechat-minigame/dist`。从交付 ZIP 解压后可直接导入 `wechat-dist`。测试广告与救援的隔离构建为 `wechat-dist-test`。构建分别运行 `npm run build:wechat` 和 `npm run build:wechat:test`。
 
-[黑熊关卡根因、19 项验收及真机复验路径](../docs/v0262.1/README.md) · [新旧画面对照](../docs/v0262.1/ui/compare.html)
+静态绑定在两颗球都进入前三排、跨列且距离不超过 3 格时激活。伙伴未就位前可以先选其中一颗。升级前已经开始的挑战继续使用当时的关卡版本；从首页重新挑战会载入新队列。
+
+[本次根因与验收记录](../docs/v0262.1/visibility/README.md) · [逐关绑定及难度报告](../docs/v0262.1/visibility/关卡及难度复核.md) · [历史手机截图](../docs/v0262.1/phone-before.png)
 
 ## 微信小游戏 V0.26.2
 

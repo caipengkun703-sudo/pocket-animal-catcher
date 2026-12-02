@@ -7,7 +7,7 @@ import {FINAL,reduceEconomy,energyView,dayKey,milestoneView} from '../packages/e
 import {createAdService} from '../packages/economy/ad-service.mjs';
 import {emptyLibrary,emptyPlayer} from '../packages/operations/model.mjs';
 import {planRescue,runtimeFor} from '../packages/runtime-rescue/index.mjs';
-import {assertLevel} from '../packages/level-format/index.js';
+import {assertLevel} from '../packages/visible-bonds/protocol.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 const button=(text,fn)=>{const b=el('button',text,'economy-button');b.type='button';b.onclick=fn;return b;};

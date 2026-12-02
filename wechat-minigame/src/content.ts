@@ -1,4 +1,4 @@
-import type { Level } from '../../packages/level-format/index.js';
+import type { PolicyLevel as Level } from '../../packages/visible-bonds/index.mjs';
 import catalog from '../generated/campaign.json';
 
 /** Local, version-pinned player content. Gallery paths are relative to game.js. */

@@ -7,10 +7,11 @@ import {dirname,join,relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {build} from 'vite';
 import {canonical} from '../packages/analysis/index.mjs';
-import {assertLevel} from '../packages/level-format/index.js';
+import {assertLevel} from '../packages/visible-bonds/protocol.mjs';
 import {verifyProof} from '../packages/operations/model.mjs';
 import {playerRulesPlugin} from '../scripts/v0250/web-rules.mjs';
 import {playerAudioFiles} from './music.mjs';
+import {readVisibleEntries} from '../scripts/visible-bonds/content.mjs';
 
 const project = fileURLToPath(new URL('./',import.meta.url));
 const root = resolve(project,'..');
@@ -58,26 +59,11 @@ export async function prepareContent() {
   return {entries,images};
 }
 
-export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : '100 Challenges V2 / V0.25.0';
+export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : 'V0.26.2.1 / visible-distance-3-v1';
 export const artPackage = order => order<=3 ? 'assets' : 'gallery'+String(Math.ceil(order/10)).padStart(2,'0');
 
 /** Pick the shipped boards; never ship paths, candidate data or editor analysis. */
-export async function readReleaseEntries() {
-  const release=await readJson(join(root,'public/expert100-v2/release.json'));
-  const entries=release.payload.entries.filter(row=>row.enabled&&!row.archived).sort((a,b)=>a.sortOrder-b.sortOrder);
-  const stage1=join(root,'campaign/v0251/stage1');
-  const {selected}=await readJson(join(stage1,'selection.json'));
-  assert.equal(entries.length,100);
-  for(let i=0;i<3;i++){
-    const approved=await readJson(join(stage1,'levels',String(i+1).padStart(3,'0')+'.json'));
-    assert.equal(approved.levelId,entries[i].levelId);
-    assert.equal(approved.animalId,entries[i].animalId);
-    assert.equal(approved.previousFingerprint,entries[i].proof.fingerprint);
-    assert.equal(approved.proof.fingerprint,selected[i].fingerprint);
-    entries[i]=approved;
-  }
-  return entries;
-}
+export const readReleaseEntries=readVisibleEntries;
 
 export async function prepareReleaseContent(){
   const gallery=join(root,'assets/cartoon-gallery');

@@ -1,0 +1,34 @@
+
+> animal-catcher-api@0.24.1 test
+> npm run build && node --test tests/unit.test.mjs tests/content-gate.test.mjs
+
+
+> animal-catcher-api@0.24.1 build
+> tsc -p tsconfig.png.json && tsc -p tsconfig.json
+
+✔ public projections preserve all 100 validated fingerprints, including the visible bond policy (300.8123ms)
+✔ the write and rollback gate rejects even a real legacy proof for an old bonded queue (4.9039ms)
+✔ server replays the authentic original route and rejects forged status (5.7264ms)
+✔ published blob bytes survive concurrent identical writes and checksum verification (98.0399ms)
+✔ production config requires exact HTTPS origins and Secure cookies (80.5494ms)
+✔ config rejects invalid bounds and keeps database credentials out of errors (0.5335ms)
+✔ scrypt uses fresh salts, accepts only matching passwords and verified encodings (919.0628ms)
+✔ CSRF derives from the individual session and compares only valid tokens (0.6412ms)
+✔ live works offline and ready returns 503 when PostgreSQL is unavailable (60.0441ms)
+✔ schema rejects missing fields, unexpected fields, invalid types and oversized usernames (3.7238ms)
+✔ login parser consistently rejects non-JSON, malformed JSON and oversized requests (1.7824ms)
+✔ cross-origin denial blocks even writes; exact origins permit credentialed preflight (1.0384ms)
+✔ signed-out API and unknown paths return standard errors with independent request IDs (1.1563ms)
+✔ OpenAPI is generated from the active routes and describes cookie and CSRF requirements (6.1498ms)
+✔ process rate limit returns a request ID and HTTP 429 on the next request (24.2613ms)
+✔ forwarded client addresses cannot bypass shared proxy budget or claim local health exemption (20.1191ms)
+✔ unexpected database failures return sanitized HTTP 500 (0.9949ms)
+✔ running server logs request IDs and route metrics without request secrets (560.1873ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2017.2479

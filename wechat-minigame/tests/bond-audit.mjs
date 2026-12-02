@@ -9,7 +9,8 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const out=resolve(root,'docs/v0262.1');
 const source=resolve(process.env.BOND_AUDIT_ROOT||root);
 const from=p=>import(pathToFileURL(join(source,p)).href);
-const {readReleaseEntries}=await from('wechat-minigame/build.mjs');
+// Historical screenshot reconstruction uses its original queue, also when invoked from a later checkout.
+const {readAcceptedEntries:readReleaseEntries}=await import('../../scripts/visible-bonds/release-entries.mjs');
 const {assertLevel}=await from('packages/level-format/index.js');
 const {runtimeFor,initialRuntime,runtimeOutcome}=await from('packages/runtime-rescue/index.mjs');
 const {confirmSelection}=await from('game/capture-turn.mjs');

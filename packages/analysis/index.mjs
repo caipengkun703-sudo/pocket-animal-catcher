@@ -1,5 +1,6 @@
-import {assertLevel} from '../level-format/index.js';
-import {cloneState,createRules} from '../core/index.js';
+import {assertLevel} from '../visible-bonds/protocol.mjs';
+import {rulesForLevel,initialQueue} from '../visible-bonds/index.mjs';
+import {cloneState} from '../core/index.js';
 import {ruleFingerprint} from '../editor-model/index.js';
 import {scoreDifficulty,validateWeights,DEFAULT_WEIGHTS,SCORE_VERSION} from './scoring.mjs';
 
@@ -19,7 +20,7 @@ export function normalizeConfig(input={}){
  for(const [k,min,max] of [['branchBudget',1,50000],['totalBudget',1,2000000],['seed',0,4294967295]])if(!Number.isInteger(c[k])||c[k]<min||c[k]>max)throw Error(k+' 超出范围');
  if(![10,50,100].includes(c.runs))throw Error('模拟次数必须为10、50或100');validateWeights(c.weights);return c;
 }
-export function context(level){assertLevel(level);return {rules:createRules({size:level.board.width,levelIndex:level.rules.legacyLevelIndex,seed:level.generation.seed,bondMilestones:level.rules.bondMilestones}),total:level.board.cells.filter(c=>c>=0).length,initial:cloneState({a:level.board.cells,q:level.queue,ss:[],bondsActivated:0,bondTrySignature:''})};}
+export function context(level){assertLevel(level);return {rules:rulesForLevel(level),total:level.board.cells.filter(c=>c>=0).length,initial:cloneState({a:level.board.cells,q:initialQueue(level),ss:[],bondsActivated:0,bondTrySignature:''})};}
 // A bonded pair is one operation. Retain both initiating columns because the
 // protected runtime assigns arrival order from the clicked column.
 export function legalOperations(rules,state){

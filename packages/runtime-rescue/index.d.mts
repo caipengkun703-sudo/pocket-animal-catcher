@@ -1,9 +1,9 @@
 import type {Ball,Rules,BondResult} from '../core/index.js';
-import type {Level} from '../level-format/index.js';
+import type {PolicyLevel as Level,QueueBall,rulesForLevel} from '../visible-bonds/index.mjs';
 
 export interface RuntimeState {
   grid:number[];
-  queue:Ball[][];
+  queue:QueueBall[][];
   slots:(Ball|null)[];
   rescueSlots:[Ball|null,Ball|null];
   completed:number[];
@@ -19,7 +19,7 @@ export interface RuntimeState {
 export interface CaptureEvent {ballId:number;slot:number;color:number;pixel:number;remaining:number;zone:'normal'|'rescue'}
 export interface RescuePlan {ids:[number,number];from:[number,number];signature:string}
 export function live(state:Pick<RuntimeState,'slots'|'rescueSlots'>):Ball[];
-export function runtimeFor(level:Level):Readonly<Rules>;
+export function runtimeFor(level:Level):Readonly<ReturnType<typeof rulesForLevel>>;
 export function initialRuntime(level:Level):RuntimeState;
 export function assertRuntime(state:unknown,options?:{allowCompletedSlots?:boolean}):RuntimeState;
 export function confirmRuntime(rules:Rules,state:Pick<RuntimeState,'grid'|'slots'|'rescueSlots'>):CaptureEvent[];

@@ -1,8 +1,9 @@
+import {checkForPublication} from './content-gate.js'
 import type { Pool, PoolClient } from 'pg'
 import { transaction } from './db.js'
 import { putPng, readPng } from './content-assets.js'
 import { type Actor, type AnimalProfile, type AssetMap, type Entry, type SeedData, ContentError, denyStale, invalid, noRecord } from './content-model.js'
-import { addLevelVersion, animals, categories, change, head, levels, putBlob, saveAnimal } from './content-store.js'
+import { addLevelVersion, animals, categories, change, checked, head, levels, putBlob, saveAnimal } from './content-store.js'
 import { buildManifest, checkSnapshot, publishLocked } from './content-release.js'
 
 export async function seedFoundation(pool:Pool,data:SeedData,adminId:string|null=null) {
@@ -28,7 +29,7 @@ export async function seedFoundation(pool:Pool,data:SeedData,adminId:string|null
         [e.levelId,e.animalId,e.name,e.sortOrder,e.enabled])
       await addLevelVersion(c,e,e.version)
     }
-    const release=await publishLocked(c,actor,state.revision,'100 Challenges V2 初始正式内容')
+    const release=await publishLocked(c,actor,state.revision,'V0.26.2.1 可视绑定百关初始目录')
     await c.query("INSERT INTO content_seed_runs(seed_key) VALUES ('expert100-v2')")
     return {initialized:true,releaseId:release.releaseId,levels:data.entries.length,animals:data.animals.length}
   })
@@ -66,6 +67,7 @@ export function importEntries(pool:Pool,actor:Actor,revision:number,entries:Entr
     for (const e of entries) {
       if (ids.has(e.levelId)) throw invalid('关卡 '+e.levelId+'：同一批次关卡 ID 重复')
       ids.add(e.levelId)
+      try { checkForPublication(e.level) } catch (err) { throw invalid('关卡 '+e.levelId+'：'+(err as Error).message) }
       if (Buffer.byteLength(JSON.stringify(e),'utf8')>256*1024) throw invalid('关卡 '+e.levelId+'：单条导入不得超过 256 KiB')
       if (!(await c.query('SELECT 1 FROM animals WHERE id=$1',[e.animalId])).rowCount)
         throw invalid('关卡 '+e.levelId+'：动物 '+e.animalId+' 不存在')
@@ -82,6 +84,7 @@ export function configureLevel(pool:Pool,actor:Actor,b:{revision:number;levelId:
   return edit(pool,actor,b.revision,'level.configure:'+b.levelId,async c=>{
     const row=(await levels(c)).find(r=>r.levelId===b.levelId)
     if (!row) throw noRecord('关卡')
+    if (b.enabled===true && !row.enabled) await checked(row)
     if (b.name!==undefined && b.name!==row.name) await addLevelVersion(c,{...row,name:b.name},row.version+1)
     if (b.enabled!==undefined) await c.query('UPDATE official_levels SET enabled=$2 WHERE id=$1',[b.levelId,b.enabled])
   })

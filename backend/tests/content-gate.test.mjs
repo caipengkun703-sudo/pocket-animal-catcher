@@ -4,10 +4,29 @@ import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {verifyLevel} from '../dist/content-gate.js'
+import {checked} from '../dist/content-store.js'
+import {playerLevel,dataHash} from '../dist/content-model.js'
 import {FileAssetStore} from '../dist/content-assets.js'
 
 const pack=JSON.parse(await readFile(new URL('../../public/expert100-v2/release.json',import.meta.url),'utf8')).payload
 const row=pack.entries[0]
+const migrated=JSON.parse(await readFile(new URL('../../public/visible-bonds/release.json',import.meta.url),'utf8')).payload
+test('public projections preserve all 100 validated fingerprints, including the visible bond policy',async()=>{
+  for(const entry of migrated.entries){
+    const projected=playerLevel({...entry.level,proof:entry.proof,referenceSolution:{path:entry.proof.path,scope:'initial-queue-only'}})
+    assert.equal(dataHash(projected),entry.proof.fingerprint)
+    assert.deepEqual(projected,entry.level)
+    assert.equal((await checked({...entry,level:projected})).fingerprint,entry.proof.fingerprint)
+  }
+})
+test('the write and rollback gate rejects even a real legacy proof for an old bonded queue',async()=>{
+  const old=pack.entries.find(e=>e.sortOrder===4)
+  assert.equal((await verifyLevel(old.level,old.proof)).fingerprint,old.proof.fingerprint)
+  await assert.rejects(checked(old),e=>e.code==='CONTENT_INVALID'&&e.message.includes(old.levelId)&&e.message.includes('三格可视规则'))
+  const far=structuredClone(pack.entries.find(e=>e.sortOrder===5))
+  far.level.rules.bondPolicy='visible-distance-3-v1'
+  await assert.rejects(checked(far),e=>e.code==='CONTENT_INVALID'&&e.message.includes(far.levelId)&&e.message.includes('超过 3 格'))
+})
 test('server replays the authentic original route and rejects forged status',async()=>{
   const stats=await verifyLevel(row.level,row.proof)
   assert.equal(stats.fingerprint,row.proof.fingerprint)

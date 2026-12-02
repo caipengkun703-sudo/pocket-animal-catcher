@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
+import {adoptVisibleBonds} from '../../packages/visible-bonds/authoring.mjs';
 import QueueEditor from './QueueEditor.vue';
 import AnimalLibrary from './AnimalLibrary.vue';
 import OperationsWorkspace from './OperationsWorkspace.vue';
@@ -15,7 +16,7 @@ import ImageImporter from './ImageImporter.vue';
 import {imageLevel,type ImageApplication} from './image-workflow';
 import {boundedTarget,targetRange} from './image-geometry';
 import CommitInput from './CommitInput.vue';
-import {loadCatalog,validateLevel,assertLevel} from '../../packages/level-format/index.js';
+import {loadCatalog,validateLevel,assertLevel} from '../../packages/visible-bonds/protocol.mjs';
 import type {Level,Ball} from '../../packages/level-format/index.js';
 import {assertDraft,assertDraftLevel,changeDraft,clone,createDraft,createHistory,importAsDraft,nextOrder,parseDraftJson,playableLevel,pixelStats,queueNeedsUpdate,resizeBoard,ruleFingerprint} from '../../packages/editor-model/index.js';
 import type {Draft,History} from '../../packages/editor-model/index.js';
@@ -60,12 +61,12 @@ function stopWorker(){jobs.stop();workerKind.value=null;}
 function updateList(d:Draft){const i=drafts.value.findIndex(x=>x.id===d.id);if(i<0)drafts.value.push(d);else drafts.value[i]=d;}
 function changed(d:Draft){updateList(d);clearProof();if(saver)saver.changed(d);else saveStates.value[d.id]={status:'error',error:storageError.value||'草稿存储尚未就绪，请重试或导出备份',savedRevision:-1,version:null};}
 function orders(){return [...official.value.map(l=>l.order),...drafts.value.map(d=>d.level.order)];}
-function addDraft(d:Draft){d.targetPixels=boundedTarget(d.targetPixels.min,d.targetPixels.max,d.level.board.width);updateList(d);selected.value=d.id;history(d);changed(d);invalidated.value=false;tab.value='canvas';message.value='已创建独立草稿，正式关卡保持不变。';}
+function addDraft(d:Draft){d.level=adoptVisibleBonds(d.level);d.targetPixels=boundedTarget(d.targetPixels.min,d.targetPixels.max,d.level.board.width);updateList(d);selected.value=d.id;history(d);changed(d);invalidated.value=false;tab.value='canvas';message.value='已创建独立草稿，正式关卡保持不变。';}
 function ensureDraft():Draft {
  if(activeDraft.value)return activeDraft.value;const l=level.value;if(!l)throw Error('请先选择关卡');
  const d=createDraft({order:nextOrder(orders()),level:l,name:`${l.name} 草稿`.slice(0,80),source:{kind:'official',id:l.id,name:l.name,order:l.order}});addDraft(d);return d;
 }
-function edit(patch:Partial<Draft>,withHistory=true,explicitOrder=false){try{const wasOfficial=!activeDraft.value,oldName=level.value?.name,d=ensureDraft(),before=snapshot(d);const update=clone(patch);if(wasOfficial&&update.level){if(!explicitOrder)update.level.order=d.level.order;if(update.level.name===oldName)update.level.name=d.level.name;}const next=changeDraft(d,update);if(withHistory){history(d).push(before,snapshot(next));historyTick.value++;}changed(next);error.value='';}catch(e){error.value=(e as Error).message;}}
+function edit(patch:Partial<Draft>,withHistory=true,explicitOrder=false){try{const wasOfficial=!activeDraft.value,oldName=level.value?.name,d=ensureDraft(),before=snapshot(d);const update=clone(patch);if(update.level)update.level=adoptVisibleBonds(update.level);if(wasOfficial&&update.level){if(!explicitOrder)update.level.order=d.level.order;if(update.level.name===oldName)update.level.name=d.level.name;}const next=changeDraft(d,update);if(withHistory){history(d).push(before,snapshot(next));historyTick.value++;}changed(next);error.value='';}catch(e){error.value=(e as Error).message;}}
 function editLevel(next:Level){edit({level:next});}
 function ruleAction(patch:RulePatch){if(!level.value||jsonDirty.value||painting.value)return;try{const next=editRules(level.value,patch);edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
 function requestClearBonds(){const expected=revisionKey.value;ask('清除全部静态绑定','将解除所有静态绑定，可一次撤销。','确认清除',()=>{if(expected!==revisionKey.value)throw Error('草稿已变化，请重新确认');queueAction({type:'clearBonds'});});}

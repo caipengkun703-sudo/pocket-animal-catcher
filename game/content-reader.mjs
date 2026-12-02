@@ -1,6 +1,6 @@
 import { canonical } from '../packages/analysis/index.mjs';
 import { sha } from '../packages/operations/model.mjs';
-import { assertLevel } from '../packages/level-format/index.js';
+import { assertLevel } from '../packages/visible-bonds/protocol.mjs';
 import { assetKey, levelKey } from './remote-cache.mjs';
 
 const assert = (condition, message) => { if (!condition) throw Error(message); };

@@ -1,18 +1,13 @@
 /// <reference lib="webworker" />
-import { createRules } from '../../packages/core/index.js';
-import { assertLevel } from '../../packages/level-format/index.js';
+import {rulesForLevel, initialQueue} from '../../packages/visible-bonds/index.mjs';
+import { assertLevel } from '../../packages/visible-bonds/protocol.mjs';
 
 self.onmessage = (event: MessageEvent<{ level: unknown; budget: number }>) => {
   try {
     const level = assertLevel(event.data.level);
-    const rules = createRules({
-      size: level.board.width,
-      levelIndex: level.rules.legacyLevelIndex,
-      seed: level.generation.seed,
-      bondMilestones: level.rules.bondMilestones,
-    });
+    const rules = rulesForLevel(level);
     const started = performance.now();
-    const initial = { a: level.board.cells, q: level.queue, ss: [] };
+    const initial = { a: level.board.cells, q: initialQueue(level), ss: [] };
     const result = rules.solveLevel(initial, {
       budget: event.data.budget,
       capacity: level.rules.slotCapacity,

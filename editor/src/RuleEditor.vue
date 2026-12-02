@@ -4,7 +4,7 @@ import type {Level} from '../../packages/level-format/index.js';
 import {pixelStats} from '../../packages/editor-model/index.js';
 import {bondPairs,defaultMilestones,type RulePatch} from './rule-edit.mjs';
 import {ruleFields,submitRuleForm,type RuleFields} from './rule-form.mjs';
-import {createRules} from '../../packages/core/index.js';
+import {rulesForLevel,initialQueue} from '../../packages/visible-bonds/index.mjs';
 const props=defineProps<{level:Level;disabled:boolean}>();
 const emit=defineEmits<{change:[RulePatch]}>();
 const values=ref<number[]>([]),index=ref(0),seed=ref(0),formError=ref('');
@@ -14,7 +14,7 @@ const pending=computed(()=>JSON.stringify({values:values.value,index:index.value
 const supportsDynamic=computed(()=>props.level.rules.legacyLevelIndex>=3);
 const stats=computed(()=>pixelStats(props.level));
 const count=computed(()=>bondPairs(props.level.queue).filter(x=>x.valid).length/2);
-const openColors=computed(()=>{const l=props.level,r=createRules({size:l.board.width,levelIndex:l.rules.legacyLevelIndex,seed:l.generation.seed,bondMilestones:l.rules.bondMilestones});return new Set(l.queue.flatMap((col,c)=>col.length&&r.topPairColumns({q:l.queue,ss:[]},c,5)?[col[0].c]:[])).size;});
+const openColors=computed(()=>{const l=props.level,r=rulesForLevel(l);const q=initialQueue(l);return new Set(q.flatMap((col,c)=>col.length&&r.topPairColumns({q,ss:[]},c,5)?[col[0].c]:[])).size;});
 function apply(patch:RulePatch){const result=submitRuleForm(props.level,patch);restore(result.fields);formError.value=result.error;if(result.valid)emit('change',patch);}
 function preset(a:number[]){apply({percentages:a});}
 </script>

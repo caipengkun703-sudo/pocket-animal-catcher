@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {createRules} from '../packages/core/index.js';
+import {rulesForLevel,initialQueue} from '../packages/visible-bonds/index.mjs';
 import {assertLevel} from '../packages/level-format/index.js';
 import {initialRuntime} from '../packages/runtime-rescue/index.mjs';
 
@@ -19,7 +19,7 @@ function harness({official=false,existing=null,confirm=true}={}){
   const nodes=new Map(),calls={render:0,generate:[],begin:[],finish:[],errors:[],clear:0,restored:[],pump:0};
   const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,value:'2',classList:{remove(){},add(){}},remove(){}});return nodes.get(id);};
   const fixture=structuredClone(original),generated=structuredClone(original.queue).reverse();
-  const context={structuredClone,createRules,console,Set,Promise,
+  const context={structuredClone,rulesForLevel,initialQueue,console,Set,Promise,
     levelData:[fixture],palettes:[fixture.palette],campaign:official?{access:()=>true,reset(){}}:null,
     isOfficial:official,operationPending:false,seed:20261124,difficulty:2,usedTools:false,
     animationAudit:{},busy:false,level:0,capturePriorityCounter:0,N:3,rules:null,grid:null,total:0,

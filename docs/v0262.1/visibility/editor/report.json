@@ -1,0 +1,127 @@
+{
+  "browser": "158.0.8127.37",
+  "viewport": {
+    "width": 1760,
+    "height": 1120
+  },
+  "mode": "Headless Chrome, temporary browser profile, local Vite editor",
+  "levelId": "expert-animal-forest-003",
+  "sourceFingerprint": "1942d340c161f56d9d32c7dd57b689e0a1d25568070669307fa06b87d3292a76",
+  "policy": "visible-distance-3-v1",
+  "presetLabels": [
+    {
+      "id": 5,
+      "text": "11#5 · 色0首排候选 开局激活 #4"
+    },
+    {
+      "id": 33,
+      "text": "10#33 · 色1后续 待激活 #34"
+    },
+    {
+      "id": 4,
+      "text": "11#4 · 色2可见 · 待补位 开局激活 #5"
+    },
+    {
+      "id": 26,
+      "text": "10#26 · 色4后续 待激活 #25"
+    },
+    {
+      "id": 34,
+      "text": "12#34 · 色0后续 待激活 #33"
+    },
+    {
+      "id": 25,
+      "text": "12#25 · 色2后续 待激活 #26"
+    }
+  ],
+  "rejected": {
+    "ids": [
+      29,
+      40
+    ],
+    "distance": 5,
+    "message": "绑定 29 ↔ 40 曼哈顿距离 5 超过 3 格\n×",
+    "entireDraftUnchanged": true
+  },
+  "legalEdit": {
+    "column": 4,
+    "before": [
+      15,
+      38,
+      39,
+      40,
+      42,
+      43,
+      16,
+      44
+    ],
+    "after": [
+      38,
+      15,
+      39,
+      40,
+      42,
+      43,
+      16,
+      44
+    ]
+  },
+  "workers": [
+    "/editor/src/solver.worker.ts",
+    "/editor/src/analysis.worker.ts"
+  ],
+  "proofPath": [
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "replayedFramesCompared": [
+    0,
+    1,
+    43
+  ],
+  "remainingPixels": 0,
+  "analysisStatus": "complete",
+  "pageErrors": [],
+  "sourceFileVerifiedUnchanged": true
+}

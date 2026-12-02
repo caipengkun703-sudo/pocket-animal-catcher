@@ -1,3 +1,4 @@
+import {assertPublicationBonds} from '../../packages/visible-bonds/authoring.mjs';
 import {playableLevel} from '../../packages/editor-model/index.js';
 import {workerErrorMessage} from './worker-error.mjs';
 
@@ -32,6 +33,7 @@ export function queueGenerationRequest(level,readRevision,generate) {
 
 export function exportVerifiedLevel(value,result,resultRevision,currentRevision) {
  const level=playableLevel(value);
+ assertPublicationBonds(level);
  if(resultRevision!==currentRevision||result?.status!=='solved'||result.verified!==true||!Array.isArray(result.path)||!result.path.length)
   throw Error('须先通过当前关卡无道具求解验证');
  return level;

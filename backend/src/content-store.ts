@@ -2,7 +2,7 @@ import type { PoolClient } from 'pg'
 import { audit } from './accounts.js'
 import { type Actor, type Animal, type AssetMap, type AnimalProfile, type BlobInfo, type Category, type Entry,
   type LevelRow, type PublicManifest, dataHash, invalid, noRecord, profile } from './content-model.js'
-import { verifyLevel } from './content-gate.js'
+import { checkForPublication, verifyLevel } from './content-gate.js'
 export async function head(c:PoolClient, mode:'read'|'write'='read') {
   return (await c.query<{revision:number; activeReleaseId:number|null}>(
     'SELECT draft_revision AS revision,active_id AS "activeReleaseId" FROM release_head WHERE singleton FOR '+(mode==='write'?'UPDATE':'SHARE'))).rows[0]
@@ -46,7 +46,10 @@ export async function saveAnimal(c:PoolClient,a:AnimalProfile,assets:AssetMap,ve
 }
 export async function checked(e:Entry) {
   if (e.level?.id!==e.levelId) throw invalid('关卡 '+e.levelId+'：目录 levelId 必须与内部 level.id 一致')
-  try { return await verifyLevel(e.level,e.proof) }
+  try {
+    checkForPublication(e.level)
+    return await verifyLevel(e.level,e.proof)
+  }
   catch(error) {
     throw invalid('关卡 '+e.levelId+'：'+(error instanceof Error ? error.message : '关卡证明或数据非法'))
   }

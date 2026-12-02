@@ -1,6 +1,6 @@
 import {TOOLS,DEFAULT_CONFIG,assertConfig,copy,ensure,integer} from './config.mjs';
 import {levelAccess,completeLevel} from '../operations/model.mjs';
-import {assertLevel} from '../level-format/index.js';
+import {assertLevel} from '../visible-bonds/protocol.mjs';
 import {indexQueueBonds,assertQueueLineage} from '../runtime-rescue/queue-bonds.mjs';
 import {runtimeFor,initialRuntime,assertRuntime,settleRuntime,runtimeOutcome,planRescue,applyRescue} from '../runtime-rescue/index.mjs';
 

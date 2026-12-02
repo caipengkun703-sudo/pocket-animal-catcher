@@ -6,9 +6,9 @@ const wrong = status => status === 'failure' || status === 'unsolvable';
 
 function stateKey(state) {
   // Within one level each queue is a suffix of its immutable input column. Only
-  // dynamic bond references can change among its remaining balls.
+  // active and pending bond references can change among its remaining balls.
   const queue = state.q.map(column => column.length + ':' + column
-    .filter(ball => ball.bond).map(ball => ball.id + '=' + ball.bond).join(',')).join(';');
+    .filter(ball => ball.bond || ball.pendingBond).map(ball => ball.id + '=' + (ball.bond ?? -ball.pendingBond)).join(',')).join(';');
   const slots = state.ss.map(ball => [ball.id, ball.c, ball.n, ball.serial, ball.bond ?? 0].join(':')).join(',');
   return String.fromCharCode(...state.a.map(value => value + 1)) + '|' + queue + '|' + slots
     + '|' + state.bondsActivated + '|' + state.bondTrySignature;

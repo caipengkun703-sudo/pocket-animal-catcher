@@ -202,3 +202,44 @@ test('content OpenAPI matches the shipped document; invalid integer and missing 
   const huge=await get('/api/public/releases/9000000000')
   assert.equal(huge.statusCode,400);assert.equal(huge.headers['cache-control'],'no-store')
 })
+
+test('real HTTP release, immutable reads and rollback use the appropriate visible-bond rules',async()=>{
+  const getEntry=async dir=>(JSON.parse(await readFile(new URL('../../public/'+dir+'/release.json',import.meta.url),'utf8'))).payload.entries.find(e=>e.sortOrder===4)
+  const current=await getEntry('visible-bonds'),old=await getEntry('expert100-v2')
+  const id=current.levelId
+  const rejectOld=async response=>{
+    const r=await response
+    assert.equal(r.statusCode,422,r.body)
+    assert.ok(r.body.includes(id)&&r.body.includes('三格可视规则'),r.body)
+  }
+  const oldImport={...old,animalId:source.animalId}
+  await rejectOld(post('levels/import',{revision:(await state()).revision,entries:[oldImport]}))
+  await mutate('levels/import',{entries:[{...current,animalId:source.animalId}]})
+  await mutate('levels/configure',{levelId:id,enabled:true})
+  const published=await mutate('releases/publish',{note:'可视绑定专项'})
+  const active=await ok(get('/api/public/releases/'+published.releaseId))
+  const board=await ok(get('/api/public/releases/'+published.releaseId+'/levels/'+id+'/1'))
+  assert.deepEqual(board.level,current.level);assert.equal(board.sha256,current.proof.fingerprint)
+  assert.equal(active.manifest.levels.find(l=>l.levelId===id).sha256,board.sha256)
+
+  // Reconstruct a consistent pre-upgrade snapshot and proof in this isolated test schema.
+  // The immutable content remains readable by a pinned client, but cannot become active again.
+  await pool.query('INSERT INTO level_versions(level_id,version,animal_id,level_data,proof,data_sha256,fingerprint,display_name) VALUES($1,2,$2,$3,$4,$5,$5,$6)',
+    [id,source.animalId,old.level,old.proof,dataHash(old.level),old.name])
+  const frozen=structuredClone(active.manifest)
+  const {rows:[{oldId}]}=await pool.query("SELECT nextval(pg_get_serial_sequence('release_snapshots','id'))::int AS \"oldId\"")
+  frozen.releaseId=oldId;const member=frozen.levels.find(l=>l.levelId===id)
+  member.version=2;member.sha256=dataHash(old.level)
+  await pool.query('INSERT INTO release_snapshots(id,revision,manifest,sha256,note) VALUES($1,1000000,$2,$3,$4)',[oldId,frozen,dataHash(frozen),'历史版本测试夹具'])
+  await pool.query('INSERT INTO release_levels(release_id,level_id,version,sha256) VALUES ($1,$2,2,$3)',[oldId,id,member.sha256])
+  await pool.query('INSERT INTO release_assets(release_id,sha256) SELECT $1,sha256 FROM release_assets WHERE release_id=$2',[oldId,published.releaseId])
+  const pinned=await ok(get('/api/public/releases/'+oldId+'/levels/'+id+'/2'))
+  assert.deepEqual(pinned.level,old.level)
+  let revision=(await state()).revision
+  await rejectOld(post('releases/rollback',{revision,releaseId:oldId}))
+  await rejectOld(post('levels/restore',{revision,levelId:id,version:2}))
+  await pool.query('UPDATE official_levels SET draft_version=2 WHERE id=$1',[id])
+  await rejectOld(post('releases/publish',{revision,note:'拒绝旧规则'}))
+  assert.equal((await state()).revision,revision)
+  assert.equal((await ok(get('/api/public/current'))).releaseId,published.releaseId)
+})
