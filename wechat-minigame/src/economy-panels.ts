@@ -60,9 +60,9 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   const {c,m,w,h}=s,e=m.economy;
   const headings:Partial<Record<ViewModel['screen'],string>>={
     settings:'设置',rules:'玩法说明','get-tool':'获取'+(m.requestedTool?toolNames[m.requestedTool]:'道具'),energy:e?.energy.value===0?'体力不足':'补充体力',
-    rewards:'图鉴分类收集奖励',rescue:'挑战受阻 · 失败救援',advert:'测试广告', 'exit-confirm':'退出当前挑战？'
+    rewards:'图鉴分类收集奖励',rescue:'挑战受阻 · 失败救援',advert:m.economy?.simulatedAds?'测试广告':'激励视频', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={settings:244,rules:343,'get-tool':170,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const heights:Partial<Record<ViewModel['screen'],number>>={settings:__WECHAT_DEV_ADS__&&m.canExportAds?270:244,rules:343,'get-tool':170,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
   const viewport=s.viewport??box(0,0,w,h);
   surface(c,viewport,0,'rgba(20,35,29,.80)');
   const natural=['settings','get-tool','rules'].includes(m.screen)?342:m.screen==='rescue'?(e?.simulatedAds?316:270):m.screen==='exit-confirm'?320:494;
@@ -86,7 +86,8 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   if(m.screen==='settings'){
     control(s,box(left,y+55,inner,43),'背景音乐：'+(m.music===false?'关':'开'),{type:'music'});
     control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
-    label(c,'微信小游戏 V0.26.3.1',center,y+170,12,secondary,500,'center');
+    if(__WECHAT_DEV_ADS__&&m.canExportAds)control(s,box(center-80,y+148,160,32),'导出广告测试记录',{type:'export-ad-events'});
+    else label(c,'微信小游戏 V0.27.0',center,y+170,12,secondary,500,'center');
     close();return;
   }
   if(m.screen==='rules'){
@@ -101,7 +102,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   }
   if(!e){wrapped(c,'运营存档尚未读取。',left,y+72,inner);close();return;}
   const centered=(message:string,at:number,size=14)=>wrapped(c,message,center,at,inner,size,20,secondary,'center');
-  const adLabel=e.simulatedAds?'测试广告':'广告';
+  const adLabel=e.simulatedAds?'测试广告':'▷ 视频';
   switch(m.screen){
     case 'energy':{
       const n=e.energy;
@@ -146,7 +147,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       if(e.rescue.chargeOnExit)centered('退出已开始的挑战将扣除 1 点体力。',y+82,13);
       pair('继续挑战',{type:'cancel-exit'},'退出挑战',{type:'confirm-exit'});break;
     case 'advert':{
-      if(!__WECHAT_DEV_ADS__)break;
+      if(!__WECHAT_DEV_ADS__){centered('视频准备中…',y+81);close({type:'close-ad'});break;}
       const text=m.adState==='loading'?'正在加载测试广告…':m.adState==='playing'?'测试广告播放中':m.adState==='rewarded'?'完整观看，奖励已发放。':m.adState==='closed'?'已提前关闭，未发放奖励。':m.adState==='unavailable'?'广告暂不可用。':'广告播放失败，未发放奖励。';
       label(c,text,center,y+71,16,green,650,'center');
       centered('仅供开发验收。完整观看后可领取'+(m.adScene==='revive'?'本局救援':m.adScene==='energy'?'体力':m.adScene?toolNames[m.adScene]:'奖励')+'。',y+101,13);

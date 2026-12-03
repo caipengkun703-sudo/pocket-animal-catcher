@@ -127,6 +127,7 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       const v=active();ensure(['playing','revived'].includes(v.status),'请先处理失败救援');
       assertRuntime(action.runtime);ensure(action.runtime.grid.length===v.level.board.cells.length,'棋盘尺寸不一致');
       const runtime=settleRuntime(runtimeFor(v.level),action.runtime).state;assertRuntime(runtime);
+      if(action.tool==='extra')ensure(!s.ledger.some(row=>row.kind==='tool-use'&&row.sessionId===v.id&&row.tool==='extra'),'每局只能增加一次槽位');
       if(action.tool){ensure(TOOLS.includes(action.tool)&&s.inventory[action.tool]>0,'道具库存不足');ensure(keyValid(action.operationId),'道具操作ID无效');ensure(!s.ledger.some(x=>x.id===action.operationId),'道具操作已执行');s.inventory[action.tool]--;v.usedTools=true;s.ledger.push({id:action.operationId,kind:'tool-use',tool:action.tool,amount:-1,at:effective,sessionId:v.id});}
       v.runtime=runtime;v.history=copy(action.history??v.history).slice(-20);v.started=v.started||!!action.started;v.revision++;
       result=action.resolveFailure && runtimeOutcome(runtimeFor(v.level),runtime)==='lose'
@@ -154,14 +155,14 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       ensure(action.provider==='platform'||config.simulatedAds,'测试广告已关闭');ensure(SCENES.includes(action.scene)&&keyValid(action.id)&&!s.ads[action.id],'广告场景或流水ID无效');
       if(action.scene==='energy'){ensure(s.energy.value<config.energy.maximum,'体力已满');ensure(day>=Math.max(0,...Object.keys(s.adDays).map(Number)),'本地日期回退，广告额度暂停');ensure((s.adDays[day]??0)<config.energy.adDailyLimit,'今日广告补充体力次数已用完');}
       let v;if(action.scene==='revive'){v=active();ensure(v.status==='rescue-pending'&&v.revives<v.reviveLimit,'本局无法再次复活');planRescue(runtimeFor(v.level),v.runtime);}
-      s.ads[action.id]={id:action.id,scene:action.scene,provider:action.provider==='platform'?'platform':'simulated',state:'loading',at:effective,day,sessionId:v?.id??null,sessionRevision:v?.revision??null,claimed:false};result={receipt:copy(s.ads[action.id])};break;
+      s.ads[action.id]={id:action.id,scene:action.scene,challengeId:action.sessionId??null,provider:action.provider==='platform'?'platform':'simulated',state:'loading',at:effective,day,sessionId:v?.id??null,sessionRevision:v?.revision??null,claimed:false};result={receipt:copy(s.ads[action.id])};break;
     }
     case 'ad-state': {
       const ad=s.ads[action.id];ensure(ad,'广告流水不存在');
       if(ad.state===action.state){result={receipt:copy(ad),duplicate:true};break;}
       ensure(!ad.claimed,'广告奖励已发放');
-      ensure(ad.state==='loading'&&['playing','load-failed','closed'].includes(action.state)||ad.state==='playing'&&['completed','closed','play-failed'].includes(action.state),'广告状态转换非法');
-      ad.state=action.state;result={receipt:copy(ad)};break;
+      ensure(ad.state==='loading'&&['playing','load-failed','play-failed','closed'].includes(action.state)||ad.state==='playing'&&['completed','closed','play-failed'].includes(action.state),'广告状态转换非法');
+      ad.state=action.state;if(action.state!=='playing')ad.finishedAt=effective;result={receipt:copy(ad)};break;
     }
     case 'ad-claim': {
       result=claimAd(s.ads[action.id]);break;

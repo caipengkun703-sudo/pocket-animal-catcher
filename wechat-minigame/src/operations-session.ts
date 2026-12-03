@@ -8,7 +8,8 @@ import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type 
 import {SaveJournal,type OperationsSave} from './operations-save';
 import type {EconomyPresentation} from './view-model';
 
-interface Options {config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+type Settled=OperationsSave['settlements'][string];
+interface Options {onRescueSettlement?:(s:Settled,ad:{id:string;provider?:string})=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -33,6 +34,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   private readonly makeId:()=>string;
   private readonly library:Library;
   private readonly journal:SaveJournal;
+  private readonly onRescueSettlement:Options['onRescueSettlement'];
   private data:OperationsSave;
   private blocked=false;
   private playerStats:PlayerStats;
@@ -42,7 +44,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     this.config=assertConfig(structuredClone(options.config??{...DEFAULT_CONFIG,simulatedAds:false}));
 
     this.now=options.now??Date.now;this.makeId=options.makeId??defaultId;
-    this.journal=new SaveJournal(storage);
+    this.journal=new SaveJournal(storage);this.onRescueSettlement=options.onRescueSettlement;
     this.library=emptyLibrary();
     this.library.entries=entries.map((entry,i)=>({...entry,name:entry.level.name,sortOrder:i+1,enabled:true,archived:false,proof:null,analysisSummary:null}));
     this.data=initial(this.config,this.now());
@@ -51,7 +53,8 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       const saved=this.journal.read();
       if(saved)this.data=saved;
       else this.migrate(storage);
-      this.apply([{type:'read'}]);
+      const interrupted=Object.values(this.economy.ads).filter(ad=>ad.state==='loading'||ad.state==='playing');
+      this.apply([...interrupted.map(ad=>({type:'ad-state',id:ad.id,state:'closed'})),{type:'read'}]);
       // Older builds could persist a terminal board before the final animation frame.
       const pending=this.challenge;
       if(pending && pending.status!=='rescue-pending' && runtimeOutcome(runtimeFor(pending.level),pending.runtime)==='lose'){
@@ -142,7 +145,8 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
         }
       }
     }
-    const verify=next.settlements!==this.data.settlements || result.session?.status==='rescue-pending';
+    const confirmedAd=!!result.recoveredRewards?.length||actions.some(a=>a.type==='ad-claim'||a.type==='ad-state'&&a.state==='completed');
+    const verify=confirmedAd || next.settlements!==this.data.settlements || result.session?.status==='rescue-pending';
     try{this.journal.write(next,verify);}catch(error){
       const id=actions.find(a=>a.sessionId)?.sessionId;
       console.error('运营存档写入失败',id,actions.map(a=>a.type),message(error));
@@ -150,13 +154,18 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       // Retry the identical snapshot, never reapply the debit or reward.
       try{this.journal.write(next,true);}catch{throw Error('结算保存失败，请检查微信存储空间后重试。');}
     }
-    if(next.settlements!==this.data.settlements){
+    if(confirmedAd || next.settlements!==this.data.settlements){
       try{this.journal.mirrorSettlement(next);}catch(error){
         // The primary was verified above. Never replay a successful financial action.
         console.error('结算主档已保存，备用存档同步失败',message(error));
       }
     }
     this.data=next;this.syncStats();
+    if(result.status && this.onRescueSettlement){
+      const id=String(actions[actions.length-1].sessionId),summary=next.settlements[id];
+      const ad=summary?.revives && Object.values(next.reviveAds).find(a=>a.sessionId===id&&a.claimed);
+      if(ad)try{this.onRescueSettlement(summary,ad);}catch{/* Analytics never owns settlement. */}
+    }
     return result;
   }
   private perform(fn:()=>ActionResult):ActionResult{try{return fn();}catch(e){return rejected(message(e));}}

@@ -2,10 +2,12 @@ import type {Viewport} from './view-model';
 import type {LocalMusicPlayer} from './audio';
 
 interface Area { left:number; top:number; right:number; bottom:number }
-interface WindowInfo { windowWidth:number; windowHeight:number; pixelRatio:number; safeArea?: Area }
+interface WindowInfo { SDKVersion?:string; windowWidth:number; windowHeight:number; pixelRatio:number; safeArea?: Area }
 export interface TouchPoint {identifier:number;clientX:number;clientY:number}
 export interface Touches {touches:TouchPoint[];changedTouches:TouchPoint[]}
-export interface WxPlatform {
+import type {VideoHost} from './wechat-video';
+export interface WxPlatform extends VideoHost {
+  setClipboardData?(options:{data:string;success?:()=>void;fail?:()=>void}):void;
   createCanvas(): HTMLCanvasElement;
   createOffscreenCanvas?(options:{type:'2d';width:number;height:number}):HTMLCanvasElement;
   createImage(): HTMLImageElement;

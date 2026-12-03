@@ -29,7 +29,7 @@ function transaction(db, names, mode, run) {
 }
 
 export function createAnalyticsService(scope, {
-  factory=globalThis.indexedDB, storage=local(), now=Date.now, uuid=id
+  factory=globalThis.indexedDB, storage=local(), now=Date.now, uuid=id, eventStore, version=GAME_VERSION
 }={}) {
   if (!SCOPES.includes(scope)) throw Error('未知事件数据空间');
   const pageId=uuid(), journalPrefix=DATABASE+scope+':exit:', pageJournal=journalPrefix+pageId;
@@ -43,6 +43,7 @@ export function createAnalyticsService(scope, {
     return dbPromise;
   }
   async function persist(row) {
+    if(eventStore)return eventStore.append({...row,scope});
     const db=await database();
     return transaction(db,['profile','events'],'readwrite',tx=>{
       const profile=tx.objectStore('profile'), events=tx.objectStore('events');
@@ -69,7 +70,7 @@ export function createAnalyticsService(scope, {
       const data=eventData(type,params,session);
       if(key!==null && (typeof key!=='string'||!/^[\w:-]{1,180}$/.test(key)))throw Error('行为去重标识无效');
       const eventId=key===null?uuid():[type,data.sessionId??'-',key].join(':');
-      queue({...data,eventId,gameVersion:GAME_VERSION,pageId,time:new Date(now()).toISOString()});
+      queue({...data,eventId,gameVersion:version,pageId,time:new Date(now()).toISOString()});
       return true;
     } catch(error){lastError=error;return false;}
   }
@@ -111,6 +112,7 @@ export function createAnalyticsService(scope, {
     await tail;
     // Retry transient storage failures when the user asks for an export.
     for (const row of [...pending.values()]) {await persist(row);pending.delete(row.eventId);}
+    if(eventStore)return eventStore.rows();
     const db=await database();
     return transaction(db,['events'],'readonly',(tx,set)=>{
       const request=tx.objectStore('events').getAll();request.onsuccess=()=>set(request.result);
@@ -124,6 +126,7 @@ export function createAnalyticsService(scope, {
   }
   async function reset(){
     if(scope!=='internal')throw Error('仅内部测试空间可重置');
+    if(eventStore){await tail;await eventStore.clear();pending.clear();return;}
     muted=true; // prevent the outgoing page from recreating the profile on pagehide.
     try{
       await tail;

@@ -16,6 +16,7 @@ const fields = {
   tool_use:{tool}, level_fail:{rescueOffered:bool, revives:int}, revive:{revives:int},
   challenge_settled:{result:oneOf('won','lost','exited'),elapsedMs:int}, client_error:{kind:oneOf('script','promise','resource')},
   level_win:{usedTools:bool, revives:int}, animal_unlock:{animalId:key},
+  reward_video:{scene:ad.scene,provider:oneOf('platform','simulated'),phase:oneOf('exposure','click','request','loaded','playing','completed','closed','load-failed','play-failed','unavailable','rewarded','rescue-won','rescue-lost','rescue-exited'),requestId:key},
   ad_start:ad, ad_complete:ad, ad_cancel:ad, ad_fail:adsFailed,
   energy_spend:energy, energy_recover:energy
 };

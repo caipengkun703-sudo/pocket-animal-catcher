@@ -163,7 +163,15 @@ try{
     });
     await h.page.reload();await h.label('继续上次挑战');await h.tap('继续上次挑战');await h.label('捕捉槽位');assert.equal((await h.session()).revives,1);
     const continuation=await rescueWinInputs(route);
-    for(const col of continuation.path)await h.pick(col,0,{delay:32});
+    for(const col of continuation.path){
+      const before=(await h.session()).runtime.queue[col][0].id;
+      const until=Date.now()+10000;
+      do{
+        await h.pick(col,0,{delay:80});
+        if((await h.session())?.runtime.queue[col][0]?.id!==before)break;
+        assert(Date.now()<until,'Rescued proof pick did not become selectable');
+      }while(true);
+    }
     await h.page.waitForFunction(()=>testProbe.labels.some(l=>l.t==='新动物解锁！'),null,{timeout:65000});
     const save=await h.saved();assert.ok(save.player.unlocked[entries[0].animalId]);const settled=Object.values(save.settlements).find(s=>s.revives===1&&s.status==='won');assert.ok(settled);
     report.recoveredFirstWin={levelId:settled.levelId,animalId:settled.animalId,revives:settled.revives,energyCharged:settled.energyCharged,columns:continuation.path,generatedContinuationNodes:continuation.nodes};

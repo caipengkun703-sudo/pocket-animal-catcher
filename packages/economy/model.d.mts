@@ -20,7 +20,7 @@ export interface Economy {
   adDays:Record<string,number>;sessions:Record<string,ChallengeRecord>;activeSessionId:string|null;
   ledger:{id:string;kind:string;at:number;status?:string;sessionId?:string;energy?:number}[];
 }
-export interface EconomyResult {session?:ChallengeRecord;newAnimal?:boolean;recorded?:boolean;status?:string;warning?:string;reward?:Reward;alreadyClaimed?:boolean;receipt?:AdReceipt}
+export interface EconomyResult {recoveredRewards?:string[];session?:ChallengeRecord;newAnimal?:boolean;recorded?:boolean;status?:string;warning?:string;reward?:Reward;alreadyClaimed?:boolean;receipt?:AdReceipt}
 export interface Update {state:Economy;player:Player;result:EconomyResult}
 export function dayKey(now:number):number;
 export function assertEconomy(s:unknown):Economy;

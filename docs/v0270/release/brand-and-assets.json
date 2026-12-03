@@ -1,0 +1,897 @@
+{
+  "uiVersion": "0.26.3.1",
+  "levelsCompared": 100,
+  "portraitsAndSilhouettes": 200,
+  "audio": 18,
+  "gameJsSha256": "b658fc78644e3a79860c99e1e91170ff9b10a1eca102242c79053fea52d5476b",
+  "webEntrySha256": "75ecbb1832e9199daebda425c8a9eafbe2a43d3a42630a625ab90c5d86c6b2b5",
+  "surfaces": [
+    {
+      "folder": "wechat-minigame/dist",
+      "files": 9,
+      "hasName": true,
+      "retiredLabels": []
+    },
+    {
+      "folder": "player-dist",
+      "files": 12,
+      "hasName": true,
+      "retiredLabels": []
+    }
+  ],
+  "sameAssets": [
+    {
+      "path": "assets/animal-domestic-001-collection.png",
+      "sha256": "5f928348d87368f9edb8aa56839cfa485ffd4fe396aad54b3a9654169b7cec26"
+    },
+    {
+      "path": "assets/animal-domestic-001-silhouette.png",
+      "sha256": "0e04f2b6eb5989780f463e4edaf7954357cc81a696a671b77d3aa7e8fbc902ee"
+    },
+    {
+      "path": "gallery01/animal-domestic-002-collection.png",
+      "sha256": "556e464f5d782a2df77fcd0c44687ecc7f3d87a12264e05866a38633e681abda"
+    },
+    {
+      "path": "gallery01/animal-domestic-002-silhouette.png",
+      "sha256": "c2915fa4b93624f6fbdd2e871a7aae3b73fc1c62916a3d32ae535d3f50eb64c5"
+    },
+    {
+      "path": "gallery01/animal-domestic-003-collection.png",
+      "sha256": "829227b9dbfa61b89c36c666ca8bd1c035cbe697099043ebfe5072152473d34a"
+    },
+    {
+      "path": "gallery01/animal-domestic-003-silhouette.png",
+      "sha256": "917d9ffd0dcaf7f2927f6d80cea46630e461628a5a75dc8077b763fe1430993a"
+    },
+    {
+      "path": "gallery01/animal-domestic-004-collection.png",
+      "sha256": "a28bd7312eb27c4eaf7ff2896dcaafd2de7d9c0cce3ac79d72883b3ccb79a90c"
+    },
+    {
+      "path": "gallery01/animal-domestic-004-silhouette.png",
+      "sha256": "159f42a48640dbeda121f2eb134441f1dcc831927cd3ab5809e06ebe095a1563"
+    },
+    {
+      "path": "gallery01/animal-domestic-005-collection.png",
+      "sha256": "be2c074c15ea5e548c76a7ef7bc1b80eb9159e587a1c61dd42b94dd2bcd3a1a6"
+    },
+    {
+      "path": "gallery01/animal-domestic-005-silhouette.png",
+      "sha256": "afdac1879151ac23c56e5dda77f7c0c5a0e362c144c490ce41a37d559676f543"
+    },
+    {
+      "path": "gallery01/animal-domestic-006-collection.png",
+      "sha256": "558b56c048c51a27a8975259edbadee8d0f7aedb66f02fb52520d739ec229f37"
+    },
+    {
+      "path": "gallery01/animal-domestic-006-silhouette.png",
+      "sha256": "94f0d434ae7202f6f6d3b91de3369a60e894d0a5593969500c9c260335f682cf"
+    },
+    {
+      "path": "gallery01/animal-domestic-007-collection.png",
+      "sha256": "43eb95121bbf4153ab079a12078b7c8c50f20d0ca8f0b0db437c2d9105c40372"
+    },
+    {
+      "path": "gallery01/animal-domestic-007-silhouette.png",
+      "sha256": "a4421fd9387b1813c47dd2d03f60c83993b5f34981e5e17144d527d539dd8e61"
+    },
+    {
+      "path": "gallery01/animal-domestic-008-collection.png",
+      "sha256": "4b94eea0237a2d47f15dcfb6a761e3bd5626e3ef826c3e84b65065a0291c64d1"
+    },
+    {
+      "path": "gallery01/animal-domestic-008-silhouette.png",
+      "sha256": "4fd1db82ab1ff3a119ae7109f6210cd2d2dc9bc43ac165d4adbc6964cd995e88"
+    },
+    {
+      "path": "gallery01/animal-domestic-009-collection.png",
+      "sha256": "56b80fe05c118ae9fa1358c86f329fe61e772b1c2cc25bb91aefc84b0c49742a"
+    },
+    {
+      "path": "gallery01/animal-domestic-009-silhouette.png",
+      "sha256": "60fbeda689ebe15fd19417310625d49fccdd58267e86d5f07caded833f5b8084"
+    },
+    {
+      "path": "gallery01/animal-domestic-010-collection.png",
+      "sha256": "ba9c9bf016f9aca5c9f9ea8f8a2102b7366a4fbe5c2926cee56535e6df1f2add"
+    },
+    {
+      "path": "gallery01/animal-domestic-010-silhouette.png",
+      "sha256": "be6a1d030eee1e1cf460d3ef70421f4b0ba88394fff64cccbc63bf2a2bd1b3cd"
+    },
+    {
+      "path": "gallery01/animal-domestic-011-collection.png",
+      "sha256": "acf80543c0f5553e033ff44819f6f9e7576d6aa7afae12035ba45c998b10969c"
+    },
+    {
+      "path": "gallery01/animal-domestic-011-silhouette.png",
+      "sha256": "1b964c18bc21e132af7a3a202686bce7e57450584acb6ff36d6199251fc4cb48"
+    },
+    {
+      "path": "gallery01/animal-domestic-012-collection.png",
+      "sha256": "d5f6759be74f919174d10456e313e98f3df334db420ec28563a3779278fa8169"
+    },
+    {
+      "path": "gallery01/animal-domestic-012-silhouette.png",
+      "sha256": "837db56af8d9ba50b17fb65479f3e78de801679f680f3ee42ad2f7562f1bd2fe"
+    },
+    {
+      "path": "gallery02/animal-domestic-013-collection.png",
+      "sha256": "c3adb27107d0f3843db066e1651896f4bed883bf0d47456c8c7e9762d2f755f1"
+    },
+    {
+      "path": "gallery02/animal-domestic-013-silhouette.png",
+      "sha256": "ee933d744d3da44222bd2c8efe709fd90599ed75e1616f4f959493367cea93be"
+    },
+    {
+      "path": "gallery02/animal-domestic-014-collection.png",
+      "sha256": "0a0a53ffe841b12eaa944ea39da110502d1c271012faee8eeb0cffea50ee3a95"
+    },
+    {
+      "path": "gallery02/animal-domestic-014-silhouette.png",
+      "sha256": "37db4a9542e0e1748ac81418f2f8bc20fe4bf228ef4683ea8b17a4496ab119fd"
+    },
+    {
+      "path": "gallery02/animal-domestic-015-collection.png",
+      "sha256": "82a629f08f933841837f421a8f343b7ba0cf4a8d52318a4e3bc155f011cddc5a"
+    },
+    {
+      "path": "gallery02/animal-domestic-015-silhouette.png",
+      "sha256": "bd085176b0dff4b15a2c5920568c685b3d37042b8815fc56f89c9167819eb4dd"
+    },
+    {
+      "path": "gallery02/animal-domestic-016-collection.png",
+      "sha256": "074d9aa4dd0d7ee0244acaa3e840ac1b4b94e89e20cbc5dee7d4b5a92c3bbc37"
+    },
+    {
+      "path": "gallery02/animal-domestic-016-silhouette.png",
+      "sha256": "5ac6da272b2bc17253000779ce177fbff3075b67d231cb5c0e5bf1079a6de9fd"
+    },
+    {
+      "path": "gallery02/animal-domestic-017-collection.png",
+      "sha256": "605c5e060162ed0d3a52477c0e9fa394257bda60dcb01c46de8461913d418f1c"
+    },
+    {
+      "path": "gallery02/animal-domestic-017-silhouette.png",
+      "sha256": "eff438eb8b4df843771df306659fa9bb581c4ab38291e9aabe2fcb54869a2fb3"
+    },
+    {
+      "path": "gallery02/animal-domestic-018-collection.png",
+      "sha256": "da86e480724cd74873245cf84014e30913493898a88984481ad97a4d7f5d2dde"
+    },
+    {
+      "path": "gallery02/animal-domestic-018-silhouette.png",
+      "sha256": "89a5363d3a1ea95a555dfb6fad3d8f6fd2473bd4a1bfa12ffe5f63512a267f4e"
+    },
+    {
+      "path": "gallery02/animal-domestic-019-collection.png",
+      "sha256": "aeb0521e64991fb86e1dc895553b932c1a152b5439fc363602d3b1ebdb584ed4"
+    },
+    {
+      "path": "gallery02/animal-domestic-019-silhouette.png",
+      "sha256": "683460632f4f0cece0f75040327282a8abb55bff83e539ffdfe73a9f3ab0782b"
+    },
+    {
+      "path": "gallery02/animal-domestic-020-collection.png",
+      "sha256": "29922fbbf3dbfbe3abaa300ad81be92ade15da7f8725e856ac88a4d528eebca2"
+    },
+    {
+      "path": "gallery02/animal-domestic-020-silhouette.png",
+      "sha256": "98a7e1f4d48f8264eea2ee6ee2adb9d3fe253b027aaabcf5fc4fe623f4774a5f"
+    },
+    {
+      "path": "gallery02/animal-domestic-021-collection.png",
+      "sha256": "1caa91d52fb760072c5d17586c9e23e24577b7efa6e6365c4e7d336247f9b012"
+    },
+    {
+      "path": "gallery02/animal-domestic-021-silhouette.png",
+      "sha256": "e648eab27850aae368c6136c2d66545ba946a1192473290e0528c3e2dd74c551"
+    },
+    {
+      "path": "gallery02/animal-domestic-022-collection.png",
+      "sha256": "a9213ec273744ba8ca1ec6dd185b407dfcb532a202b22d33991636bccda9e0d6"
+    },
+    {
+      "path": "gallery02/animal-domestic-022-silhouette.png",
+      "sha256": "f93e3d55b46d4eaaca50b39000344b67c474463c762a3fa39ac2927e3f14e6b3"
+    },
+    {
+      "path": "gallery02/animal-domestic-023-collection.png",
+      "sha256": "a60924649d7703c2a049fc3e0a4152b58882698e16553c39fec76a9d05490803"
+    },
+    {
+      "path": "gallery02/animal-domestic-023-silhouette.png",
+      "sha256": "086e66c6a82323a5f578c5185c74656e703e4f39251373d4c9e77ff34e6821fe"
+    },
+    {
+      "path": "gallery02/animal-domestic-024-collection.png",
+      "sha256": "84c8a5a15172c781277b247705f802898760f6d4cb8705b897a83a9d444d27f5"
+    },
+    {
+      "path": "gallery02/animal-domestic-024-silhouette.png",
+      "sha256": "6c64a529c2b683371f6b72370d31f44756b43c8bd0974856491c92a3037ec9bb"
+    },
+    {
+      "path": "gallery02/animal-domestic-025-collection.png",
+      "sha256": "edebac814709b134980928c8afc1f143e74871e4230a461d303dd34a48912e38"
+    },
+    {
+      "path": "gallery02/animal-domestic-025-silhouette.png",
+      "sha256": "4cde4b4254f03084ed4e4ffd55564ef6fa34b9b7d83d4b63e4d2eb8cb9a9f54a"
+    },
+    {
+      "path": "assets/animal-forest-001-collection.png",
+      "sha256": "8e057d2fedc180352b2b8020a2e6f4c7da89fdafe9e6b53ba8fe2240b4230af2"
+    },
+    {
+      "path": "assets/animal-forest-001-silhouette.png",
+      "sha256": "d2b151f9cf38a043f8b59cde6c12ea3477422e6ec24930bfae8564a5b50b5205"
+    },
+    {
+      "path": "gallery03/animal-forest-002-collection.png",
+      "sha256": "fcfa98794ac788d1754914d3dbd41cf516c222af710c9970a06848151139087d"
+    },
+    {
+      "path": "gallery03/animal-forest-002-silhouette.png",
+      "sha256": "9e8f8235100c26130f545d208d13595e66dfebdd35a2d7a028546a506f8a1e48"
+    },
+    {
+      "path": "gallery03/animal-forest-003-collection.png",
+      "sha256": "c14d05ae7b003df70e1f94b11fc9c37466f62d9787bd243358cc6181547665cb"
+    },
+    {
+      "path": "gallery03/animal-forest-003-silhouette.png",
+      "sha256": "98632533ab529ed6fb0bb24253ad8bde576cb9e5150b9af4159ad1e73c2602e7"
+    },
+    {
+      "path": "gallery03/animal-forest-004-collection.png",
+      "sha256": "0e5defd955bf10ec19c6ad376fcbef209108a1910a7ebe689267b4ad5a297b4b"
+    },
+    {
+      "path": "gallery03/animal-forest-004-silhouette.png",
+      "sha256": "bf5fdd93d8d2f39b8667fe2da65c641111af91146b4ef23fcaa9f531a70f35be"
+    },
+    {
+      "path": "gallery03/animal-forest-005-collection.png",
+      "sha256": "a8457f4cbd4afd61ae483a68734fabb4541f6def4ee3bd233e3e290ebfdd3c37"
+    },
+    {
+      "path": "gallery03/animal-forest-005-silhouette.png",
+      "sha256": "3cb2a6a79a7e850243f8dccb05c051acdd6b57d9c66f88733626bea03287303d"
+    },
+    {
+      "path": "gallery03/animal-forest-006-collection.png",
+      "sha256": "64d300949ad13d5e4f1f2a497214312e1c3d945ab7e75ffc8365c063e86492d5"
+    },
+    {
+      "path": "gallery03/animal-forest-006-silhouette.png",
+      "sha256": "71ada25c17d96765052b28c2dbfbed9da958a9895a904d982f7c4c52f19893ed"
+    },
+    {
+      "path": "gallery03/animal-forest-007-collection.png",
+      "sha256": "31fb7180e55355c08add48bcb6dacde2581b34075433f313e75ade65381826e2"
+    },
+    {
+      "path": "gallery03/animal-forest-007-silhouette.png",
+      "sha256": "a3679fd981f777a874b93c4f3cf5efaa4fdc746bbc20a044bfbe9966be11ffe1"
+    },
+    {
+      "path": "gallery03/animal-forest-008-collection.png",
+      "sha256": "f5e10d26595a516b0bd7aac752a253596d9f6d140b445ca890bcd86e5af51f1e"
+    },
+    {
+      "path": "gallery03/animal-forest-008-silhouette.png",
+      "sha256": "4b960c3413d35b3a7d41a512846e3d04f90a25aed98ee221d921b1463522bb99"
+    },
+    {
+      "path": "gallery03/animal-forest-009-collection.png",
+      "sha256": "240b71bce81521e341382455b593c8c28182cdaa1eac97e57b9a3032ec685009"
+    },
+    {
+      "path": "gallery03/animal-forest-009-silhouette.png",
+      "sha256": "401e611c2597e885c747442b14f695d42be7767274f55f7a6304f76a5d39ce49"
+    },
+    {
+      "path": "gallery03/animal-forest-010-collection.png",
+      "sha256": "b651114c4b442b8eb3c235850f79eec2f165570a781536f1b67ba765397be6c7"
+    },
+    {
+      "path": "gallery03/animal-forest-010-silhouette.png",
+      "sha256": "2ed9716bfb939ee3018a10b01caf627d0647a62cc9b6c2a81609601cec0ddeda"
+    },
+    {
+      "path": "gallery03/animal-forest-011-collection.png",
+      "sha256": "5908995b6844a3756189655f8a0285427dfc694ce255d2a609a2c29fc305be3e"
+    },
+    {
+      "path": "gallery03/animal-forest-011-silhouette.png",
+      "sha256": "6b254d642ed320b951f8309f9c1a8bc93671b5c7b40eadadf8e3f691aedc481b"
+    },
+    {
+      "path": "gallery03/animal-forest-012-collection.png",
+      "sha256": "ae7b43f78d83aa66ee911715487cd1040dc3134ce820fb333efd1db43a37b3f3"
+    },
+    {
+      "path": "gallery03/animal-forest-012-silhouette.png",
+      "sha256": "164549856a2d2aae2860bc14c52014efb40ccfae6c8b33828906e4208532d38c"
+    },
+    {
+      "path": "gallery04/animal-forest-013-collection.png",
+      "sha256": "250db4c37726b51e2eb1c046639a505b6d3e30eed3501272366f2137a41f0061"
+    },
+    {
+      "path": "gallery04/animal-forest-013-silhouette.png",
+      "sha256": "2ed108f13eadbf74ba3fc0149a49e56b7a175e3cc661fff84c8a1b64e003423f"
+    },
+    {
+      "path": "gallery04/animal-forest-014-collection.png",
+      "sha256": "9a070aae2fe634289f3b308113ec3f52366d537ce09b032ad1e0b48486fc5c6c"
+    },
+    {
+      "path": "gallery04/animal-forest-014-silhouette.png",
+      "sha256": "51bf3c0ec2e6da710dfd1d26142681f2a41d8eb663fde89148a4a4707c7b0f17"
+    },
+    {
+      "path": "gallery04/animal-forest-015-collection.png",
+      "sha256": "7c947f70a493db520695a891fcdc7b96da14bd6ea321a25ba82190913f0aa89f"
+    },
+    {
+      "path": "gallery04/animal-forest-015-silhouette.png",
+      "sha256": "efbb338cf8ecc50aa9bd00876fb6427242e0c83851b1acc9f921101c255e0571"
+    },
+    {
+      "path": "gallery04/animal-forest-016-collection.png",
+      "sha256": "4f564cff3424cb864f92c4b139f43434840084319a03de03ed93ee48b0ef78f2"
+    },
+    {
+      "path": "gallery04/animal-forest-016-silhouette.png",
+      "sha256": "5fe6def5753d6444de3e0f63a8bf866256d06d11306891317524807e875333c8"
+    },
+    {
+      "path": "gallery04/animal-forest-017-collection.png",
+      "sha256": "fc80178863cd8976dbf522419dbd43a763525f4caa790091a4ffbd1d791a8df7"
+    },
+    {
+      "path": "gallery04/animal-forest-017-silhouette.png",
+      "sha256": "092ab3169e4c7485c19f967f337a8876cd9e49f3581ec2986f17871a44d88d3d"
+    },
+    {
+      "path": "gallery04/animal-forest-018-collection.png",
+      "sha256": "57c66fbbd2ddc310f82713bf5cb848d0573a26a0cd90a62a2b742606c1cc74df"
+    },
+    {
+      "path": "gallery04/animal-forest-018-silhouette.png",
+      "sha256": "619081392e53233004c00ffc8d9d7cf1c08702402a68debb5a0359f1ba327e63"
+    },
+    {
+      "path": "gallery04/animal-forest-019-collection.png",
+      "sha256": "3130ff8edaeecd2a2ff40659411a692c3bd6ac6eb7b53cac0c0d8f5827b99dea"
+    },
+    {
+      "path": "gallery04/animal-forest-019-silhouette.png",
+      "sha256": "abd7bf7556684c3637cdf3e55ea0d736d53c081ddf94bbcc799da7c19cdded22"
+    },
+    {
+      "path": "gallery04/animal-forest-020-collection.png",
+      "sha256": "e040153dab6a75575b58605d1db2626975d240591f99b61a3d198a5d36fc43c1"
+    },
+    {
+      "path": "gallery04/animal-forest-020-silhouette.png",
+      "sha256": "98d0d9da73ec58ec713eeaacc9b5a86608ed7db1a3ac0869976209e351ad7f76"
+    },
+    {
+      "path": "gallery04/animal-forest-021-collection.png",
+      "sha256": "bb704231fd7bca7df5e6f183b8df625980e437065007e8d0d6c97e2c78c1b773"
+    },
+    {
+      "path": "gallery04/animal-forest-021-silhouette.png",
+      "sha256": "60e34fbfc5795501e8aa875193d169449e685d803cdbe9bcde08f3868782df21"
+    },
+    {
+      "path": "gallery04/animal-forest-022-collection.png",
+      "sha256": "12d9aa05af2e10d06f7787ede57c2597abf94738ecd299f072c1a486cfcc6080"
+    },
+    {
+      "path": "gallery04/animal-forest-022-silhouette.png",
+      "sha256": "ab32d643fb70f3879c6c5f158fa7f37bf117e148ce1412049856718e5a88fede"
+    },
+    {
+      "path": "gallery04/animal-forest-023-collection.png",
+      "sha256": "c7095ba5f4ed4c3ae4f2457092587cb5f4e7d51553e1e6316568232ee6906187"
+    },
+    {
+      "path": "gallery04/animal-forest-023-silhouette.png",
+      "sha256": "0fe0db99a82ddf8ca0504a78b1efd5604df204c4d9c95a68d0623caa024bda37"
+    },
+    {
+      "path": "gallery04/animal-forest-024-collection.png",
+      "sha256": "24e0ba51a6fe755d88ee52c7a727d072c1b4a17d986ad7c5b4c399373067b69a"
+    },
+    {
+      "path": "gallery04/animal-forest-024-silhouette.png",
+      "sha256": "78fedce19bc3a203c93ba8a826cc52e468c3542ca3af38b03ee9141832d94da2"
+    },
+    {
+      "path": "gallery04/animal-forest-025-collection.png",
+      "sha256": "55ba3648191fc9486ddb66344ffb7af69107c48088b83e3e170bfd7aca3a9e9b"
+    },
+    {
+      "path": "gallery04/animal-forest-025-silhouette.png",
+      "sha256": "b0df015550c4cf7bb17d60aeb04981a704782596954727887b78382fb5332f95"
+    },
+    {
+      "path": "assets/animal-grassland-001-collection.png",
+      "sha256": "0a3499263f335ef026a937d382db03a67b7d1c01fd13c346e3c67f363cd2296a"
+    },
+    {
+      "path": "assets/animal-grassland-001-silhouette.png",
+      "sha256": "cca110716e9448a6695855c6a9520bc69ea89bc566950e4786b845e281edb93f"
+    },
+    {
+      "path": "gallery05/animal-grassland-002-collection.png",
+      "sha256": "25764cd350b78da3929da614cf4c5b93d22a0790494a152881dec7de3f25c4f7"
+    },
+    {
+      "path": "gallery05/animal-grassland-002-silhouette.png",
+      "sha256": "500085e526fcca8b4b158f6afd4163b983f46ca6cf69e078cd81a34d40cadd77"
+    },
+    {
+      "path": "gallery05/animal-grassland-003-collection.png",
+      "sha256": "f2358138206794717c3769c6c3beabae99457da32f6469e12ddf0a38eedc341a"
+    },
+    {
+      "path": "gallery05/animal-grassland-003-silhouette.png",
+      "sha256": "476535bf2b481782f0c575f149f90c0c954e3304691d036c099f716226966f4b"
+    },
+    {
+      "path": "gallery05/animal-grassland-004-collection.png",
+      "sha256": "5d11d5d9a079a93b116263c27c32b3a75379bd35a1e5dd8e783a0eeee29cd8c0"
+    },
+    {
+      "path": "gallery05/animal-grassland-004-silhouette.png",
+      "sha256": "0310bb346d70537380eaa720e6bb6f99b1445d21c87e392d20d5ce17c7bb7696"
+    },
+    {
+      "path": "gallery05/animal-grassland-005-collection.png",
+      "sha256": "6587a4de99e1d52c64969277ccbf766da78099aa91380dd15f1440511f0ef178"
+    },
+    {
+      "path": "gallery05/animal-grassland-005-silhouette.png",
+      "sha256": "827476f29bd983a0b97ad7dab12c336265be89fdbfce5f69afb306ecf64bf657"
+    },
+    {
+      "path": "gallery05/animal-grassland-006-collection.png",
+      "sha256": "8789e2e17f81755fcfa4086529e89aa65c517852ed8a1742d72769b86de3086c"
+    },
+    {
+      "path": "gallery05/animal-grassland-006-silhouette.png",
+      "sha256": "7478fa9ab6b02b722708ebd2c3b636ea37d32e888c3780c6d8522827396b8c04"
+    },
+    {
+      "path": "gallery05/animal-grassland-007-collection.png",
+      "sha256": "43acb84ddb32d9f7e0615804014e23848dbc2e73a7162512c069b3eb3967f31d"
+    },
+    {
+      "path": "gallery05/animal-grassland-007-silhouette.png",
+      "sha256": "53d2ab2fc8613a65a6647f7b66c3f21ec9dce8a265d8af401e1f70dc2827bcbb"
+    },
+    {
+      "path": "gallery05/animal-grassland-008-collection.png",
+      "sha256": "26478d4583f6f4b36eb3f880183c6c195178c30869dfa9f243f8b1e02d66fab0"
+    },
+    {
+      "path": "gallery05/animal-grassland-008-silhouette.png",
+      "sha256": "71808ef580fc1786ff390c557aa93de27b76ff4e46eb4147fbf538acb3305940"
+    },
+    {
+      "path": "gallery05/animal-grassland-009-collection.png",
+      "sha256": "4cbdc44f4c3576d74bbb284f2bb7ce9ade6a99f3c01277e3cf20d312319e4bf3"
+    },
+    {
+      "path": "gallery05/animal-grassland-009-silhouette.png",
+      "sha256": "f09bc7c3807df11d31f6c95abcd06480dbffd290d497a39d1a73db99bbf0a141"
+    },
+    {
+      "path": "gallery05/animal-grassland-010-collection.png",
+      "sha256": "f299d303a209b3929835cdd15f584d0fb8bb754f94515498cf08f5deff52038b"
+    },
+    {
+      "path": "gallery05/animal-grassland-010-silhouette.png",
+      "sha256": "ee990c2aecd92391b82b546131eaa60e0d682f0954b0460c773f868ccd226d48"
+    },
+    {
+      "path": "gallery05/animal-grassland-011-collection.png",
+      "sha256": "7de4b01e0cebf084d135b6c9a9ff76225994d875387fe4fe15ac17615fc01624"
+    },
+    {
+      "path": "gallery05/animal-grassland-011-silhouette.png",
+      "sha256": "71d12e55a2dc7aa59b66bbc8194509a9339881b48ed8303405df3c430121af63"
+    },
+    {
+      "path": "gallery05/animal-grassland-012-collection.png",
+      "sha256": "a40ad772dc0c5710701b49adba68b05483c8ae9417b97a00ed0d95637b3d5414"
+    },
+    {
+      "path": "gallery05/animal-grassland-012-silhouette.png",
+      "sha256": "9ed3c8acfb569e9e94fb91e1a2ea4d0f0ab54e1e3a8eb3177c2e52fb7bc29373"
+    },
+    {
+      "path": "gallery06/animal-grassland-013-collection.png",
+      "sha256": "e2ca311892cd66106e1c44c013a4566157c5cedf8b16019563baf90504a1b611"
+    },
+    {
+      "path": "gallery06/animal-grassland-013-silhouette.png",
+      "sha256": "56fbd625c28d3c0adbf56088068138d7a53dfa7ecfd0eecc7ab23cbd00bf1930"
+    },
+    {
+      "path": "gallery06/animal-grassland-014-collection.png",
+      "sha256": "128638290cc4b085fb2998d06c6044a96099474d03ce96b4ebff6a70a290a1d8"
+    },
+    {
+      "path": "gallery06/animal-grassland-014-silhouette.png",
+      "sha256": "f53ef51f11d92d55c063a95f509cfb836035cfb9be383252fc9cd6e8f6a60ed2"
+    },
+    {
+      "path": "gallery06/animal-grassland-015-collection.png",
+      "sha256": "73c38f199072c24575a4a0161c02f12680e25b74accda1557704af2756cdc05c"
+    },
+    {
+      "path": "gallery06/animal-grassland-015-silhouette.png",
+      "sha256": "d2649ec6acb969a78f2f3684c44a089e6eb5a3091708e13eda65faefd90f5341"
+    },
+    {
+      "path": "gallery06/animal-grassland-016-collection.png",
+      "sha256": "5bfc0521f1512903b985b096db6cf47a4072e4e2df21b7393d5a3065c6263e86"
+    },
+    {
+      "path": "gallery06/animal-grassland-016-silhouette.png",
+      "sha256": "24a7fb09c5f1583da9cbd4fef9d80be79ccc6d02d3a1927853c7d0d844fa55c9"
+    },
+    {
+      "path": "gallery06/animal-grassland-017-collection.png",
+      "sha256": "3046ec1d2ee910b8d37f91f4c48abd6ecf397023e2c945a3fe58d5bf5415dbc2"
+    },
+    {
+      "path": "gallery06/animal-grassland-017-silhouette.png",
+      "sha256": "6e7b9e0cca9f395da3176df6af4f860b34b4df9c72b2771eb6137668d9a45468"
+    },
+    {
+      "path": "gallery06/animal-grassland-018-collection.png",
+      "sha256": "97ad36c382617fcaed794021d8d49fd29f2445fc2555188aa955882fa61dadb7"
+    },
+    {
+      "path": "gallery06/animal-grassland-018-silhouette.png",
+      "sha256": "4b4459e01f0cee83a79d9652c25e36e3079c3fca60dfb386dca53ae76996ffac"
+    },
+    {
+      "path": "gallery06/animal-grassland-019-collection.png",
+      "sha256": "78bd8adb35236a1c8d91c6cc92b7bfcc234394e9836adfba82cd59b9e5911e0d"
+    },
+    {
+      "path": "gallery06/animal-grassland-019-silhouette.png",
+      "sha256": "a80930f611537ba74f202a9c9f6aa03b6946eb0128b38350b58a4faa265e105e"
+    },
+    {
+      "path": "gallery06/animal-grassland-020-collection.png",
+      "sha256": "3964c34c59395908840938e8e0aa8937acf2cca6258e88e77220ad01fa8f01da"
+    },
+    {
+      "path": "gallery06/animal-grassland-020-silhouette.png",
+      "sha256": "c9930a6f28b5921f7afbc0ae57aeaf74e88b2f21774c2439501d0ff948e785f5"
+    },
+    {
+      "path": "gallery06/animal-grassland-021-collection.png",
+      "sha256": "42614182348e061744aaae03c7c7b32dd1755b4287ca66adc1fdb9b888b7fa57"
+    },
+    {
+      "path": "gallery06/animal-grassland-021-silhouette.png",
+      "sha256": "6af88306748de97b8c5a8e5cfa67973302fa0e8246c1e678a8e6de4d4865ba55"
+    },
+    {
+      "path": "gallery06/animal-grassland-022-collection.png",
+      "sha256": "cd4192d47a8c6eecdf22788fb19ddb35203bd6e058228e557b0626943617f153"
+    },
+    {
+      "path": "gallery06/animal-grassland-022-silhouette.png",
+      "sha256": "1ffcf44d5379acedf3c2fd842946516215f6841075f9c5a4d22e666bfc778bb6"
+    },
+    {
+      "path": "gallery06/animal-grassland-023-collection.png",
+      "sha256": "9ce72ecf721cbdf61006cbfc9bea71c3e125b311951bc0f08c4302bf6cd87452"
+    },
+    {
+      "path": "gallery06/animal-grassland-023-silhouette.png",
+      "sha256": "180428cbf215f5a236616cf1f01cfd6d10ed62ec208c73f963d7e422420e524c"
+    },
+    {
+      "path": "gallery06/animal-grassland-024-collection.png",
+      "sha256": "a949b0d5ffb0deda6c3c7a2419304f2b3e2755bfc20bf6ebd42ec9049750489e"
+    },
+    {
+      "path": "gallery06/animal-grassland-024-silhouette.png",
+      "sha256": "57829af9607681eef4f8b82dad1043c4fdd92d33040d5c8d1ac719c509a76680"
+    },
+    {
+      "path": "gallery06/animal-grassland-025-collection.png",
+      "sha256": "b9ee37f037b4b1f84d9d670062254434d3ebce48b2a4cd66b8a11c013654d319"
+    },
+    {
+      "path": "gallery06/animal-grassland-025-silhouette.png",
+      "sha256": "e553a6437564c8cf60b15f07005bd0588a81722ad4c09aabc5956cde7c7a165a"
+    },
+    {
+      "path": "gallery07/animal-ocean-001-collection.png",
+      "sha256": "f97a6fbecbf50d4532ca3b339face92a13a6f3324ea62ed559cb80d9cbfaddd2"
+    },
+    {
+      "path": "gallery07/animal-ocean-001-silhouette.png",
+      "sha256": "aa1adca1468202c90ab05d99ec268015a477402d10e43d6372980fdc0c70795d"
+    },
+    {
+      "path": "gallery07/animal-ocean-002-collection.png",
+      "sha256": "2f1c33a73f0195e0c03c4c1254e46184687cb63e690eb607118987cef680cb83"
+    },
+    {
+      "path": "gallery07/animal-ocean-002-silhouette.png",
+      "sha256": "2c43f8aac3d0bf3fbb6faab861b8b4f3957bd0a8c268ccc344239c25fd29ec65"
+    },
+    {
+      "path": "gallery07/animal-ocean-003-collection.png",
+      "sha256": "da02cf232593c6a7313f69aba1f84fa76e80cc9ffb4ae76ada5da457456c53a0"
+    },
+    {
+      "path": "gallery07/animal-ocean-003-silhouette.png",
+      "sha256": "fdb4eb95903319de310488e9bdebde11899a8e786a271b08c69efb1378feedc0"
+    },
+    {
+      "path": "gallery07/animal-ocean-004-collection.png",
+      "sha256": "dd19bb0cf00e61120d5343a5b025d1324feeecd7a860d244f6e87f0486dd96c3"
+    },
+    {
+      "path": "gallery07/animal-ocean-004-silhouette.png",
+      "sha256": "fff32fda40290e850b4c211acffc666ed5c05241791d4d5fc73cb49c14d8acd9"
+    },
+    {
+      "path": "gallery07/animal-ocean-005-collection.png",
+      "sha256": "428427c2454fa9a87d8cc9932d012239c016c317e0200b6f1a3d7273c7481d15"
+    },
+    {
+      "path": "gallery07/animal-ocean-005-silhouette.png",
+      "sha256": "c545f3f0d9e476fdc1c09ad24a6efeb3cdbacedec4551cd02a92f83e95f6da33"
+    },
+    {
+      "path": "gallery07/animal-ocean-006-collection.png",
+      "sha256": "4d82904809fff5c547472c472cea2d20a60a384526cf8760d2cb16aed3798227"
+    },
+    {
+      "path": "gallery07/animal-ocean-006-silhouette.png",
+      "sha256": "0abd6d7fcebec2c07a7f8596a4b3434b88db5e47aed4f0231824bb257463fb37"
+    },
+    {
+      "path": "gallery07/animal-ocean-007-collection.png",
+      "sha256": "aa4eddb692eca20641b70f7352350405c527b9c2f19736a3ba4962cbda6c77c9"
+    },
+    {
+      "path": "gallery07/animal-ocean-007-silhouette.png",
+      "sha256": "21738636768a5644cce46217638207cadd7b07e9dafe156f85556f870b7c3a88"
+    },
+    {
+      "path": "gallery07/animal-ocean-008-collection.png",
+      "sha256": "efb4acb2e208db18a0e9e35a4fc410aa2e1aa8a99a71f0f90f945da81e016328"
+    },
+    {
+      "path": "gallery07/animal-ocean-008-silhouette.png",
+      "sha256": "8e605dfb0058cc6ce083a5e8a01e798a6d4da9dd65aa55af786431955f8ff657"
+    },
+    {
+      "path": "gallery07/animal-ocean-009-collection.png",
+      "sha256": "08873b1c057cae896d0a05dd6cf1a1d1a86161a7ddf03c7c881fea9d432aa3b0"
+    },
+    {
+      "path": "gallery07/animal-ocean-009-silhouette.png",
+      "sha256": "1fa67fc79cb86f034b4560d1cf4b0ebfacfbfba82b74b4dddfe3009527f1d7b6"
+    },
+    {
+      "path": "gallery07/animal-ocean-010-collection.png",
+      "sha256": "972fcc6d2eca16cbee9e077cb450e7244fed22bf03131401ced2ba34e4892f7f"
+    },
+    {
+      "path": "gallery07/animal-ocean-010-silhouette.png",
+      "sha256": "1cb75fb765b6b2a97371fa6b12829091b6ea6efc2f2e6e3d2a29094d5ac78e0b"
+    },
+    {
+      "path": "gallery07/animal-ocean-011-collection.png",
+      "sha256": "07b70929fa4e8ff9840e004c4545fa71415cc3908bc0cbfa8bf9b60964b8dbc7"
+    },
+    {
+      "path": "gallery07/animal-ocean-011-silhouette.png",
+      "sha256": "d0137ee51b4a45be51875404bb078798b87ddeb58302bf11f226b9e2443c7ff2"
+    },
+    {
+      "path": "gallery07/animal-ocean-012-collection.png",
+      "sha256": "b80d445dde3b7acf18402dc6f3113ea06c5769fd7083e6f8d8793b7c43fd7751"
+    },
+    {
+      "path": "gallery07/animal-ocean-012-silhouette.png",
+      "sha256": "39a4a6d1ed680b3e7b507db41d85b987759dfd3dbb51b8b91822eaae6ebf5ee7"
+    },
+    {
+      "path": "gallery08/animal-ocean-013-collection.png",
+      "sha256": "9739dd45503d6fe030d6a98b3964844bd460773480ec2d043a0540a0fc46b640"
+    },
+    {
+      "path": "gallery08/animal-ocean-013-silhouette.png",
+      "sha256": "a65bac01ef1d464b72a9e5ff6c69cfc6ffe8384efb84613c21e7080e58599b81"
+    },
+    {
+      "path": "gallery08/animal-ocean-014-collection.png",
+      "sha256": "84fe98900db55deeb9f9f6c4a8b1d86d2e1bf33be267278ff8ef46d5eb56c31a"
+    },
+    {
+      "path": "gallery08/animal-ocean-014-silhouette.png",
+      "sha256": "b5f14d6cda272fed196d244a5f93be937c00d7f8f9d82b070d4cb70004fd4657"
+    },
+    {
+      "path": "gallery08/animal-ocean-015-collection.png",
+      "sha256": "e74895ecc63709cf8f0ab1f52d7a54436125c83cf19aae9ee3db4c876c59a0fd"
+    },
+    {
+      "path": "gallery08/animal-ocean-015-silhouette.png",
+      "sha256": "0cd76172defc7e49228b12d1319ab544065428d4c464df9505b764acd9433050"
+    },
+    {
+      "path": "gallery08/animal-ocean-016-collection.png",
+      "sha256": "4519d9cc6b126841cbd5541a42c2b69d50fe2adba6205b6fbdb214d97f432d73"
+    },
+    {
+      "path": "gallery08/animal-ocean-016-silhouette.png",
+      "sha256": "59f6a2c1474b89349ea3c2ef3bdceccc7726610db9b9467496ea967ff6bb4c45"
+    },
+    {
+      "path": "gallery08/animal-ocean-017-collection.png",
+      "sha256": "6d107e1c567511e4c4335a7779a943d304b45ccc69e3d108af0f059681b8bd93"
+    },
+    {
+      "path": "gallery08/animal-ocean-017-silhouette.png",
+      "sha256": "99aca9e90b6c0cab2b0f0772b7e3a898207838ce7624dc1fc73021af38f31c76"
+    },
+    {
+      "path": "gallery08/animal-ocean-018-collection.png",
+      "sha256": "f149c9fa70904abeea8eb0b0c97e79a7dca897745d6de9323568693ed1b4cb19"
+    },
+    {
+      "path": "gallery08/animal-ocean-018-silhouette.png",
+      "sha256": "57484d2c5723b39325879cc80867e26dfdeeb74298afaf8f0887cf14d716abe1"
+    },
+    {
+      "path": "gallery08/animal-ocean-019-collection.png",
+      "sha256": "9f908f1b1a395822f8e67f20b662c4b38d092fa6be6c85253be88f6242c3083e"
+    },
+    {
+      "path": "gallery08/animal-ocean-019-silhouette.png",
+      "sha256": "5ddc2a370a618db993ee5423de7ff4b3f45221a40169635570f30171553a4490"
+    },
+    {
+      "path": "gallery08/animal-ocean-020-collection.png",
+      "sha256": "4464c14a08ed377e7409375cf003ac7e10a218264bb34a81059b655248507ba6"
+    },
+    {
+      "path": "gallery08/animal-ocean-020-silhouette.png",
+      "sha256": "8b2467575803b14a0d2eb9193ccb5f4514c64cfe1ba8561f26bee437e13fac7c"
+    },
+    {
+      "path": "gallery08/animal-ocean-021-collection.png",
+      "sha256": "0b30b032839573331ca84c7d214536dec7ad6a3830a5197149f4d950f8e72992"
+    },
+    {
+      "path": "gallery08/animal-ocean-021-silhouette.png",
+      "sha256": "55e87939306fe004bf25a710ae0bb001694669e5c8600ba2e8268cb4950771fa"
+    },
+    {
+      "path": "gallery08/animal-ocean-022-collection.png",
+      "sha256": "60fd5fa520d6f5b197e50bcf732c148bc38020b9566fed3372ef7ae1f0010a39"
+    },
+    {
+      "path": "gallery08/animal-ocean-022-silhouette.png",
+      "sha256": "6ae524c1c59a4ac0d45e8832c88b70e86dd67a54f2468afd149bf18748717e8c"
+    },
+    {
+      "path": "gallery08/animal-ocean-023-collection.png",
+      "sha256": "f81807502a0e0e6a5f28046905409dc8f65bfec1b10ec39ced5d80a537220f59"
+    },
+    {
+      "path": "gallery08/animal-ocean-023-silhouette.png",
+      "sha256": "c73947d31869714b8ad8ab999a2d9dda14480bf36bd453d3f8d290d8c8ba96d5"
+    },
+    {
+      "path": "gallery08/animal-ocean-024-collection.png",
+      "sha256": "506d2c771fd141cb39dbc2a77f8e5fa789dfd38a36fa9b46c3c32f5dc255c010"
+    },
+    {
+      "path": "gallery08/animal-ocean-024-silhouette.png",
+      "sha256": "83fb45f94bf53c89a3fb34e9df83fa5ed4bfcca02b511cbe7d2882d3044bccdb"
+    },
+    {
+      "path": "gallery08/animal-ocean-025-collection.png",
+      "sha256": "bb132c3d6dbf4da3559dc6c380f33bf9a6aa034e332ab9efbc06bd2c9636766e"
+    },
+    {
+      "path": "gallery08/animal-ocean-025-silhouette.png",
+      "sha256": "1ec651e4a4768104ef472dbcb5168a102c6c7162ad97f61220f5ba2e50925e60"
+    },
+    {
+      "path": "assets/audio/home.mp3",
+      "sha256": "1fee3238e1481f35635bf6a86382e23831bc29328cdf0bdd7b9f664002831a77"
+    },
+    {
+      "path": "assets/audio/sfx/bond.mp3",
+      "sha256": "74eab07bffbf074baff9aa2cb0467c32d84daa040095271e9fa4963021d99b72"
+    },
+    {
+      "path": "assets/audio/sfx/click.mp3",
+      "sha256": "dab49d8277274d09d45906ed76655ec273809c39fdcc3bb275ed5fd954e26136"
+    },
+    {
+      "path": "assets/audio/sfx/close.mp3",
+      "sha256": "0ad0b4394932d5c5514585ddbf15a2ed001484325f23521ef05ce0543fda6718"
+    },
+    {
+      "path": "assets/audio/sfx/danger.mp3",
+      "sha256": "eb1d8b2951dff12ac9d339dc02176b4fbd49c2d729bbe2c3d7114a87fe2c4500"
+    },
+    {
+      "path": "assets/audio/sfx/fail.mp3",
+      "sha256": "5a49b420c1775811bed5bd5710ad441822a38ed0051a0498c8676cb4edb98337"
+    },
+    {
+      "path": "assets/audio/sfx/full.mp3",
+      "sha256": "d304009e8cc9c8d07cafaf8090c13153d68e615562324352fe228e84297308e0"
+    },
+    {
+      "path": "assets/audio/sfx/hit-1.mp3",
+      "sha256": "5ec46dc8c26dd91c45059eb6a2593b6ba5e553c26780ee1772c59a77d83ee359"
+    },
+    {
+      "path": "assets/audio/sfx/hit-2.mp3",
+      "sha256": "528c7c1b30dfd73cbc8e657e3f86c2ac2688f9d56f56747a85e36270bc1e883b"
+    },
+    {
+      "path": "assets/audio/sfx/hit-3.mp3",
+      "sha256": "066b54400e8d25231e72e4b29a8c39ff5b4ec6b7218377d9f5d2c599c569b31e"
+    },
+    {
+      "path": "assets/audio/sfx/land.mp3",
+      "sha256": "275e615d5d95652aca13ebc2e983dc369a7a3aa54df65e295d6655dab080102f"
+    },
+    {
+      "path": "assets/audio/sfx/open.mp3",
+      "sha256": "31e74d834d062ba3fe5612d8be7c70b4cb4c049f1bdff3340865dcaf0e820e0a"
+    },
+    {
+      "path": "assets/audio/sfx/suck-1.mp3",
+      "sha256": "5748f3f9f792ca8ef048ab4cda705569a899853e20e770a1db7b56c2dfe836ae"
+    },
+    {
+      "path": "assets/audio/sfx/suck-2.mp3",
+      "sha256": "4eea270cc2a4c26d0ca55c4718100228833332ec5bb7c4163c21eb3d7c96eb37"
+    },
+    {
+      "path": "assets/audio/sfx/suck-3.mp3",
+      "sha256": "78325c2080542b7181de567ae85584ad0e7c5fbc425075c3738106d832d45ecc"
+    },
+    {
+      "path": "assets/audio/sfx/unlock.mp3",
+      "sha256": "b5c0c39ad5e43456d2575ac7ec72cc2bc2330d41490130e0296f4c55590a5b15"
+    },
+    {
+      "path": "assets/audio/sfx/warning.mp3",
+      "sha256": "d37342dbd50f674c49060c745c9e1197200e421ed9efbf409e7abe813197d384"
+    },
+    {
+      "path": "assets/audio/sfx/win.mp3",
+      "sha256": "901c633835a466151a8f9d11380a5d0bafd3cf25fed0b009a36d04f53d03a5ad"
+    }
+  ],
+  "passed": true
+}

@@ -43,6 +43,7 @@ export interface ViewModel {
   adScene?:AdScene;
   adState?:AdState;
   adReady?:boolean;
+  canExportAds?:boolean;
   visibleBondPolicy?:boolean;
   canSelect?:(column:number,row:number)=>boolean;
   grabMode: boolean;
@@ -58,6 +59,7 @@ export interface ViewModel {
 /** Logical pixels. Inset values are distances from each screen edge. Include the capsule in top. */
 export interface Viewport { width: number; height: number; top: number; right: number; bottom: number; left: number; pixelRatio?: number }
 export type ViewAction =
+  | {type:'export-ad-events'}
   | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'music' | 'locate' | 'rules' | 'hint' | 'energy' | 'rewards' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }

@@ -31,7 +31,7 @@ export function createAdService(store,adapter,platform={}){
               return playingPromise;
             }}))]);
             if(playingPromise)await playingPromise;
-            if(!['completed','closed','load-failed','play-failed'].includes(terminal)||terminal==='completed'&&!playing||terminal==='play-failed'&&!playing||terminal==='load-failed'&&playing)throw Error('广告适配器返回了不符合生命周期的状态');
+            if(!['completed','closed','load-failed','play-failed'].includes(terminal)||terminal==='completed'&&!playing||terminal==='load-failed'&&playing)throw Error('广告适配器返回了不符合生命周期的状态');
           }catch(e){error=e.message;terminal=playing?'play-failed':'load-failed';}
         }
         acceptEvents=false;
