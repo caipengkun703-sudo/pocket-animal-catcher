@@ -1,0 +1,178 @@
+{
+  "browser": "158.0.8127.107",
+  "environment": "Windows, Chrome headless; mobile viewports emulated",
+  "cases": [
+    {
+      "name": "web-exit-390",
+      "title": "退出当前挑战？",
+      "text": "退出后将结束本次挑战。",
+      "card": {
+        "x": 35,
+        "y": 346.5,
+        "w": 320,
+        "h": 151
+      },
+      "buttons": [
+        {
+          "label": "继续挑战",
+          "x": 114,
+          "y": 436.5,
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "退出挑战",
+          "x": 200,
+          "y": 436.5,
+          "w": 76,
+          "h": 44
+        }
+      ],
+      "aligned": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "web-save-restore-390",
+      "title": "恢复本地存档？",
+      "text": "已通关 0 关，已收集 0 种动物。恢复此存档并重新载入游戏？替换前的记录会保存在本机。",
+      "card": {
+        "x": 35,
+        "y": 336,
+        "w": 320,
+        "h": 172
+      },
+      "buttons": [
+        {
+          "label": "取消",
+          "x": 142,
+          "y": 447,
+          "w": 48,
+          "h": 44
+        },
+        {
+          "label": "确定",
+          "x": 200,
+          "y": 447,
+          "w": 48,
+          "h": 44
+        }
+      ],
+      "aligned": true,
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "playtest-restart-320",
+      "title": "重新开始挑战？",
+      "text": "重新开始会结束当前挑战。",
+      "card": {
+        "x": 14,
+        "y": 209,
+        "w": 292,
+        "h": 150
+      },
+      "buttons": [
+        {
+          "label": "继续挑战",
+          "x": 79,
+          "y": 298,
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "重新开始",
+          "x": 165,
+          "y": 298,
+          "w": 76,
+          "h": 44
+        }
+      ],
+      "aligned": true,
+      "size": [
+        320,
+        568
+      ]
+    },
+    {
+      "name": "editor-confirm",
+      "title": "清空画布",
+      "text": "所有像素将变为 −1；球队列会保留并标记需要检查。清空后可撤销。",
+      "card": {
+        "x": 325,
+        "y": 267.78125,
+        "w": 360,
+        "h": 184.421875
+      },
+      "buttons": [
+        {
+          "label": "取消",
+          "x": 420,
+          "y": 389.203125,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "label": "确认清空",
+          "x": 510,
+          "y": 389.203125,
+          "w": 80,
+          "h": 44
+        }
+      ],
+      "aligned": true,
+      "size": [
+        1010,
+        720
+      ]
+    },
+    {
+      "name": "editor-publish-confirm",
+      "title": "确认操作",
+      "text": "发布当前工作目录？同一浏览器、同一源地址的正式游戏将在重新载入时读取此版本。",
+      "card": {
+        "x": 325,
+        "y": 267.78125,
+        "w": 360,
+        "h": 184.421875
+      },
+      "buttons": [
+        {
+          "label": "取消",
+          "x": 446,
+          "y": 389.203125,
+          "w": 54,
+          "h": 44
+        },
+        {
+          "label": "确定",
+          "x": 510,
+          "y": 389.203125,
+          "w": 54,
+          "h": 44
+        }
+      ],
+      "aligned": true,
+      "size": [
+        1010,
+        720
+      ]
+    }
+  ],
+  "restore": {
+    "original": null,
+    "changed": "off",
+    "afterCancel": "off",
+    "afterAccept": null,
+    "playerEqual": true
+  },
+  "publication": {
+    "cancelPreservedPublishedDirectory": true
+  },
+  "errors": [],
+  "passed": true
+}

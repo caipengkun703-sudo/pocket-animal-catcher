@@ -1,0 +1,202 @@
+{
+  "browser": "158.0.8127.107",
+  "environment": "Windows Chrome mobile touch emulation; actual static before/after distributions; unchanged local HTTP origin with service worker disabled to force the build switch.",
+  "cases": [
+    {
+      "width": 320,
+      "height": 568,
+      "home": {
+        "rules": {
+          "x": 212,
+          "y": 14,
+          "width": 44,
+          "height": 44
+        },
+        "settings": {
+          "x": 264,
+          "y": 14,
+          "width": 44,
+          "height": 44
+        },
+        "energy": {
+          "x": 12,
+          "y": 17,
+          "width": 87.890625,
+          "height": 38
+        }
+      },
+      "settings": {
+        "panel": {
+          "x": 18,
+          "y": 128.5,
+          "width": 284,
+          "height": 311
+        },
+        "title": {
+          "x": 36,
+          "y": 146.5,
+          "width": 248,
+          "height": 28
+        },
+        "close": {
+          "x": 108,
+          "y": 380.5,
+          "width": 104,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "home": {
+        "rules": {
+          "x": 282,
+          "y": 14,
+          "width": 44,
+          "height": 44
+        },
+        "settings": {
+          "x": 334,
+          "y": 14,
+          "width": 44,
+          "height": 44
+        },
+        "energy": {
+          "x": 12,
+          "y": 17,
+          "width": 87.890625,
+          "height": 38
+        }
+      },
+      "settings": {
+        "panel": {
+          "x": 25,
+          "y": 266.5,
+          "width": 340,
+          "height": 311
+        },
+        "title": {
+          "x": 43,
+          "y": 284.5,
+          "width": 304,
+          "height": 28
+        },
+        "close": {
+          "x": 143,
+          "y": 518.5,
+          "width": 104,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "home": {
+        "rules": {
+          "x": 322,
+          "y": 14,
+          "width": 44,
+          "height": 44
+        },
+        "settings": {
+          "x": 374,
+          "y": 14,
+          "width": 44,
+          "height": 44
+        },
+        "energy": {
+          "x": 12,
+          "y": 17,
+          "width": 87.890625,
+          "height": 38
+        }
+      },
+      "settings": {
+        "panel": {
+          "x": 45,
+          "y": 310.5,
+          "width": 340,
+          "height": 311
+        },
+        "title": {
+          "x": 63,
+          "y": 328.5,
+          "width": 304,
+          "height": 28
+        },
+        "close": {
+          "x": 163,
+          "y": 562.5,
+          "width": 104,
+          "height": 41
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "migration": {
+    "database": "animal-catcher-operations-v1-expert100",
+    "inventory": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "signIn": {
+      "count": 1,
+      "lastDay": 20261203
+    },
+    "energy": 5,
+    "sameLedger": true
+  },
+  "builds": {
+    "before": "f7fbfd3ac2f26f2698d4e604735d28754ea62abe8cb5cb9c6f8e4d7942e98d05",
+    "after": "5ae53a4ee734e7afcb5b49d6c6c9db951be9acbe2b09c0197b5a33de114a139c"
+  },
+  "justTapped": {
+    "mu": "<button id=\"frontMusic\" type=\"button\" aria-pressed=\"false\">背景音乐：关</button>",
+    "so": "<button id=\"sound\" type=\"button\" aria-pressed=\"false\">游戏音效：关</button>",
+    "keys": [
+      "animal-catcher-operations:captureHomeMusic",
+      "animal-catcher-operations:captureSound"
+    ],
+    "events": [
+      [
+        "touchstart",
+        "frontMusic"
+      ],
+      [
+        "touchend",
+        "frontMusic"
+      ],
+      [
+        "click",
+        "frontMusic"
+      ],
+      [
+        "touchstart",
+        "sound"
+      ],
+      [
+        "touchend",
+        "sound"
+      ],
+      [
+        "click",
+        "sound"
+      ]
+    ]
+  },
+  "restoredAudio": {
+    "musicLocal": "off",
+    "soundLocal": "off",
+    "musicText": "背景音乐：关",
+    "soundText": "游戏音效：关",
+    "music": "false",
+    "sound": "false"
+  },
+  "backgroundMusicSeconds": 0.037872,
+  "passed": true
+}
