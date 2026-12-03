@@ -1,0 +1,23 @@
+import {build} from 'esbuild';
+import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const dist=join(root,'wechat-minigame/dist');
+const out=resolve(root,'../v0263.1-ios-energy-diagnostic/project');
+const original=await readFile(join(dist,'game.js'));
+assert.equal(createHash('sha256').update(original).digest('hex'),'5781fc8c6d4bb980e09c2086be1d692a556d4004ee495bea5e2433897d837c60','Use the verified production V0.26.3.1 player');
+const content=JSON.parse(await readFile(join(root,'wechat-minigame/generated/campaign.json'),'utf8'));
+assert.equal(content.length,100);
+const orders=Object.fromEntries(content.map(e=>[e.levelId,e.level.order]));
+const bundled=await build({absWorkingDir:root,stdin:{contents:
+  "import {installProbe} from './scripts/v0263.1/energy-device-probe.mjs';installProbe(wx,"+JSON.stringify(orders)+");",
+  resolveDir:root},bundle:true,format:'iife',target:'es2018',write:false,minify:true});
+await mkdir(out,{recursive:true});
+await cp(dist,out,{recursive:true,filter:path=>!path.endsWith('project.private.config.json')});
+const prefix=Buffer.from(bundled.outputFiles[0].text+'\n');
+await writeFile(join(out,'game.js'),Buffer.concat([prefix,original]));
+assert.deepEqual((await readFile(join(out,'game.js'))).subarray(prefix.length),original);
+console.log(out,'read-only diagnostic prefix',prefix.length,'bytes, original game entry verified byte for byte');

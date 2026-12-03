@@ -94,7 +94,26 @@ try{
   if(operations)await label('放弃挑战');
   await label('重新挑战');
   const [entry]=await readReleaseEntries();
-  for(const column of entry.proof.path)await pick(column);
+  // Full presentation slots discard taps; advance the proof only after the actual
+  // queue head changes. Keep the final tap adjacent to the settling-screen check.
+  const head=column=>page.evaluate(column=>{
+    const key='animal-catcher.wechat.player.v2';
+    let data=JSON.parse(localStorage.getItem(key)||'null');
+    if(data?.type==='wx-chunks')data=JSON.parse(Array.from({length:data.count},(_,i)=>localStorage.getItem(key+'.'+data.bank+'.'+i)).join(''));
+    const economy=data?.economy,session=economy?.sessions[economy.activeSessionId];
+    return session?.runtime.queue[column][0]?.id??null;
+  },column);
+  for(const column of entry.proof.path){
+    if(!operations){await pick(column);continue;}
+    const current=await head(column),deadline=Date.now()+10000;
+    assert.notEqual(current,null);
+    while(true){
+      await pick(column);
+      if(await head(column)!==current)break;
+      assert(Date.now()<deadline,'Proof pick never became selectable');
+      await page.waitForTimeout(60);
+    }
+  }
   if(simplified){
     assert.ok(await page.evaluate(()=>testProbe.labels.some(l=>l.t==='捕捉槽位')&&!testProbe.labels.some(l=>l.t==='新动物解锁！')));
     await gear(true);
