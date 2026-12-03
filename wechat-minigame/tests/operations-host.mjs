@@ -27,7 +27,7 @@ function observeParticles(){
     return fill.apply(this,args);
   };
 }
-export async function openHost(browser,{dev=false,seed,output,report,directory,size=viewport,display}){
+export async function openHost(browser,{dev=false,seed,output,report,directory,size=viewport,display,storagePrefix}){
   const dist=resolve(directory??('wechat-minigame/'+(dev?'dist-test':'dist'))),prefix=dev?'test-0262:':'';
   const config=JSON.parse(await readFile(join(dist,'game.json')));
   const dir=await mkdtemp(join(tmpdir(),'ac-operations-'));
@@ -43,7 +43,7 @@ export async function openHost(browser,{dev=false,seed,output,report,directory,s
   report.binary={file:dist+'/game.js',sha256:digest(await readFile(join(dist,'game.js')))};
   page.on('pageerror',e=>report.errors.push(e.message));page.setDefaultTimeout(9000);
   await page.goto(pathToFileURL(shell).href);
-  const key=prefix+'animal-catcher.wechat.player.v2';
+  const key=(storagePrefix??prefix)+'animal-catcher.wechat.player.v2';
   async function labels(){return page.evaluate(()=>testProbe.labels);}
   async function label(text,{first=false}={}){
     try{

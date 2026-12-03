@@ -29,18 +29,19 @@ export function readReport(storage,orders,now){
   }catch(error){return '存档读取失败：'+String(error?.message??error);}
 }
 
-export function installProbe(host,orders){
+export function installProbe(host,orders,paid=false){
   ensureRuntimeCompatibility();
   const storage=wxStorage(host),report=()=>readReport(storage,orders,Date.now());
-  const boot=report(); // Before the player migrates or rotates its save on startup.
+  const first=paid && !storage.get('animal-catcher.wechat.player.v2');
+  const boot=first?'独立测试存档已就绪。关闭后点“开始捕捉”进入未通关的第 6 关。':report(); // Before the player migrates or rotates its save on startup.
   let showing=false,press=null;
   function show(text){
     if(showing)return;
     showing=true;
-    host.showModal({title:'体力结算诊断',content:text,confirmText:'复制记录',cancelText:'关闭',
+    host.showModal({title:paid?'第六关独立复测':'体力结算诊断',content:text,confirmText:'复制记录',cancelText:'关闭',
       success:result=>{if(!result.confirm)return;
         const current=report();
-        host.setClipboardData({data:'V0.26.3.1 iOS 体力诊断\n启动时\n'+boot+'\n查看时\n'+current,
+        host.setClipboardData({data:(paid?'第六关独立测试档\n':'')+'V0.26.3.1 iOS 体力诊断\n启动时\n'+boot+'\n查看时\n'+current,
           fail:()=>host.showModal({title:'请截图保存记录',content:current,showCancel:false})});},
       complete:()=>{showing=false;}});
   }
