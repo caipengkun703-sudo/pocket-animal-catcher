@@ -19,6 +19,7 @@ export interface WxPlatform {
   createInnerAudioContext?(): LocalMusicPlayer;
   loadSubpackage?(options:{name:string;success:()=>void;fail:(reason:unknown)=>void}):unknown;
   onMemoryWarning?(callback:()=>void):void;
+  onShareAppMessage?(callback:()=>{title:string}):void;
   showModal?(options:{title:string;content:string;showCancel:boolean}):void;
   onTouchStart(callback:(event:Touches)=>void):void;
   onTouchMove?(callback:(event:Touches)=>void):void;

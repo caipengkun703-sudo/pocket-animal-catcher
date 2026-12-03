@@ -1,3 +1,9 @@
+# 口袋动物捕捉 V0.26.3.1
+
+本机微信开发者工具导入 `D:/AnimalCatcher/v0263.1/wechat-minigame/dist`。解压交付 ZIP 后选择 `wechat-dist/`。已同步更新的网页版在 `player-web/`，可以静态托管。两端均沿用已有玩家存档。
+
+[20 项验收与运行说明](docs/v0263.1/README.md) · [首页与挑战对比截图](docs/v0263.1/ui/README.md)
+
 # 动物捕捉器 V0.26.3 · 微信小游戏性能与资源优化
 
 微信开发者工具可直接导入 `D:/AnimalCatcher/v0263/wechat-minigame/dist`。在其他电脑上请选择交付 ZIP 中的 `wechat-dist/`。正式包使用本地存档，测试广告和故障复验使用隔离的 `wechat-dist-test/`。两份预览码分别位于 ZIP 的 `preview/` 和 `preview-test/`。

@@ -22,6 +22,7 @@ try{
   await page.addInitScript(()=>{
     window.audioLog=[];window.players=[];
     window.interrupt={};
+    wx.onShareAppMessage=fn=>{window.shareTitle=fn().title;};
     wx.onAudioInterruptionBegin=fn=>{interrupt.begin=fn;};
     wx.onAudioInterruptionEnd=fn=>{interrupt.end=fn;};
     // Instrument the real media element behind each native context including canplay/play/ended and pause.
@@ -45,6 +46,9 @@ try{
   const label=async(part)=>{await page.waitForFunction(q=>testProbe.labels.some(l=>l.t.includes(q)),part);
     const {x,y}=await page.evaluate(q=>testProbe.labels.filter(l=>l.t.includes(q)).at(-1),part);await page.touchscreen.tap(Math.round(x),Math.round(y));};
   await page.waitForFunction(()=>testProbe.labels.some(l=>l.t.includes('开始捕捉')));
+  const simplified=await page.evaluate(()=>testProbe.labels.some(l=>l.t==='口袋动物捕捉'));
+  const gear=battle=>page.touchscreen.tap(battle?367:356,battle?92:97);
+  if(simplified)assert.equal(await page.evaluate(()=>window.shareTitle),'口袋动物捕捉');
   const home='assets/audio/home.mp3';
   await page.touchscreen.tap(6,6);
   const time=()=>page.evaluate(()=>players.find(p=>p.src.endsWith('/home.mp3')).currentTime);
@@ -70,26 +74,49 @@ try{
     await page.evaluate(()=>testProbe.show.forEach(fn=>fn()));
     await page.waitForFunction(()=>!players.find(p=>p.src.endsWith('/home.mp3')).paused);
   }
+  if(simplified){
+    await gear(true);await label('背景音乐：开');
+    await page.waitForFunction(()=>players.filter(p=>p.src.endsWith('/home.mp3')).every(p=>p.paused));
+    await page.evaluate(()=>{testProbe.hide.forEach(fn=>fn());testProbe.show.forEach(fn=>fn());});
+    assert.ok(await page.evaluate(()=>players.filter(p=>p.src.endsWith('/home.mp3')).every(p=>p.paused)));
+    await label('背景音乐：关');await label('关闭');
+    await page.waitForFunction(()=>testProbe.labels.some(l=>l.t==='捕捉槽位')&&!testProbe.labels.some(l=>l.t==='设置'));
+    await page.waitForFunction(()=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused));
+  }
   // Capture both outcome sounds from actual first-stage decisions, including a genuine failed run.
   await label('重开');
   for(let i=0;i<5;i++)await pick(0);
+  if(simplified){
+    await gear(true);
+    assert.ok(await page.evaluate(()=>!testProbe.labels.some(l=>l.t==='设置')),'Settling failure must take precedence');
+  }
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/fail.mp3')));
   if(operations)await label('放弃挑战');
   await label('重新挑战');
   const [entry]=await readReleaseEntries();
   for(const column of entry.proof.path)await pick(column);
+  if(simplified){
+    assert.ok(await page.evaluate(()=>testProbe.labels.some(l=>l.t==='捕捉槽位')&&!testProbe.labels.some(l=>l.t==='新动物解锁！')));
+    await gear(true);
+    assert.ok(await page.evaluate(()=>!testProbe.labels.some(l=>l.t==='设置')),'Settling win must finish its flights');
+  }
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/win.mp3')),null,{timeout:45000});
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('/unlock.mp3')));
   const samples=await page.evaluate(()=>audioLog);
-  await label('返回首页');await label('音乐开');await label('音效开');
-  await page.reload();await page.waitForFunction(()=>testProbe.labels.some(l=>l.t.includes('音乐关'))&&testProbe.labels.some(l=>l.t.includes('音效关')));
+  await label('返回首页');if(simplified)await gear(false);
+  const musicOn=simplified?'背景音乐：开':'音乐开',musicOff=simplified?'背景音乐：关':'音乐关';
+  const soundOn=simplified?'游戏音效：开':'音效开',soundOff=simplified?'游戏音效：关':'音效关';
+  await label(musicOn);await label(soundOn);
+  await page.reload();await page.waitForFunction(()=>testProbe.labels.some(l=>l.t.includes('开始捕捉')));
+  if(simplified)await gear(false);
+  await page.waitForFunction(([a,b])=>testProbe.labels.some(l=>l.t.includes(a))&&testProbe.labels.some(l=>l.t.includes(b)),[musicOff,soundOff]);
   await page.touchscreen.tap(6,6);assert.equal(await page.evaluate(()=>players.filter(p=>!p.paused).length),0);
-  await label('音乐关');await page.waitForFunction(()=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused));
-  assert.ok(await page.evaluate(()=>testProbe.labels.some(l=>l.t.includes('音效关'))));assert.deepEqual(errors,[]);
+  await label(musicOff);await page.waitForFunction(()=>players.some(p=>p.src.endsWith('/home.mp3')&&!p.paused));
+  assert.ok(await page.evaluate(t=>testProbe.labels.some(l=>l.t.includes(t)),soundOff));assert.deepEqual(errors,[]);
   assert.deepEqual(samples.filter(r=>r.kind==='error'||r.kind==='rejected'),[]);
   assert.equal(createHash('sha256').update(await readFile(join(dist,'game.js'))).digest('hex'),createHash('sha256').update(bytes).digest('hex'),'测试期间构建已变更，请重新执行');
   const metadata={verifiedAt:new Date().toISOString(),environment:'Windows Chrome with real local MP3 playback via WX API host adapter, offline. Physical device and speaker unverified.',browser:browser.version(),gameJsSha256:createHash('sha256').update(bytes).digest('hex'),
-    interruptionCallbacksViaDesktopHost:operations,homeSeconds,battleSeconds,sameMusicResource:home,pathsPlayed:[...new Set(samples.filter(x=>x.kind==='playing').map(x=>x.filename))],foregroundMusicResumed:true,firstStageProofMoves:entry.proof.path.length,fullLossAndWin:true,independentSettingsAfterReload:true,pageErrors:errors,mediaEvents:samples};
+    settingsViaGear:simplified,settlementBlockedLateGearTouch:simplified,interruptionCallbacksViaDesktopHost:operations,homeSeconds,battleSeconds,sameMusicResource:home,pathsPlayed:[...new Set(samples.filter(x=>x.kind==='playing').map(x=>x.filename))],foregroundMusicResumed:true,firstStageProofMoves:entry.proof.path.length,fullLossAndWin:true,independentSettingsAfterReload:true,pageErrors:errors,mediaEvents:samples};
   await writeFile(join(docs,'player-playback.json'),JSON.stringify(metadata,null,2)+'\n');
   console.log(JSON.stringify({pathsPlayed:metadata.pathsPlayed,homeSeconds,battleSeconds,foregroundMusicResumed:true}));
 }finally{await browser.close();await unlink(shell);await rmdir(temp);}

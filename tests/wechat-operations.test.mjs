@@ -66,16 +66,18 @@ test('微信运营：零体力拦截、前五关保护、免费重玩与关闭�
   const free=make(store,()=>fixed,{...config,energy:{...config.energy,enabled:false}});ok(free.start(paid.levelId));assert.equal(free.challenge.chargeable,false);
 });
 
-test('微信运营：七日累计奖励与周期、回拨、跨重启重复领取拦截',()=>{
-  const store=memory();let time=fixed,s=make(store,()=>time);
-  for(let i=0;i<8;i++){
-    s=make(store,()=>time);assert.equal(s.presentation().signIn.claimedToday,false);
-    ok(s.signIn());assert.equal(s.signIn().ok,false);assert.equal(s.presentation().signIn.claimedToday,true);
-    assert.equal(make(store,()=>time).signIn().ok,false);time+=(i===2?3:1)*86400000;
+test('历史七日周期领取记录跨重启与日期回拨保留，新版不提供签到奖励',async()=>{
+  const historical=read('./fixtures/player-v0263-signin.json'),data=memory();
+  data.set(OPERATIONS_KEY,JSON.stringify(historical));
+  for(const time of [fixed,fixed+86400000,fixed-86400000]){
+    const s=make(data,()=>time);
+    assert.equal(s.signIn,undefined);
+    assert.equal(Object.hasOwn(s.presentation(),'signIn'),false);
+    await assert.rejects(s.adStore.dispatch({type:'sign-in'}));
+    assert.deepEqual(s.economy.signIn,historical.economy.signIn);
+    assert.deepEqual(s.economy.ledger,historical.economy.ledger);
+    assert.deepEqual(s.stats.inventory,{undo:5,extra:5,grab:5,net:5});
   }
-  assert.equal(s.economy.signIn.count,8);
-  assert.deepEqual(s.stats.inventory,{undo:5,extra:5,grab:5,net:5});
-  time=fixed;assert.equal(make(store,()=>time).signIn().ok,false);
 });
 
 test('微信运营：图鉴唯一动物计数，分分类按次领取，旧收藏保留',()=>{
@@ -147,7 +149,7 @@ test('微信运营：写入失败回滚棋盘及库存，主档损坏回退，�
   reject=false;ok(s.tool('extra'));data.set(OPERATIONS_KEY,'broken');const r=new OperationsSession([first],storage);
   assert.match(r.notice,/恢复/);ok(r.resume());assert.deepEqual(r.runtime,before);assert.equal(r.stats.inventory.extra,3);
   data.set(OPERATIONS_KEY,'broken');data.set(OPERATIONS_KEY+'.previous','also broken');
-  const broken=new OperationsSession([first],storage);assert.equal(broken.start(first.levelId).ok,false);assert.equal(broken.signIn().ok,false);
+  const broken=new OperationsSession([first],storage);assert.equal(broken.start(first.levelId).ok,false);assert.equal(broken.claimMilestone('domestic-5').ok,false);
   assert.equal(data.get(OPERATIONS_KEY),'broken');assert.equal(data.get(OPERATIONS_KEY+'.previous'),'also broken');
 });
 

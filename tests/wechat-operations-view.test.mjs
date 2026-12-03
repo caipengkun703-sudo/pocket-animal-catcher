@@ -43,8 +43,8 @@ function mounted(){
 for(const [width,height,top,bottom] of [[320,568,66,16],[390,844,88,34]]){
   test('运营弹窗命中范围限定在可见安全区域 '+width,()=>{
     const {view,draw}=mounted();
-    for(const screen of ['home','album','detail','checkin','energy','inventory','rewards','rescue','advert','exit-confirm']){
-      draw(screen,{adReturn:'rescue',adState:'playing',adReady:true},{width,height,top,bottom,left:0,right:0});
+    for(const screen of ['home','album','detail','settings','rules','energy','get-tool','rewards','rescue','advert','exit-confirm']){
+      draw(screen,{requestedTool:'undo',adReturn:'rescue',adState:'playing',adReady:true},{width,height,top,bottom,left:0,right:0});
       for(const r of view.regions){
         assert.ok(r.x>=0&&r.x+r.w<=width+.01&&r.y>=top-.01&&r.y+r.h<=height-bottom+.01,screen);
         assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action,screen+' overlapping control');
@@ -81,16 +81,21 @@ test('首页和补充对话框使用当前体力与倒计时，已满或今日�
     assert.ok(!a.some(a=>a.scene==='energy'));
   }
 });
-test('四种道具分别提供真实剩余库存和对应的获取入口',()=>{
-  const {draw,labels}=mounted(),actions=draw('inventory',{inventory:{undo:0,extra:1,grab:2,net:3}});
-  assert.deepEqual(actions.filter(a=>a.type==='ad').map(a=>a.scene),['undo','extra','grab','net']);
-  assert.ok(labels.includes('撤销 × 0'));assert.ok(labels.includes('捕捉网 × 3'));
+test('四种局内道具各自打开获取弹窗，仅缺货的当前道具可领取',()=>{
+  const {draw,labels}=mounted(),inventory={undo:0,extra:0,grab:0,net:0};
+  for(const [tool,title] of Object.entries({undo:'撤销',extra:'增加槽位',grab:'随手拿',net:'捕捉网'})){
+    const actions=draw('get-tool',{inventory,requestedTool:tool,modalBase:'play'});
+    assert.deepEqual(actions,[{type:'ad',scene:tool},{type:'back'}]);
+    assert.ok(labels.includes('获取'+title));assert.ok(labels.includes('当前库存：0'));
+    assert.ok(!draw('get-tool',{inventory:{...inventory,[tool]:1},requestedTool:tool}).some(a=>a.type==='ad'));
+  }
 });
-test('签到与图鉴奖励按真实领取资格提供命中区；可滚动至海洋分类',()=>{
+test('首页和挑战没有签到或背包入口；图鉴奖励仍按实际收藏付给玩家',()=>{
   const {draw,view,labels}=mounted();
-  assert.ok(draw('checkin').some(a=>a.type==='claim-signin'));
-  assert.ok(!draw('checkin',{economy:{...economy,signIn:{...economy.signIn,claimedToday:true}}}).some(a=>a.type==='claim-signin'));
-  assert.ok(labels.includes('今天已领取'));
+  for(const screen of ['home','play','settings','rules','album']){
+    assert.ok(draw(screen).every(a=>!['checkin','claim-signin','inventory'].includes(a.type)));
+    assert.ok(labels.every(t=>!/签到|背包|森林乐园|动物捕捉器/.test(t)));
+  }
   const rewards=draw('rewards');assert.ok(rewards.some(a=>a.id==='group-0-5'));assert.ok(!rewards.some(a=>a.id==='group-0-10'));
   assert.ok(view.scrollBy(10000));draw('rewards');assert.ok(labels.some(t=>t.includes('海洋动物')));
   const claimed=economy.milestones.map(m=>({...m,status:'claimed'}));
@@ -120,4 +125,23 @@ test('救援完成后仍展示两个可见救援槽，和解锁进度使用各�
   const {draw,labels}=mounted();
   draw('play',{economy:{...economy,rescue:{...economy.rescue,used:1}}});
   assert.ok(labels.includes('救援区'));assert.ok(!labels.some(t=>t.includes('等待')));
+});
+
+test('微信首页双图标等大并列，局内和首页仅在独立设置弹窗内提供音频开关',()=>{
+  const {draw,view,labels}=mounted();
+  const home=draw('home');
+  assert.equal(home.length,6);
+  assert.ok(labels.includes('口袋动物捕捉')&&!labels.includes('设置')&&!labels.includes('玩法说明'));
+  const region=name=>view.regions.find(r=>r.action.type===name);
+  const book=region('rules'),gear=region('settings'),energy=region('energy');
+  assert.ok(energy.x+energy.w<book.x);assert.ok(book.w>=44&&book.h>=44);
+  assert.equal(book.w,gear.w);assert.equal(book.h,gear.h);assert.equal(book.y,gear.y);assert.equal(gear.x-book.x-book.w,8);
+  for(const base of ['home','play']){
+    const baseActions=draw(base);
+    assert.ok(baseActions.some(a=>a.type==='settings')&&baseActions.some(a=>a.type==='energy'));
+    assert.ok(!baseActions.some(a=>a.type==='music'||a.type==='sound'));
+    assert.deepEqual(draw('settings',{modalBase:base,music:false,sound:true}),[{type:'music'},{type:'sound'},{type:'back'}]);
+    assert.ok(labels.includes('背景音乐：关')&&labels.includes('游戏音效：开'));
+    const close=region('back');assert.equal(close.x+close.w/2,vp.width/2);
+  }
 });

@@ -136,10 +136,7 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       if(action.status==='lost')ensure(v.status==='rescue-pending'||runtimeOutcome(runtimeFor(v.level),v.runtime)==='lose','不能把进行中的挑战标记失败');
       result=finalize(v,action.status);break;
     }
-    case 'sign-in': {
-      ensure(day>s.signIn.lastDay,'今天已签到或本地日期回退');const index=s.signIn.count%7;
-      reward(s,config,config.signIn[index],'signin-'+day,'sign-in',effective);s.signIn.count++;s.signIn.lastDay=day;result={day:index+1,reward:copy(config.signIn[index])};break;
-    }
+    case 'sign-in': throw Error('此奖励已停用');
     case 'milestone': {
       const m=milestoneView(s,config,library,p).find(m=>m.id===action.id);ensure(m?.status==='available','收集数量不足或奖励已领取');
       reward(s,config,m.reward,'milestone-'+m.id,'milestone',effective,m.categoryId+'-collector');s.milestones[m.id]={at:effective,count:m.collected};result={reward:m.reward};break;

@@ -10,6 +10,7 @@ import {openOperations} from '../packages/operations/store.mjs';
 import {emptyPlayer,emptyLibrary} from '../packages/operations/model.mjs';
 import {operatingFixture} from './operations-fixtures.mjs';
 import {runtimeFor,initialRuntime,settleRuntime,assertRuntime} from '../packages/runtime-rescue/index.mjs';
+const legacySave=JSON.parse(readFileSync(new URL('./fixtures/player-v0263-signin.json',import.meta.url),'utf8'));
 const time=new Date(2026,10,28,12).getTime();
 const library=await operatingFixture();
 function setup(config=copy(DEFAULT_CONFIG),player=emptyPlayer()){
@@ -31,8 +32,23 @@ test('energy: first five protection uses enabled ordering, snapshots eligibility
 test('session: duplicate begin resumes the existing unique session',()=>{const x=paid(),a=start(x),b=start(x,'other');assert.equal(a.id,b.id);assert.equal(Object.keys(x.state.sessions).length,1);});
 test('session: success is engine-validated, no energy cost, atomic collection and idempotent settlement',()=>{const x=paid(),s=start(x),rules=runtimeFor(s.level);assert.throws(()=>x.run({type:'finish',sessionId:s.id,status:'won'}),/引擎/);let r=s.runtime;for(let i=0;i<3;i++){r.slots[i]={...r.queue[i].shift(),serial:i+1,ready:true};}r=settleRuntime(rules,r).state;x.run({type:'checkpoint',sessionId:s.id,runtime:r,started:true});x.run({type:'finish',sessionId:s.id,status:'won'});x.run({type:'finish',sessionId:s.id,status:'won'});assert.equal(x.state.energy.value,5);assert.equal(Object.keys(x.ctx.player.unlocked).length,1);assert.equal(x.state.ledger.filter(l=>l.kind==='settlement').length,1);});
 test('tools: successful checkpoint consumes once; invalid state and stale update consume nothing',()=>{const x=paid(),s=start(x);const bad=copy(s.runtime);bad.grid[0]=-1;assert.throws(()=>x.run({type:'checkpoint',sessionId:s.id,runtime:bad,tool:'net',operationId:'tool-1'}),/守恒/);assert.equal(x.state.inventory.net,3);const r=copy(s.runtime);r.slots.push(null);r.extraMode=1;x.run({type:'checkpoint',sessionId:s.id,expectedRevision:0,runtime:r,tool:'extra',operationId:'tool-2'});assert.equal(x.state.inventory.extra,2);assert.throws(()=>x.run({type:'checkpoint',sessionId:s.id,expectedRevision:0,runtime:r,tool:'extra',operationId:'tool-3'}),/更新/);assert.equal(x.state.inventory.extra,2);});
-test('sign-in: seven cumulative days loop; interrupted days never reset and same day cannot repeat',()=>{const x=setup();for(let i=0;i<8;i++){x.ctx.now=time+i*3*86400000;const r=x.run({type:'sign-in'});assert.equal(r.result.day,i%7+1);assert.throws(()=>x.run({type:'sign-in'}),/签到/);}assert.equal(x.state.signIn.count,8);assert.deepEqual(x.state.inventory,{undo:5,extra:5,grab:5,net:5});assert.equal(x.state.energy.value,5);});
-test('sign-in: rolling local dates backward and forward does not repeat rewards',()=>{const x=setup();x.run({type:'sign-in'});x.ctx.now-=86400000;assert.throws(()=>x.run({type:'sign-in'}));x.ctx.now+=86400000;assert.throws(()=>x.run({type:'sign-in'}));assert.equal(x.state.signIn.count,1);});
+test('retired daily rewards cannot be claimed by new players on any day',()=>{
+  const x=setup();x.run({type:'read'});const original=structuredClone(x.state);
+  for(let day=0;day<8;day++){
+    x.ctx.now=time+day*86400000;
+    assert.throws(()=>x.run({type:'sign-in'}),/已停用/);
+  }
+  assert.deepEqual(x.state,original);
+});
+test('an eight-day legacy reward balance survives a clock rollback without another grant',()=>{
+  const previous=legacySave.economy,ctx=setup().ctx;
+  for(const date of [time,time-86400000,time+86400000]){
+    const {state}=reduceEconomy(previous,{type:'read'},{...ctx,now:date});
+    assert.deepEqual(state.signIn,previous.signIn);assert.deepEqual(state.ledger,previous.ledger);
+    assert.deepEqual(state.inventory,{undo:5,extra:5,grab:5,net:5});
+    assert.throws(()=>reduceEconomy(state,{type:'sign-in'},{...ctx,now:date}),/已停用/);
+  }
+});
 test('milestone: counts unique animal IDs, blocks early and repeated claims, records badge',()=>{const x=setup();x.run({type:'read'});assert.throws(()=>x.run({type:'milestone',id:'forest-5'}));for(const a of library.animals.filter(a=>a.categoryId==='forest'))x.ctx.player.unlocked[a.animalId]={levelId:'acceptance-0',firstAt:'2026-11-28'};assert.equal(milestoneView(x.state,x.ctx.config,library,x.ctx.player).find(x=>x.id==='forest-5').collected,25);x.run({type:'milestone',id:'forest-5'});assert.throws(()=>x.run({type:'milestone',id:'forest-5'}));x.run({type:'milestone',id:'forest-25'});assert.deepEqual(x.state.badges,['forest-collector']);assert.equal(x.state.inventory.undo,5);});
 test('ads: completed viewing grants once with immutable reward ID',()=>{const x=setup();completeAd(x,'net');assert.equal(x.state.inventory.net,4);x.run({type:'ad-claim',id:'advert-1'});assert.equal(x.state.inventory.net,4);assert.equal(x.state.ads['advert-1'].claimed,true);});
 test('ads: closed, load failure, play failure never reward',()=>{for(const end of ['closed','load-failed','play-failed']){const x=setup();x.run({type:'ad-begin',scene:'undo',id:'ad-1'});if(end==='play-failed')x.run({type:'ad-state',id:'ad-1',state:'playing'});x.run({type:'ad-state',id:'ad-1',state:end});assert.throws(()=>x.run({type:'ad-claim',id:'ad-1'}));assert.equal(x.state.inventory.undo,3);}});

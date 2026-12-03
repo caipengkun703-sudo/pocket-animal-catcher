@@ -15,7 +15,7 @@ function download(file,name) {
 }
 function describe(data) {
   return '已通关 '+Object.keys(data.player.completed).length+' 关，已收集 '+Object.keys(data.player.unlocked).length+
-    ' 种动物，累计签到 '+(data.economy?.signIn.count ?? 0)+' 天';
+    ' 种动物';
 }
 export async function mountPlayerSave({databaseName,storage}) {
   let save,error;

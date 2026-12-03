@@ -10,7 +10,7 @@ import {NetMotion} from './net-motion';
 import {albumCategories,economyPanel,PanelScroll} from './economy-panels';
 import {circle,label,roundPath,star,type Ctx} from './paint';
 import {surface,webBall,webButton,slotRing,vertical} from './web-paint';
-import {homeScreen,settingsScreen,infoScreen,frontHeader,stageTitle} from './web-front';
+import {homeScreen,frontHeader,headerIcon,energyBadge,stageTitle} from './web-front';
 import type {AnimalCard,FlightEvent,HitRegion,Rect,Screen,Tool,ViewAction,ViewModel,Viewport} from './view-model';
 
 type Runtime=NonNullable<ViewModel['runtime']>;
@@ -108,16 +108,14 @@ export class GameView {
         if(a.categoryId||a.category){this.list({...m,screen:'album'});this.targets=[];}
         this.albumDialog(a);
         break;
-      case 'settings':settingsScreen(this.front(m));break;
-      case 'rules':infoScreen(this.front(m));break;
-      case 'checkin':case 'inventory':case 'energy':case 'rewards':case 'rescue':case 'exit-confirm':case 'advert':{
+      case 'settings':case 'rules':case 'get-tool':case 'energy':case 'rewards':case 'rescue':case 'exit-confirm':case 'advert':{
         const base=m.screen==='advert'?m.adReturn:undefined;
-        if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||base==='play'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
+        if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
         else if(m.modalBase==='levels')this.list({...m,screen:'levels'});
         else if(m.screen==='rewards'||m.modalBase==='album')this.list({...m,screen:'album'});
         else homeScreen(this.front(m));
         const viewport=rect(-this.frame.x,-this.frame.y,v.width,v.height);
-        if(base==='rescue'||base==='inventory'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
+        if(base==='rescue'||base==='get-tool'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
         this.targets=[];economyPanel({...this.front(m),viewport},this.rewardList);break;
       }
       case 'play':active=this.battle(m,a,now);break;
@@ -235,9 +233,13 @@ export class GameView {
     const grid=this.net.pending(visual.grid,now),{inner,innerWidth,panelPad}=g,total=this.originalBoard.total;
     const captured=total-(grid===visual.grid?visual.remaining:grid.reduce((n,k)=>n+Number(k>=0),0));
     const hy=g.tiny?3:7,small=w<345;
-    label(c,'动物捕捉器',8,hy+16,small?15:17,'#234337',750);
-    this.button(rect(w-187,hy,59,32),'⌂ 首页',{type:'home'});this.button(rect(w-122,hy,66,32),'音效：'+(m.sound?'开':'关'),{type:'sound'});
-    this.button(rect(w-50,hy,42,32),'重开',{type:'retry'});
+    const front=this.front(m);
+    energyBadge(front,rect(8,hy,72,32),true);
+    const titleSize=Math.max(9,Math.min(17,(w-235)/6));
+    label(c,'口袋动物捕捉',85,hy+16,titleSize,'#234337',750);
+    this.button(rect(w-147,hy,54,32),'⌂ 首页',{type:'home'});
+    this.button(rect(w-87,hy,42,32),'重开',{type:'retry'});
+    headerIcon(front,rect(w-39,hy,32,32),'settings');
     surface(c,g.field,13,'#fffef6','#ced9c7');
     label(c,'第 '+a.level.order+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
     label(c,captured+' / '+total+' 像素',inner+innerWidth,g.field.y+panelPad+8,11,'#506457',400,'right');
@@ -266,7 +268,6 @@ export class GameView {
       const p=center(t);if(w>380)drawSymbol(c,tool,p.x-15,p.y-6,15);label(c,toolNames[i],p.x+(w>380?8:0),p.y-6,11,colors[2],800,'center');
       label(c,'库存 '+m.inventory[tool],p.x,p.y+9,10,colors[2],500,'center');c.restore();this.target(t,{type:'tool',tool});
     }
-    this.button(g.inventory,'背包',{type:'inventory'},'#eef2e7','#365849',11,'#bdcdb6');
     surface(c,g.queuePanel,13,'#fffef6','#ced9c7');
     label(c,'捕捉球',inner,g.queuePanel.y+panelPad+7,12,'#234337',700);
     if(!immutable||this.queueInfo?.state!==r||this.queueInfo.grab!==m.grabMode||this.queueInfo.screen!==m.screen)this.queueInfo=inspectQueue(m,r);

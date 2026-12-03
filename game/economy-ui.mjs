@@ -3,8 +3,8 @@ import './economy.css';
 import {economyObserver} from '../packages/analytics/economy-events.mjs';
 import {createSessionCommands,createRuntimeSession,rewardRecoveryMessage} from './session-commands.mjs';
 import {openEconomy} from '../packages/economy/store.mjs';
-import {DEFAULT_CONFIG,TOOLS,TOOL_NAMES,copy,rewardText} from '../packages/economy/config.mjs';
-import {FINAL,reduceEconomy,energyView,dayKey,milestoneView} from '../packages/economy/model.mjs';
+import {DEFAULT_CONFIG,TOOL_NAMES,copy,rewardText} from '../packages/economy/config.mjs';
+import {FINAL,reduceEconomy,energyView,milestoneView} from '../packages/economy/model.mjs';
 import {createAdService} from '../packages/economy/ad-service.mjs';
 import {emptyLibrary,emptyPlayer} from '../packages/operations/model.mjs';
 import {planRescue,runtimeFor} from '../packages/runtime-rescue/index.mjs';
@@ -41,16 +41,32 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
   const runtimeSession=createRuntimeSession(view.state.sessions[view.state.activeSessionId]);
   const ad=createAdService(store,adAdapter);
   const adLabel=adAdapter?.kind==='simulated'?'测试广告':'广告';
-  const box=el('section','','economy-home'),energy=el('strong'),countdown=el('span'),message=el('p','','economy-message');message.setAttribute('role','status');
+  const message=el('p','','economy-message');
+  message.setAttribute('role','status');
+  $('frontStart').before(message);
+  const chipIds=['homeEnergy','gameEnergy'];
+  for(const id of chipIds){
+    $(id).onclick=()=>{
+      const e=energyView(view.state,view.config);
+      if(!e.enabled||e.value>=e.maximum){
+        const text=e.enabled?'体力已满':'体力系统已关闭';
+        message.textContent=text;$('status').textContent=text;return;
+      }
+      void advert('energy');
+    };
+  }
   async function resumeLatest(){
     if(working)return;
     try{acceptView(await store.read());const current=view.state.sessions[view.state.activeSessionId];if(!current)throw Error('挑战已在其他页面结束，请选择关卡重新挑战');runtimeSession.load(current);await onResume(session());render();}catch(e){showError(e);}
   }
-  const resume=button('继续未结束的挑战',resumeLatest),exitSaved=button('放弃未结束挑战',()=>action(async()=>{const current=view.state.sessions[view.state.activeSessionId];if(!await confirmChallenge({chargeable:current?.chargeable&&current.started}))return;await command('finish',{status:'exited'});}));
-  box.append(energy,countdown,button('广告补充体力',()=>advert('energy')),button('道具背包',inventoryDialog),button('每日签到',signInDialog),resume,exitSaved,message);$('frontStart').before(box);
+  const exitSaved=button('放弃未结束挑战',()=>action(async()=>{
+    const current=view.state.sessions[view.state.activeSessionId];
+    if(!current||!await confirmChallenge({chargeable:current.chargeable&&current.started}))return;
+    await command('finish',{status:'exited'});
+    document.getElementById('settingsPage')?.close();
+  }));
+  document.querySelector('#settingsPage .front-panel').append(exitSaved);
   const rewards=button('图鉴收集奖励',milestoneDialog);$('collectedText').after(rewards);
-  const gameInventory=el('div','','economy-gamebar');const bag=button('背包',inventoryDialog);bag.setAttribute('aria-label','道具背包');gameInventory.append(bag);$('toolHelp').after(gameInventory);
-  if(scope!=='official')box.prepend(el('p','测试模式 · 临时库存和奖励，不写入正式玩家数据'));
   const rescueDialog=dialog('挑战受阻 · 失败救援');rescueDialog.classList.add('challenge-confirm');rescueDialog.oncancel=e=>e.preventDefault();
   function session(){return runtimeSession.session;}
   function showError(e){message.textContent=e.message;if($('status'))$('status').textContent=e.message;}
@@ -60,10 +76,23 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     const recovery=rewardRecoveryMessage(next.result);if(recovery)message.textContent=recovery;
     render();return next;
   }
+  function updateStartButton(){
+    const start=$('frontStart'),active=Boolean(view.state.activeSessionId);
+    exitSaved.hidden=!active;
+    if(active){start.textContent='继续挑战';start.disabled=false;}
+    else if(start.textContent==='继续挑战')start.textContent=levels.length?'开始捕捉':'新关卡准备中';
+  }
   function render(){
-    const e=energyView(view.state,view.config);energy.textContent=e.enabled?`体力 ${e.value} / ${e.maximum}`:'体力系统已关闭';
-    const sec=Math.ceil(e.remainingMs/1000);countdown.textContent=e.enabled?(sec?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} 后恢复1点`:'体力已满'):'免费挑战';
-    resume.hidden=exitSaved.hidden=!view.state.activeSessionId;campaign?.acceptPlayer(view.player);onUpdate?.(view);
+    const e=energyView(view.state,view.config),sec=Math.ceil(e.remainingMs/1000);
+    const recovery=sec?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} 后恢复1点`:'体力已满';
+    for(const id of chipIds){
+      const chip=$(id);
+      $(id+'Value').textContent=e.enabled?`${e.value}/${e.maximum}`:'不限';
+      chip.disabled=!e.enabled;
+      chip.title=e.enabled?`补充体力 · ${recovery}`:'体力系统已关闭';
+      chip.setAttribute('aria-label',e.enabled?`补充体力，当前 ${e.value}/${e.maximum}，${recovery}`:'体力不限');
+    }
+    updateStartButton();campaign?.acceptPlayer(view.player);onUpdate?.(view);
     if(runtimeSession.stale(view.state))showError(Error('挑战已在其他页面更新，请刷新页面后继续未结束的挑战，以恢复最新进度'));
   }
   const command=createSessionCommands(session,async a=>{runtimeSession.ensureCurrent(view.state);const next=await store.dispatch(a);runtimeSession.committed(a,next.state);acceptView(next);return next;});
@@ -80,7 +109,20 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     message.textContent=r.status==='rewarded'?'完整观看，奖励已发放。':r.message??(r.status==='closed'?'已取消广告。':'广告未完成，未发放奖励。');const boardMessage=document.getElementById('status');if(boardMessage)boardMessage.textContent=message.textContent;return r;
   });}
   function closeButton(d){return button('关闭',()=>{d.close();d.remove();});}
-  function inventoryDialog(notice=''){const d=dialog('道具背包');if(typeof notice==='string'&&notice)d.append(el('p',notice,'economy-message'));for(const t of TOOLS){const row=el('div','','economy-row');row.append(el('span',`${TOOL_NAMES[t]} × ${view.state.inventory[t]}`),button(adLabel+'获取 +1',async()=>{d.close();d.remove();await advert(t);inventoryDialog(message.textContent);}));d.append(row);}const details=el('details'),summary=el('summary','获取与消耗记录（最近30笔）');details.append(summary);for(const r of view.state.ledger.slice(-30).reverse())details.append(el('p',`${new Date(r.at).toLocaleString()} · ${r.kind} · ${r.tool?TOOL_NAMES[r.tool]+' '+r.amount:JSON.stringify(r.tools??{})}`));d.append(details,closeButton(d));d.showModal();}
+  function offerTool(tool){
+    if(working||ad.busy||!Object.hasOwn(TOOL_NAMES,tool)||view.state.inventory[tool]>0)return;
+    const d=dialog('获取'+TOOL_NAMES[tool]);d.classList.add('challenge-confirm');
+    const notice=el('p',TOOL_NAMES[tool]+'已用完');notice.setAttribute('role','status');
+    const claim=button(adLabel+'获取 +1',async()=>{
+      if(claim.disabled||working)return;
+      claim.disabled=true;
+      const result=await advert(tool);
+      if(result?.status==='rewarded'){d.close();d.remove();}
+      else{notice.textContent=message.textContent;claim.disabled=false;}
+    });
+    d.addEventListener('close',()=>d.remove(),{once:true});
+    d.append(notice,actions(claim,closeButton(d)));d.showModal();
+  }
   function presentReward(d){
     // When every milestone is disabled, native autofocus would otherwise jump
     // to the sole enabled button at the very end of the scrollable list.
@@ -109,7 +151,6 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
       notice.setAttribute('role','status');notice.tabIndex=-1;d.children[0].after(notice);notice.focus?.();
     }
   }
-  function signInDialog(){const d=dialog('七日累计签到'),next=view.state.signIn.count%7;d.append(el('p',`累计签到 ${view.state.signIn.count} 天 · 中断不重置 · 今天${dayKey(Date.now())<=view.state.signIn.lastDay?'已领取或日期回退':'可领取'}`));view.config.signIn.forEach((r,i)=>d.append(el('p',`第${i+1}天：${rewardText(r)}${i===next?' · 下次领取':''}`)));const b=button('领取今日签到',()=>claimReward(d,b,{type:'sign-in'},signInDialog));b.disabled=dayKey(Date.now())<=view.state.signIn.lastDay;d.append(actions(b,closeButton(d)));return presentReward(d);}
   function milestoneDialog(){const d=dialog('图鉴分类收集奖励'),library=campaign?.library??emptyLibrary();for(const m of milestoneView(view.state,view.config,library,view.player)){const row=el('div','','economy-row');row.append(el('span',`${m.name} ${m.collected}/${m.count} · ${rewardText(m.reward)}`));const b=button(m.status==='claimed'?'已领取':m.status==='locked'?'未达成':'领取奖励',()=>claimReward(d,b,{type:'milestone',id:m.id},milestoneDialog));b.disabled=m.status!=='available';row.append(b);d.append(row);}d.append(closeButton(d));return presentReward(d);}
   function showRescue(){
     const s=session();if(!s)return;const blocked=adAdapter?.unavailable?.('revive')||(adAdapter?.kind==='simulated'&&!view.config.simulatedAds?'测试广告已关闭。':'');let reason=blocked||('观看'+adLabel+'可将两颗未完成球移至救援区。');let available=s.status==='rescue-pending'&&s.revives<s.reviveLimit&&!blocked&&!runtimeSession.stale(view.state);
@@ -136,7 +177,7 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     async checkpoint(runtime,history,tool,started=false){return command('checkpoint',{runtime,history,tool,started,operationId:tool?'use-'+crypto.randomUUID():undefined});},
     async finish(status){const r=await command('finish',{status});return r.result;},
     async fail(){const r=await command('fail');if(session().status==='rescue-pending'){showRescue();return 'pending';}return r.result.status;},
-    showRescue,advert,render,
+    showRescue,advert,render,offerTool,resumeLatest,updateStartButton,
     async reload(){acceptView(await store.read());},
     close(){stopRefresh();ad.cancel();store.close();},
     error:showError,

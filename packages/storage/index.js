@@ -11,7 +11,7 @@ export function saveProgress(storage,value){try{storage.setItem(KEYS.progress,JS
 export function saveInventory(storage,value){try{storage.setItem(KEYS.tools,JSON.stringify(value));}catch{}}
 export function exportSave(storage){return {format:'animal-catcher-save-v1',values:Object.fromEntries(Object.values(KEYS).map(key=>[key,storage.getItem(key)]))};}
 export function importSave(storage,input){
-  if(!input||input.format!=='animal-catcher-save-v1'||!input.values||typeof input.values!=='object')throw new Error('不是动物捕捉器存档');
+  if(!input||input.format!=='animal-catcher-save-v1'||!input.values||typeof input.values!=='object')throw new Error('不是口袋动物捕捉存档');
   const v=input.values;
   for(const key of Object.values(KEYS))if(v[key]!==null&&typeof v[key]!=='string')throw new Error('存档字段不完整');
   if(v[KEYS.progress]!==null){const p=JSON.parse(v[KEYS.progress]);if(!p||!Array.isArray(p.captured)||!p.captured.every(x=>validStock(x)&&x<30)||!Number.isInteger(p.unlocked)||p.unlocked<1||p.unlocked>30)throw new Error('进度数据无效');}

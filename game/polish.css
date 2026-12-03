@@ -3,13 +3,6 @@ body { --forest-ink:#234337; --forest-green:#27684f; }
 body :where(button,[role=button]){touch-action:manipulation}
 body button:focus-visible{outline:3px solid #267d86;outline-offset:2px}
 html #front {padding-block-start:max(14px,env(safe-area-inset-top));padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));padding-block-end:max(20px,env(safe-area-inset-bottom))}
-#front .economy-home {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:5px 8px;background:#f0f6eb;border:1px solid #c4d5bc;border-radius:14px;padding:10px;margin:10px 0}
-#front .economy-home strong{grid-column:1/3;text-align:left;font-size:18px;color:#21593d;font-variant-numeric:tabular-nums}
-#front .economy-home>span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
-#front .economy-home>p{grid-column:1/-1;margin:0}
-#front .economy-home>p:empty{display:none}
-#front .economy-home button{min-height:36px;padding:5px 2px;font-size:12px}
-#front .economy-home button[hidden]{display:none}
 #front #vibrationToggle{padding:10px 14px;min-height:44px;border:1px solid #bccdbd}
 #front #vibrationToggle[aria-pressed=true]{background:#2c7053;color:#fff}
 html body.screen-game main {--ball-side:clamp(44px,6dvh,55px);--reserve:480px;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));color:var(--forest-ink)}
@@ -32,15 +25,12 @@ body.screen-game .rescue-zone:not([hidden]){display:flex;align-items:center;just
 body.screen-game .rescue-zone h3{margin:0;font-size:12px}
 body.screen-game .rescue-zone .rescue-slots{gap:12px}
 body.screen-game .rescue-slots>.slot,body.screen-game .rescue-slots>.crate{width:var(--ball-side);height:var(--ball-side);aspect-ratio:1;border-radius:50%}
-html body.screen-game main .tool-panel {display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:3px 5px;align-items:stretch}
+html body.screen-game main .tool-panel {display:grid;grid-template-columns:minmax(0,1fr);gap:3px 5px;align-items:stretch}
 html body.screen-game main .tool-panel h2{grid-column:1/-1;font-size:11px;line-height:13px;margin:0}
 html body.screen-game main .tool-panel .tool-row{grid-area:2/1;margin:0}
 html body.screen-game main .tool-panel .tool-btn{display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;gap:0 2px;min-height:43px;font-size:11px}
 html body.screen-game main .tool-btn .tool-ico{font-size:15px;line-height:18px}
 html body.screen-game main .tool-btn small{grid-column:1/-1;line-height:13px;font-size:10px}
-html body.screen-game main .economy-gamebar{grid-area:2/2;display:grid;margin:0}
-html body.screen-game main .economy-gamebar button{min-height:43px;background:#eef2e7;border:1px solid #bdcdb6;padding:2px 4px;font-size:11px;line-height:1.25}
-html body.screen-game main #adPrompt{grid-column:1/-1}
 html body.screen-game main .queue-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:3px}
 html body.screen-game main .queue-heading h2{font-size:12px;margin:0}
 html body.screen-game main #queue{grid-template-rows:repeat(3,var(--ball-side));gap:4px 7px;margin:0}
@@ -76,7 +66,7 @@ body.screen-game .game-foot{display:flex;justify-content:space-between;align-ite
 body.screen-game .game-foot .status{text-align:start}
 @media(max-height:700px){
  html body.screen-game main .tool-panel h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- html body.screen-game main .tool-panel .tool-row,html body.screen-game main .economy-gamebar{grid-row:1}
+ html body.screen-game main .tool-panel .tool-row{grid-row:1}
  html body.screen-game main .slot-attached{display:grid;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:4px}
  html body.screen-game main .slot-attached h2{display:block;text-align:center;font-size:10px}
  html body.screen-game main .pressure-text{display:block;margin:0;line-height:13px}
@@ -124,7 +114,6 @@ body .end-dialog .first-capture canvas {image-rendering:pixelated}
  #front #homePage .front-grid {gap:8px}
  #front #homePage .front-grid button {min-height:42px}
  #front #homePage .front-note {margin:8px 0}
- #front #homePage .economy-home {padding:6px 8px;margin-block:6px}
 }
 
 /* Compact, centred choices in the player and standalone playtest. */
@@ -144,3 +133,58 @@ body .economy-dialog .confirm-actions .economy-button {
 }
 
 body dialog.challenge-confirm > p {white-space:pre-line}
+
+/* The energy and option controls share the safe header, separate from the primary action. */
+#front .front-head {min-height:44px;gap:10px}
+#front .front-head .icon-actions,.battle-actions {display:flex;align-items:center;gap:8px}
+#front .front-head .icon-button,html body.screen-game main header .icon-button {
+  display:grid;place-items:center;width:44px;height:44px;padding:9px;color:#426a50;
+  background:#fffaf2;border:1px solid #adc7ad;border-radius:12px;
+}
+.icon-button svg {display:block;width:23px;height:23px}
+#front .front-head .energy-chip,html body.screen-game main header .energy-chip {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;
+  padding:4px 8px;color:#335b42;border:1px solid #acc5a7;border-radius:20px;background:#fffdf3;
+  font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.energy-chip svg {width:16px;height:20px}
+.energy-chip b {display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;background:#4f8b64;font-size:15px;line-height:1}
+.energy-chip:disabled b {display:none}
+#front #homePage .hero {margin-bottom:0}
+#front #homePage .hero h1 {line-height:1.2}
+#homeAnimalName:empty,.economy-message:empty {display:none}
+html body.screen-game main header {display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:4px}
+html body.screen-game main header h1 {font-size:clamp(13px,3.7vw,18px);letter-spacing:0;white-space:nowrap}
+html body.screen-game main header .battle-actions {flex-wrap:nowrap;gap:4px}
+html body.screen-game main header .energy-chip {font-size:12px;gap:2px;padding-inline:5px}
+html body.screen-game main header .icon-button {width:36px;height:36px;padding:7px}
+html body.screen-game main header .icon-button svg {width:20px;height:20px}
+
+dialog.game-settings {
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;
+  width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto;padding:16px;border:2px solid #a4c7aa;border-radius:20px;
+  background:#fffdf4;color:#294c35;box-shadow:0 8px 32px #1b372c47;
+}
+.game-settings::backdrop {background:#14241dcc}
+.game-settings h2 {text-align:center;margin:0 0 12px;font-size:22px}
+.audio-options {display:grid;gap:8px}
+.game-settings button {min-height:40px}
+.audio-options button,.game-settings .settings-close {border:1px solid #b8ccb6;background:#eef5e7;color:#33583e}
+.audio-options button[aria-pressed="true"] {background:#dcefdc;border-color:#91b99d}
+.game-settings .more-settings {margin:10px 0}
+.game-settings summary {cursor:pointer;font-weight:650;padding:8px 3px}
+.game-settings .front-panel {margin:4px 0 8px;padding:0;border:0;box-shadow:none;background:transparent}
+.game-settings .front-panel p {font-size:13px}
+.game-settings .settings-close {display:block;min-width:104px;margin:10px auto 0;font-weight:700}
+
+/* Give the opening illustration the spare space between the controls and the bottom inset. */
+#front:has(#homePage.active) {display:flex;flex-direction:column}
+#front #homePage.active {display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;padding-block:12px}
+#front #homePage .hero {margin:0;padding-block:clamp(14px,3dvh,28px)}
+#front #homePage .mascot {
+  --art-size:clamp(112px,29dvh,248px);
+  width:min(90%,var(--art-size));height:var(--art-size);margin:10px auto;
+}
+#front #homeAnimal>.album-art {display:block;width:var(--art-size);height:var(--art-size);max-width:100%;object-fit:contain}
+body.screen-game #front:has(#homePage.active) {display:none}

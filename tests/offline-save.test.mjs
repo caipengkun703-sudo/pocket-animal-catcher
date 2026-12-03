@@ -7,7 +7,7 @@ import {createPlayerSave,backupOf,PREF_KEYS,SAVE_METADATA} from '../packages/pla
 import {openPlayerDB} from '../packages/operations/player-store.mjs';
 import {emptyPlayer} from '../packages/operations/model.mjs';
 import {openEconomy} from '../packages/economy/store.mjs';
-import {newEconomy,reduceEconomy} from '../packages/economy/model.mjs';
+import {newEconomy} from '../packages/economy/model.mjs';
 import {DEFAULT_CONFIG} from '../packages/economy/config.mjs';
 
 const now=Date.UTC(2026,10,29,12);
@@ -46,8 +46,7 @@ test('reads existing V0.24.1 records without granting inventory or changing name
 test('restores complete save, retains prior data, leaves unrelated catalogs, scopes and settings untouched',async()=>{
   const source=await setup(),dest=await setup();
   source.bag.set(PREF_KEYS.vibration,'on');source.bag.set(PREF_KEYS.sound,'off');
-  const e=newEconomy(DEFAULT_CONFIG,now),p=collection();
-  const {state}=reduceEconomy(e,{type:'sign-in'},{now,config:DEFAULT_CONFIG,library:catalog,player:p});
+  const p=collection(),state=JSON.parse(readFileSync(new URL('./fixtures/player-v0263-signin.json',import.meta.url),'utf8')).economy;
   await source.put('economy',state);await source.put('player',p);
   await dest.put('player',collection('second','cow'));dest.bag.set('unrelated','keep');
   const before=await dest.save.export(),file=JSON.parse(JSON.stringify(await source.save.export()));
@@ -75,7 +74,7 @@ test('broken checksum, invalid receipt/state, newer version or historical backup
 test('corrupt records block startup; diagnostic exports original data and a previous checkpoint recovers',async()=>{
   const {indexedDB,put,save}=await setup();
   const e=await openEconomy({indexedDB,name,now:()=>now});const initial=await e.read();
-  await e.dispatch({type:'sign-in'});await put('economy',{version:89});e.close();
+  await e.dispatch({type:'ad-begin',id:'backup-check',scene:'net',provider:'platform'});await put('economy',{version:89});e.close();
   await assert.rejects(save.start());assert.equal((await save.diagnostic()).data.economy.version,89);
   await save.restore(await save.prepareRecovery('checkpoint'));
   assert.deepEqual((await save.export()).data.economy,initial.state);await save.start();
@@ -91,7 +90,7 @@ test('unfinished settings projection after storage failure is durably retried be
 test('concurrent progress or settings changes invalidate the pending confirmation; old tab cannot write after restore',async()=>{
   const {save,indexedDB,bag}=await setup(),economy=await openEconomy({indexedDB,name,now:()=>now});
   await economy.read();const file=await save.export();const prepared=await save.prepare(file);
-  await economy.dispatch({type:'sign-in'});await assert.rejects(save.restore(prepared),/确认期间/);
+  await economy.dispatch({type:'ad-begin',id:'backup-check',scene:'net',provider:'platform'});await assert.rejects(save.restore(prepared),/确认期间/);
   const again=await save.prepare(file);bag.set(PREF_KEYS.sound,'off');await assert.rejects(save.restore(again),/确认期间/);
   await save.restore(await save.prepare(file));
   await assert.rejects(economy.dispatch({type:'read'}),/其他页面恢复/);

@@ -56,7 +56,7 @@ async function verify(){
     const invoice=fileURLToPath(new URL('./'+folder+'/preview-info.json',import.meta.url));
     const directory=fileURLToPath(new URL('./'+build,import.meta.url));
     const result=await verifyCandidateReceipt(invoice,directory);
-    await writeFile(new URL('../docs/v0263/'+report+'.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
+    await writeFile(new URL('../docs/v0263.1/'+report+'.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
     console.log(build+': '+result.packages.length+' packages, '+result.total+' bytes verified');
   }
 }

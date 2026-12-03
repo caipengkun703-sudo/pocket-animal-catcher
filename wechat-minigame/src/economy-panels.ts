@@ -59,13 +59,13 @@ declare const __WECHAT_DEV_ADS__:boolean;
 export function economyPanel(s:Panel,scroll?:PanelScroll){
   const {c,m,w,h}=s,e=m.economy;
   const headings:Partial<Record<ViewModel['screen'],string>>={
-    checkin:'七日累计签到',inventory:'道具背包',energy:e?.energy.value===0?'体力不足':'补充体力',
+    settings:'设置',rules:'玩法说明','get-tool':'获取'+(m.requestedTool?toolNames[m.requestedTool]:'道具'),energy:e?.energy.value===0?'体力不足':'补充体力',
     rewards:'图鉴分类收集奖励',rescue:'挑战受阻 · 失败救援',advert:'测试广告', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={checkin:438,inventory:435,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const heights:Partial<Record<ViewModel['screen'],number>>={settings:244,rules:343,'get-tool':170,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
   const viewport=s.viewport??box(0,0,w,h);
   surface(c,viewport,0,'rgba(20,35,29,.80)');
-  const natural=m.screen==='inventory'?(e?.simulatedAds?276:245):m.screen==='rescue'?(e?.simulatedAds?316:270):m.screen==='exit-confirm'?320:494;
+  const natural=['settings','get-tool','rules'].includes(m.screen)?342:m.screen==='rescue'?(e?.simulatedAds?316:270):m.screen==='exit-confirm'?320:494;
   const width=Math.min(natural,w*.95),height=Math.min(h-14,heights[m.screen]??280);
   // The page sits below the WeChat capsule. Centre the modal on the screen
   // itself, constraining it to the safe page only when it would overlap an edge.
@@ -83,6 +83,22 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     control(s,box(center-gap/2-bw,footer,bw,44),first,a);
     control(s,box(center+gap/2,footer,bw,44),second,b);
   };
+  if(m.screen==='settings'){
+    control(s,box(left,y+55,inner,43),'背景音乐：'+(m.music===false?'关':'开'),{type:'music'});
+    control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
+    label(c,'微信小游戏 V0.26.3.1',center,y+170,12,secondary,500,'center');
+    close();return;
+  }
+  if(m.screen==='rules'){
+    const lines=['三行四列：从每列最上方选择捕捉球。','按颜色捕捉：球的数字表示剩余容量。','同色像素从暴露的外层飞入对应的球。','五个槽位：未装满的球会留在槽中。','绑定球须双双露出，并有两个空槽。','捕捉完所有像素，即可收集对应动物。'];
+    const row=(footer-y-60)/lines.length;
+    lines.forEach((text,i)=>{
+      const ry=y+52+i*row;
+      surface(c,box(left,ry,inner,row-4),9,'#f2f9ec');
+      label(c,text,left+8,ry+(row-4)/2,Math.min(14,(inner-16)/text.length),secondary,500);
+    });
+    close();return;
+  }
   if(!e){wrapped(c,'运营存档尚未读取。',left,y+72,inner);close();return;}
   const centered=(message:string,at:number,size=14)=>wrapped(c,message,center,at,inner,size,20,secondary,'center');
   const adLabel=e.simulatedAds?'测试广告':'广告';
@@ -95,25 +111,11 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+142,13);
       pair(adLabel+'补充体力',n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,'关闭',{type:'back'});break;
     }
-    case 'inventory':{
-      const row=(footer-y-58)/4,buttonWidth=e.simulatedAds?120:98;
-      for(const [i,t] of (Object.keys(toolNames) as Tool[]).entries()){
-        const cy=y+60+(i+.5)*row;
-        label(c,toolNames[t]+' × '+m.inventory[t],left,cy,16,green,600);
-        control(s,box(left+inner-buttonWidth,cy-22,buttonWidth,44),adLabel+'获取 +1',{type:'ad',scene:t});
-        line(c,left,cy+row*.49,inner);
-      }
-      close();break;
-    }
-    case 'checkin':{
-      const sign=e.signIn;
-      label(c,'累计签到 '+sign.count+' 天 · 中断不重置 · '+(sign.claimedToday?'今天已领取':'今天可领取'),left,y+76,13,secondary);
-      const gap=(footer-y-134)/7;
-      for(const [i,reward] of sign.rewards.entries()){
-        const cy=y+110+i*gap,upcoming=i===sign.count%7;
-        wrapped(c,'第'+(i+1)+'天：'+reward+(upcoming?' · 下次领取':''),left,cy,inner,13,18);
-      }
-      pair(sign.claimedToday?'今天已领取':'领取今日签到',sign.claimedToday?undefined:{type:'claim-signin'},'关闭',{type:'back'});break;
+    case 'get-tool':{
+      const tool=m.requestedTool;
+      if(!tool){close();break;}
+      centered('当前库存：'+m.inventory[tool],y+74);
+      pair(adLabel+'获取 +1',m.inventory[tool]===0?{type:'ad',scene:tool}:undefined,'关闭',{type:'back'});break;
     }
     case 'rewards':{
       const rows=e.milestones.filter(v=>!m.categoryId||v.categoryId===m.categoryId);

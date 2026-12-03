@@ -47,7 +47,7 @@ test('a bad V2 package cannot change the original catalog or player',async()=>{
 for(const [start,other] of [[v1,v2],[v2,v1]])test('frozen '+start+' session resumes and unlocks through '+other,async()=>{
   const source=await openCampaignContent(start,packageFor),from=await economy(source);
   const e=source.library.entries[0],id='edition-active';
-  await from.dispatch({type:'sign-in'});
+  await assert.rejects(from.dispatch({type:'sign-in'}),/已停用/);
   await from.dispatch({type:'begin',id,levelId:e.levelId});
   const one=pick(e.level,initialRuntime(e.level),0);
   await from.dispatch({type:'checkpoint',sessionId:id,expectedRevision:0,runtime:one,started:true});

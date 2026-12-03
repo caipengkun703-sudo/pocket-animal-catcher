@@ -2,13 +2,15 @@
 // keep the same subjects and colors without depending on a phone's emoji font.
 import {circle,line,roundPath,type Ctx} from './paint';
 
-type SymbolName='map'|'book'|'paw'|'settings'|'undo'|'extra'|'grab'|'net'|'celebrate';
+type SymbolName='energy'|'map'|'book'|'paw'|'settings'|'undo'|'extra'|'grab'|'net'|'celebrate';
 export function drawSymbol(c:Ctx,name:SymbolName,x:number,y:number,size:number) {
   c.save();c.translate(x,y);c.scale(size/20,size/20);c.lineJoin='round';c.lineCap='round';c.lineWidth=1.2;
   const path=(points:number[][],fill:string,edge?:string)=>{
     c.beginPath();c.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))c.lineTo(p[0],p[1]);c.closePath();c.fillStyle=fill;c.fill();if(edge){c.strokeStyle=edge;c.stroke();}
   };
   switch(name) {
+    case 'energy':
+      path([[1,-9],[-6,2],[-1,2],[-3,9],[7,-3],[2,-3],[4,-9]],'#edbd53','#aa822f');break;
     case 'map':
       path([[-9,-5],[-3,-8],[3,-5],[9,-8],[9,6],[3,9],[-3,6],[-9,9]],'#8bc7ee','#699ebb');
       path([[-3,-8],[3,-5],[3,9],[-3,6]],'#90b0db');

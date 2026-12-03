@@ -59,14 +59,23 @@ test('economy UI: read after another page changes a board cannot lend its revisi
   h.dispatch({type:'checkpoint',sessionId:old.id,expectedRevision:0,runtime:expanded(old),started:true});await h.ui.reload();
   assert.equal(h.ui.view.state.sessions[old.id].revision,1);assert.equal(h.ui.session.revision,0);
   await assert.rejects(h.ui.checkpoint(old.runtime,[]),/恢复最新进度/);assert.equal(h.state.sessions[old.id].runtime.slots.length,6);
-  await h.d.button('继续未结束的挑战').click();assert.equal(h.calls.resume[0].revision,1);assert.equal(h.ui.session.revision,1);
+  await h.ui.resumeLatest();assert.equal(h.calls.resume[0].revision,1);assert.equal(h.ui.session.revision,1);
   await h.ui.checkpoint(h.ui.session.runtime,[]);assert.equal(h.state.sessions[old.id].revision,2);h.ui.close();
 });
-test('economy UI: signing in on a stale game page cannot overwrite another page progress',async()=>{
-  const h=await harness();await h.ui.begin(0);const old=copy(h.ui.session);
+test('economy UI: an old sign-in and its inventory survive while new claims and stale board writes are blocked',async()=>{
+  const h=await harness({prepare(initial){
+    initial.dispatch({type:'read'});const saved=initial.state;
+    saved.signIn={count:2,lastDay:20261202};saved.inventory.undo++;
+    saved.ledger.push({id:'legacy-day-2',kind:'sign-in',at:saved.clock,tools:{undo:1}});
+  }});
+  await h.ui.begin(0);const old=copy(h.ui.session);
   h.dispatch({type:'checkpoint',sessionId:old.id,expectedRevision:0,runtime:expanded(old)});
-  await h.d.button('每日签到').click();await h.d.button('领取今日签到').click();
-  assert.equal(h.state.signIn.count,1);assert.equal(h.ui.session.revision,0);await assert.rejects(h.ui.checkpoint(old.runtime,[]),/恢复最新进度/);
+  assert.equal(h.d.button('每日签到'),undefined);assert.equal(h.d.button('领取今日签到'),undefined);
+  assert.throws(()=>h.dispatch({type:'sign-in'}));
+  await h.ui.reload();
+  assert.deepEqual(h.state.signIn,{count:2,lastDay:20261202});assert.equal(h.state.inventory.undo,4);
+  assert.equal(h.state.ledger.filter(e=>e.kind==='sign-in').length,1);
+  assert.equal(h.ui.session.revision,0);await assert.rejects(h.ui.checkpoint(old.runtime,[]),/恢复最新进度/);
   assert.equal(h.state.sessions[old.id].runtime.slots.length,6);h.ui.close();
 });
 test('economy UI: inventory ad refresh never advances the loaded board revision',async()=>{
@@ -79,7 +88,7 @@ test('economy UI: stale home abandon fails safely and explicit restoration permi
   const h=await harness();await h.ui.begin(0);const old=copy(h.ui.session);
   h.dispatch({type:'checkpoint',sessionId:old.id,expectedRevision:0,runtime:expanded(old),started:true});await h.ui.reload();
   await h.d.button('放弃未结束挑战').click();assert.equal(h.state.activeSessionId,old.id);assert.equal(h.state.energy.value,5);
-  await h.d.button('继续未结束的挑战').click();await h.d.button('放弃未结束挑战').click();assert.equal(h.state.activeSessionId,null);assert.equal(h.state.energy.value,4);assert.equal(h.state.ledger.filter(r=>r.kind==='settlement').length,1);h.ui.close();
+  await h.ui.resumeLatest();await h.d.button('放弃未结束挑战').click();assert.equal(h.state.activeSessionId,null);assert.equal(h.state.energy.value,4);assert.equal(h.state.ledger.filter(r=>r.kind==='settlement').length,1);h.ui.close();
 });
 test('economy UI: serialized local writes advance only their committed board revisions',async()=>{
   const h=await harness();await h.ui.begin(0);const runtime=copy(h.ui.session.runtime);

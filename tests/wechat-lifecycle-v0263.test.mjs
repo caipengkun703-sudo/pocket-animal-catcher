@@ -30,10 +30,10 @@ const readNewest=storage=>new SaveJournal(storage).read();
 
 test('存档 V2 主档和备用档各自独立读取，两个均损坏时保留原值',()=>{
   const {storage,save}=initial(),previous=KEY+'.previous';
-  storage.set(previous,12);
-  const good=new OperationsSession([entry],storage);ok(good.signIn());assert.equal(good.presentation().signIn.count,1);
+  storage.set(KEY,JSON.stringify(JSON.parse(readFileSync(new URL('./fixtures/player-v0263-signin.json',import.meta.url),'utf8'))));storage.set(previous,12);
+  const good=new OperationsSession([entry],storage);assert.equal(good.economy.signIn.count,8);assert.equal(good.stats.inventory.net,5);
   const primary=storage.get(KEY);storage.set(previous,primary);storage.set(KEY,{bad:true});
-  const recovered=new OperationsSession([entry],storage);assert.equal(recovered.presentation().signIn.count,1);
+  const recovered=new OperationsSession([entry],storage);assert.equal(recovered.economy.signIn.count,8);
   ok(recovered.start(entry.levelId));
   storage.set(KEY,false);storage.set(previous,true);const blocked=new OperationsSession([entry],storage);
   assert.equal(blocked.start(entry.levelId).ok,false);
@@ -65,12 +65,17 @@ test('分块快照在三个分块、备份指针、主指针的任一写入失�
   }
 });
 
-test('主指针已经持久化后宿主报告异常，已处理的签到不重复发放',()=>{
+test('主指针已经持久化后宿主报告异常，已完成的道具广告仅发一次',async()=>{
   const {storage}=initial(),s=new OperationsSession([entry],storage),set=storage.set.bind(storage);
   storage.set=(k,v)=>{set(k,v);if(k===KEY)throw Error('已写入后报告故障');};
-  ok(s.signIn());assert.equal(s.signIn().ok,false);storage.set=set;
-  const restored=new OperationsSession([entry],storage);assert.equal(restored.presentation().signIn.count,1);
-  assert.equal(restored.signIn().ok,false);
+  const dispatch=action=>s.adStore.dispatch({id:'net-receipt',...action});
+  await dispatch({type:'ad-begin',scene:'net',provider:'platform'});
+  await dispatch({type:'ad-state',state:'playing'});await dispatch({type:'ad-state',state:'completed'});
+  await dispatch({type:'ad-claim'});storage.set=set;
+  const restored=new OperationsSession([entry],storage);
+  assert.equal(restored.stats.inventory.net,4);
+  assert.equal((await restored.adStore.dispatch({type:'ad-claim',id:'net-receipt'})).result.alreadyClaimed,true);
+  assert.equal(restored.stats.inventory.net,4);
 });
 
 test('三代分块轮转后仅保留最近两个完整版本，转小档后释放过期分块',()=>{

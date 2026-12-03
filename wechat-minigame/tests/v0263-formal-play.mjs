@@ -55,7 +55,8 @@ try{
       const total=reference.grid.filter(x=>x>=0).length,seen=new Set();let bonds=geometry(reference.queue);
       assert.deepEqual(initial.runtime,reference);validateTransitions({},bonds,[],report.bondTrace,0);
       const labels=await h.labels();assert(!labels.some(l=>l.t.includes('等待')));
-      for(const name of ['捕捉槽位','背包','捕捉球','提示']){
+      assert(!labels.some(l=>l.t==='背包'));
+      for(const name of ['捕捉槽位','+1槽','捕捉网','捕捉球','提示']){
         const label=await h.label(name);assert(label.x>=0&&label.x<=width&&label.y>=capsuleBottom&&label.y<=height-bottom,name);
       }
       await h.page.screenshot({path:join(output,'start.png')});

@@ -75,10 +75,8 @@ export async function loadCampaign(){
     const upcoming=access.find(e=>e.accessible&&!e.completed);
     const featured=animal??library.animals.find(a=>a.animalId===upcoming?.animalId);
     $('homeAnimal').replaceChildren(featured?picture(library,featured,!animal):element('span','动物图鉴','album-placeholder'));
-    $('homeAnimalName').textContent=!entries.length?'新关卡准备中':animal?'最近捕捉：'+animal.name:'选择正式关卡，开启动物收集';
-    $('frontCount').textContent=`已收集 ${t.collected} / ${t.planned} · 当前开放 ${t.opened} 种动物`;
+    $('homeAnimalName').textContent=!entries.length?'新关卡准备中':animal?'最近捕捉：'+animal.name:'';
     $('frontStart').disabled=!entries.length;$('frontStart').textContent=entries.length?'开始捕捉':'新关卡准备中';
-    document.querySelector('#homePage > .front-note').textContent=`规划 ${t.planned} 种动物 · 开放收集 ${t.openedCollected} / ${t.opened} · 数据仅保存在本浏览器`;
     $('levelCards').replaceChildren(...access.map((entry,i)=>{
       const e=testProfile?.anyLevel?{...entry,accessible:true}:entry;
       const b=element('button','','level-card'+(e.accessible?'':' locked')),a=library.animals.find(a=>a.animalId===e.animalId);

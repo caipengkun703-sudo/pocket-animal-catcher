@@ -24,7 +24,7 @@ export function invitationLink(location){
 }
 export async function shareGame(url,nav,copy){
   if(nav.share){
-    try{await nav.share({title:'动物捕捉器',url});return '已打开系统分享';}
+    try{await nav.share({title:'口袋动物捕捉',url});return '已打开系统分享';}
     catch(error){if(error.name==='AbortError')return '已取消分享';}
   }
   await copy(url);return '已复制游戏链接';

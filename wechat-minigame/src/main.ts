@@ -3,7 +3,7 @@ import type {ActionResult} from './session';
 import {OperationsSession} from './operations-session';
 import {DEFAULT_CONFIG} from '../../packages/economy/config.mjs';
 import {TestVideo,rewardedAds} from './rewarded-ads';
-import type {AdScene,AdState,EconomyPresentation} from './view-model';
+import type {AdScene,AdState,EconomyPresentation,Tool} from './view-model';
 declare const __WECHAT_DEV_ADS__:boolean;
 declare const __WECHAT_ENERGY__:boolean;
 import {GameView} from './view';
@@ -20,6 +20,7 @@ const MUSIC='animal-catcher.wechat.preferences.music.v1';
 
 function startGame(host:WxPlatform) {
   ensureRuntimeCompatibility();
+  host.onShareAppMessage?.(()=>({title:'口袋动物捕捉'}));
   // wx makes the first created canvas the screen. All textures use createImage.
   const canvas=host.createCanvas();
   const ctx=canvas.getContext('2d');
@@ -46,7 +47,8 @@ function startGame(host:WxPlatform) {
   const images=new GalleryImages(host,invalidate);
   const view=new GameView(ctx,path=>images.get(path),cue=>audio.play(cue),
     (width,height)=>host.createOffscreenCanvas?.({type:'2d',width,height})??null,path=>images.status(path));
-  let modalBase:NonNullable<ViewModel['modalBase']>='home',categoryId='',adReturn:'rescue'|'inventory'|'energy'|'play'|'home'='home',exitTo:Screen='levels';
+  let modalBase:NonNullable<ViewModel['modalBase']>='home',categoryId='',adReturn:NonNullable<ViewModel['adReturn']>='energy',exitTo:Screen='levels';
+  let requestedTool:Tool|undefined;
   let cachedEconomy:EconomyPresentation|undefined,cachedLedger:unknown,tick=-1;
   let countdown:ReturnType<typeof setTimeout>|undefined;
   let hintColumn:number|null=null;
@@ -78,7 +80,7 @@ function startGame(host:WxPlatform) {
         :presentation;
       cachedLedger=session.economy;tick=second;
     }
-    return {immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    return {immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>session.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
@@ -96,8 +98,9 @@ function startGame(host:WxPlatform) {
       animating=view.draw(model(),display.view,now);
     }
     images.endFrame();
-    audio.setScene(['play','rescue','exit-confirm'].includes(screen)||screen==='advert'&&adReturn==='rescue'||screen==='inventory'&&modalBase==='play'?'battle':'home');
-    if(!countdown&&(screen==='home'||screen==='energy')&&cachedEconomy?.energy.enabled&&cachedEconomy.energy.remainingMs>0){
+    const overBattle=['advert','get-tool','settings','energy'].includes(screen)&&modalBase==='play';
+    audio.setScene(overBattle||['play','rescue','exit-confirm'].includes(screen)||screen==='advert'&&adReturn==='rescue'?'battle':'home');
+    if(!countdown&&(['home','levels','album','play','energy'].includes(screen))&&cachedEconomy?.energy.enabled&&cachedEconomy.energy.remainingMs>0){
       countdown=setTimeout(()=>{countdown=undefined;invalidate();},1000);
     }
     if((animating||settling)&&!animationTime.paused)invalidate();
@@ -121,7 +124,9 @@ function startGame(host:WxPlatform) {
   }
   async function showAd(scene:AdScene){
     if(ads.busy)return;
-    if(screen!=='rescue'&&screen!=='energy'&&screen!=='inventory'&&screen!=='play'&&screen!=='home')return;
+    if(screen!=='rescue'&&screen!=='energy'&&screen!=='get-tool')return;
+    if((screen==='rescue'&&scene!=='revive')||(screen==='energy'&&scene!=='energy'))return;
+    if(screen==='get-tool'&&(!requestedTool||scene!==requestedTool||session.stats.inventory[requestedTool]>0))return;
     adScene=scene;adReturn=screen;adState='loading';adReady=false;
     if(adAdapter){animationTime.pause('advert');audio.setAdvertActive(true);}
     if(simulator){screen='advert';invalidate();}
@@ -130,7 +135,8 @@ function startGame(host:WxPlatform) {
       screen=adReturn;
       if(result.status==='rewarded'){
         if(scene==='revive'){screen='play';view.resetEffects();note('救援成功');}
-        else note(scene==='energy'?'体力已补充':'道具已放入背包');
+        else if(scene==='energy')note('体力已补充');
+        else {screen='play';requestedTool=undefined;note('已获得道具');}
       }else note(result.message??(result.status==='closed'?'已提前关闭，本次未领奖':'广告暂不可用，请稍后再试'));
     }catch(error){screen=adReturn;note(error instanceof Error?error.message:'奖励保存失败，请重试');}
     finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}invalidate();}
@@ -156,11 +162,11 @@ function startGame(host:WxPlatform) {
         hintColumn=session.firstLegalColumn();
         note(hintColumn===null?'当前没有可选的球':'金框标出当前可选的球');break;
       }
-      case 'rules': leave('rules');break;
-      case 'energy': modalBase='home';screen='energy';break;
+      case 'settings':case 'rules':case 'energy':
+        if(screen==='home'||screen==='play'||screen==='levels'||screen==='album'){modalBase=screen;screen=action.type;}
+        break;
       case 'rewards':modalBase='album';screen='rewards';break;
       case 'category':categoryId=action.categoryId;break;
-      case 'claim-signin':{const result=session.signIn();note(result.message||'签到成功');break;}
       case 'claim-milestone':{const result=session.claimMilestone(action.id);note(result.message||'已领取图鉴奖励');break;}
       case 'ad':void showAd(action.scene);break;
       case 'close-ad':case 'sim-close':ads.cancel();break;
@@ -177,9 +183,7 @@ function startGame(host:WxPlatform) {
         leave(exitTo);break;
       }
       case 'cancel-exit':screen='play';break;
-      case 'inventory': modalBase=screen==='play'?'play':'home';screen='inventory';break;
       case 'locate':view.locateCurrent();break;
-      case 'settings': case 'checkin': leave(action.type);break;
       case 'sound': {
         const enabled=!audio.enabled;
         try{storage.set(SOUND,enabled?'on':'off');audio.setEnabled(enabled);if(enabled)audio.play('tap');}
@@ -198,14 +202,14 @@ function startGame(host:WxPlatform) {
         if(screen==='advert'){ads.cancel();break;}
         if(screen==='exit-confirm'){screen='play';break;}
         if(screen==='rescue')break;
-        if(screen==='inventory'||screen==='energy'||screen==='rewards'){screen=modalBase;break;}
+        if(['get-tool','energy','rewards','settings','rules'].includes(screen)){screen=modalBase;requestedTool=undefined;break;}
         go(screen==='detail'?'album':screen==='play'?'levels':'home');break;
       case 'home': case 'levels': case 'album': go(action.type);break;
       case 'detail': selectedId=action.animalId;screen='detail';toast='';break;
       case 'pick': case 'tool': {
         if(screen!=='play'||view.netBusy(animationTime.now()))return;
         if(action.type==='tool'&&session.stats.inventory[action.tool]<=0){
-          modalBase='play';screen='inventory';break;
+          requestedTool=action.tool;modalBase='play';screen='get-tool';break;
         }
         if(action.type==='tool'&&(action.tool==='extra'||action.tool==='net')&&view.effectsActive(animationTime.now())){
           note('请等本次捕捉完成');break;
@@ -287,6 +291,6 @@ function startGame(host:WxPlatform) {
   resize(false);redraw();
 }
 try{startGame(wx);}catch(error){
-  if(typeof __WECHAT_DEV_ADS__!=='undefined'&&__WECHAT_DEV_ADS__)console.error('动物捕捉器启动失败',error);
+  if(typeof __WECHAT_DEV_ADS__!=='undefined'&&__WECHAT_DEV_ADS__)console.error('口袋动物捕捉启动失败',error);
   wx.showModal?.({title:'启动失败',content:'请重新打开小游戏。',showCancel:false});
 }

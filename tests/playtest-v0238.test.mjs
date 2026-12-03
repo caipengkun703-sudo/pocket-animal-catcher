@@ -54,7 +54,7 @@ test('free selection grants access without pre-seeding any completions; win surv
 });
 test('reset and backup target only the internal player, preserving profile and official inventory',async()=>{
   const {formal,internal,id}=await fixture();
-  await formal.dispatch({type:'sign-in'});const before=await formal.read();
+  await formal.dispatch({type:'ad-begin',id:'backup-check',scene:'net',provider:'platform'});const before=await formal.read();
   await internal.dispatch({type:'begin',id:'internal-round',levelId:id});
   const admin=internal.playtest,profile=await admin.saveProfile({...await admin.readProfile(),tutorial:false});
   const data=await admin.backup();assert.equal(data.economy.activeSessionId,'internal-round');assert.equal(data.settings.tutorial,false);

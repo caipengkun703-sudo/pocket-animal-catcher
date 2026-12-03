@@ -71,15 +71,15 @@ test('internal statistics count final sessions separately from offered rescue an
   assert.equal(row.firstResult,'won');assert.equal(row.tools,1);assert.match(summaryCsv(report),/meanSettledDurationMs/);
 });
 
-test('a running game aborts a sign-in after the live record is lost, preserving its valid snapshot',async()=>{
+test('a running game aborts a reward transaction after the live record is lost, preserving its valid snapshot',async()=>{
   const indexedDB=new IDBFactory(),name='late-corruption',db=await openPlayerDB(indexedDB,name);
   const economy=await openEconomy({name,indexedDB});const storage={getItem:()=>null};
   const adapter=await openBrowserSave({indexedDB,name,storage});
   try{
-    await economy.read();await economy.dispatch({type:'sign-in'});
+    await economy.read();await economy.dispatch({type:'ad-begin',id:'backup-check',scene:'net',provider:'platform'});
     const original=await adapter.checkpoint('checkpoint');assert.ok(original);
     await new Promise((ok,no)=>{const tx=db.transaction('economy','readwrite');tx.objectStore('economy').delete('current');tx.oncomplete=ok;tx.onabort=()=>no(tx.error);});
-    await assert.rejects(economy.dispatch({type:'sign-in'}),/记录缺失/);
+    await assert.rejects(economy.dispatch({type:'ad-state',id:'backup-check',state:'closed'}),/记录缺失/);
     assert.deepEqual(await adapter.checkpoint('checkpoint'),original);
   }finally{db.close();economy.close();adapter.close();}
 });

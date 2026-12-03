@@ -26,7 +26,7 @@ function harness({official=false,existing=null,confirm=true}={}){
     report:null,bondsActivated:0,bondTrySignature:'',freshBondIds:new Set(),queue:null,slots:null,
     rescueSlots:[null,null],completedBalls:[],extraMode:0,grabMode:false,netBusy:false,undoHistory:[],pendingAd:null,
     active:0,arrivals:0,pressureLevel:0,done:false,highlight:false,hintIndex:-1,
-    $:node,clearMotion(){calls.clear++;},render(){calls.render++;},stopHomeMusic(){},
+    $:node,clearMotion(){calls.clear++;},render(){calls.render++;},playHomeMusic(){},
     restoreState(state){calls.restored.push(structuredClone(state));},pump(){calls.pump++;},
     confirmChallenge:async()=>confirm,window:{scrollTo(){}},document:{querySelectorAll:()=>[],querySelector:()=>node('main'),body:{classList:{add(){}}}},
     generate(grid,seed,difficulty){calls.generate.push({seed,difficulty});return {q:structuredClone(generated)};}

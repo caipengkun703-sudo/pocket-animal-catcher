@@ -33,13 +33,16 @@ try{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(server.origin+'/play/');await page.locator('#frontStart:enabled').waitFor();
  await page.locator('#frontLevels').tap();await page.locator('[data-level-id]').first().tap();
- await page.locator('body.screen-game').waitFor();await page.reload();await page.getByRole('button',{name:'放弃未结束挑战',exact:true}).tap();
+ await page.locator('body.screen-game').waitFor();await page.reload();
+ await page.locator('#frontSettings').tap();await page.locator('.more-settings > summary').click();
+ const abandon=page.getByRole('button',{name:'放弃未结束挑战',exact:true});await abandon.tap();
  const exit=page.getByRole('dialog',{name:'退出当前挑战？'});
  await measure(page,'web-exit-390',exit);await exit.getByText('继续挑战',{exact:true}).tap();
- await page.getByRole('button',{name:'放弃未结束挑战',exact:true}).tap();await exit.getByText('退出挑战',{exact:true}).tap();
+ await abandon.tap();await exit.getByText('退出挑战',{exact:true}).tap();
  await page.getByRole('button',{name:'放弃未结束挑战',exact:true}).waitFor({state:'hidden'});
  const settings=async()=>{
    await page.locator('#frontSettings').click();
+   const more=page.locator('.more-settings');if(!await more.evaluate(e=>e.open))await more.locator(':scope > summary').click();
    if(!await page.locator('details.player-save-panel').evaluate(e=>e.open))await page.locator('.player-save-panel summary').click();
  };
  const backup=async()=>{

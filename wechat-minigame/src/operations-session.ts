@@ -111,7 +111,6 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(v?.status==='rescue-pending')try{planRescue(runtimeFor(v.level),v.runtime);available=v.revives<v.reviveLimit;}catch(e){reason=message(e);}
     const view:EconomyPresentation={
       energy:{...this.getEnergy(),adAmount:c.adAmount,adDailyLimit:c.adDailyLimit,adUsed:this.economy.adDays[day]??0},
-      signIn:{count:this.economy.signIn.count,claimedToday:day<=this.economy.signIn.lastDay,rewards:this.config.signIn.map(rewardText)},
       milestones:this.getMilestones().map(m=>({...m,reward:rewardText(m.reward)})),
       simulatedAds:this.config.simulatedAds,rescue:{available,reason,limit:v?.reviveLimit??this.config.reviveLimit,used:v?.revives??0,chargeable:!!v?.chargeable,chargeOnExit:!!(v?.chargeable&&v.started)}
     };
@@ -191,7 +190,6 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       return accepted(events);
     });
   }
-  signIn(){return this.perform(()=>{const r=this.apply([{type:'sign-in'}]);return accepted([],rewardText(r.reward!));});}
   claimMilestone(id:string){return this.perform(()=>{const r=this.apply([{type:'milestone',id}]);return accepted([],rewardText(r.reward!));});}
   readonly adStore={dispatch:async(action:Action)=>{
     if(!['ad-begin','ad-state','ad-claim'].includes(String(action.type)))throw Error('未知广告操作。');

@@ -1,6 +1,6 @@
 import type { Ball } from '../../packages/core/index.js';
 
-export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'checkin' | 'tutorial' | 'rules' | 'inventory' | 'energy' | 'rewards' | 'rescue' | 'advert' | 'exit-confirm';
+export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'rules' | 'get-tool' | 'energy' | 'rewards' | 'rescue' | 'advert' | 'exit-confirm';
 export type Tool = 'undo' | 'extra' | 'grab' | 'net';
 export interface AnimalCard {
   levelId: string;
@@ -22,7 +22,6 @@ export type AdScene = Tool | 'energy' | 'revive';
 export type AdState = 'loading'|'playing'|'rewarded'|'closed'|'load-failed'|'play-failed'|'unavailable';
 export interface EconomyPresentation {
   energy:{enabled:boolean;value:number;maximum:number;remainingMs:number;adAmount:number;adDailyLimit:number;adUsed:number};
-  signIn:{count:number;claimedToday:boolean;rewards:string[]};
   milestones:{id:string;categoryId:string;name:string;count:number;collected:number;reward:string;status:'locked'|'available'|'claimed'}[];
   rescue:{used:number;limit:number;chargeable:boolean;chargeOnExit:boolean;available:boolean;reason:string};
   simulatedAds:boolean;
@@ -38,7 +37,8 @@ export interface ViewModel {
   inventory: Record<Tool, number>;
   categoryId?:string;
   modalBase?:'home'|'album'|'play'|'rescue'|'levels';
-  adReturn?:'home'|'play'|'energy'|'inventory'|'rescue';
+  requestedTool?:Tool;
+  adReturn?:'energy'|'get-tool'|'rescue';
   economy?:EconomyPresentation;
   adScene?:AdScene;
   adState?:AdState;
@@ -58,7 +58,7 @@ export interface ViewModel {
 /** Logical pixels. Inset values are distances from each screen edge. Include the capsule in top. */
 export interface Viewport { width: number; height: number; top: number; right: number; bottom: number; left: number; pixelRatio?: number }
 export type ViewAction =
-  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'checkin' | 'tutorial' | 'music' | 'locate' | 'rules' | 'inventory' | 'hint' | 'energy' | 'rewards' | 'claim-signin' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
+  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'music' | 'locate' | 'rules' | 'hint' | 'energy' | 'rewards' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }
   | { type: 'ad'; scene:AdScene }

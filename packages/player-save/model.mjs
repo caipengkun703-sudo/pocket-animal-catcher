@@ -57,7 +57,7 @@ export async function backupOf(raw) {
   return {format:SAVE_FORMAT,version:VERSION,data,sha256:await checksum(data)};
 }
 export async function migrateBackup(file, current) {
-  ensure(record(file), '请选择动物捕捉器存档 JSON');
+  ensure(record(file), '请选择口袋动物捕捉存档 JSON');
   if (file.format === SAVE_FORMAT) {
     ensure(file.version === VERSION, '不支持此备份版本，原存档已保留');
     ensure(record(file.data) && typeof file.sha256 === 'string' &&

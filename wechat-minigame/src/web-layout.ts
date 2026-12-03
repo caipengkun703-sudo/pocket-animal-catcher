@@ -22,15 +22,14 @@ export function webBattleLayout(width:number,height:number,slotCount=5,rescueCou
   const field={x,y:panelTop,w,h:panelH};
   const toolTop=panelTop+panelH+margin, toolY=toolTop+panelPad+(compact?0:16);
   const toolPanel={x,y:toolTop,w,h:panelPad*2+(compact?0:16)+43};
-  const toolArea=innerWidth-59,toolW=(toolArea-12)/4;
+  const toolW=(innerWidth-12)/4;
   const tools=Array.from({length:4},(_,i)=>({x:inner+i*(toolW+4),y:toolY,w:toolW,h:43}));
-  const inventory={x:inner+toolArea+5,y:toolY,w:54,h:43};
   const qy=toolTop+toolPanel.h+margin,gridY=qy+panelPad+15+(tiny?2:3);
   const qHeight=3*side+8, columnW=(innerWidth-21)/4;
   const queue:Rect[][]=Array.from({length:4},(_,col)=>Array.from({length:3},(_,row)=>({
     x:inner+col*(columnW+7),y:gridY+row*(side+4),w:columnW,h:side
   })));
   const queuePanel={x,y:qy,w,h:gridY+qHeight+panelPad-qy};
-  return {board,boardRim,field,zone,slots,rescueSlots,tools,inventory,toolPanel,queuePanel,queue,ballRadius,
+  return {board,boardRim,field,zone,slots,rescueSlots,tools,toolPanel,queuePanel,queue,ballRadius,
     compact,tiny,inner,innerWidth,panelPad,footer:queuePanel.y+queuePanel.h+margin};
 }

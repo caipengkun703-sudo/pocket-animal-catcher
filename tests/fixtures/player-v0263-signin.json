@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "player": {
+    "format": "animal-catcher-player-v2",
+    "version": 1,
+    "completed": {},
+    "unlocked": {}
+  },
+  "economy": {
+    "format": "animal-catcher-economy",
+    "version": 1,
+    "revision": 9,
+    "clock": 1788843600000,
+    "energy": {
+      "value": 5,
+      "anchor": 1788843600000
+    },
+    "inventory": {
+      "undo": 5,
+      "extra": 5,
+      "grab": 5,
+      "net": 5
+    },
+    "signIn": {
+      "count": 8,
+      "lastDay": 20260908
+    },
+    "milestones": {},
+    "badges": [],
+    "ads": {},
+    "adDays": {},
+    "sessions": {},
+    "activeSessionId": null,
+    "ledger": [
+      {
+        "id": "initial",
+        "kind": "initial-tools",
+        "at": 1788238800000,
+        "tools": {
+          "undo": 3,
+          "extra": 3,
+          "grab": 3,
+          "net": 3
+        }
+      },
+      {
+        "id": "signin-20260901",
+        "kind": "sign-in",
+        "at": 1788238800000,
+        "energy": 0,
+        "tools": {},
+        "badge": null
+      },
+      {
+        "id": "signin-20260902",
+        "kind": "sign-in",
+        "at": 1788325200000,
+        "energy": 0,
+        "tools": {
+          "undo": 1
+        },
+        "badge": null
+      },
+      {
+        "id": "signin-20260903",
+        "kind": "sign-in",
+        "at": 1788411600000,
+        "energy": 0,
+        "tools": {
+          "net": 1
+        },
+        "badge": null
+      },
+      {
+        "id": "signin-20260904",
+        "kind": "sign-in",
+        "at": 1788498000000,
+        "energy": 0,
+        "tools": {},
+        "badge": null
+      },
+      {
+        "id": "signin-20260905",
+        "kind": "sign-in",
+        "at": 1788584400000,
+        "energy": 0,
+        "tools": {
+          "grab": 1
+        },
+        "badge": null
+      },
+      {
+        "id": "signin-20260906",
+        "kind": "sign-in",
+        "at": 1788670800000,
+        "energy": 0,
+        "tools": {
+          "extra": 1
+        },
+        "badge": null
+      },
+      {
+        "id": "signin-20260907",
+        "kind": "sign-in",
+        "at": 1788757200000,
+        "energy": 0,
+        "tools": {
+          "undo": 1,
+          "extra": 1,
+          "grab": 1,
+          "net": 1
+        },
+        "badge": null
+      },
+      {
+        "id": "signin-20260908",
+        "kind": "sign-in",
+        "at": 1788843600000,
+        "energy": 0,
+        "tools": {},
+        "badge": null
+      }
+    ],
+    "migration": {
+      "from": "new-player",
+      "at": 1788238800000
+    }
+  },
+  "settlements": {},
+  "reviveAds": {},
+  "legacyCompleted": [],
+  "legacyCollected": []
+}

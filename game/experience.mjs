@@ -14,7 +14,7 @@ function download(data,name='animal-catcher-internal-backup.json',csv=false){
   const link=node('a');link.href=url;link.download=name;
   link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export function mountExperience({storage,internalTest,testStore,testProfile,hasLevels,online=false}){
+export function mountExperience({storage,internalTest,testStore,testProfile,online=false}){
   const panel=document.querySelector('#settingsPage .front-panel');
   const scope=internalTest?'internal':'official',analytics=analyticsFor(scope);
   if(typeof __PUBLIC_PLAYER__!=='undefined'&&__PUBLIC_PLAYER__)releaseControls(panel,window.playerWorkerRegistration);
@@ -34,7 +34,6 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
   }
   const replay=button('重新体验教学',()=>tutorial.open(),'replayTutorial');
   replay.disabled=testProfile?.tutorial===false;panel.prepend(replay);
-  if((hasLevels||internalTest)&&(testProfile?.tutorial??true))tutorial.offer();
   const section=node('details','','experience-settings');section.append(node('summary','测试与数据'));
   section.append(node('p','匿名操作记录仅保存在当前浏览器，可导出供体验分析。'));
   const exports=node('div','','experience-actions');

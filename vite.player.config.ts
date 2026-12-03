@@ -18,7 +18,7 @@ function gameMusic(version: string): Plugin {
       if(!match)throw Error('Original home music is missing');
       this.emitFile({type:'asset',fileName:'media/home.mp3',source:Buffer.from(match[1],'base64')});
     },
-    transformIndexHtml:{order:'post',handler:html=>html.replace(/<title>动物捕捉器 V[\d.]+<\/title>/, `<title>动物捕捉器 V${version}</title>`).replace(encoded,'src="./media/home.mp3"').replace('id="homeBgm" loop preload="auto"','id="homeBgm" loop preload="none"')}
+    transformIndexHtml:{order:'post',handler:html=>html.replace('<title>口袋动物捕捉</title>', `<title>口袋动物捕捉 V${version}</title>`).replace(encoded,'src="./media/home.mp3"').replace('id="homeBgm" loop preload="auto"','id="homeBgm" loop preload="none"')}
   };
 }
 
