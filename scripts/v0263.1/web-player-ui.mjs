@@ -11,7 +11,7 @@ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL??'chrom
 const errors=[];
 const shellSha256=createHash('sha256').update(await readFile(resolve('player-dist/index.html'))).digest('hex');
 const results={shellSha256,browser:browser.version(),environment:'Windows Chrome, production player bundle, simulated mobile viewport',cases:[]};
-const out=resolve('docs/v0263.1/web-interactions');
+const out=resolve(process.env.AC_QA_OUTPUT??'docs/v0263.1', 'web-interactions');
 await mkdir(out,{recursive:true});
 try{
   for(const width of [320,390]){
@@ -34,6 +34,18 @@ try{
       const energy=await rect('homeEnergy'),book=await rect('frontRules'),gear=await rect('frontSettings');
       assert.equal(book.width,gear.width);assert.equal(book.height,gear.height);
       assert.equal(book.y,gear.y);assert(energy.x+energy.width<book.x&&gear.x>book.x+book.width);
+      const showcase=await page.locator('#homePage .hero').boundingBox();
+      assert.equal(await page.locator('#homePage .hero button').count(),0);
+      const start=await rect('frontStart'),levels=await rect('frontLevels'),album=await rect('frontCollection');
+      assert(start.y>showcase.y+showcase.height&&levels.y>start.y+start.height);
+      assert.equal(start.x,levels.x);
+      assert(Math.abs(start.x+start.width-album.x-album.width)<1);
+      assert.equal(levels.y,album.y);assert.equal(levels.height,album.height);
+      assert(Math.abs(levels.width-album.width)<1&&levels.x+levels.width<album.x);
+      assert(album.y+album.height<=(await page.evaluate(()=>innerHeight)));
+      await page.getByRole('button',{name:/我的动物/}).click();
+      await page.locator('#collectionPage.active').waitFor();
+      await page.locator('#collectionPage [data-home]').click();
       await page.locator('#frontRules').click();await page.locator('#rulesPage.active').waitFor();
       assert.match(await page.locator('#rulesPage').innerText(),/三行四列/);await page.locator('#rulesPage [data-home]').click();
       await page.locator('#frontSettings').click();const card=await rect('settingsPage');
@@ -66,7 +78,7 @@ try{
       await page.reload();await page.waitForFunction(()=>document.querySelector('#frontStart')?.textContent==='继续挑战');
       await page.locator('#frontStart').click();await page.waitForFunction(()=>document.querySelector('#slots')?.children.length===6);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-      results.cases.push({width,size,title,energy,book,gear,settings:card,shareTitle:share.title,restoredSlots:6,stock:await page.locator('#extraStock').innerText(),audioRestored:true});
+      results.cases.push({width,size,title,energy,book,gear,home:{showcase,start,levels,album},settings:card,shareTitle:share.title,restoredSlots:6,stock:await page.locator('#extraStock').innerText(),audioRestored:true});
     }finally{await context.close();}
   }
   assert.deepEqual(errors,[]);results.passed=true;

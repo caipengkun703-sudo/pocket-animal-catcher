@@ -1,0 +1,158 @@
+{
+  "phase": "before",
+  "platform": "web",
+  "browser": "158.0.8127.107",
+  "environment": "Windows Chrome mobile touch emulation; Web HTTP production assets, WeChat production game.js on offline Canvas API host; no physical phone involved.",
+  "historyFixture": "Isolated local progress for first five released animals with black bear last. Level 6 has no recorded attempt, checkpoint or settlement. All gameplay here uses touch.",
+  "level": "expert-animal-forest-012",
+  "size": {
+    "width": 320,
+    "height": 568
+  },
+  "columnsZeroBased": [
+    2,
+    2,
+    2,
+    3,
+    1,
+    0,
+    0
+  ],
+  "images": [
+    {
+      "name": "web-home-320.png",
+      "sha256": "c97561129b90808c3d78a6db2c585aceee16895fdfc6d1d03808651bf5527acd",
+      "bytes": 53924
+    },
+    {
+      "name": "web-battle-320.png",
+      "sha256": "12d025bd37316dbfb6107e470c19345cf96f7fbcf3b7efdf674f19ef2e474f16",
+      "bytes": 51801
+    },
+    {
+      "name": "web-loss-320.png",
+      "sha256": "96325d5ba31af83db54c88835fdf2236e1c746189a8ee887dcc50244ec9a411b",
+      "bytes": 53208
+    }
+  ],
+  "errors": [],
+  "touches": [
+    "#frontStart",
+    {
+      "column": 2,
+      "id": "1"
+    },
+    {
+      "column": 2,
+      "id": "2"
+    },
+    {
+      "column": 2,
+      "id": "3"
+    },
+    {
+      "column": 3,
+      "id": "4"
+    },
+    {
+      "column": 1,
+      "id": "37"
+    },
+    {
+      "column": 0,
+      "id": "13"
+    },
+    {
+      "column": 0,
+      "id": "36"
+    },
+    "放弃挑战",
+    "#endHome"
+  ],
+  "settlements": [
+    {
+      "session": "session-d067818a-d6d3-42e7-b606-16963859415b",
+      "count": 1,
+      "status": "lost",
+      "charge": -1,
+      "balance": 4,
+      "homeAndReload": true
+    }
+  ],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263.1\\player-dist\\index.html",
+    "sha256": "5ae53a4ee734e7afcb5b49d6c6c9db951be9acbe2b09c0197b5a33de114a139c"
+  },
+  "bear": "黑熊",
+  "home": {
+    "hero": {
+      "x": 12,
+      "y": 101.109375,
+      "w": 296,
+      "h": 403.78125
+    },
+    "start": {
+      "x": 27,
+      "y": 375.859375,
+      "w": 266,
+      "h": 54
+    },
+    "levels": {
+      "x": 27,
+      "y": 442.859375,
+      "w": 129,
+      "h": 42
+    },
+    "album": {
+      "x": 164,
+      "y": 442.859375,
+      "w": 129,
+      "h": 42
+    },
+    "energy": {
+      "x": 12,
+      "y": 17,
+      "w": 87.890625,
+      "h": 38
+    },
+    "rules": {
+      "x": 212,
+      "y": 14,
+      "w": 44,
+      "h": 44
+    },
+    "settings": {
+      "x": 264,
+      "y": 14,
+      "w": 44,
+      "h": 44
+    }
+  },
+  "loss": {
+    "buttons": [
+      "重新挑战",
+      "换一局",
+      "回到首页"
+    ],
+    "retry": {
+      "x": 31.796875,
+      "y": 331.5,
+      "w": 81.453125,
+      "h": 44
+    },
+    "home": {
+      "x": 206.71875,
+      "y": 331.5,
+      "w": 81.453125,
+      "h": 44
+    },
+    "card": {
+      "x": 12.796875,
+      "y": 173.5,
+      "w": 294.390625,
+      "h": 221
+    },
+    "text": "💔\n挑战失败！\n\n5 个捕捉槽位都被占满，剩余捕捉球无法进入，动物像素仍未清空。\n\n重新挑战\n换一局\n回到首页"
+  },
+  "passed": true
+}

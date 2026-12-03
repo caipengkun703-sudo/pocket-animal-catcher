@@ -181,10 +181,15 @@ dialog.game-settings {
 /* Give the opening illustration the spare space between the controls and the bottom inset. */
 #front:has(#homePage.active) {display:flex;flex-direction:column}
 #front #homePage.active {display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;padding-block:12px}
-#front #homePage .hero {margin:0;padding-block:clamp(14px,3dvh,28px)}
+#front #homePage .hero {margin:0;padding-block:clamp(10px,2dvh,18px)}
 #front #homePage .mascot {
   --art-size:clamp(112px,29dvh,248px);
   width:min(90%,var(--art-size));height:var(--art-size);margin:10px auto;
 }
 #front #homeAnimal>.album-art {display:block;width:var(--art-size);height:var(--art-size);max-width:100%;object-fit:contain}
+#front #homePage .home-actions {display:grid;gap:12px;margin-top:clamp(16px,2.5dvh,24px)}
+#front #homePage .front-button {margin:0}
+#front #homePage .home-actions + .front-sub {margin:10px 0 0}
+body .end-dialog.lose .end-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+body .end-dialog .end-actions > button[hidden] {display:none}
 body.screen-game #front:has(#homePage.active) {display:none}

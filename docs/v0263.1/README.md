@@ -1,6 +1,8 @@
 # 口袋动物捕捉 V0.26.3.1
 
-本机微信开发者工具导入 `D:/AnimalCatcher/v0263.1/wechat-minigame/dist`。解压交付包后也可选择 `wechat-dist/`。正式手机预览码在 `preview/`，测试广告使用 `preview-test/` 和独立的测试玩家存档。网页版静态构建在 `player-web/`，可使用静态 HTTP 服务运行。源码和测试在 `project/`，Git 历史位于 `git-history/`。
+首页的三个入口已移至动物展示框外，最终失败仅显示“重新挑战”和“返回首页”。[本次补充验收与两端截图](supplement/README.md)
+
+本机微信开发者工具导入 `D:/AnimalCatcher/v0263.1-ui/wechat-minigame/dist`。解压交付包后也可选择 `wechat-dist/`。正式手机预览码在 `preview/`，测试广告使用 `preview-test/` 和独立的测试玩家存档。网页版静态构建在 `player-web/`，可使用静态 HTTP 服务运行。源码和测试在 `project/`，Git 历史位于 `git-history/`。
 
 [首页修改前后对照](ui/home-comparison.png) · [挑战界面修改前后对照](ui/battle-comparison.png) · [设置与道具获取操作](ui/README.md)
 

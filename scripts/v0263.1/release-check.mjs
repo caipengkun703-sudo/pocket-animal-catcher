@@ -6,7 +6,7 @@ import {join,relative} from 'node:path';
 
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const json=async path=>JSON.parse(await readFile(path,'utf8'));
-const wechat='wechat-minigame/dist',web='player-dist',docs='docs/v0263.1';
+const wechat='wechat-minigame/dist',web='player-dist',docs=process.env.AC_QA_OUTPUT??'docs/v0263.1';
 const previous=await json('docs/v0263/resources/resource-audit.json');
 const sameAssets=[];
 for(const resource of [...previous.images,...previous.sounds]){
@@ -16,7 +16,7 @@ for(const resource of [...previous.images,...previous.sounds]){
 }
 assert.equal(previous.images.length,200);
 assert.equal(previous.sounds.length,18);
-const removed=['动物捕捉器','森林乐园','道具背包','每日签到','领取今日签到','七日累计签到'];
+const removed=['动物捕捉器','森林乐园','道具背包','每日签到','领取今日签到','七日累计签到','换一局'];
 const surfaces=[];
 for(const folder of [wechat,web]){
   let hasName=false,files=0;

@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "platforms": [
+    "web",
+    "wechat"
+  ],
+  "physicalPhone": "awaiting product acceptance",
+  "fixture": "前五关通关及动物收藏的隔离本地存档，最近捕获第005关黑熊。第006关无任何预设会话、进度或结算。两版使用相同夹具。",
+  "scenario": "正式玩法第006关 · 浣熊。依次触摸第3、3、3、4、2、1、1列；满槽后在救援弹窗点放弃挑战，再观察最终失败弹窗与实际结算。",
+  "device": "Windows Chrome touch emulation. Web uses actual locally served production build; WeChat uses real compiled game.js rendered by an offline Canvas host with emulated wx APIs.",
+  "rawScreenshots": 36,
+  "cases": [
+    {
+      "platform": "web",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "before": "before/web-320.json",
+      "after": "after/web-320.json",
+      "headerEqual": true,
+      "gapBelowHero": 16.0,
+      "actualFailureCharges": [
+        -1
+      ],
+      "balancesAfterEachFailure": [
+        4
+      ]
+    },
+    {
+      "platform": "web",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "before": "before/web-390.json",
+      "after": "after/web-390.json",
+      "headerEqual": true,
+      "gapBelowHero": 21.09,
+      "actualFailureCharges": [
+        -1,
+        -1
+      ],
+      "balancesAfterEachFailure": [
+        4,
+        3
+      ]
+    },
+    {
+      "platform": "web",
+      "size": {
+        "width": 430,
+        "height": 932
+      },
+      "before": "before/web-430.json",
+      "after": "after/web-430.json",
+      "headerEqual": true,
+      "gapBelowHero": 23.3,
+      "actualFailureCharges": [
+        -1
+      ],
+      "balancesAfterEachFailure": [
+        4
+      ]
+    },
+    {
+      "platform": "wechat",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "before": "before/wechat-320.json",
+      "after": "after/wechat-320.json",
+      "headerEqual": true,
+      "gapBelowHero": 19.5,
+      "actualFailureCharges": [
+        -1
+      ],
+      "balancesAfterEachFailure": [
+        4
+      ]
+    },
+    {
+      "platform": "wechat",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "before": "before/wechat-390.json",
+      "after": "after/wechat-390.json",
+      "headerEqual": true,
+      "gapBelowHero": 19.5,
+      "actualFailureCharges": [
+        -1,
+        -1
+      ],
+      "balancesAfterEachFailure": [
+        4,
+        3
+      ]
+    },
+    {
+      "platform": "wechat",
+      "size": {
+        "width": 430,
+        "height": 932
+      },
+      "before": "before/wechat-430.json",
+      "after": "after/wechat-430.json",
+      "headerEqual": true,
+      "gapBelowHero": 19.5,
+      "actualFailureCharges": [
+        -1
+      ],
+      "balancesAfterEachFailure": [
+        4
+      ]
+    }
+  ],
+  "sideBySide": [
+    {
+      "file": "comparison-web-home-390.png",
+      "sha256": "260b322a08fd65a6164109cab9bb9a6f4721516bf597c2da73c462b904c4837c",
+      "inputs": [
+        "before/web-home-390.png",
+        "after/web-home-390.png"
+      ]
+    },
+    {
+      "file": "comparison-web-loss-390.png",
+      "sha256": "a1faf935e206eba3cf4b509539aa6a341a5edfa26b148f16dbb059ef05456a19",
+      "inputs": [
+        "before/web-loss-390.png",
+        "after/web-loss-390.png"
+      ]
+    },
+    {
+      "file": "comparison-wechat-home-390.png",
+      "sha256": "00f8a249859e1ef4dff9f0eddf6c3bb6634491145e0e07e16deeb1b5e09251f3",
+      "inputs": [
+        "before/wechat-home-390.png",
+        "after/wechat-home-390.png"
+      ]
+    },
+    {
+      "file": "comparison-wechat-loss-390.png",
+      "sha256": "dd83d6d0f08811a5714496ff4419e2f6f6efe111f48a9ba47ec073f43443411c",
+      "inputs": [
+        "before/wechat-loss-390.png",
+        "after/wechat-loss-390.png"
+      ]
+    }
+  ]
+}
