@@ -101,19 +101,36 @@ export class SaveJournal {
       raw=JSON.stringify({type:'wx-chunks',bank:writingBank,count:written,length:data.length});
     }
     try{
-      if(this.good)this.storage.set(OPERATIONS_KEY+'.previous',this.good);
+      if(this.good){
+        this.storage.set(OPERATIONS_KEY+'.previous',this.good);
+        if(verify && this.storage.get(OPERATIONS_KEY+'.previous')!==this.good)throw Error('结算备份回读不符');
+      }
       this.storage.set(OPERATIONS_KEY,raw);
       if(verify && this.storage.get(OPERATIONS_KEY)!==raw)throw Error('结算存档回读不符');
     }catch(error){
       // Some hosts can report failure after persisting a write. Only discard an unpublished bank.
       const head=this.storage.get(OPERATIONS_KEY);
-      if(head!==raw){
-        if(writingBank>=0)this.releaseBank(writingBank,written);
+      if(head!==raw || (verify && this.good && this.storage.get(OPERATIONS_KEY+'.previous')!==this.good)){
+        if(head!==raw && writingBank>=0)this.releaseBank(writingBank,written);
         throw error;
       }
     }
     this.previous=this.good;this.good=raw;
     if(retired&&retired.bank!==current?.bank&&retired.bank!==writingBank)this.releaseBank(retired.bank,retired.count);
+  }
+  // The primary settlement has already committed. Preserve it in the recovery
+  // generation too, with independent chunks for larger saves.
+  mirrorSettlement(save:OperationsSave){
+    if(!this.good)throw Error('缺少已提交的结算');
+    if(pointer(this.good)){
+      this.write(save,true);
+      return;
+    }
+    const retired=this.previous && pointer(this.previous);
+    this.storage.set(OPERATIONS_KEY+'.previous',this.good);
+    if(this.storage.get(OPERATIONS_KEY+'.previous')!==this.good)throw Error('结算备份回读不符');
+    this.previous=this.good;
+    if(retired)this.releaseBank(retired.bank,retired.count);
   }
   private releaseBank(bank:number,count:number){
     if(!this.storage.remove)return;

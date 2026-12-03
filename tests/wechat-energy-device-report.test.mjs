@@ -25,6 +25,12 @@ for(const completed of [5,6])test('设备诊断区分收费与重玩，已通关
   assert.match(report,completed===5?/第 6 关 最终失败 应扣体力 5 → 4/:/第 6 关 最终失败 已通关重玩 5 → 5/);
   assert.match(readReport(saved,orders,now+600000),/计入恢复后 5\/5/);
   assert.deepEqual(Array.from(saved.entries()),before);
+  saved.delete('animal-catcher.wechat.player.v2');
+  assert.match(readReport(saved,orders,now),/从备份读取/);
+  const reopened=new OperationsSession(levels,saved,{now:()=>now});
+  assert.equal(reopened.getEnergy().value,completed===5?4:5);
+  assert.equal(reopened.challenge,null);
+  assert.equal(reopened.economy.ledger.filter(r=>r.kind==='settlement').length,1);
 });
 test('空和不可读的设备存档返回明确说明',()=>{
   assert.match(readReport(new Map(),orders,now),/还没有/);

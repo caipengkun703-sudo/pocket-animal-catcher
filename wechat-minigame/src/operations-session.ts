@@ -150,6 +150,12 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       // Retry the identical snapshot, never reapply the debit or reward.
       try{this.journal.write(next,true);}catch{throw Error('结算保存失败，请检查微信存储空间后重试。');}
     }
+    if(next.settlements!==this.data.settlements){
+      try{this.journal.mirrorSettlement(next);}catch(error){
+        // The primary was verified above. Never replay a successful financial action.
+        console.error('结算主档已保存，备用存档同步失败',message(error));
+      }
+    }
     this.data=next;this.syncStats();
     return result;
   }

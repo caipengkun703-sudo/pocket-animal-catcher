@@ -38,7 +38,10 @@ export function installProbe(host,orders){
     if(showing)return;
     showing=true;
     host.showModal({title:'体力结算诊断',content:text,confirmText:'复制记录',cancelText:'关闭',
-      success:result=>{if(result.confirm)host.setClipboardData({data:'V0.26.3.1 iOS 体力诊断\n启动时\n'+boot+'\n查看时\n'+report()});},
+      success:result=>{if(!result.confirm)return;
+        const current=report();
+        host.setClipboardData({data:'V0.26.3.1 iOS 体力诊断\n启动时\n'+boot+'\n查看时\n'+current,
+          fail:()=>host.showModal({title:'请截图保存记录',content:current,showCancel:false})});},
       complete:()=>{showing=false;}});
   }
   host.onTouchStart(e=>{

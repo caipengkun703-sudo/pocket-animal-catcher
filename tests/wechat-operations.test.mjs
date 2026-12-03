@@ -243,3 +243,26 @@ test('a silently dropped or failed final save never publishes a false failure sc
  const final=make(storage);assert.equal(final.getEnergy().value,4);
  assert.equal(final.economy.ledger.filter(e=>e.id==='settle-'+id).length,1);
 });
+
+for(const chunked of [false,true])test('收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 '+chunked,()=>{
+  const storage=memory(5);
+  if(chunked){
+    make(storage);
+    const snapshot=JSON.parse(storage.get(OPERATIONS_KEY));
+    snapshot.legacyCollected=Array.from({length:7000},(_,i)=>'archived-animal-from-migrated-save-'+i);
+    storage.set(OPERATIONS_KEY,JSON.stringify(snapshot));
+  }
+  const session=make(storage);fail(session,paid);
+  const id=session.challenge.id;ok(session.abandonRescue(id));
+  assert.equal(session.getEnergy().value,4);
+  if(chunked){
+    const pointer=JSON.parse(storage.get(OPERATIONS_KEY));assert.equal(pointer.type,'wx-chunks');
+    storage.delete(OPERATIONS_KEY+'.'+pointer.bank+'.0');
+  }else storage.set(OPERATIONS_KEY,'truncated');
+  for(let boot=0;boot<2;boot++){
+    const restored=make(storage);
+    assert.equal(restored.getEnergy().value,4);
+    assert.equal(restored.challenge,null);
+    assert.equal(restored.economy.ledger.filter(r=>r.id==='settle-'+id).length,1);
+  }
+});
