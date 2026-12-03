@@ -6,7 +6,7 @@ import {analyticsFor,installAnalyticsLifecycle} from './analytics.mjs';
 import './polish.css';
 import {queueBondDisplay,bondRoute,roundedBond,partnerMarker} from './bond-display.mjs';
 import './cartoon-gallery.css';
-import {confirmSelection,playableSlots} from './capture-turn.mjs';
+import {confirmSelection} from './capture-turn.mjs';
 import {browserFeedback} from './browser-feedback.mjs';
 import {createFeedback,flightFrames} from './feedback.mjs';
 import {browserRewardedAds} from './browser-ads.mjs';
@@ -370,7 +370,6 @@ window.addEventListener('resize',()=>{if($('queue').querySelector('.bond-lines')
 function updateQueue(bumps=[]){
  let p=palettes[level],q=$('queue');const rows=3;
  q.classList.toggle('grab-active',grabMode);
- const usable=playableSlots(slots,extraMode);
  for(let j=0;j<rows*4;j++){
    const col=j%4,row=Math.floor(j/4),s=queue[col][row];
    let d=q.children[j];
@@ -382,7 +381,7 @@ function updateQueue(bumps=[]){
      d=next;
    }
    if(!s){d.className='empty';continue;}
-   const allowed=!!rules.selection(queue,usable,col,row,grabMode)?.length;
+   const allowed=!!rules.selection(queue,slots,col,row,grabMode)?.length;
    d.className='crate'+(highlight&&row===0&&col===hintIndex?' hint':'')+(grabMode?' grab-choice':'')+(s.bond?' bonded':'')+(s.bond&&!allowed?' bond-locked':'')+(freshBondIds.has(s.id)?' bond-bloom':'');
    d.style.setProperty('--ball',p[s.c]);
    if(!d.firstChild)ballFace(d,s.n);
@@ -420,7 +419,7 @@ async function showEnd(result,alreadySettled=false){
  if(first){sfx('unlock');$('endTitle').textContent='新动物解锁！';if(campaign.firstCapture(level)&&!saveError)$('endMessage').textContent='已加入动物图鉴';$('endRetry').textContent=level<levels.length-1?'继续挑战':'再次挑战';$('endSecondary').textContent='查看图鉴';$('endSecondary').onclick=()=>{clearMotion();showPage('collection');campaign.focusCapturedAnimal(level);};}
  $('endOverlay').hidden=false;$('endRescue').hidden=true;updateTools();
 }
-function refresh(){inspectRuntime();updatePressure();const usable=playableSlots(slots,extraMode);let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4);if(d?.tagName==='BUTTON')d.disabled=done||!rules.selection(queue,usable,col,row,grabMode)?.length;}if(active||arrivals||pickWriting){$('status').textContent='捕捉中 · 可继续选择';return;}let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'捕捉完成！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}
+function refresh(){inspectRuntime();updatePressure();let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4);if(d?.tagName==='BUTTON')d.disabled=done||!rules.selection(queue,slots,col,row,grabMode)?.length;}if(active||arrivals||pickWriting){$('status').textContent=slots.every(Boolean)?'捕捉中':'捕捉中 · 可继续选择';return;}let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'捕捉完成！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}
 // Engine confirmation is serial; only presentation runs in independent ball lanes.
 function pump(){
  if(done||!grid||pickWriting)return;
@@ -466,6 +465,7 @@ const landingGates=new Map();
 let pickWriting=false;
 function requestPick(col,row,id){
  if(queue[col]?.[row]?.id!==id||done||netBusy||economy?.busy||(operationPending&&!pickWriting))return;
+ if(!rules.selection(queue,slots,col,row,grabMode))return;
  if(!pendingPicks.some(tap=>tap.id===id))pendingPicks.push({col,row,id,epoch,grabMode});
  drainPicks();
 }
@@ -474,12 +474,9 @@ function drainPicks(){
  while(pendingPicks.length){
   const tap=pendingPicks[0],{col,row,id}=tap;
   if(tap.epoch!==epoch||tap.grabMode!==grabMode||queue[col]?.[row]?.id!==id||
-     !rules.selection(queue,playableSlots(slots,extraMode),col,row,grabMode)){
+     !rules.selection(queue,slots,col,row,grabMode)){
    pendingPicks.shift();continue;
   }
-  // The rules permit this selection. Retain its ID until both physical
-  // presentation slots are actually vacant; never reuse an animating sphere.
-  if(!rules.selection(queue,slots,col,row,grabMode))return;
   pendingPicks.shift();void pick(col,row);return;
  }
 }
@@ -503,6 +500,7 @@ async function pick(i,row=0){
   target.classList.add('arriving');
   moves.push({box,t,from,to,target});
  }
+ updateQueue();
  let turn;
  try{
   turn=confirmSelection(rules,snapshot(),total);
@@ -525,7 +523,7 @@ async function pick(i,row=0){
  if(turn.events.length)captureAnimator.enqueue(turn.events);
  operationPending=false;pickWriting=false;updatePressure();updateQueue(selections);updateTools();
  queueMicrotask(drainPicks);
- $('hint').disabled=true;$('status').textContent='捕捉中 · 可继续选择';
+ $('hint').disabled=true;$('status').textContent=slots.every(Boolean)?'捕捉中':'捕捉中 · 可继续选择';
  await Promise.all(moves.map(async({box,t,from,to,target})=>{
   const ghost=document.createElement('div');ghost.className='flight';ballFace(ghost,box.n);
   Object.assign(ghost.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});

@@ -1,5 +1,7 @@
 # 口袋动物捕捉 V0.26.3.1
 
+本次交付包含 10 分钟体力恢复与满槽点击修复。[最新验收与真机预览说明](../docs/v0263.1/capacity/README.md)
+
 首页的三个入口已移至动物展示框外，最终失败仅显示“重新挑战”和“返回首页”。[本次补充验收与两端截图](../docs/v0263.1/supplement/README.md)
 
 本机微信开发者工具导入 `D:/AnimalCatcher/v0263.1-ui/wechat-minigame/dist`。解压交付 ZIP 后选择 `wechat-dist/`。已同步更新的网页版在 `player-web/`，可以静态托管。两端均沿用已有玩家存档。

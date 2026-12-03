@@ -25,8 +25,8 @@ test('economy: new player receives configured energy and three of each tool exac
 test('economy: V0236 official tool stock migrates without resetting or another initial gift',()=>{const old={undo:0,extra:8,grab:2,net:1},s=newEconomy(DEFAULT_CONFIG,time,old);assert.deepEqual(s.inventory,old);assert.equal(s.ledger[0].kind,'migration');assert.throws(()=>newEconomy(DEFAULT_CONFIG,time,{...old,net:-1}));});
 test('energy: entry and unstarted exit do not charge',()=>{const x=paid(),s=start(x);assert.equal(x.state.energy.value,5);x.run({type:'finish',sessionId:s.id,status:'exited'});assert.equal(x.state.energy.value,5);});
 test('energy: started exit charges exactly once despite repeated final callback',()=>{const x=paid(),s=start(x);x.run({type:'checkpoint',sessionId:s.id,expectedRevision:0,runtime:s.runtime,started:true});for(let i=0;i<4;i++)x.run({type:'finish',sessionId:s.id,status:'exited'});assert.equal(x.state.energy.value,4);assert.equal(x.state.ledger.filter(x=>x.kind==='settlement').length,1);});
-test('energy: natural and offline recovery use elapsed intervals and retain remainder',()=>{const x=paid(),s=start(x);x.run({type:'checkpoint',sessionId:s.id,runtime:s.runtime,started:true});x.run({type:'finish',sessionId:s.id,status:'exited'});x.ctx.now+=19*60000;x.run({type:'read'});assert.equal(x.state.energy.value,4);x.ctx.now+=60000;x.run({type:'read'});assert.equal(x.state.energy.value,5);x.ctx.now+=100*86400000;x.run({type:'read'});assert.equal(x.state.energy.value,5);});
-test('energy: no banked full-energy time and no negative recovery on clock rollback',()=>{const x=paid();x.run({type:'read'});x.ctx.now+=86400000;const s=start(x);x.run({type:'checkpoint',sessionId:s.id,runtime:s.runtime,started:true});x.run({type:'finish',sessionId:s.id,status:'exited'});assert.equal(x.state.energy.value,4);x.ctx.now=time;x.run({type:'read'});assert.equal(x.state.energy.value,4);assert.equal(energyView(x.state,x.ctx.config,time).remainingMs,1200000);});
+test('energy: natural and offline recovery use elapsed intervals and retain remainder',()=>{const x=paid(),s=start(x);x.run({type:'checkpoint',sessionId:s.id,runtime:s.runtime,started:true});x.run({type:'finish',sessionId:s.id,status:'exited'});x.ctx.now+=9*60000;x.run({type:'read'});assert.equal(x.state.energy.value,4);x.ctx.now+=60000;x.run({type:'read'});assert.equal(x.state.energy.value,5);x.ctx.now+=100*86400000;x.run({type:'read'});assert.equal(x.state.energy.value,5);});
+test('energy: no banked full-energy time and no negative recovery on clock rollback',()=>{const x=paid();x.run({type:'read'});x.ctx.now+=86400000;const s=start(x);x.run({type:'checkpoint',sessionId:s.id,runtime:s.runtime,started:true});x.run({type:'finish',sessionId:s.id,status:'exited'});assert.equal(x.state.energy.value,4);x.ctx.now=time;x.run({type:'read'});assert.equal(x.state.energy.value,4);assert.equal(energyView(x.state,x.ctx.config,time).remainingMs,600000);});
 test('energy: zero blocks chargeable level but free/replayed/disabled-energy levels work',()=>{const c=copy(DEFAULT_CONFIG);c.energy.initial=0;c.energy.protectedLevels=0;const x=setup(c);assert.throws(()=>start(x),/体力/);c.energy.protectedLevels=5;assert.equal(start(x).chargeable,false);const y=setup({...copy(c),energy:{...c.energy,protectedLevels:0,enabled:false}});assert.equal(start(y).chargeable,false);const p=emptyPlayer(),e=library.entries[0];p.completed[e.levelId]={animalId:e.animalId,version:1,firstAt:'2026-11-28'};const z=setup({...copy(c),energy:{...c.energy,protectedLevels:0}},p);assert.equal(start(z).chargeable,false);});
 test('energy: first five protection uses enabled ordering, snapshots eligibility',()=>{const x=setup();const s=start(x);assert.equal(s.chargeable,false);x.ctx.config.energy.protectedLevels=0;x.run({type:'checkpoint',sessionId:s.id,runtime:s.runtime,started:true});x.run({type:'finish',sessionId:s.id,status:'exited'});assert.equal(x.state.energy.value,5);});
 test('session: duplicate begin resumes the existing unique session',()=>{const x=paid(),a=start(x),b=start(x,'other');assert.equal(a.id,b.id);assert.equal(Object.keys(x.state.sessions).length,1);});
@@ -63,3 +63,37 @@ test('ad service: adapter completed callback only rewards after persistent playi
 test('save validation: unknown schema and invalid inventory are not silently reset',()=>{assert.throws(()=>assertEconomy({version:999}));const s=newEconomy(DEFAULT_CONFIG,time);s.inventory.undo=-1;assert.throws(()=>assertEconomy(s));});
 
 export function lossState(){const level=JSON.parse(readFileSync(new URL('../examples/v0236-acceptance/loss.json',import.meta.url))),s=initialRuntime(level);for(let i=0;i<5;i++)s.slots[i]={...s.queue[0].shift(),serial:i+1,ready:true,running:false};assertRuntime(s);return {level,state:s};}
+
+test('old energy anchor restores zero to five in fifty minutes including offline time',()=>{
+ const config=copy(DEFAULT_CONFIG),s=newEconomy(config,time);
+ s.energy={value:0,anchor:time};s.clock=time;
+ for(let i=1;i<=5;i++){
+   const boundary=time+i*600000;
+   assert.equal(energyView(s,config,boundary-1).value,i-1);
+   const restored=reduceEconomy(s,{type:'read'},{config,library,player:emptyPlayer(),now:boundary});
+   assert.equal(restored.state.energy.value,i);
+   assert.equal(energyView(restored.state,config,boundary).value,i);
+ }
+});
+
+test('persisted legacy twenty-minute config migrates without replacing the anchor or operator settings',async()=>{
+ const indexedDB=new IDBFactory(),name='legacy-energy-timing';
+ const opts={indexedDB,name,now:()=>time+25*60000};
+ const init=await openEconomy(opts);init.close();
+ const old=copy(DEFAULT_CONFIG);old.energy.intervalMinutes=20;old.energy.adAmount=3;old.revision=4;
+ const state=newEconomy(old,time);state.energy={value:0,anchor:time};
+ await new Promise((resolve,reject)=>{
+   const req=indexedDB.open(name);
+   req.onsuccess=()=>{const db=req.result,tx=db.transaction(['economyConfig','economy'],'readwrite');
+     tx.objectStore('economyConfig').put(old,'current');tx.objectStore('economy').put(state,'current');
+     tx.oncomplete=()=>{db.close();resolve();};tx.onabort=()=>reject(tx.error);
+   };req.onerror=()=>reject(req.error);
+ });
+ const api=await openEconomy(opts);
+ try{
+   const updated=await api.read();assert.equal(updated.config.energy.intervalMinutes,10);
+   assert.equal(updated.config.energy.adAmount,3);assert.equal(updated.state.energy.value,2);
+   assert.equal(updated.state.energy.anchor,time+20*60000);assert.equal((await api.read()).state.energy.value,2);
+   await api.saveConfig(old,4);assert.equal((await api.readConfig()).config.energy.intervalMinutes,20);
+ }finally{api.close();}
+});

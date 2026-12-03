@@ -193,3 +193,6 @@ dialog.game-settings {
 body .end-dialog.lose .end-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
 body .end-dialog .end-actions > button[hidden] {display:none}
 body.screen-game #front:has(#homePage.active) {display:none}
+
+.energy-chip [data-countdown] {display:grid;justify-items:center;line-height:1.05}
+.energy-chip [data-countdown]::after {content:attr(data-countdown);font-size:10px;font-variant-numeric:tabular-nums}

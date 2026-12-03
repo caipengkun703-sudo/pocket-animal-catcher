@@ -53,7 +53,7 @@ test('微信运营：当前挑战仅在有效退出时扣一次，离线恢复�
   assert.equal(s.getEnergy().value,5);ok(s.start(paid.levelId));ok(s.exitChallenge());assert.equal(s.getEnergy().value,5);
   ok(s.start(paid.levelId));ok(s.pick(0));const id=s.challenge.id;
   s=make(store,()=>time);ok(s.resume());assert.equal(s.challenge.id,id);ok(s.exitChallenge());ok(s.exitChallenge());assert.equal(s.getEnergy().value,4);
-  time+=5*60000;assert.equal(s.getEnergy().remainingMs,15*60000);time+=90*60000;s=make(store,()=>time);assert.equal(s.getEnergy().value,5);
+  time+=5*60000;assert.equal(s.getEnergy().remainingMs,5*60000);time+=90*60000;s=make(store,()=>time);assert.equal(s.getEnergy().value,5);
   assert.equal(s.economy.ledger.filter(r=>r.id==='settle-'+id).length,1);
 });
 
@@ -186,7 +186,7 @@ test('微信运营：新旧存档分键且支持超过单键容量的分块记�
 });
 
 test('微信运营：体力广告第五次后限制、下一自然日恢复且不跨日期补领',async()=>{
-  const config=structuredClone(DEFAULT_CONFIG);config.energy.initial=0;config.energy.maximum=100;
+  const config=structuredClone(DEFAULT_CONFIG);config.energy.initial=0;config.energy.maximum=100;config.energy.intervalMinutes=60;
   const store=memory();let at=fixed;const s=make(store,()=>at,config),ad=createAdService(s.adStore,mock('completed'));
   for(let i=0;i<5;i++)assert.equal((await ad.show('energy')).status,'rewarded');
   assert.equal(s.getEnergy().value,10);await assert.rejects(ad.show('energy'),/额度|次数/);
@@ -202,4 +202,16 @@ test('微信运营：每个图鉴分类到25种可领徽章和四项道具，重
   assert.deepEqual(player.economy.badges,['domestic-collector']);assert.deepEqual(player.stats.inventory,{undo:5,extra:5,grab:5,net:5});
   const reloaded=new OperationsSession(entries,store);assert.equal(reloaded.claimMilestone('domestic-25').ok,false);
   assert.equal(reloaded.getMilestones('domestic').every(m=>m.status==='claimed'),true);
+});
+test('final failure waits for presentation; a suspended terminal checkpoint can resume once',()=>{
+ for(const restart of [false,true]){
+  const store=memory(5),options={presentFailureAfterMotion:true,now:()=>fixed};
+  let s=new OperationsSession(levels,store,options);
+  ok(s.start(paid.levelId));for(const c of winPath)ok(s.pick(c));
+  assert.equal(s.rescuePending,false);assert.equal(s.outcome,'lose');assert.equal(s.getEnergy().value,5);
+  if(restart){s=new OperationsSession(levels,store,options);ok(s.resume());}
+  else ok(s.settlePresentedFailure());
+  assert.equal(s.rescuePending,true);ok(s.settlePresentedFailure());
+  ok(s.abandonRescue());assert.equal(s.getEnergy().value,4);
+ }
 });

@@ -43,6 +43,7 @@ for(const order of [1,6,10,25,50,75,100]){
   }
   for(const col of entry.proof.path){
     const before=structuredClone(state),pick=rules.selection(state.queue,state.slots,col);assert(pick);
+    while(timeline.freeNormalSlots(before,t)<pick.length){observe(t);t+=frameMs;assert(t<180000);}
     if(pick.length===2)stats.boundPicks++;
     for(const pos of pick){
       const [ball]=state.queue[pos.c].splice(pos.row,1);
@@ -50,7 +51,7 @@ for(const order of [1,6,10,25,50,75,100]){
     }
     const turn=confirmSelection(rules,state,total);state=turn.state;
     for(const e of turn.events){assert(!expected.has(e.pixel));expected.set(e.pixel,e.ballId);}
-    timeline.pick(before,state,turn.events,t);
+    assert.equal(timeline.pick(before,state,turn.events,t),true);
     const end=t+inputMs;
     for(;t<end;t+=frameMs)observe(t);
   }

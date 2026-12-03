@@ -18,7 +18,7 @@ const loss=JSON.parse(readFileSync(new URL('../examples/v0237-acceptance/extende
 const archivedRescue=JSON.parse(readFileSync(new URL('../examples/v0237-acceptance/extended/temporary-extended-release.json',import.meta.url))).payload.entries.find(e=>e.levelId===loss.id);
 function dom(){
   const all=[],ids=new Map();
-  function node(tag){const n={tag,children:[],classList:{add(value){n.className+=' '+value;}},textContent:'',className:'',open:false,hidden:false,disabled:false,append(...v){this.children.push(...v);},prepend(...v){this.children.unshift(...v);},before(){},after(){},setAttribute(){},showModal(){this.open=true;},close(){this.open=false;},remove(){this.removed=true;},replaceChildren(...v){this.children=v;},click(){return this.onclick?.();}};all.push(n);return n;}
+  function node(tag){const n={tag,dataset:{},children:[],classList:{add(value){n.className+=' '+value;}},textContent:'',className:'',open:false,hidden:false,disabled:false,append(...v){this.children.push(...v);},prepend(...v){this.children.unshift(...v);},before(){},after(){},setAttribute(){},showModal(){this.open=true;},close(){this.open=false;},remove(){this.removed=true;},replaceChildren(...v){this.children=v;},click(){return this.onclick?.();}};all.push(n);return n;}
   const get=id=>{if(!ids.has(id))ids.set(id,node('div'));return ids.get(id);};
   return {all,document:{createElement:node,getElementById:get,querySelector:get,body:node('body')},button:label=>all.findLast(n=>n.tag==='button'&&n.textContent===label),messages:()=>all.filter(n=>n.className==='economy-message').map(n=>n.textContent).join(' ')};
 }

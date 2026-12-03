@@ -30,12 +30,13 @@ for(const [idx,entry] of content.entries()){
   for(const col of entry.proof.path){
     const before=state,proposed=structuredClone(state),picks=rules.selection(proposed.queue,proposed.slots,col);
     assert.ok(picks?.length);
+    while(v.freeNormalSlots(before,now)<picks.length){sample();now+=25;assert(now<300000);}
     for(const {c,row} of picks){
       const slot=proposed.slots.indexOf(null),[b]=proposed.queue[c].splice(row,1);
       proposed.slots[slot]={...b,display:b.n,ready:false,running:false,serial:++proposed.serial};
     }
     const turn=confirmSelection(rules,proposed,pixels);
-    state=turn.state;expected+=turn.events.length;v.pick(before,state,turn.events,now);
+    state=turn.state;expected+=turn.events.length;assert.equal(v.pick(before,state,turn.events,now),true);
     for(let i=0;i<3;i++){sample();now+=25;}
   }
   while(v.active(now)){sample();now+=25;assert.ok(now<180000);}
@@ -43,6 +44,6 @@ for(const [idx,entry] of content.entries()){
   assert.ok(last.slots.every(b=>!b));assert.equal(seen.size,pixels);assert.equal(expected,pixels);
   rows.push({stage:idx+1,pixels,drawnUnique:seen.size,peakParticles:peak,peakBalls:maxBalls,concurrentSameColor,inputIntervalMs:75,totalPresentationMs:now});
 }
-const out=new URL('../../docs/v0261.1/motion/',import.meta.url);await mkdir(out,{recursive:true});
+const out=new URL('../../'+(process.env.AC_QA_OUTPUT??'docs/v0261.1/motion')+'/',import.meta.url);await mkdir(out,{recursive:true});
 await writeFile(new URL('hundred-timelines.json',out),JSON.stringify({environment:'Shared engine with deterministic sampled Canvas presentation clock, no physical device',rows},null,2)+'\n');
 console.log('Verified '+rows.length+' proofs, '+rows.reduce((s,r)=>s+r.drawnUnique,0)+' rendered pixel trajectories, maximum '+Math.max(...rows.map(r=>r.peakParticles))+' airborne particles.');

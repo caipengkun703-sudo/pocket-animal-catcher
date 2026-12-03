@@ -60,6 +60,14 @@ export class CaptureTimeline {
     this.engineGrid=null;this.projection=null;
   }
   active(now:number){return now<this.tail;}
+  freeNormalSlots(state:State,now:number){
+    const occupied=new Set<number>();
+    state.slots.forEach((ball,i)=>{if(ball&&!this.lanes.has(ball.id))occupied.add(i);});
+    for(const lane of this.lanes.values()){
+      if(lane.zone==='normal' && lane.slot<state.slots.length && now<lane.depart)occupied.add(lane.slot);
+    }
+    return state.slots.length-occupied.size;
+  }
   private announce(now:number){
     const later:typeof this.cues=[],played=new Set<CaptureCue>();
     for(const cue of this.cues){
@@ -113,7 +121,8 @@ export class CaptureTimeline {
     // A newly freed logical slot can still contain a departing shell. Choose
     // another visual slot, retaining both members of a bound pick in one landing.
     const available=freeAt.map((time,slot)=>({time,slot})).sort((a,b)=>a.time-b.time||a.slot-b.slot);
-    const groupStart=Math.max(now,available[Math.max(0,arrivals.length-1)]?.time??now);
+    if(available.filter(slot=>slot.time<=now).length<arrivals.length)return false;
+    const groupStart=now;
     arrivals.forEach(({ball,column,row},index)=>{
       const target=available[index];
       if(!target||!Number.isFinite(groupStart))throw Error('已确认选取缺少呈现槽位');
@@ -122,6 +131,7 @@ export class CaptureTimeline {
       this.tail=Math.max(this.tail,lane.land,now+MOTION.shift);this.bumps.set(column,{row,at:now});
     });
     this.schedule(events,now);
+    return true;
   }
   enqueue(events:readonly Event[],now:number){this.advance(now);this.schedule(events,now);}
 

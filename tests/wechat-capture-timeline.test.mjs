@@ -49,7 +49,7 @@ test('普通五槽与救援两槽并行共用12粒子上限，同色不合并，
   }
   assert.equal(peak,12);assert.equal(seen.size,49);assert.equal(v.active(2000),false);
 });
-test('满槽时新的合法选择等可见球完成退场，绑定双球同步抵达',()=>{
+test('满槽触摸直接丢弃，双球只能在两个可见槽释放后重选',()=>{
   const v=new CaptureTimeline(),short=Array.from({length:5},(_,i)=>ball(i+1,0,2));
   const first=board(Array(12).fill(0)),later=board(Array(12).fill(-1));
   let offset=0;
@@ -58,8 +58,14 @@ test('满槽时新的合法选择等可见球完成退场，绑定双球同步�
     v.pick(initial,later,events(b.id,b.c,0,b.n,offset),0);offset+=b.n;
   }
   const pair=[ball(31,1,1),ball(32,2,1)];
-  v.pick({...first,queue:[[pair[0]],[pair[1]],[],[]]},later,[...events(31,1,0,1,10),...events(32,2,1,1,11)],20);
-  assert.equal(v.frame(later,435).arrivals.length,0);
+  const pickPair=at=>v.pick({...first,queue:[[pair[0]],[pair[1]],[],[]]},later,[...events(31,1,0,1,10),...events(32,2,1,1,11)],at);
+  for(const at of [20,30,100,431,544]){
+    assert.equal(v.freeNormalSlots(later,at),0);
+    assert.equal(pickPair(at),false);
+  }
+  assert.equal(v.frame(later,544).arrivals.length,0);
+  assert.equal(v.frame(later,550).arrivals.length,0);
+  assert.equal(pickPair(550),true);
   const arrivals=v.frame(later,570).arrivals;
   assert.deepEqual(arrivals.map(a=>a.id),[31,32]);assert.equal(arrivals[0].t,arrivals[1].t);
   assert.equal(v.frame(later,2000).active,false);
@@ -70,4 +76,19 @@ test('色块以网页浅弧线精确抵达对应球中心',()=>{
   const last=pixelPosition(a,b,7,1);assert.equal(last.x,b.x);assert.equal(last.y,b.y);
   assert.ok(Math.abs(last.scale-.22)<1e-10&&Math.abs(last.alpha-.45)<1e-10);
   assert.notEqual(pixelPosition(a,b,7,.5).x,pixelPosition(a,b,8,.5).x);
+});
+test('six-slot burst rejects repeated taps until each individual departing lane is free',()=>{
+ const v=new CaptureTimeline(),empty=board(Array(6).fill(-1),undefined,Array(6).fill(null));
+ for(let i=0;i<6;i++){
+   const before={...empty,queue:[[ball(i+1,0,1)],[],[],[]]};
+   assert.equal(v.pick(before,empty,events(i+1,0,0,1,i),i*15),true);
+ }
+ const extra={...empty,queue:[[ball(7,0,1)],[],[],[]]};
+ for(const t of [90,100,429,430,544]){
+   assert.equal(v.freeNormalSlots(empty,t),0);
+   assert.equal(v.pick(extra,empty,[],t),false);
+ }
+ assert.equal(v.freeNormalSlots(empty,545),1);
+ assert.equal(v.freeNormalSlots(empty,559),1);
+ assert.equal(v.freeNormalSlots(empty,560),2);
 });

@@ -23,9 +23,9 @@ export function energyBadge(s:Front,r:Rect,compact=false){
   const {c}=s,cy=r.y+r.h/2;
   surface(c,r,Math.min(15,r.h/2),'#fffaf2','#b1ccb6');
   drawSymbol(c,'energy',r.x+(compact?12:16),cy,compact?16:21);
-  const recovery=!compact&&energy.enabled&&energy.remainingMs>0;
+  const recovery=energy.enabled&&energy.remainingMs>0;
   label(c,energy.enabled?energy.value+' / '+energy.maximum:'免费',r.x+(compact?24:32),cy-(recovery?7:0),compact?12:16,olive,750);
-  if(recovery)label(c,recoveryTime(energy.remainingMs),r.x+32,cy+10,10,'#527762',500);
+  if(recovery)label(c,compact?recoveryTime(energy.remainingMs).split(' ')[0]:recoveryTime(energy.remainingMs),r.x+(compact?24:32),cy+(compact?7:10),compact?9:10,'#527762',500);
   if(energy.enabled){
     centered(c,'+',r.x+r.w-(compact?9:14),cy,compact?15:21,'#408c62',700);
     s.target(r,{type:'energy'});

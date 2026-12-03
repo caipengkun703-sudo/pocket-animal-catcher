@@ -8,7 +8,7 @@ import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type 
 import {SaveJournal,type OperationsSave} from './operations-save';
 import type {EconomyPresentation} from './view-model';
 
-interface Options {config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+interface Options {presentFailureAfterMotion?:boolean;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -28,6 +28,7 @@ function readLegacy(entries:readonly GameEntry[],storage:SaveStorage) {
  * The web reducer commits its runtime, inventory, settlement and collection together. */
 export class OperationsSession<T extends GameEntry=GameEntry> extends GameSession<T> {
   readonly config:EconomyConfig;
+  private readonly presentFailureAfterMotion:boolean;
   private readonly now:()=>number;
   private readonly makeId:()=>string;
   private readonly library:Library;
@@ -39,6 +40,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   constructor(entries:readonly T[],storage:SaveStorage,options:Options={}){
     super(entries,storage,false);
     this.config=assertConfig(structuredClone(options.config??{...DEFAULT_CONFIG,simulatedAds:false}));
+    this.presentFailureAfterMotion=!!options.presentFailureAfterMotion;
     this.now=options.now??Date.now;this.makeId=options.makeId??defaultId;
     this.journal=new SaveJournal(storage);
     this.library=emptyLibrary();
@@ -145,7 +147,20 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(!v||!entry)return rejected('没有进行中的挑战。');
     this.show({...entry,level:v.level,version:v.version},v.runtime,runtimeFor(v.level));return accepted();
   }
-  override resume(){return this.openBoard();}
+  settlePresentedFailure(){
+    return this.perform(()=>{
+      const v=this.challenge;
+      if(v && !this.rescuePending && this.runtime && this.rules && runtimeOutcome(this.rules,this.runtime)==='lose'){
+        this.apply([{type:'fail',sessionId:v.id,expectedRevision:v.revision}]);
+      }
+      return accepted();
+    });
+  }
+  override resume(){
+    const opened=this.openBoard();
+    // A restarted client has no pending animations. Resolve a terminal checkpoint once.
+    return opened.ok && this.outcome==='lose' ? this.settlePresentedFailure() : opened;
+  }
   protected override openNew(entry:T){
     return this.perform(()=>{
       if(this.challenge)return rejected('请先继续或结束当前挑战。');
@@ -184,7 +199,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       const outcome=runtimeOutcome(this.rules,state);
       const actions:Action[]=[{type:'checkpoint',sessionId:v.id,expectedRevision:v.revision,
         started:true,tool,operationId:tool?v.id+'-'+v.revision:undefined,runtime:state,history}];
-      if(outcome!=='play')actions.push({type:outcome==='win'?'finish':'fail',status:'won',sessionId:v.id,expectedRevision:v.revision+1});
+      if(outcome==='win'||(outcome==='lose'&&!this.presentFailureAfterMotion))actions.push({type:outcome==='win'?'finish':'fail',status:'won',sessionId:v.id,expectedRevision:v.revision+1});
       const result=this.apply(actions);
       this.runtime=this.challenge?.runtime??state;this.outcome=outcome;this.grabMode=false;this.firstCatch=result.newAnimal===true;
       return accepted(events);

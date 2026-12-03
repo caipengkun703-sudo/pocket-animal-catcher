@@ -2,7 +2,7 @@ export const TOOLS = ['undo', 'extra', 'grab', 'net'];
 export const TOOL_NAMES = {undo:'撤销', extra:'增加槽位', grab:'随手拿', net:'捕捉网'};
 export const DEFAULT_CONFIG = {
   version:1, revision:0,
-  energy:{enabled:true, initial:5, maximum:5, intervalMinutes:20, protectedLevels:5, adAmount:2, adDailyLimit:5},
+  energy:{enabled:true, initial:5, maximum:5, intervalMinutes:10, protectedLevels:5, adAmount:2, adDailyLimit:5},
   initialTools:{undo:3, extra:3, grab:3, net:3},
   reviveLimit:1, simulatedAds:true,
   signIn:[{energy:2},{tools:{undo:1}},{tools:{net:1}},{energy:3},{tools:{grab:1}},{tools:{extra:1}},{tools:{undo:1,extra:1,grab:1,net:1}}],

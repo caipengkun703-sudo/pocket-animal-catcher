@@ -6,6 +6,15 @@ import {commitGameplay} from '../player-save/browser.mjs';
 import {DATABASE} from '../operations/store.mjs';
 import {emptyLibrary,emptyPlayer} from '../operations/model.mjs';
 
+// Older saved operator configs used the original twenty-minute default.
+function currentConfig(stored){
+  if(!stored)return copy(DEFAULT_CONFIG);
+  const config=copy(stored);
+  if(!config.energyTimingVersion && config.energy.intervalMinutes===20)
+    config.energy.intervalMinutes=DEFAULT_CONFIG.energy.intervalMinutes;
+  return config;
+}
+
 export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalogKey='current',otherCatalogKey,onlineRelease,bundledRelease,now=()=>Date.now(),legacy=null,onCommit}={}){
   return new Promise((resolve,reject)=>{
     if(!indexedDB){reject(Error('IndexedDB不可用，无法保存玩家运营数据'));return;}
@@ -38,7 +47,7 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
             const generation=values.saveGeneration??0;
             if(loadedGeneration!==undefined&&generation!==loadedGeneration)throw Error('玩家存档已在其他页面恢复，请刷新游戏再操作');
             loadedGeneration=generation;
-            const config=values.economyConfig??copy(DEFAULT_CONFIG);
+            const config=currentConfig(values.economyConfig);
             const playtest=name===INTERNAL_DATABASE?readProfile(values.playtest):null;
             if(playtest){config.energy.enabled=!playtest.unlimitedEnergy;config.simulatedAds=playtest.simulatedAds;}
             assertConfig(config);
@@ -77,10 +86,10 @@ export function openEconomy({indexedDB=globalThis.indexedDB,name=DATABASE,catalo
         tx.onabort=()=>no(failure??tx.error??Error('运营配置保存失败'));tx.onerror=()=>{};tx.oncomplete=()=>ok(result);
         const q=tx.objectStore('economyConfig').get('current');q.onsuccess=()=>{
           try{
-            const previous=q.result??copy(DEFAULT_CONFIG);assertConfig(previous);
+            const previous=currentConfig(q.result);assertConfig(previous);
             if(!patch){result={config:copy(previous)};return;}
             ensure(previous.revision===patch.expectedRevision,'运营配置已在其他页面更新');
-            const config=copy(assertConfig(patch.value));config.revision=previous.revision+1;assertConfig(config);
+            const config=copy(assertConfig(patch.value));config.energyTimingVersion=1;config.revision=previous.revision+1;assertConfig(config);
             tx.objectStore('economyConfig').put(config,'current');result={config:copy(config)};
           }catch(e){failure=e;tx.abort();}
         };

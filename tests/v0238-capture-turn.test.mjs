@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {smallLevel} from './operations-fixtures.mjs';
 import {runtimeFor,initialRuntime} from '../packages/runtime-rescue/index.mjs';
-import {confirmSelection,playableSlots} from '../game/capture-turn.mjs';
+import {confirmSelection} from '../game/capture-turn.mjs';
 
 function fixture(){
  const level=smallLevel();level.board.cells.fill(0);
@@ -28,10 +28,15 @@ test('rapid input: per-click ownership follows the selection sequence when visua
  const b=confirmSelection(rules,insert(a.state,1),9);
  assert.deepEqual([...a.events,...b.events].map(e=>[e.ballId,e.pixel]),[[1,6],[4,7]]);
 });
-test('rapid input: presentation-only departures expose legal choices and respect the sixth-slot reclaim rule',()=>{
- const slot={id:1,c:0,n:0},waiting={id:2,c:1,n:3};
- const display=[slot,waiting,null,null,null,slot];
- assert.deepEqual(playableSlots(display,2),[null,waiting,null,null,null]);assert.equal(display.length,6);
- assert.equal(playableSlots(display,1).length,6);
+test('occupied presentation slots include zero-capacity shells until physical release',()=>{
+ const rules=runtimeFor(fixture()),queue=[[{id:10,c:0,n:1,bond:11}],[{id:11,c:0,n:1,bond:10}],[{id:12,c:1,n:1},{id:13,c:1,n:1}],[]];
+ for(const capacity of [5,6]){
+  const slots=Array.from({length:capacity},(_,id)=>({id,c:1,n:0}));
+  assert.equal(rules.selection(queue,slots,2),null);
+  assert.equal(rules.selection(queue,slots,2,1,true),null);
+  slots[0]=null;
+  assert.equal(rules.selection(queue,slots,2).length,1);
+  assert.equal(rules.selection(queue,slots,0),null);
+  slots[1]=null;assert.equal(rules.selection(queue,slots,0).length,2);
+ }
 });
-

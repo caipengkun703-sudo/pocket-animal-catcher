@@ -71,6 +71,10 @@ export class GameView {
     this.texture.release();this.spheres.release();
   }
   effectsActive(now:number){return this.motion.active(now)||this.net.active(now);}
+  hasRoom(state:Runtime,col:number,row:number,now:number){
+    const ball=state.queue[col]?.[row];
+    return !!ball && this.motion.freeNormalSlots(state,now)>=(ball.bond!=null?2:1);
+  }
   netBusy(now:number){return this.net.active(now);}
   animateNet(pixels:readonly number[],color:number,now:number){this.net.begin(pixels,color,now);}
   animatePick(before:Runtime,after:Runtime,events:readonly FlightEvent[],now:number){this.motion.pick(before,after,events,now);}
@@ -274,16 +278,17 @@ export class GameView {
     const {count,links,selectable}=this.queueInfo;
     label(c,'剩余捕捉球：'+count+' 个',inner+innerWidth,g.queuePanel.y+panelPad+7,11,'#506457',400,'right');
     const visible=(links.pairs.length||links.hidden.length)?new Map<number,PaintedBall>():null;
+    const free=this.motion.freeNormalSlots(r,now);
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const ball=r.queue[col]?.[row];if(!ball)continue;
       const box=g.queue[col][row],p=center(box);p.y+=visual.queueOffset(col,row);
-      const can=selectable[col][row];
+      const room=free>=(ball.bond!=null?2:1),can=room&&selectable[col][row];
       c.save();if(!can)c.globalAlpha=.60;
       if(can||ball.bond){c.beginPath();c.arc(p.x,p.y,g.ballRadius+(can?3:1),0,Math.PI*2);c.lineWidth=can?2:1.5;c.strokeStyle=can?'#83a68a':'#e7c47f';c.stroke();}
       this.spheres.draw(c,p.x,p.y,g.ballRadius,a.level.palette[ball.c],ball.n,this.ratio);
       if(row===0&&col===m.hintColumn){c.beginPath();c.arc(p.x,p.y,g.ballRadius+5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#e6b94d';c.stroke();}
       c.restore();
-      visible?.set(ball.id,{...p,id:ball.id,r:g.ballRadius});this.target(box,{type:'pick',column:col,row});
+      visible?.set(ball.id,{...p,id:ball.id,r:g.ballRadius});if(room)this.target(box,{type:'pick',column:col,row});
     }
     const painted=visible?[...visible.values()]:[],routes:ReturnType<typeof bondRoute>[]=[];
     for(const {from,to} of links.pairs){

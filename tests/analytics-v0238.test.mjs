@@ -61,7 +61,7 @@ test('unavailable storage does not block play and export surfaces the error',asy
 test('committed economy facts distinguish energy recovery, spend, tools and successful animal unlock',()=>{
   const events=[],observe=economyObserver({scope:'official',record:(...e)=>events.push(e)},'official');
   const before={revision:5,clock:0,energy:{value:3,anchor:0},sessions:{s1:session},ledger:[]};
-  const state={sessions:{s1:{...session,status:'won'}},clock:1200000,activeSessionId:null,ledger:[
+  const state={sessions:{s1:{...session,status:'won'}},clock:600000,activeSessionId:null,ledger:[
     {id:'t1',kind:'tool-use',tool:'undo',sessionId:'s1'},{id:'award',kind:'ad-energy',energy:1}
   ]};
   observe({type:'finish',sessionId:'s1'},before,{config:DEFAULT_CONFIG,state,result:{status:'won',newAnimal:true}});

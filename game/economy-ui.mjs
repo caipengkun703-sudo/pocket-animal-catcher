@@ -88,6 +88,9 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     for(const id of chipIds){
       const chip=$(id);
       $(id+'Value').textContent=e.enabled?`${e.value}/${e.maximum}`:'不限';
+      const timer=e.enabled&&sec?recovery.split(' ')[0]:'';
+      if(timer)$(id+'Value').dataset.countdown=timer;
+      else delete $(id+'Value').dataset.countdown;
       chip.disabled=!e.enabled;
       chip.title=e.enabled?`补充体力 · ${recovery}`:'体力系统已关闭';
       chip.setAttribute('aria-label',e.enabled?`补充体力，当前 ${e.value}/${e.maximum}，${recovery}`:'体力不限');

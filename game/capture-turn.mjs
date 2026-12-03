@@ -7,11 +7,3 @@ export function confirmSelection(rules,snapshot,total){
  const binding=activateRuntimeBonds(rules,state,total);
  return {state,events,freshBondIds:binding.freshBondIds};
 }
-
-
-// Completed balls can still occupy a visual lane until their final flight ends.
-export function playableSlots(slots,extraMode){
- const live=slots.map(ball=>ball&&ball.n>0?ball:null);
- if(live.length===6&&extraMode===2&&!live[5])live.pop();
- return live;
-}
