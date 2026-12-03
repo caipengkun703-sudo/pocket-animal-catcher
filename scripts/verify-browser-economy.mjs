@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {DEFAULT_CONFIG,TOOLS} from '../packages/economy/config.mjs';
 import {assertEconomy} from '../packages/economy/model.mjs';
 import {assertRuntime,runtimeFor,runtimeOutcome} from '../packages/runtime-rescue/index.mjs';
-import {activeEntries,importPackage} from '../packages/operations/model.mjs';
+import {activeEntries,readArchivedPackage} from '../packages/operations/model.mjs';
 
 const root=new URL('../',import.meta.url),directory='docs/acceptance-v0237/browser/';
 const records=new Map(),inputs=new Map(),checks=[];
@@ -96,7 +96,7 @@ await check('stale-board-rejected-then-refresh-restores-progress',['49-cross-tab
   return {oldLoadedRevision:old.session.revision,persistedRevision:saved.revision,restoredRevision:restored.session.revision,finalOutcome:'win'};
 });
 await check('temporary-catalog-restored-to-no-active-levels',['52-archived-test-release.json'],async()=>{
-  const library=await importPackage(record('52-archived-test-release'));assert.equal(activeEntries(library).length,0);assert.equal(library.animals.length,100);assert.equal(library.categories.length,4);assert.ok(library.entries.length>=10);assert.ok(library.entries.every(e=>!e.enabled));
+  const library=await readArchivedPackage(record('52-archived-test-release'));assert.equal(activeEntries(library).length,0);assert.equal(library.animals.length,100);assert.equal(library.categories.length,4);assert.ok(library.entries.length>=10);assert.ok(library.entries.every(e=>!e.enabled));
   return {activeLevels:0,archivedLevels:library.entries.filter(e=>e.archived).length,disabledLevels:library.entries.length,animals:library.animals.length,categories:library.categories.length};
 });
 await check('default-operations-parameters-restored',['53-restored-default-config.json'],()=>{

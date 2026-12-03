@@ -2,12 +2,12 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {assertLevel} from '../../../packages/level-format/index.js';
 import {createDraft} from '../../../packages/editor-model/index.js';
 import {context} from '../../../packages/analysis/index.mjs';
-import {createEntry,createProof,exportPackage,importPackage} from '../../../packages/operations/model.mjs';
+import {createProof,backupArchivedPackage,readArchivedPackage} from '../../../packages/operations/model.mjs';
 import {initialRuntime,runtimeFor,settleRuntime,runtimeOutcome,planRescue,applyRescue,assertRuntime} from '../../../packages/runtime-rescue/index.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const write=(name,value)=>writeFileSync(new URL(name,import.meta.url),JSON.stringify(value,null,2)+'\n');
 const base=read('../../v0236-acceptance/loss.json');
-const packageData=await importPackage(read('../temporary-test-release.json'));
+const packageData=await readArchivedPackage(read('../temporary-test-release.json'));
 const added=[];
 for(const [suffix,order,name] of [['loss-a',7,'第7关 · 体力扣减验收'],['loss-b',8,'第8关 · 退出与零体力验收']]){
  const level=structuredClone(base);level.id='economy-'+suffix;level.order=order;level.name=name;
@@ -23,6 +23,6 @@ const step=column=>{const picks=rules.selection(runtime.queue,runtime.slots,colu
 const failurePath=[0,0,0,0];failurePath.forEach(step);if(runtimeOutcome(rules,runtime)!=='lose')throw Error('Expected five-slot deadlock');const before=structuredClone(runtime),plan=planRescue(rules,runtime);if(plan.ids.join(',')!=='1,2')throw Error('Expected bound pair #1+#2');runtime=applyRescue(rules,runtime,plan);const afterRescue=structuredClone(runtime),remainingPath=[0,1,1,1];remainingPath.forEach(step);if(runtimeOutcome(rules,runtime)!=='win')throw Error('Rescue route did not win');
 write('binding-rescue.proof.json',{purpose:'Temporary browser acceptance only; not a production default',levelId:bound.id,basicFiveSlotProof:proof,basePathColumnsOneBased:proof.path.map(c=>c+1),failurePathColumnsOneBased:failurePath.map(c=>c+1),rescuePairIds:plan.ids,beforeRescue:before,afterRescue,postRescuePathColumnsOneBased:remainingPath.map(c=>c+1),captureEvents:events,finalRuntime:runtime,outcome:'win'});
 added.push(bound);
-for(const level of added){const e=createEntry(packageData,level);e.sortOrder=level.order;e.enabled=true;e.animalId='animal-forest-001';e.proof=await createProof(level,level.referenceSolution.path);packageData.entries.push(e);}
-write('temporary-extended-release.json',await exportPackage(packageData));
+for(const level of added){const e={levelId:level.id,name:level.name,animalId:'animal-forest-001',sortOrder:level.order,enabled:true,archived:false,version:1,level,analysisSummary:null};e.proof=await createProof(level,level.referenceSolution.path);packageData.entries.push(e);}
+write('temporary-extended-release.json',await backupArchivedPackage(packageData));
 console.log(JSON.stringify({entries:packageData.entries.length,binding:bound.id,basicProof:proof.path,failureClicksOneBased:failurePath.map(c=>c+1),rescuedIds:plan.ids,postRescueClicksOneBased:remainingPath.map(c=>c+1),outcome:runtimeOutcome(rules,runtime)}));

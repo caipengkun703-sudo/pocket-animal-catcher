@@ -35,6 +35,8 @@ CMD ["node", "dist/server.js"]
 FROM runtime AS seed
 COPY scripts/visible-bonds/release-entries.mjs /app/scripts/visible-bonds/release-entries.mjs
 COPY campaign/v0262.1-visible/entries /app/campaign/v0262.1-visible/entries
+COPY campaign/v0262.1-diagonal/entries /app/campaign/v0262.1-diagonal/entries
+COPY scripts/diagonal-bonds/release-entries.mjs /app/scripts/diagonal-bonds/release-entries.mjs
 COPY campaign/v0251/stage1/selection.json /app/campaign/v0251/stage1/selection.json
 COPY campaign/v0251/stage1/levels /app/campaign/v0251/stage1/levels
 COPY scripts/v0241/verify-seed.mjs /app/scripts/v0241/verify-seed.mjs

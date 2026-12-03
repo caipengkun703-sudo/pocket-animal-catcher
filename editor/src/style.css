@@ -25,3 +25,16 @@
 .qe-bond-wrap{position:relative;min-width:0;align-self:start;overflow:hidden}.qe-bond-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.qe-ball.bonded{outline:2px solid #7c3aed}.qe-ball.mate,.qe-ball.firstBond{outline:3px solid #d97706}.qe-ball.invalidBond{outline:3px solid #dc2626}.rule-panel{padding:16px;margin-top:12px}.rule-panel fieldset{display:grid;gap:8px}.rule-panel input[type=number]{max-width:150px}
 
 .editor-layout.analysis-layout{grid-template-columns:minmax(0,1fr)}.analysis-layout .canvas-toolbar{flex-wrap:wrap}.analysis-layout .tabs{flex-wrap:wrap}
+
+.modal.confirmation {width:360px; max-height:calc(100dvh - 48px); overflow:auto; padding:18px; text-align:center}
+.modal.confirmation h2 {margin:0 0 8px}
+.modal.confirmation > p {margin:0 0 10px}
+.modal.confirmation .modal-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  width:max-content; max-width:100%; margin:12px auto 0;
+}
+.modal.confirmation .modal-actions button {min-width:min(88px,100%); min-height:44px; height:100%}
+
+dialog.modal.confirmation {position:fixed; inset:0; margin:auto; box-sizing:border-box; max-width:calc(100vw - 28px)}
+dialog.modal.confirmation::backdrop {background:#162d2470; backdrop-filter:blur(3px)}
+dialog.modal.confirmation > p {white-space:pre-line}

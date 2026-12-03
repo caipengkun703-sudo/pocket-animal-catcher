@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {context,pressureMetrics,replayPath,branchMetrics,summarizeDecision,scoreDifficulty} from '../../packages/analysis/index.mjs';
 import {assertLevel} from '../../packages/level-format/index.js';
-import {emptyLibrary,emptyPlayer,createEntry,exportPackage,importPackage,verifyProof,completeLevel,sha} from '../../packages/operations/model.mjs';
+import {emptyLibrary,emptyPlayer,backupArchivedPackage,readArchivedPackage,verifyProof,completeLevel,sha} from '../../packages/operations/model.mjs';
 import {confirmCaptures} from '../../game/capture-animation.mjs';
 import {artwork,artBase,animals,num,root,read,write} from './art.mjs';
 const base='campaign/expert100/';
@@ -83,12 +83,13 @@ export async function release(){
       library.assets[assetId]={assetId,sha256:await sha(bytes),dataUrl:'data:image/png;base64,'+bytes.toString('base64')};
       if(type==='collection')a.image=assetId;else a.silhouette={mode:'asset',assetId};
     }
-    const e=createEntry(library,l,{animalId:a.animalId});Object.assign(e,{enabled:true,proof:r.proof,analysisSummary:{score:row.score,rating:row.rating,coverage:row.coverage,fingerprint:r.proof.fingerprint,version:r.analysis.score.version}});
+    // Reconstruct this immutable historical snapshot with its original rule marker and proof.
+    const e={levelId:l.id,name:l.name,animalId:a.animalId,sortOrder:n,enabled:true,archived:false,version:1,level:l,proof:r.proof,analysisSummary:{score:row.score,rating:row.rating,coverage:row.coverage,fingerprint:r.proof.fingerprint,version:r.analysis.score.version}};
     library.entries.push(e);rows.push(row);
     if(n%10===0)console.log('validated',n-9,n);
   }
   assert.equal(new Set(rows.map(r=>r.animalId)).size,100);assert.equal(new Set(rows.map(r=>r.id)).size,100);
-  const pack=await exportPackage(library),checked=await importPackage(pack);
+  const pack=await backupArchivedPackage(library),checked=await readArchivedPackage(pack);
   let player=emptyPlayer();
   for(const e of checked.entries){
     const played=completeLevel(checked,player,e,{result:'win',usedTools:false});

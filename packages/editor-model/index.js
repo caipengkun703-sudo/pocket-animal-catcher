@@ -1,7 +1,7 @@
 // Editor-only structure validation stays separate from strict runtime admission.
 import {assertLevel} from '../visible-bonds/protocol.mjs';
 import {indexQueueBonds} from '../runtime-rescue/queue-bonds.mjs';
-import {VISIBLE_BOND_POLICY} from '../visible-bonds/policy.mjs';
+import {VISIBLE_BOND_POLICY,DIAGONAL_BOND_POLICY} from '../visible-bonds/policy.mjs';
 
 import {assertPresetQueue} from '../visible-bonds/authoring.mjs';
 export const DRAFT_FORMAT = 'animal-catcher-editor-draft';
@@ -42,7 +42,7 @@ export function assertDraft(d) {
 export function nextOrder(orders){const used=new Set(orders);for(let n=31;n<=10000;n++)if(!used.has(n))return n;throw Error('没有可用的草稿编号');}
 export function ruleFingerprint(l){return JSON.stringify([l.board,l.rules,l.generation]);}
 export function createDraft({order=31,size=28,name=`新动物 ${order}`,level,source=null,animalId=null,id=`draft-${crypto.randomUUID()}`,now=new Date().toISOString()}={}) {
- const content=level?clone(level):{schemaVersion:'1.0.0',id,order,name,emoji:'🐾',board:{width:size,height:size,cells:Array(size*size).fill(-1)},palette:['#264e3b','#538a59','#94b76d','#d1dda2','#fff0cf','#26332a'],queue:[[],[],[],[]],rules:{ruleset:'animal-catcher-v0229',bondPolicy:VISIBLE_BOND_POLICY,slotCapacity:5,queueColumns:4,visibleRows:3,legacyLevelIndex:order-1,bondMilestones:order<4?[]:order===4?[.25,.5]:[.25,.5,.7]},generation:{algorithm:'legacy-v0229',seed:20261124,difficulty:2}};
+ const content=level?clone(level):{schemaVersion:'1.0.0',id,order,name,emoji:'🐾',board:{width:size,height:size,cells:Array(size*size).fill(-1)},palette:['#264e3b','#538a59','#94b76d','#d1dda2','#fff0cf','#26332a'],queue:[[],[],[],[]],rules:{ruleset:'animal-catcher-v0229',bondPolicy:DIAGONAL_BOND_POLICY,slotCapacity:5,queueColumns:4,visibleRows:3,legacyLevelIndex:order-1,bondMilestones:order<4?[]:order===4?[.25,.5]:[.25,.5,.7]},generation:{algorithm:'legacy-v0229',seed:20261124,difficulty:2}};
  content.id=id;content.order=order;content.name=name;
  const draft=assertDraft({format:DRAFT_FORMAT,draftVersion:1,id,createdAt:now,updatedAt:now,revision:0,...(animalId==null?{}:{animalId}),source:clone(source),targetPixels:{min:500,max:600},queueBasis:level?ruleFingerprint(content):null,pendingJson:null,level:content});
  indexQueueBonds(content.queue);
@@ -52,9 +52,9 @@ export function changeDraft(draft,patch,now=new Date().toISOString()) {
  const next={...clone(draft),...clone(patch),id:draft.id,createdAt:draft.createdAt,revision:draft.revision+1,updatedAt:now};
  next.level.id=draft.id;
  const queueChanged=JSON.stringify(draft.level.queue)!==JSON.stringify(next.level.queue);
- if(draft.level.rules.bondPolicy===VISIBLE_BOND_POLICY && next.level.rules.bondPolicy!==VISIBLE_BOND_POLICY)
-  throw Error('当前草稿须保留三格可视绑定规则');
- if(queueChanged)assertPresetQueue(next.level.queue);
+ if(draft.level.rules.bondPolicy===DIAGONAL_BOND_POLICY && next.level.rules.bondPolicy!==DIAGONAL_BOND_POLICY)
+  throw Error('当前草稿须保留相邻列首、次排斜向绑定规则');
+ if(queueChanged)assertPresetQueue(next.level.queue,next.level.rules.bondPolicy??VISIBLE_BOND_POLICY);
  if(queueChanged||ruleFingerprint(draft.level)!==ruleFingerprint(next.level))delete next.level.referenceSolution;
  return assertDraft(next);
 }
@@ -63,7 +63,7 @@ export function importAsDraft(value,orders,options={}) {
  const old=value?.format===DRAFT_FORMAT?assertDraft(value):null;
  const level=old?old.level:assertDraftLevel(value);
  const order=orders.includes(level.order)?nextOrder(orders):level.order;
- assertPresetQueue(level.queue);
+ assertPresetQueue(level.queue,level.rules.bondPolicy??VISIBLE_BOND_POLICY);
  const d=createDraft({order,level,name:level.name,animalId:old?.animalId,source:{kind:old?'draft':'import',id:old?.id??level.id,name:level.name,order:level.order},...options});
  if(old){d.targetPixels=clone(old.targetPixels);d.queueBasis=old.queueBasis;d.pendingJson=old.pendingJson;}
  return assertDraft(d);
@@ -74,8 +74,8 @@ export function parseDraftJson(draft,text,occupiedOrders=[]) {
  if(content?.id===draft.source?.id&&content?.order===draft.source?.order)content.order=draft.level.order;
  if(content&&typeof content==='object')content.id=draft.id;
  assertDraftLevel(content);
- assertPresetQueue(content.queue);
- if(draft.level.rules.bondPolicy===VISIBLE_BOND_POLICY&&content.rules.bondPolicy!==VISIBLE_BOND_POLICY)throw Error('当前草稿须保留三格可视绑定规则');
+ assertPresetQueue(content.queue,content.rules.bondPolicy??VISIBLE_BOND_POLICY);
+ if(draft.level.rules.bondPolicy===DIAGONAL_BOND_POLICY&&content.rules.bondPolicy!==DIAGONAL_BOND_POLICY)throw Error('当前草稿须保留相邻列首、次排斜向绑定规则');
  if(content.order!==draft.level.order&&occupiedOrders.includes(content.order))throw Error('JSON 编号已占用，请使用未占用编号');
  return content;
 }

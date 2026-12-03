@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFileSync,readdirSync} from 'node:fs';
 import {context,fingerprint} from '../../packages/analysis/index.mjs';
 import {scoreV2} from '../../packages/difficulty-v2/score.mjs';
-import {exportPackage,importPackage,verifyProof} from '../../packages/operations/model.mjs';
+import {backupArchivedPackage,readArchivedPackage,verifyProof} from '../../packages/operations/model.mjs';
 import {validateLevel} from '../../packages/level-format/index.js';
 import {verifyParallel} from '../expert/verify.mjs';
 import {misses} from '../expert/measure.mjs';
@@ -55,7 +55,7 @@ for(let n=1;n<=100;n++){
 const rank=(row,k)=>1+rows.filter(r=>r[k]>row[k]).length;
 for(const r of rows){r.differenceFinalV2MinusV1=r.finalV2-r.finalV1;r.optimizationDeltaV2=r.finalV2-r.baselineV2;r.rankBefore=rank(r,'rawBefore');r.rankAfter=rank(r,'rawAfter');r.roundedRank=rank(r,'finalV2');}
 write(dest+'comparison.json',rows);
-const pack=await exportPackage(library);
-const reimport=await importPackage(pack);assert.deepEqual(reimport,library);
+const pack=await backupArchivedPackage(library);
+const reimport=await readArchivedPackage(pack);assert.deepEqual(reimport,library);
 write('public/expert100-v2/release.json',pack);
 console.log(JSON.stringify({levels:rows.length,changed:rows.filter(r=>r.changed).length,rank100:rows[99].rankAfter,score100:rows[99].finalV2}));

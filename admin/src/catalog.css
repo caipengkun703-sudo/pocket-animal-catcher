@@ -57,3 +57,13 @@
 .upload-proof img{width:75px;aspect-ratio:1;object-fit:contain;background:#edf3e8}.upload-proof{font-size:.82rem}
 @media(max-width:950px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.content-table table{font-size:.77rem}.row-actions{gap:6px}}
 @media(max-width:560px){.filters{padding:11px;gap:8px}.asset-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.animal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.form-grid{grid-template-columns:1fr}.content-dialog,.content-dialog.wide{max-width:calc(100vw - 12px);max-height:94dvh}.dialog-content{padding:13px}.dialog-heading{padding:11px 13px}.board-frame{width:84px}.release-summary{padding:5px}.release-summary>div{padding:7px}.section-head>.field{width:100%}}
+.content-dialog:has(.actions.end) {position:fixed; inset:0; margin:auto}
+.content-dialog:has(.actions.end) .dialog-heading {display:grid; grid-template-columns:32px minmax(0,1fr) 32px}
+.content-dialog:has(.actions.end) .dialog-heading h2 {grid-column:2; text-align:center}
+.content-dialog:has(.actions.end) .dialog-heading .close-dialog {grid-column:3; justify-self:end}
+.content-dialog:has(.actions.end) .dialog-content > .hint {text-align:center}
+.content-dialog .actions.end:has(>button:first-child:nth-last-child(2)) {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+ width:max-content; max-width:100%; margin:12px auto 0;
+}
+.content-dialog .actions.end:has(>button:first-child:nth-last-child(2)) > button {min-width:0; min-height:44px; height:100%}

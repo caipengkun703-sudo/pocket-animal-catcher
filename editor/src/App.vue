@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
-import {adoptVisibleBonds} from '../../packages/visible-bonds/authoring.mjs';
+import {adoptVisibleBonds,assertPresetQueue} from '../../packages/visible-bonds/authoring.mjs';
 import QueueEditor from './QueueEditor.vue';
 import AnimalLibrary from './AnimalLibrary.vue';
 import OperationsWorkspace from './OperationsWorkspace.vue';
@@ -70,7 +70,7 @@ function edit(patch:Partial<Draft>,withHistory=true,explicitOrder=false){try{con
 function editLevel(next:Level){edit({level:next});}
 function ruleAction(patch:RulePatch){if(!level.value||jsonDirty.value||painting.value)return;try{const next=editRules(level.value,patch);edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
 function requestClearBonds(){const expected=revisionKey.value;ask('清除全部静态绑定','将解除所有静态绑定，可一次撤销。','确认清除',()=>{if(expected!==revisionKey.value)throw Error('草稿已变化，请重新确认');queueAction({type:'clearBonds'});});}
-function queueAction(action:QueueAction){if(!level.value||jsonDirty.value||painting.value)return;try{const next=clone(level.value);next.queue=editLevelQueue(next,action);if(JSON.stringify(next.queue)===JSON.stringify(level.value.queue))return;delete next.referenceSolution;edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
+function queueAction(action:QueueAction){if(!level.value||jsonDirty.value||painting.value)return;try{const next=clone(level.value);next.queue=editLevelQueue(adoptVisibleBonds(next),action);if(JSON.stringify(next.queue)===JSON.stringify(level.value.queue))return;delete next.referenceSolution;edit({level:next});tab.value='queue';}catch(e){error.value=(e as Error).message;}}
 function generateQueue(){if(!level.value)return;const request=queueGenerationRequest(level.value,()=>revisionKey.value,()=>runWorker('queue'));if(request.needsConfirmation)ask('覆盖现有队列','重新生成将覆盖当前队列（可一次撤销）。','确认覆盖',request.run);else request.run();}
 const proofValid=computed(()=>solverRevision.value===revisionKey.value&&solverResult.value?.status==='solved'&&solverResult.value.verified===true&&!!solverResult.value.path?.length);
 function createImageDraft(result:ImageApplication){
@@ -113,7 +113,7 @@ function exportDraft(){const d=ensureDraft();download(assertDraft(clone(d)),`${d
 function runtimeLevel(){showErrors.value=true;if(jsonDirty.value){error.value='请先应用 JSON 文本，再执行正式关卡操作。';return null;}try{return playableLevel(activeDraft.value??level.value);}catch(e){error.value='正式协议未通过：'+(e as Error).message;return null;}}
 function exportLevel(){try{const l=exportVerifiedLevel(activeDraft.value??level.value,solverResult.value,solverRevision.value,revisionKey.value);download(l,`${l.id}.level.json`);}catch(e){error.value=(e as Error).message;}}
 function previewGame(){const l=runtimeLevel();if(!l)return;try{sessionStorage.setItem('animal-catcher-editor-preview',JSON.stringify(l));if(!window.open(`/game/?preview=1&revision=${Date.now()}`,'_blank'))throw Error('浏览器阻止了新窗口，请允许本站打开试玩');message.value='已打开试玩，正式游戏存档保持不变。';}catch(e){error.value=(e as Error).message;}}
-async function importFile(event:Event){const input=event.target as HTMLInputElement,file=input.files?.[0];input.value='';if(!file||!allowedNavigation())return;try{if(file.size>2*1024*1024)throw Error('请选择不超过 2 MB 的 JSON 文件');const content=JSON.parse(await file.text());if(content?.format!=='animal-catcher-editor-draft')assertLevel(content);addDraft(importAsDraft(content,orders()));message.value='已导入为新的独立草稿，重复编号已避让。';}catch(e){error.value=(e as Error).message;}}
+async function importFile(event:Event){const input=event.target as HTMLInputElement,file=input.files?.[0];input.value='';if(!file||!allowedNavigation())return;try{if(file.size>2*1024*1024)throw Error('请选择不超过 2 MB 的 JSON 文件');const content=JSON.parse(await file.text());if(content?.format!=='animal-catcher-editor-draft')assertLevel(content);const imported=importAsDraft(content,orders());assertPresetQueue(imported.level.queue);addDraft(imported);message.value='已导入为新的独立草稿，重复编号已避让。';}catch(e){error.value=(e as Error).message;}}
 function runWorker(kind:'solve'|'queue'){
  if(painting.value||jsonDirty.value||!level.value)return;const l=kind==='solve'?runtimeLevel():clone(level.value);if(!l)return;
  if(kind==='queue'&&!l.board.cells.some(v=>v>=0)){error.value='请先绘制像素，再生成捕捉球队列。';return;}if(kind==='queue')ensureDraft();
@@ -185,7 +185,7 @@ onBeforeUnmount(()=>{stopWorker();saver?.dispose();store?.close();window.removeE
    </div>
   </main>
   <div v-if="newOpen" class="modal-backdrop" @keydown.esc="newOpen=false"><section role="dialog" aria-modal="true" aria-label="新建关卡草稿" class="modal"><p class="eyebrow">NEW DRAFT</p><h2>新建关卡草稿</h2><p>从空白画布开始。捕捉球可以稍后生成。</p><label>名称<input v-model="newName" aria-label="新草稿名称" maxlength="80" /></label><div class="two-fields"><label>推荐编号<input v-model.number="newOrder" type="number" min="31" max="10000" aria-label="新草稿编号" /></label><label>画布尺寸<select v-model.number="newSize" aria-label="新草稿尺寸"><option v-for="n in [22,26,28,32]" :key="n" :value="n">{{ n }} × {{ n }}</option></select></label></div><p class="modal-hint">默认目标：500–600 有效像素；小画布自动限制到总容量，可在属性面板修改。</p><p v-if="error" class="modal-error" role="alert">{{ error }}</p><div class="modal-actions"><button class="button" @click="newOpen=false">取消</button><button class="button primary" @click="createNew">创建草稿</button></div></section></div>
-  <div v-if="confirm" class="modal-backdrop" @keydown.esc="!modalBusy&&(confirm=null)"><section role="dialog" aria-modal="true" :aria-label="confirm.title" class="modal"><h2>{{ confirm.title }}</h2><p>{{ confirm.text }}</p><p v-if="error" class="modal-error" role="alert">{{ error }}</p><div class="modal-actions"><button class="button" :disabled="modalBusy" @click="confirm=null">取消</button><button class="button danger" :disabled="modalBusy" @click="confirmAction">{{ confirm.button }}</button></div></section></div>
+  <div v-if="confirm" class="modal-backdrop" @keydown.esc="!modalBusy&&(confirm=null)"><section role="dialog" aria-modal="true" :aria-label="confirm.title" class="modal confirmation"><h2>{{ confirm.title }}</h2><p>{{ confirm.text }}</p><p v-if="error" class="modal-error" role="alert">{{ error }}</p><div class="modal-actions"><button class="button" :disabled="modalBusy" @click="confirm=null">取消</button><button class="button danger" :disabled="modalBusy" @click="confirmAction">{{ confirm.button }}</button></div></section></div>
  </div>
 </template>
 <style scoped>

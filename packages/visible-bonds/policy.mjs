@@ -1,5 +1,7 @@
 /** A level opts into the new timing explicitly. Historical levels remain replayable. */
 export const VISIBLE_BOND_POLICY = 'visible-distance-3-v1';
+export const DIAGONAL_BOND_POLICY = 'visible-diagonal-v1';
+export const usesVisibleBonds = policy => policy===DIAGONAL_BOND_POLICY || policy===VISIBLE_BOND_POLICY;
 
 export function canActivatePositions(a,b) {
   return !!a && !!b && a.column !== b.column &&
@@ -7,9 +9,37 @@ export function canActivatePositions(a,b) {
     Math.abs(a.row-b.row)+Math.abs(a.column-b.column) <= 3;
 }
 
+function isQueuePosition(p){
+  return Number.isInteger(p?.column) && p.column>=0 && p.column<4 &&
+    Number.isInteger(p.row) && p.row>=0;
+}
+
 export function isDynamicGeometry(a,b) {
-  return !!a && !!b && Math.abs(a.column-b.column) === 1 &&
+  return isQueuePosition(a) && isQueuePosition(b) && Math.abs(a.column-b.column) === 1 &&
     Math.min(a.row,b.row) === 0 && Math.max(a.row,b.row) === 1;
+}
+
+export const canActivateDiagonal = isDynamicGeometry;
+
+/** A buried authored pair must be on one diagonal of a single grid cell.
+ * It remains pending until that same relationship occurs in the top two rows. */
+export function isDiagonalPreset(a,b){
+  return isQueuePosition(a) && isQueuePosition(b) && Math.abs(a.column-b.column)===1 && Math.abs(a.row-b.row)===1;
+}
+
+export function validateDiagonalPresets(queue){
+  const positions=new Map(), errors=[];
+  for(const [column,balls] of queue.entries())for(const [row,ball] of balls.entries()){
+    positions.set(ball.id,{column,row,ball});
+  }
+  for(const [id,source] of positions){
+    const mateId=source.ball.bond;
+    if(mateId===undefined||id>mateId)continue;
+    const mate=positions.get(mateId);
+    if(mate&&!isDiagonalPreset(source,mate))
+      errors.push('绑定 '+id+' ↔ '+mateId+' 须为相邻列的斜对角，横向、纵向距离各 1 格');
+  }
+  return errors;
 }
 
 export function validatePresetDistances(queue) {
@@ -29,7 +59,7 @@ export function validatePresetDistances(queue) {
 
 /** Activate eligible reciprocal presets, cancel a preset if its mate has left.
  * Call only after a whole atomic queue edit, never between removing two balls. */
-export function syncVisibleBonds(queue,slots=[]) {
+export function syncVisibleBonds(queue,slots=[],eligible=canActivatePositions) {
   for (const ball of slots) if (ball?.pendingBond !== undefined) delete ball.pendingBond;
   let pending;
   for (let column=0;column<queue.length;column++) {
@@ -54,7 +84,7 @@ export function syncVisibleBonds(queue,slots=[]) {
     }
     if (mate.ball.pendingBond!==ball.id || ball.bond || mate.ball.bond || pos.column===mate.column)
       throw Error('Invalid pending bond '+ball.id+' / '+mate.ball.id);
-    if (canActivatePositions(pos,mate)) {
+    if (eligible(pos,mate)) {
       ball.bond=mate.ball.id;mate.ball.bond=ball.id;
       delete ball.pendingBond;delete mate.ball.pendingBond;
     }
@@ -63,10 +93,10 @@ export function syncVisibleBonds(queue,slots=[]) {
 
 export function initialQueue(level) {
   const queue=level.queue.map(col=>col.map(ball=>({...ball})));
-  if (level.rules.bondPolicy!==VISIBLE_BOND_POLICY) return queue;
+  if (!usesVisibleBonds(level.rules.bondPolicy)) return queue;
   for (const col of queue) for (const ball of col) if (ball.bond!==undefined) {
     ball.pendingBond=ball.bond;delete ball.bond;
   }
-  syncVisibleBonds(queue);
+  syncVisibleBonds(queue,[],level.rules.bondPolicy===DIAGONAL_BOND_POLICY?canActivateDiagonal:canActivatePositions);
   return queue;
 }

@@ -205,12 +205,13 @@ test('content OpenAPI matches the shipped document; invalid integer and missing 
 
 test('real HTTP release, immutable reads and rollback use the appropriate visible-bond rules',async()=>{
   const getEntry=async dir=>(JSON.parse(await readFile(new URL('../../public/'+dir+'/release.json',import.meta.url),'utf8'))).payload.entries.find(e=>e.sortOrder===4)
-  const current=await getEntry('visible-bonds'),old=await getEntry('expert100-v2')
+  const {readDiagonalEntries}=await import('../../scripts/diagonal-bonds/release-entries.mjs')
+  const current=(await readDiagonalEntries()).find(e=>e.sortOrder===4),old=await getEntry('visible-bonds')
   const id=current.levelId
   const rejectOld=async response=>{
     const r=await response
     assert.equal(r.statusCode,422,r.body)
-    assert.ok(r.body.includes(id)&&r.body.includes('三格可视规则'),r.body)
+    assert.ok(r.body.includes(id)&&/斜对角|斜向/.test(r.body),r.body)
   }
   const oldImport={...old,animalId:source.animalId}
   await rejectOld(post('levels/import',{revision:(await state()).revision,entries:[oldImport]}))

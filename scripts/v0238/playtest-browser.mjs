@@ -80,8 +80,8 @@ try{
   }
   const download=page.waitForEvent('download');await button('导出内测存档').click();
   const snapshot=JSON.parse(await readFile(await (await download).path(),'utf8'));assert.deepEqual(snapshot.player,player);
-  page.once('dialog',d=>d.dismiss());await button('重置测试玩家存档').click();assert.deepEqual(await state(INTERNAL_DATABASE,'player'),player);
-  page.once('dialog',d=>d.accept());await button('重置测试玩家存档').click();
+  await button('重置测试玩家存档').click();await page.getByRole('dialog',{name:'重置测试玩家存档？'}).getByRole('button',{name:'取消'}).click();assert.deepEqual(await state(INTERNAL_DATABASE,'player'),player);
+  await button('重置测试玩家存档').click();await page.getByRole('dialog',{name:'重置测试玩家存档？'}).getByRole('button',{name:'确定'}).click();
   await page.waitForFunction(()=>document.querySelector('#homePage.active')&&document.querySelector('#replayTutorial'));
   assert.equal(Object.keys((await state(INTERNAL_DATABASE,'player'))?.completed??{}).length,0);
   assert.deepEqual(await state(EXPERT_DATABASE,'player'),playerBefore);

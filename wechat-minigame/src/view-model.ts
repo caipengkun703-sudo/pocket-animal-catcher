@@ -24,7 +24,7 @@ export interface EconomyPresentation {
   energy:{enabled:boolean;value:number;maximum:number;remainingMs:number;adAmount:number;adDailyLimit:number;adUsed:number};
   signIn:{count:number;claimedToday:boolean;rewards:string[]};
   milestones:{id:string;categoryId:string;name:string;count:number;collected:number;reward:string;status:'locked'|'available'|'claimed'}[];
-  rescue:{used:number;limit:number;chargeable:boolean;available:boolean;reason:string};
+  rescue:{used:number;limit:number;chargeable:boolean;chargeOnExit:boolean;available:boolean;reason:string};
   simulatedAds:boolean;
 }
 export interface ViewModel {

@@ -1,5 +1,5 @@
 import seed from './animals.json' with {type:'json'};
-import {assertPresetQueue,adoptVisibleBonds} from '../visible-bonds/authoring.mjs';
+import {assertPresetQueue,adoptVisibleBonds,assertPublicationBonds,hasBondRules} from '../visible-bonds/authoring.mjs';
 import {assertLevel} from '../visible-bonds/protocol.mjs';
 import {context,canonical,fingerprint} from '../analysis/index.mjs';
 export const clone=v=>JSON.parse(JSON.stringify(v));
@@ -22,8 +22,9 @@ export function assertLibrary(w){
 }
 export async function createProof(level,path){assertLevel(level);const ctx=context(level),r=ctx.rules.validateSolution(ctx.initial,path,{total:ctx.total,capacity:5});check(r.valid,'共享引擎未证明五槽无道具通关');return {fingerprint:await fingerprint(level),path:path.slice(),capacity:5,usesTools:false};}
 export async function verifyProof(entry){const p=entry.proof;check(p&&p.capacity===5&&p.usesTools===false&&Array.isArray(p.path),'缺少五槽无道具通关证明');check(p.fingerprint===await fingerprint(entry.level),'关卡内容已改变，通关证明失效');await createProof(entry.level,p.path);return true;}
-export async function gate(w,e){assertLibrary(w);check(!e.archived,'关卡已归档');check(w.animals.some(a=>a.animalId===e.animalId&&a.enabled),'启用前须关联有效且启用的动物ID');await verifyProof(e);return true;}
-export function createEntry(w,level,{fromDraft=false,animalId=null}={}){assertLevel(level);assertPresetQueue(level.queue);if(level.queue.some(col=>col.some(b=>b.bond!==undefined)))level=adoptVisibleBonds(level);check(animalId===null||w.animals.some(a=>a.animalId===animalId),'草稿关联的动物不在当前资料库中');const levelId=fromDraft?uid('level'):level.id;check(!w.entries.some(e=>e.levelId===levelId)&&!w.retiredLevelIds.includes(levelId),'关卡ID已存在或已退役，请从草稿创建新ID');return {levelId,name:level.name,animalId,sortOrder:Math.max(0,...w.entries.map(e=>e.sortOrder))+1,enabled:false,archived:false,version:1,level:{...clone(level),id:levelId},proof:null,analysisSummary:null};}
+async function verifyReleasedEntry(w,e){check(!e.archived,'关卡已归档');check(w.animals.some(a=>a.animalId===e.animalId&&a.enabled),'启用前须关联有效且启用的动物ID');await verifyProof(e);return true;}
+export async function gate(w,e){assertLibrary(w);assertPublicationBonds(e.level);return verifyReleasedEntry(w,e);}
+export function createEntry(w,level,{fromDraft=false,animalId=null}={}){assertLevel(level);assertPresetQueue(level.queue);if(hasBondRules(level))level=adoptVisibleBonds(level);check(animalId===null||w.animals.some(a=>a.animalId===animalId),'草稿关联的动物不在当前资料库中');const levelId=fromDraft?uid('level'):level.id;check(!w.entries.some(e=>e.levelId===levelId)&&!w.retiredLevelIds.includes(levelId),'关卡ID已存在或已退役，请从草稿创建新ID');return {levelId,name:level.name,animalId,sortOrder:Math.max(0,...w.entries.map(e=>e.sortOrder))+1,enabled:false,archived:false,version:1,level:{...clone(level),id:levelId},proof:null,analysisSummary:null};}
 export async function replaceFromDraft(entry,draft){check(draft?.format==='animal-catcher-editor-draft'&&!draft.pendingJson,'更新必须来自已应用JSON的独立草稿');assertLevel(draft.level);assertPresetQueue(draft.level.queue);return {...clone(entry),animalId:draft.animalId??entry.animalId,level:{...adoptVisibleBonds(clone(draft.level)),id:entry.levelId},version:entry.version+1,enabled:false,proof:null,analysisSummary:null};}
 export function removeEntry(w,levelId,player){const next=clone(w),e=next.entries.find(x=>x.levelId===levelId);check(e,'关卡不存在');if(player.completed[levelId]){e.enabled=false;e.archived=true;}else{next.entries=next.entries.filter(x=>x.levelId!==levelId);next.retiredLevelIds=[...new Set([...next.retiredLevelIds,levelId])];}return next;}
 export function activeEntries(w){return w.entries.filter(e=>e.enabled&&!e.archived&&w.animals.some(a=>a.animalId===e.animalId&&a.enabled)).sort((a,b)=>a.sortOrder-b.sortOrder||a.levelId.localeCompare(b.levelId));}
@@ -32,9 +33,23 @@ export function collection(w,p,categoryId=null){const visible=w.animals.filter(a
 export function completeLevel(w,player,session,{result,scope='official',usedTools=false,now=new Date().toISOString()}={},allowOutOfOrder=false){assertPlayer(player);if(scope!=='official'||result!=='win')return {player:clone(player),newAnimal:false,recorded:false};const e=activeEntries(w).find(e=>e.levelId===session.levelId);check(e&&e.version===session.version&&e.animalId===session.animalId,'正式关卡已更新或停用，请重新载入后挑战');check(allowOutOfOrder||levelAccess(w,player).find(x=>x.levelId===e.levelId)?.accessible,'前置关卡尚未通关');const p=clone(player),newAnimal=!p.unlocked[e.animalId];p.completed[e.levelId]??={animalId:e.animalId,version:e.version,firstAt:now,usedTools:!!usedTools};p.unlocked[e.animalId]??={levelId:e.levelId,firstAt:now};return {player:p,newAnimal,recorded:true,animalId:e.animalId};}
 export function protectUsed(previous,next,p){for(const retired of previous.retiredLevelIds)check(next.retiredLevelIds.includes(retired)&&!next.entries.some(e=>e.levelId===retired),'已退役关卡ID不得重新使用');for(const [levelId,record] of Object.entries(p.completed)){const e=next.entries.find(e=>e.levelId===levelId);check(e,'已通关关卡只能归档，不能删除');check(e.animalId===record.animalId,'已使用关卡不能更换动物ID');}for(const animalId of Object.keys(p.unlocked))check(next.animals.some(a=>a.animalId===animalId),'已有收藏的动物ID不可删除或复用');for(const e of previous.entries){const n=next.entries.find(x=>x.levelId===e.levelId);if(n&&canonical(n.level)!==canonical(e.level))check(n.version>e.version,'替换关卡内容必须递增版本并重新验证');}return true;}
 export async function validateAssets(w){let total=0;for(const [key,a] of Object.entries(w.assets)){check(id(key)&&a.assetId===key&&typeof a.dataUrl==='string','素材ID无效');const m=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]*={0,2})$/.exec(a.dataUrl);check(m&&a.dataUrl.length<=4500000,'素材仅限不超过3MB的PNG/JPEG/WebP');const raw=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));total+=raw.length;check(raw.length>12&&raw.length<=3*1024*1024&&total<=50*1024*1024,'素材总量超过50MB或文件过大');check(a.sha256===await sha(raw),'素材SHA-256校验失败');const valid=m[1]==='png'?raw[0]===137&&raw[1]===80&&raw[2]===78&&raw[3]===71:m[1]==='jpeg'?raw[0]===255&&raw[1]===216:String.fromCharCode(...raw.slice(0,4))==='RIFF'&&String.fromCharCode(...raw.slice(8,12))==='WEBP';check(valid,'图片类型与文件头不匹配');check(m[1]==='png','发布包素材须为编辑器规范化后的PNG；请先上传图片再导出');validatePng(raw);}}
-export async function validateRelease(w){assertLibrary(w);await validateAssets(w);for(const e of w.entries)if(e.enabled)await gate(w,e);return w;}
-export async function exportPackage(w){await validateRelease(w);const payload=clone(w);return {format:'animal-catcher-release-package',version:1,payload,integrity:{algorithm:'SHA-256',digest:await sha(canonical(payload))}};}
-export async function importPackage(input){check(input?.format==='animal-catcher-release-package'&&input.version===1&&input.integrity?.algorithm==='SHA-256','发布包格式无效');check(await sha(canonical(input.payload))===input.integrity.digest,'发布包完整性校验失败');await validateRelease(input.payload);return clone(input.payload);}
+/** Validate a frozen release using each member's own historical rules. No publication side effects. */
+export async function verifyArchivedRelease(w){
+  assertLibrary(w);await validateAssets(w);
+  for(const e of w.entries)if(e.enabled)await verifyReleasedEntry(w,e);
+  return w;
+}
+export async function validateRelease(w){
+  assertLibrary(w);
+  for(const e of w.entries)assertPublicationBonds(e.level);
+  return verifyArchivedRelease(w);
+}
+export async function exportPackage(w){await validateRelease(w);return encodePackage(w);}
+export async function backupArchivedPackage(w){await verifyArchivedRelease(w);return encodePackage(w);}
+async function encodePackage(w){const payload=clone(w);return {format:'animal-catcher-release-package',version:1,payload,integrity:{algorithm:'SHA-256',digest:await sha(canonical(payload))}};}
+export async function importPackage(input){return decodePackage(input,validateRelease);}
+export async function readArchivedPackage(input){return decodePackage(input,verifyArchivedRelease);}
+async function decodePackage(input,verify){check(input?.format==='animal-catcher-release-package'&&input.version===1&&input.integrity?.algorithm==='SHA-256','发布包格式无效');check(await sha(canonical(input.payload))===input.integrity.digest,'发布包完整性校验失败');await verify(input.payload);return clone(input.payload);}
 export async function importCatalog(w,catalog){check(catalog?.format==='animal-catcher-operating-catalog'&&catalog.version===1&&Array.isArray(catalog.entries),'正式目录格式无效');const next=clone(w);next.entries=clone(catalog.entries);next.retiredLevelIds=clone(catalog.retiredLevelIds??[]);await validateRelease(next);return next;}
 export function exportCatalog(w){return {format:'animal-catcher-operating-catalog',version:1,entries:clone(w.entries),retiredLevelIds:clone(w.retiredLevelIds)};}
 

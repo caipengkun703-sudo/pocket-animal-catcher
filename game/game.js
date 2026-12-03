@@ -10,13 +10,13 @@ import {confirmSelection,playableSlots} from './capture-turn.mjs';
 import {browserFeedback} from './browser-feedback.mjs';
 import {createFeedback,flightFrames} from './feedback.mjs';
 import {browserRewardedAds} from './browser-ads.mjs';
-import {createEconomyUI} from './economy-ui.mjs';
+import {createEconomyUI,confirmChallenge} from './economy-ui.mjs';
 import {confirmRuntime,planRescue,settleRuntime} from '../packages/runtime-rescue/index.mjs';
 import {campaignStorage} from './scoped-storage.mjs';
 import {loadCampaign} from './campaign.mjs';
 import {publicPlayer,bundledPlayer,usesOnlineContent} from './content-mode.mjs';
 import {confirmCaptures,createCaptureAnimator} from './capture-animation.mjs';
-import {rulesForLevel,initialQueue,VISIBLE_BOND_POLICY} from '../packages/visible-bonds/index.mjs';
+import {rulesForLevel,initialQueue,usesVisibleBonds} from '../packages/visible-bonds/index.mjs';
 import {loadCatalog,assertLevel} from '../packages/visible-bonds/protocol.mjs';
 import {loadLegacyStorage,saveProgress as persistProgress,saveInventory as persistInventory,exportSave,importSave} from '../packages/storage/index.js';
 if(publicPlayer && 'serviceWorker' in navigator){
@@ -39,7 +39,7 @@ const browserStorage=campaignStorage(legacyStorage,fallbackStorage,isOfficial,in
 const gameStorage=isPreview?fallbackStorage:browserStorage;
 if(isOfficial && !internalTest) {
  const edition=new URLSearchParams(location.search).get('campaign');
- const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2' || edition==='visible-bonds';
+ const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2' || edition==='visible-bonds' || edition==='diagonal-bonds';
  const ready=await mountPlayerSave({databaseName:bundled?EXPERT_DATABASE:DATABASE,storage:legacyStorage});
  if(!ready)await new Promise(()=>{}); // Recovery controls own the page until the player restores and reloads.
 }
@@ -234,7 +234,7 @@ async function start(l,resuming=null,testOptions={}){
    return;
   }
   if(!resuming&&economy.session&&!['won','lost','exited'].includes(economy.session.status)){
-   if(!confirm('重新开始会结束当前挑战。已开始操作且不受保护的关卡将扣1体力，是否继续？')){if(!isOfficial)$('difficulty').value=String(difficulty);return;}
+   if(!await confirmChallenge({restart:true,chargeable:economy.session.chargeable&&economy.session.started})){if(!isOfficial)$('difficulty').value=String(difficulty);return;}
    // Retire old animation callbacks before the asynchronous final transaction.
    done=true;clearMotion();await economy.finish('exited');
   }
@@ -356,7 +356,7 @@ function drawBondLines(){
   const painted=[...visible.values()],routes=[];
   for(const {ids,path,dots} of links){
    const a=visible.get(ids[0]),b=visible.get(ids[1]);if(!a||!b)continue;
-   const points=bondRoute(a,b,painted,routes,rules.bondPolicy===VISIBLE_BOND_POLICY);routes.push(points);
+   const points=bondRoute(a,b,painted,routes,usesVisibleBonds(rules.bondPolicy));routes.push(points);
    path.dataset.from=String(a.id);path.dataset.to=String(b.id);
    path.setAttribute('d',roundedBond(points).map(cmd=>cmd.join(' ')).join(' '));
    [points[0],points[points.length-1]].forEach((p,i)=>{dots[i].setAttribute('cx',p.x);dots[i].setAttribute('cy',p.y);});

@@ -8,14 +8,15 @@ import {seededRandom,context} from '../packages/analysis/index.mjs';
 import {validateLevel} from '../packages/level-format/index.js';
 import {simulate} from '../scripts/expert/measure.mjs';
 import {base,invariant,read,simulatePolicies,targets,SEEDS,derived} from '../scripts/v0251/common.mjs';
+import {VISIBLE_BOND_POLICY} from '../packages/visible-bonds/policy.mjs';
 import {planner,deal,mutate} from '../scripts/v0251/design.mjs';
 import {verifyProof} from '../packages/operations/model.mjs';
 
 test('proposals retain all board, ball, bond and rule fields across legal edits',()=>{
  const entry=base[4],rng=seededRandom(97),seq=planner(entry)(rng,true);
- let level={...entry.level,queue:deal(seq,rng,3)};
+ let level={...entry.level,queue:deal(seq,rng,3,VISIBLE_BOND_POLICY)};
  assert.equal(validateLevel(level).valid,true);
- for(let i=0;i<25;i++){invariant(entry.level,level);level={...level,queue:mutate(level.queue,rng)};}
+ for(let i=0;i<25;i++){invariant(entry.level,level);level={...level,queue:mutate(level.queue,rng,VISIBLE_BOND_POLICY)};}
  const altered=structuredClone(level);altered.queue.flat()[0].n++;
  assert.throws(()=>invariant(entry.level,altered));
 });

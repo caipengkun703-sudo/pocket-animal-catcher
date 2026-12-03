@@ -1,4 +1,4 @@
-import {visiblePlayerFiles} from './scripts/visible-bonds/content.mjs';
+import {diagonalPlayerFiles} from './scripts/diagonal-bonds/content.mjs';
 import {GAME_VERSION} from './game/web-version.mjs';
 import {stageContentFiles} from './scripts/v0251/player-content.mjs';
 import {playerRulesPlugin} from './scripts/v0250/web-rules.mjs';
@@ -79,7 +79,7 @@ self.addEventListener('fetch', event => {
           );
           writeFileSync(process.env.PLAYER_MODULE_REPORT,JSON.stringify(rows,null,2)+'\n');
         }
-        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await visiblePlayerFiles();
+        const files = gallery ? await gallery() : stage ? await stageContentFiles() : await diagonalPlayerFiles();
         for (const [fileName,source] of files) this.emitFile({type:'asset',fileName,source});
       }
     }}

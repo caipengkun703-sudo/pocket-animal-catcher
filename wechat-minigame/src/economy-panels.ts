@@ -6,7 +6,7 @@ import type {AnimalCard, Rect, Tool, ViewAction, ViewModel} from './view-model';
 const toolNames:Record<Tool,string>={undo:'撤销',extra:'增加槽位',grab:'随手拿',net:'捕捉网'};
 const green='#264b31', secondary='#496344';
 const box=(x:number,y:number,w:number,h:number)=>({x,y,w,h});
-type Panel={c:Ctx;w:number;h:number;m:ViewModel;target:ActionTarget};
+type Panel={c:Ctx;w:number;h:number;m:ViewModel;target:ActionTarget;viewport?:Rect};
 export class PanelScroll{
   private offset=0;
   private max=0;
@@ -36,14 +36,14 @@ export function albumCategories(cards:AnimalCard[]){
   }
   return [...groups.values()];
 }
-function wrapped(c:Ctx,message:string,x:number,y:number,width:number,size=14,row=20,color=secondary){
+function wrapped(c:Ctx,message:string,x:number,y:number,width:number,size=14,row=20,color=secondary,align:CanvasTextAlign='left'){
   c.font='500 '+size+'px system-ui,sans-serif';
   let line='';
   for(const ch of message){
-    if(line&&c.measureText(line+ch).width>width){label(c,line,x,y,size,color);line='';y+=row;}
+    if(line&&c.measureText(line+ch).width>width){label(c,line,x,y,size,color,500,align);line='';y+=row;}
     line+=ch;
   }
-  if(line)label(c,line,x,y,size,color);
+  if(line)label(c,line,x,y,size,color,500,align);
   return y+row;
 }
 function control(s:Panel,r:Rect,text:string,action?:ViewAction,primary=false){
@@ -61,28 +61,37 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     checkin:'七日累计签到',inventory:'道具背包',energy:e?.energy.value===0?'体力不足':'补充体力',
     rewards:'图鉴分类收集奖励',rescue:'挑战受阻 · 失败救援',advert:'测试广告', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={checkin:438,inventory:435,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':190};
-  surface(c,box(0,0,w,h),0,'rgba(20,35,29,.80)');
-  const natural=m.screen==='inventory'?(e?.simulatedAds?276:245):m.screen==='rescue'?(e?.simulatedAds?316:270):494;
-  const width=Math.min(natural,w*.95),height=Math.min(h-14,heights[m.screen]??280),x=(w-width)/2,y=(h-height)/2;
+  const heights:Partial<Record<ViewModel['screen'],number>>={checkin:438,inventory:435,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const viewport=s.viewport??box(0,0,w,h);
+  surface(c,viewport,0,'rgba(20,35,29,.80)');
+  const natural=m.screen==='inventory'?(e?.simulatedAds?276:245):m.screen==='rescue'?(e?.simulatedAds?316:270):m.screen==='exit-confirm'?320:494;
+  const width=Math.min(natural,w*.95),height=Math.min(h-14,heights[m.screen]??280);
+  // The page sits below the WeChat capsule. Centre the modal on the screen
+  // itself, constraining it to the safe page only when it would overlap an edge.
+  const x=Math.max(0,Math.min(w-width,viewport.x+(viewport.w-width)/2));
+  const y=Math.max(7,Math.min(h-height-7,viewport.y+(viewport.h-height)/2));
+  const center=x+width/2;
   const pad=18,left=x+pad,inner=width-2*pad,footer=y+height-56;
   surface(c,box(x,y,width,height),18,'#fffdf4','#b8c9b4');
-  label(c,headings[m.screen]??'',left,y+33,Math.min(22,w*.062),green,700);
-  const close=(a:ViewAction={type:'back'})=>control(s,box(left+3,footer-4,50,42),'关闭',a);
+  label(c,headings[m.screen]??'',center,y+28,Math.min(22,w*.062),green,700,'center');
+  const close=(a:ViewAction={type:'back'})=>control(s,box(center-32,footer,64,44),'关闭',a);
   const pair=(first:string,a:ViewAction|undefined,second:string,b:ViewAction)=>{
-    const bw1=Math.min(inner*.61,first.length*14+22),bw2=Math.min(inner-bw1-9,second.length*14+21);
-    control(s,box(left+3,footer-4,bw1,43),first,a);
-    control(s,box(left+bw1+10,footer-4,bw2,43),second,b);
+    const gap=10;
+    c.font='650 13px system-ui,sans-serif';
+    const bw=Math.min((inner-gap)/2,Math.max(88,Math.ceil(Math.max(c.measureText(first).width,c.measureText(second).width))+16));
+    control(s,box(center-gap/2-bw,footer,bw,44),first,a);
+    control(s,box(center+gap/2,footer,bw,44),second,b);
   };
   if(!e){wrapped(c,'运营存档尚未读取。',left,y+72,inner);close();return;}
+  const centered=(message:string,at:number,size=14)=>wrapped(c,message,center,at,inner,size,20,secondary,'center');
   const adLabel=e.simulatedAds?'测试广告':'广告';
   switch(m.screen){
     case 'energy':{
       const n=e.energy;
-      label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',left,y+74,19,green,700);
-      label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',left,y+103,14,secondary);
-      wrapped(c,'每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',left,y+132,inner);
-      if(n.value===0)wrapped(c,'免费关卡和已通关关卡仍可挑战。',left,y+159,inner,13);
+      label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+65,19,green,700,'center');
+      label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+91,14,secondary,500,'center');
+      centered('每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+117);
+      if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+142,13);
       pair(adLabel+'补充体力',n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,'关闭',{type:'back'});break;
     }
     case 'inventory':{
@@ -125,17 +134,18 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     }
     case 'rescue':{
       const r=e.rescue;
-      const textY=wrapped(c,r.reason||('观看'+adLabel+'可将两颗未完成球移至救援区。'),left,y+76,inner);
-      wrapped(c,'本局复活 '+r.used+' / '+r.limit+' · '+(r.chargeable?'放弃后扣 1 体力':'本关免费，不扣体力'),left,textY+13,inner,14);
+      const textY=centered(r.reason||('观看'+adLabel+'可将两颗未完成球移至救援区。'),y+67);
+      centered('本局复活 '+r.used+' / '+r.limit+' · '+(r.chargeable?'放弃后扣 1 体力':'本关免费，不扣体力'),textY+9);
       pair('观看'+adLabel+'复活',r.available?{type:'ad',scene:'revive'}:undefined,'放弃挑战',{type:'abandon'});break;
     }
     case 'exit-confirm':
-      wrapped(c,e.rescue.chargeable?'退出已开始的挑战将扣除 1 点体力。':'退出后将结束本次挑战。',left,y+76,inner);
+      centered('退出后将结束本次挑战。',y+60);
+      if(e.rescue.chargeOnExit)centered('退出已开始的挑战将扣除 1 点体力。',y+82,13);
       pair('继续挑战',{type:'cancel-exit'},'退出挑战',{type:'confirm-exit'});break;
     case 'advert':{
       const text=m.adState==='loading'?'正在加载测试广告…':m.adState==='playing'?'测试广告播放中':m.adState==='rewarded'?'完整观看，奖励已发放。':m.adState==='closed'?'已提前关闭，未发放奖励。':m.adState==='unavailable'?'广告暂不可用。':'广告播放失败，未发放奖励。';
-      label(c,text,left,y+76,16,green,650);
-      wrapped(c,'仅供开发验收。完整观看后可领取'+(m.adScene==='revive'?'本局救援':m.adScene==='energy'?'体力':m.adScene?toolNames[m.adScene]:'奖励')+'。',left,y+105,inner,13);
+      label(c,text,center,y+71,16,green,650,'center');
+      centered('仅供开发验收。完整观看后可领取'+(m.adScene==='revive'?'本局救援':m.adScene==='energy'?'体力':m.adScene?toolNames[m.adScene]:'奖励')+'。',y+101,13);
       if(m.adState==='loading'||m.adState==='playing'){
         control(s,box(left,y+143,inner,34),'模拟失败',{type:'sim-fail'});
         pair('完整观看',m.adState==='playing'&&m.adReady?{type:'sim-complete'}:undefined,'提前关闭',{type:'sim-close'});

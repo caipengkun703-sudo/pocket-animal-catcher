@@ -1,4 +1,7 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {editQueue} from '../editor/src/queue-edit.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {editQueue as editQueueForPolicy} from '../editor/src/queue-edit.mjs';
+import {VISIBLE_BOND_POLICY} from '../packages/visible-bonds/policy.mjs';
+// These archived queue fixtures include pairs authored before diagonal-only activation.
+const editQueue=(q,action)=>editQueueForPolicy(q,action,VISIBLE_BOND_POLICY);
 const base=()=>[[{id:1,c:0,n:6},{id:2,c:0,n:4}],[{id:3,c:1,n:2}],[],[]];
 test('same column move preserves ball attributes',()=>{const q=base();assert.deepEqual(editQueue(q,{type:'move',id:1,column:0,index:2})[0],[q[0][1],q[0][0]]);assert.equal(q[0][0].id,1)});
 test('cross column move to empty and end',()=>{let q=editQueue(base(),{type:'move',id:1,column:2,index:0});assert.equal(q[2][0].id,1);q=editQueue(q,{type:'move',id:1,column:1,index:1});assert.equal(q[1][1].id,1)});

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import {VISIBLE_BOND_POLICY} from '../../packages/visible-bonds/index.mjs';
 import {computed,ref,watch} from 'vue';
-import type {Level} from '../../packages/level-format/index.js';
+import type {Level} from '../../packages/visible-bonds/protocol.mjs';
 import {pixelStats} from '../../packages/editor-model/index.js';
 import {bondPairs,defaultMilestones,type RulePatch} from './rule-edit.mjs';
 import {ruleFields,submitRuleForm,type RuleFields} from './rule-form.mjs';
@@ -13,7 +14,7 @@ watch(()=>props.level,l=>{restore(ruleFields(l));formError.value='';},{immediate
 const pending=computed(()=>JSON.stringify({values:values.value,index:index.value,seed:seed.value})!==JSON.stringify(ruleFields(props.level)));
 const supportsDynamic=computed(()=>props.level.rules.legacyLevelIndex>=3);
 const stats=computed(()=>pixelStats(props.level));
-const count=computed(()=>bondPairs(props.level.queue).filter(x=>x.valid).length/2);
+const count=computed(()=>bondPairs(props.level.queue,props.level.rules.bondPolicy??VISIBLE_BOND_POLICY).filter(x=>x.valid).length/2);
 const openColors=computed(()=>{const l=props.level,r=rulesForLevel(l);const q=initialQueue(l);return new Set(q.flatMap((col,c)=>col.length&&r.topPairColumns({q,ss:[]},c,5)?[col[0].c]:[])).size;});
 function apply(patch:RulePatch){const result=submitRuleForm(props.level,patch);restore(result.fields);formError.value=result.error;if(result.valid)emit('change',patch);}
 function preset(a:number[]){apply({percentages:a});}

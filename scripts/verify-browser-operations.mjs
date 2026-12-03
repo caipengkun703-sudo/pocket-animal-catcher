@@ -2,13 +2,13 @@
 // does not drive a browser and never fabricates browser observations.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {importPackage,emptyLibrary} from '../packages/operations/model.mjs';
+import {readArchivedPackage,emptyLibrary} from '../packages/operations/model.mjs';
 import {createRules} from '../packages/core/index.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const dir='docs/acceptance-v0236/browser/';
 const checks=[];
 const check=(name,fn)=>{fn();checks.push({name,passed:true});console.log('PASS:',name);};
-for(const name of ['browser-release','browser-final-test-release','archived-test-release'])await importPackage(read(`examples/v0236-acceptance/${name}.json`));
+for(const name of ['browser-release','browser-final-test-release','archived-test-release'])await readArchivedPackage(read(`examples/v0236-acceptance/${name}.json`));
 check('real UI exported packages have valid integrity, assets and enabled-level proofs',()=>assert.equal(emptyLibrary().entries.length,0));
 const source=read('examples/v0236-acceptance/browser-final-test-release.json').payload,roundtrip=read(dir+'release-roundtrip.json').payload;
 check('complete package UI import/export preserves all content except workspace revision',()=>assert.deepEqual({...source,revision:0},{...roundtrip,revision:0}));

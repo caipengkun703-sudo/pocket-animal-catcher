@@ -15,14 +15,20 @@ import {smallLevel} from './operations-fixtures.mjs';
 // integration tests, separate from the recorded browser acceptance evidence.
 const source=readFileSync(new URL('../game/economy-ui.mjs',import.meta.url),'utf8').replace(/^import .*;\r?$/gm,'').replace(/^export /gm,'');
 const loss=JSON.parse(readFileSync(new URL('../examples/v0237-acceptance/extended/binding-rescue.level.json',import.meta.url)));
+const archivedRescue=JSON.parse(readFileSync(new URL('../examples/v0237-acceptance/extended/temporary-extended-release.json',import.meta.url))).payload.entries.find(e=>e.levelId===loss.id);
 function dom(){
   const all=[],ids=new Map();
-  function node(tag){const n={tag,children:[],textContent:'',className:'',open:false,hidden:false,disabled:false,append(...v){this.children.push(...v);},prepend(...v){this.children.unshift(...v);},before(){},after(){},setAttribute(){},showModal(){this.open=true;},close(){this.open=false;},remove(){this.removed=true;},replaceChildren(...v){this.children=v;},click(){return this.onclick?.();}};all.push(n);return n;}
+  function node(tag){const n={tag,children:[],classList:{add(value){n.className+=' '+value;}},textContent:'',className:'',open:false,hidden:false,disabled:false,append(...v){this.children.push(...v);},prepend(...v){this.children.unshift(...v);},before(){},after(){},setAttribute(){},showModal(){this.open=true;},close(){this.open=false;},remove(){this.removed=true;},replaceChildren(...v){this.children=v;},click(){return this.onclick?.();}};all.push(n);return n;}
   const get=id=>{if(!ids.has(id))ids.set(id,node('div'));return ids.get(id);};
   return {all,document:{createElement:node,getElementById:get,querySelector:get,body:node('body')},button:label=>all.findLast(n=>n.tag==='button'&&n.textContent===label),messages:()=>all.filter(n=>n.className==='economy-message').map(n=>n.textContent).join(' ')};
 }
 async function harness({level=smallLevel(),prepare,afterClaim}={}){
-  const library=emptyLibrary(),entry=createEntry(library,level);entry.enabled=true;entry.animalId='animal-forest-001';entry.proof=await createProof(level,level.referenceSolution?.path??[0,1,2]);library.entries.push(entry);
+  const library=emptyLibrary();
+  // Reopen the frozen V0.23.7 rescue release, just as a pinned player session does.
+  const entry=level===loss?copy(archivedRescue):createEntry(library,level);
+  if(level===loss)assert.deepEqual(entry.level,loss);
+  else {entry.enabled=true;entry.animalId='animal-forest-001';entry.proof=await createProof(level,level.referenceSolution?.path??[0,1,2]);}
+  library.entries.push(entry);
   const config=copy(DEFAULT_CONFIG);config.energy.protectedLevels=0;let state=null,player=emptyPlayer(),clock=Date.now(),hook=afterClaim;
   const calls={resume:[],revive:[],abandon:0},d=dom();
   function dispatch(action){const r=reduceEconomy(state,action,{config,library,player,now:clock});state=r.state;player=r.player;return {...r,config};}
@@ -32,6 +38,8 @@ async function harness({level=smallLevel(),prepare,afterClaim}={}){
     createSessionCommands,createRuntimeSession,rewardRecoveryMessage,DEFAULT_CONFIG,TOOLS,TOOL_NAMES,copy,rewardText,FINAL,reduceEconomy,energyView,dayKey,milestoneView,emptyLibrary,emptyPlayer,planRescue,runtimeFor,assertLevel,
     openEconomy:async()=>store,createAdService:s=>createAdService(s,{async play({onState}){await onState('playing');return 'completed';}})});
   vm.runInContext(source,sandbox);
+  // The modal and its actions are exercised in real Chrome; this port tests settlement.
+  sandbox.confirmChallenge=async()=>true;
   const ui=await sandbox.createEconomyUI({campaign:{library,acceptPlayer(){}},levels:[level],scope:'official',legacyStorage:{getItem:()=>null},onResume:s=>calls.resume.push(copy(s)),onRevive:s=>calls.revive.push(copy(s)),onAbandon:()=>calls.abandon++});
   return {ui,calls,d,dispatch,store,get state(){return state;},setHook(fn){hook=fn;}};
 }

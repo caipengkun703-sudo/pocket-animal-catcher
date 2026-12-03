@@ -9,6 +9,7 @@ import {assertLevel} from '../packages/level-format/index.js';
 import {createEntry,createProof,emptyLibrary,gate,validateRelease} from '../packages/operations/model.mjs';
 import {seededRandom} from '../packages/analysis/index.mjs';
 import {mutate} from '../scripts/v0251/design.mjs';
+import {VISIBLE_BOND_POLICY} from '../packages/visible-bonds/policy.mjs';
 
 const directory=JSON.parse(readFileSync(new URL('../public/expert100-v2/release.json',import.meta.url)));
 const original=directory.payload.entries.find(e=>e.sortOrder===4);
@@ -70,7 +71,7 @@ test('P0: swapping a bound ball onto its partner’s column is blocked, but swap
   const q=[[{id:1,bond:3},{id:2}],[{id:3,bond:1},{id:4}],[{id:5}],[]];
   const edit=(method,target)=>{
     const samples=[0,0,method,0,target];
-    return mutate(q,()=>samples.shift());
+    return mutate(q,()=>samples.shift(),VISIBLE_BOND_POLICY);
   };
   assert.deepEqual(edit(.45,.7),q);
   assert.deepEqual(edit(.65,.2),q);

@@ -1,7 +1,12 @@
 import type {Level} from '../level-format/index.js';
 import type {Ball, Rules} from '../core/index.js';
 export const VISIBLE_BOND_POLICY: 'visible-distance-3-v1';
-export type PolicyLevel=Omit<Level,'rules'>&{rules:Level['rules']&{bondPolicy?:typeof VISIBLE_BOND_POLICY}};
+export const DIAGONAL_BOND_POLICY: 'visible-diagonal-v1';
+export type BondPolicy=typeof VISIBLE_BOND_POLICY | typeof DIAGONAL_BOND_POLICY;
+export function usesVisibleBonds(policy:unknown):boolean;
+export function canActivateDiagonal(a:{row:number,column:number},b:{row:number,column:number}):boolean;
+export function validateDiagonalPresets(queue:Ball[][]):string[];
+export type PolicyLevel=Omit<Level,'rules'>&{rules:Level['rules']&{bondPolicy?:BondPolicy}};
 export type QueueBall=Ball&{pendingBond?:number};
 export function rulesForLevel(level:PolicyLevel):Rules & {bondPolicy?:string,syncBonds?:(queue:QueueBall[][], slots?:(QueueBall|null)[])=>void};
 export function initialQueue(level:PolicyLevel):QueueBall[][];

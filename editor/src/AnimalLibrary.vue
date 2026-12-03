@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {confirmEditor} from '../../packages/ui/confirm-dialog.mjs';
 import {computed,onBeforeUnmount,onMounted,ref,shallowRef,watch} from 'vue';
 import {openOperations,type OperationsStore} from '../../packages/operations/store.mjs';
 import type {Library} from '../../packages/operations/model.mjs';
@@ -77,7 +78,7 @@ async function applyAtlas(){
     const working=await store.readWorkspace(),a=working.animals.find(a=>a.animalId===row.animal.animalId);
     if(!a)throw Error('工作目录中找不到此动物，请刷新');
     if(!alive)return;
-    if((a.image||a.silhouette.assetId)&&!window.confirm('覆盖「'+a.name+'」现有图鉴图片和剪影？'))return;
+    if((a.image||a.silhouette.assetId)&&!await confirmEditor('覆盖「'+a.name+'」现有图鉴图片和剪影？'))return;
     const pair=await prepareAtlas(row.art,lifetime.signal);
     if(!alive)return;
     const saved=await store.saveWorkspace(withAtlas(working,a.animalId,pair),working.revision);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {readAcceptedEntries,readVisibleEntries,releaseDigest} from '../scripts/visible-bonds/release-entries.mjs';
 import {candidateQueue,inspectPairs,relocateEndpoints} from '../scripts/visible-bonds/rearrange.mjs';
-import {importPackage} from '../packages/operations/model.mjs';
+import {readArchivedPackage} from '../packages/operations/model.mjs';
 import {validateLevel} from '../packages/visible-bonds/protocol.mjs';
 
 test('every migrated production queue preserves the previously released players, boards and bond identities',async()=>{
@@ -25,9 +25,9 @@ test('every migrated production queue preserves the previously released players,
   }
 });
 
-test('development release imports under the real publication gate and matches the production catalog',async()=>{
+test('archived release verifies its historical proofs and matches the frozen distance-policy catalog',async()=>{
   const pkg=JSON.parse(await readFile(new URL('../public/visible-bonds/release.json',import.meta.url)));
-  const library=await importPackage(pkg);
+  const library=await readArchivedPackage(pkg);
   const entries=await readVisibleEntries();
   assert.deepEqual(library.entries,entries);
 });

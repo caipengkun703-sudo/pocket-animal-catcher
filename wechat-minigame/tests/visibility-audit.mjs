@@ -7,8 +7,9 @@ import {readVisibleEntries} from '../../scripts/visible-bonds/content.mjs';
 import {assertLevel} from '../../packages/visible-bonds/protocol.mjs';
 import {initialRuntime,runtimeFor,runtimeOutcome} from '../../packages/runtime-rescue/index.mjs';
 import {confirmSelection} from '../../game/capture-turn.mjs';
-const folder=new URL('../../docs/v0262.1/visibility/',import.meta.url);
-const entries=await readVisibleEntries();
+const diagonal=isMainThread?process.argv.includes('--diagonal'):workerData.diagonal;
+const folder=new URL('../../docs/v0262.1/'+(diagonal?'diagonal':'visibility')+'/',import.meta.url);
+const entries=await (diagonal?(await import('../build.mjs')).readReleaseEntries():readVisibleEntries());
 const digest=s=>createHash('sha256').update(s).digest('hex');
 function inspect(queue,key){
   const positions=new Map();
@@ -25,16 +26,23 @@ function inspect(queue,key){
   }
   return pairs;
 }
-function begins(pair){
-  assert(pair.a.row<3&&pair.b.row<3&&pair.d<=3,'激活超出可视区域或距离上限');
+function mayStart({a,b,d}){
+  if(diagonal)return Math.abs(a.col-b.col)===1&&Math.min(a.row,b.row)===0&&Math.max(a.row,b.row)===1;
+  return a.row<3&&b.row<3&&d<=3;
 }
+function begins(pair){assert(mayStart(pair),'违规激活 '+JSON.stringify(pair));}
 function audit(entry,trial){
   const l=assertLevel(entry.level),r=runtimeFor(l);
   const seed=(0x261021+entry.sortOrder*1009+trial)>>>0,random=r.rng(seed);
   const prefix=trial<0?entry.proof.path.length:trial%4===0?Math.floor(random()*entry.proof.path.length):0;
   let state=initialRuntime(l),active=inspect(state.queue,'bond'),pending=inspect(state.queue,'pendingBond');
-  for(const pair of inspect(l.queue,'bond').values())assert(pair.d<=3,'预设距离超过3格');
+  for(const {a,b,d} of inspect(l.queue,'bond').values()){
+    if(diagonal){
+      assert.equal(l.rules.bondPolicy,'visible-diagonal-v1');assert.equal(Math.abs(a.col-b.col),1);assert.equal(Math.abs(a.row-b.row),1);
+    }else assert(d<=3,'预设距离超过3格');
+  }
   active.forEach(begins);
+  let becameHorizontal=0;
   let starts=active.size,cancelled=0,dynamic=0,joint=0,steps=0,outcome;
   const total=state.grid.filter(x=>x>=0).length,trace=[];
   while((outcome=runtimeOutcome(r,state))==='play'){
@@ -72,14 +80,18 @@ function audit(entry,trial){
         dynamic++;
       }
     }
-    for(const pair of deferred.values())assert(!(pair.a.row<3&&pair.b.row<3&&pair.d<=3),'合规预设未激活');
+    for(const [key,pair] of after){
+      const earlier=active.get(key);
+      if(earlier&&earlier.a.row!==earlier.b.row&&pair.a.row===pair.b.row)becameHorizontal++;
+    }
+    for(const pair of deferred.values())assert(!mayStart(pair),'合规预设未激活');
     active=after;pending=deferred;trace.push(col);steps++;assert(steps<=l.queue.flat().length);
   }
   if(trial<0)assert.equal(outcome,'win');
-  return {levelId:entry.levelId,trial,seed,prefix,steps,joint,starts,cancelled,dynamic,outcome,trace:digest(trace.join(''))};
+  return {levelId:entry.levelId,trial,seed,prefix,steps,joint,starts,cancelled,dynamic,becameHorizontal,outcome,trace:digest(trace.join(''))};
 }
 if(!isMainThread){
-  for(const i of workerData){
+  for(const i of workerData.indices){
     const e=entries[i],proof=audit(e,-1),games=[];
     for(let t=0;t<100;t++)games.push(audit(e,t));
     parentPort.postMessage({order:e.sortOrder,levelId:e.levelId,fingerprint:e.proof.fingerprint,proof,games});
@@ -87,15 +99,16 @@ if(!isMainThread){
 }else{
   const rows=[],count=4;
   await Promise.all(Array.from({length:count},(_,n)=>new Promise((ok,bad)=>{
-    const worker=new Worker(new URL(import.meta.url),{workerData:entries.map((_,i)=>i).filter(i=>i%count===n)});
+    const worker=new Worker(new URL(import.meta.url),{workerData:{diagonal,indices:entries.map((_,i)=>i).filter(i=>i%count===n)}});
     worker.on('message',r=>{rows.push(r);if(rows.length%10===0)console.log(rows.length+'/100');});
     worker.on('error',bad);worker.on('exit',code=>code?bad(Error('Worker '+code)):ok());
   })));
   rows.sort((a,b)=>a.order-b.order);assert.equal(rows.length,100);
   const games=rows.flatMap(r=>r.games);assert.equal(games.length,10000);
-  const summary=items=>Object.fromEntries(['steps','joint','starts','cancelled','dynamic'].map(k=>[k,items.reduce((n,g)=>n+g[k],0)]));
+  const summary=items=>Object.fromEntries(['steps','joint','starts','cancelled','dynamic','becameHorizontal'].map(k=>[k,items.reduce((n,g)=>n+g[k],0)]));
   await writeFile(new URL('visibility-games.ndjson',folder),games.map(g=>JSON.stringify(g)).join('\n')+'\n');
-  const result={seed:'0x261021 + order*1009 + trial',games:games.length,wins:games.filter(g=>g.outcome==='win').length,
+  if(diagonal)assert(summary(games).becameHorizontal>0,'缺少实际补位转横覆盖');
+  const result={policy:diagonal?'visible-diagonal-v1':'visible-distance-3-v1',seed:'0x261021 + order*1009 + trial',games:games.length,wins:games.filter(g=>g.outcome==='win').length,
     totals:summary(games),violations:[],levels:rows.map(({games,...r})=>({...r,simulations:games.length,totals:summary(games)}))};
   await writeFile(new URL('visibility-audit.json',folder),JSON.stringify(result,null,2)+'\n');console.log(result.totals);
 }

@@ -3,7 +3,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { context } from '../../packages/analysis/index.mjs';
-import { importPackage, verifyProof } from '../../packages/operations/model.mjs';
+import { readArchivedPackage, verifyProof } from '../../packages/operations/model.mjs';
 import { read, num, root } from '../expert/art.mjs';
 import { evaluate } from './evaluate.mjs';
 import { dest, original, review, applyFirstLevelCertificate } from './review.mjs';
@@ -45,7 +45,7 @@ if (!isMainThread) {
     const bytes = readFileSync(new URL(file.file, root));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256, file.file);
   }
-  const pack = await importPackage(read('public/expert100-v2/release.json'));
+  const pack = await readArchivedPackage(read('public/expert100-v2/release.json'));
   assert.equal(pack.entries.length, 100);
   for (const entry of pack.entries) {
     assert.deepEqual(entry.level, read(dest + 'levels/' + num(entry.sortOrder) + '.json'));

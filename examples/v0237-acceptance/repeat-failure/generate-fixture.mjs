@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {assertLevel} from '../../../packages/level-format/index.js';
 import {createDraft} from '../../../packages/editor-model/index.js';
 import {context} from '../../../packages/analysis/index.mjs';
-import {activeEntries,createEntry,createProof,exportPackage,importPackage} from '../../../packages/operations/model.mjs';
+import {activeEntries,createProof,backupArchivedPackage,readArchivedPackage} from '../../../packages/operations/model.mjs';
 import {initialRuntime,runtimeFor,settleRuntime,runtimeOutcome,planRescue,applyRescue,assertRuntime} from '../../../packages/runtime-rescue/index.mjs';
 import {DEFAULT_CONFIG} from '../../../packages/economy/config.mjs';
 import {reduceEconomy} from '../../../packages/economy/model.mjs';
@@ -45,13 +45,13 @@ assert.equal(runtimeOutcome(rules,runtime),'play');assert.equal(runtime.slots.fi
 const secondFailurePath=[0,0];secondFailurePath.forEach(step);
 assert.equal(runtimeOutcome(rules,runtime),'lose');assert.equal(runtime.slots.filter(Boolean).length,5);assert.equal(runtime.rescueSlots.filter(Boolean).length,2);assert.equal(events.length,0);assert.equal(runtime.grid.filter(v=>v>=0).length,16);
 
-const library=await importPackage(read('../extended/temporary-extended-release.json'));
+const library=await readArchivedPackage(read('../extended/temporary-extended-release.json'));
 assert.equal(library.entries.length,9);
-const oldEntries=structuredClone(library.entries),entry=createEntry(library,level);
+const oldEntries=structuredClone(library.entries),entry={levelId:level.id,name:level.name,version:1,archived:false,level,analysisSummary:null};
 entry.enabled=true;entry.animalId='animal-forest-001';entry.sortOrder=7;entry.proof=await createProof(level,baseProof.path);library.entries.push(entry);
 assert.deepEqual(library.entries.slice(0,9),oldEntries);
 const sorted=activeEntries(library);assert.equal(sorted.findIndex(e=>e.levelId===level.id),7);
-write('temporary-release.json',await exportPackage(library));
+write('temporary-release.json',await backupArchivedPackage(library));
 
 // Verify actual operator lifecycle too: first failure is pending, completed ad
 // moves two balls, the second full ordinary area causes one final deduction.

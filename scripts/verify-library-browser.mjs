@@ -110,9 +110,9 @@ try{
  for(const [key,id] of [['collection',record.image],['silhouette',record.silhouette.assetId]]){
   assert.equal(hash(Buffer.from(atlas.w.assets[id].dataUrl.split(',')[1],'base64')),hash(await readFile(join(root,pig.files[key]))));
  }
- page.once('dialog',d=>d.dismiss());await click('应用图鉴图片与剪影');await page.waitForFunction(()=>!document.querySelector('.art-atlas button').disabled);
+ await click('应用图鉴图片与剪影');await page.getByRole('dialog',{name:'确认操作'}).getByRole('button',{name:'取消'}).click();await page.waitForFunction(()=>!document.querySelector('.art-atlas button').disabled);
  assert.deepEqual((await readWorking()).w,atlas.w);
- page.once('dialog',d=>d.accept());await click('应用图鉴图片与剪影');await page.getByText(pig.name+'的图鉴图片和剪影已保存至工作目录。',{exact:true}).waitFor();
+ await click('应用图鉴图片与剪影');await page.getByRole('dialog',{name:'确认操作'}).getByRole('button',{name:'确定'}).click();await page.getByText(pig.name+'的图鉴图片和剪影已保存至工作目录。',{exact:true}).waitFor();
  await snap('atlas');
  await click('正式关卡管理');await click('从草稿创建正式关卡');await page.locator('.ops-row').first().waitFor();
  const entries=(await readWorking()).w.entries;assert.equal(entries.length,1);assert.equal(entries[0].animalId,pig.animalId);assert.equal(entries[0].enabled,false);

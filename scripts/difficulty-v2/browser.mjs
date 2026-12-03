@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {replayPath} from '../../packages/analysis/index.mjs';
-import {completeLevel,emptyPlayer,exportPackage,verifyProof,createProof} from '../../packages/operations/model.mjs';
+import {completeLevel,emptyPlayer,backupArchivedPackage,verifyProof,createProof} from '../../packages/operations/model.mjs';
 import {EXPERT_DATABASE} from '../../game/expert-content.mjs';
 
 const base=process.env.GAME_ORIGIN??'http://127.0.0.1:5226';
@@ -69,7 +69,7 @@ try{
     const tmp=structuredClone(v1package.payload),last=tmp.entries.at(-1);
     // This fixture exercises fingerprint/version migration before final artwork is installed.
     last.version++;last.level.name+=' · 兼容夹具';last.proof=await createProof(last.level,last.proof.path);
-    v2package=await exportPackage(tmp);
+    v2package=await backupArchivedPackage(tmp);
     await context.route('**/expert100-v2/release.json',route=>route.fulfill({json:v2package}));
   }else{
     v2package=JSON.parse(await readFile(new URL('public/expert100-v2/release.json',root)));

@@ -6,12 +6,11 @@ import {playerContentFiles} from '../v0243/player-content.mjs';
 
 export {entryDir,stem,releaseDigest,readAcceptedEntries,readVisibleEntries} from './release-entries.mjs';
 import {readVisibleEntries,releaseDigest} from './release-entries.mjs';
-export async function visiblePlayerFiles(){
+export async function filesForBondEdition(entries,releaseId){
   const files=await fullGalleryContentFiles(playerContentFiles);
   const pointer=JSON.parse(files.get(pointerPath));
   const oldPath=manifestPath(pointer.releaseId);
   const {manifest}=JSON.parse(files.get(oldPath));
-  const entries=await readVisibleEntries();
   for(const [i,row] of manifest.levels.entries()){
     const entry=entries[i];
     assert.equal(row.levelId,entry.levelId);
@@ -22,9 +21,11 @@ export async function visiblePlayerFiles(){
     files.set(levelPath(row.sha256),Buffer.from(canonical(entry.level)));
   }
   files.delete(oldPath);
-  manifest.releaseId=26201;
+  manifest.releaseId=releaseId;
   const next={releaseId:manifest.releaseId,sha256:releaseDigest(manifest)};
   files.set(manifestPath(next.releaseId),Buffer.from(canonical({...next,manifest})));
   files.set(pointerPath,Buffer.from(canonical(next)));
   return files;
 }
+
+export async function visiblePlayerFiles(){return filesForBondEdition(await readVisibleEntries(),26201);}

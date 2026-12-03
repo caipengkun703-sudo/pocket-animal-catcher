@@ -16,6 +16,8 @@ COPY scripts/v0251/player-content.mjs ./scripts/v0251/
 COPY campaign/v0251/stage1 ./campaign/v0251/stage1
 COPY scripts/visible-bonds/content.mjs scripts/visible-bonds/release-entries.mjs ./scripts/visible-bonds/
 COPY campaign/v0262.1-visible/entries ./campaign/v0262.1-visible/entries
+COPY campaign/v0262.1-diagonal/entries ./campaign/v0262.1-diagonal/entries
+COPY scripts/diagonal-bonds/content.mjs scripts/diagonal-bonds/release-entries.mjs ./scripts/diagonal-bonds/
 ARG PLAYER_MODE=production
 RUN ./node_modules/.bin/vite build --config vite.player.config.ts --mode "$PLAYER_MODE" --outDir /app/player-dist
 

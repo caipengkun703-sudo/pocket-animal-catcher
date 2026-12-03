@@ -2,7 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {IDBFactory} from 'fake-indexeddb';
-import {editQueue} from '../editor/src/queue-edit.mjs';
+import {editQueue as editQueueForPolicy} from '../editor/src/queue-edit.mjs';
+import {context} from '../packages/analysis/index.mjs';
+import {adoptVisibleBonds} from '../packages/visible-bonds/authoring.mjs';
+import {VISIBLE_BOND_POLICY} from '../packages/visible-bonds/policy.mjs';
+// These archived queue fixtures include pairs authored before diagonal-only activation.
+const editQueue=(q,action)=>editQueueForPolicy(q,action,VISIBLE_BOND_POLICY);
 import {createQueueDrag} from '../editor/src/queue-drag.mjs';
 import {createWorkerSession,queueGenerationRequest,exportVerifiedLevel} from '../editor/src/editor-jobs.mjs';
 import {createDraft,changeDraft,clone,createHistory,pixelStats,ruleFingerprint} from '../packages/editor-model/index.js';
@@ -41,4 +46,11 @@ test('empty queue can generate directly through same admission path',()=>{let ru
 const proof={status:'solved',verified:true,path:[0]};
 test('formal export requires current, replay-verified proof',()=>{for(const [result,revision] of [[null,'a'],[{...proof,verified:false},'a'],[{...proof,status:'budget'},'a'],[{...proof,path:[]},'a'],[proof,'old']])assert.throws(()=>exportVerifiedLevel(sample,result,revision,'a'));});
 test('formal export still rejects unbalanced queue despite stale/forged success flag',()=>{const invalid=clone(sample);invalid.queue[0][0].n--;assert.throws(()=>exportVerifiedLevel(invalid,proof,'a','a'),/容量/);});
-test('formal export rejects pending JSON and returns detached legal data',()=>{const d=createDraft({level:sample});d.pendingJson='{}';assert.throws(()=>exportVerifiedLevel(d,proof,'a','a'),/JSON/);d.pendingJson=null;const out=exportVerifiedLevel(d,proof,'a','a');assert.deepEqual(out,d.level);out.queue[0].pop();assert.equal(d.level.queue.flat().length,62);});
+test('formal export rejects pending JSON and returns detached legal data',()=>{
+  const d=createDraft({level:adoptVisibleBonds(sample)}),ctx=context(d.level);
+  const current=ctx.rules.solveLevel(ctx.initial,{capacity:5,total:ctx.total,budget:50000});
+  assert.equal(current.verified,true);
+  d.pendingJson='{}';assert.throws(()=>exportVerifiedLevel(d,current,'a','a'),/JSON/);
+  d.pendingJson=null;const out=exportVerifiedLevel(d,current,'a','a');
+  assert.deepEqual(out,d.level);out.queue[0].pop();assert.equal(d.level.queue.flat().length,62);
+});

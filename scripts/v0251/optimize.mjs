@@ -3,16 +3,17 @@ import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {context,seededRandom,replayPath,analyzeDecision,createBudget} from '../../packages/analysis/index.mjs';
-import {VISIBLE_BOND_POLICY,validatePresetDistances} from '../../packages/visible-bonds/policy.mjs';
+import {DIAGONAL_BOND_POLICY,validateDiagonalPresets} from '../../packages/visible-bonds/policy.mjs';
 import {validateLevel} from '../../packages/visible-bonds/protocol.mjs';
 import {analyze} from '../expert/measure.mjs';
 import {measureEvidence} from '../../packages/difficulty-v2/metrics.mjs';
 import {scoreV2} from '../../packages/difficulty-v2/score.mjs';
 import {createProof} from '../../packages/operations/model.mjs';
-import {base,read,write,stem,digest,invariant,simulatePolicies,SEEDS,derived,targets} from './common.mjs';
+import {readDiagonalEntries} from '../diagonal-bonds/release-entries.mjs';
+import {read,write,stem,digest,invariant,simulatePolicies,SEEDS,derived,targets} from './common.mjs';
 import {planner,deal,mutate} from './design.mjs';
 
-const n=Number(process.argv[2]),entry=base[n-1];if(!entry||!Number.isInteger(n))throw Error('Expected level 1–100');
+const n=Number(process.argv[2]),entry=(await readDiagonalEntries())[n-1];if(!entry||!Number.isInteger(n))throw Error('Expected level 1–100');
 const opts=parseArgs({args:process.argv.slice(3),options:Object.fromEntries(['attempts','budget','seed','score','rate','out','cancel-file','shortlist','screen-runs','carry'].map(k=>[k,{type:'string'}]))}).values;
 function integer(key,fallback,low,max){const v=Number(opts[key]??fallback);if(!Number.isInteger(v)||v<low||v>max)throw Error('Invalid '+key);return v;}
 function pair(key,defaults,max){if(!opts[key])return defaults;const v=opts[key].split(':').map(Number);if(v.length!==2||!v.every(Number.isFinite)||v[0]<0||v[1]<v[0]||v[1]>max)throw Error('Invalid '+key);return v;}
@@ -38,18 +39,18 @@ for(let i=0;i<max;i++){
   else {
     const groups=sequence(rng,i%6!==3);
     queue=deal(groups,rng,i===0?0:Math.pow(rng(),1.4)*30);
-    if(!queue){trace.push({attempt:i+1,status:'invalid',errors:['没有满足绑定距离的列']});continue;}
+    if(!queue){trace.push({attempt:i+1,status:'invalid',errors:['没有可容纳斜向绑定的位置']});continue;}
     if(i%9===6){
       const start=Math.floor(rng()*groups.length*.65),end=Math.min(groups.length,start+4+Math.floor(rng()*groups.length*.45));
       const ids=new Set(groups.slice(start,end).flat().map(b=>b.id)),prefix=new Set(groups.slice(0,start).flat().map(b=>b.id));
       queue=queue.map((lane,c)=>[...lane.filter(b=>prefix.has(b.id)),...entry.level.queue[c].filter(b=>ids.has(b.id)),...lane.filter(b=>!prefix.has(b.id)&&!ids.has(b.id))]);
     }
   }
-  const level={...entry.level,rules:{...entry.level.rules,bondPolicy:VISIBLE_BOND_POLICY},queue},fp=digest(level);
+  const level={...entry.level,rules:{...entry.level.rules,bondPolicy:DIAGONAL_BOND_POLICY},queue},fp=digest(level);
   const row={attempt:i+1,fingerprint:fp};trace.push(row);
   if(seen.has(fp)||fp===entry.proof.fingerprint){row.status='duplicate';continue;}seen.add(fp);
-  const distances=validatePresetDistances(queue);if(distances.length){row.status='invalid';row.errors=distances;continue;}
-  invariant({...entry.level,rules:{...entry.level.rules,bondPolicy:VISIBLE_BOND_POLICY}},level);const validation=validateLevel(level);
+  const distances=validateDiagonalPresets(queue);if(distances.length){row.status='invalid';row.errors=distances;continue;}
+  invariant({...entry.level,rules:{...entry.level.rules,bondPolicy:DIAGONAL_BOND_POLICY}},level);const validation=validateLevel(level);
   if(!validation.valid){row.status='invalid';row.errors=validation.errors;continue;}
   const ctx=context(level),sol=ctx.rules.solveLevel(ctx.initial,{budget,capacity:5,total:ctx.total});
   row.status=sol.verified?'solved':sol.status==='budget'?'unknown':'unsolvable';row.visits=sol.visits;

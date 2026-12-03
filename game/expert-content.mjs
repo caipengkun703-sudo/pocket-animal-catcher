@@ -1,6 +1,6 @@
 import {openOperations,DATABASE} from '../packages/operations/store.mjs';
 import {INTERNAL_DATABASE} from '../packages/playtest/profile.mjs';
-import {importPackage} from '../packages/operations/model.mjs';
+import {importPackage,readArchivedPackage} from '../packages/operations/model.mjs';
 
 import {EXPERT_DATABASE} from '../packages/operations/player-store.mjs';
 export {EXPERT_DATABASE};
@@ -11,11 +11,12 @@ export async function openCampaignContent(edition,loadPack=async(name)=>{
   return response.json();
 }){
   const internalTest=edition==='internal';
-  const visible=edition==='visible-bonds'||internalTest;
+  const visible=edition==='visible-bonds';
+  const diagonal=edition==='diagonal-bonds'||internalTest;
   const v2=edition===V2;
-  const expert=visible||v2||edition==='expert100'||edition===true;
+  const expert=diagonal||visible||v2||edition==='expert100'||edition===true;
   const databaseName=internalTest?INTERNAL_DATABASE:expert?EXPERT_DATABASE:DATABASE;
-  const catalogKey=visible?'visible-bonds':v2?V2:'current';
+  const catalogKey=diagonal?'diagonal-bonds':visible?'visible-bonds':v2?V2:'current';
   const otherCatalogKey=expert?(v2?'current':V2):undefined;
   const store=await openOperations({name:databaseName,catalogKey});
   try{
@@ -25,7 +26,7 @@ export async function openCampaignContent(edition,loadPack=async(name)=>{
       const workspace=await store.readWorkspace();
       // A previous tab may have stopped after staging the verified package.
       if(workspace.revision)return store.publish(workspace.revision);
-      const payload=await importPackage(await loadPack(visible?'visible-bonds':v2?V2:'expert100'));
+      const payload=await (diagonal?importPackage:readArchivedPackage)(await loadPack(diagonal?'diagonal-bonds':visible?'visible-bonds':v2?V2:'expert100'));
       let saved;
       try{saved=await store.saveWorkspace(payload,0);}catch(error){
         // On browsers without Web Locks another tab may have staged the same pack.

@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {canonical,context,replayPath} from '../../packages/analysis/index.mjs';
-import {exportPackage,verifyProof} from '../../packages/operations/model.mjs';
+import {canonical,context} from '../../packages/analysis/index.mjs';
+import {backupArchivedPackage,verifyProof} from '../../packages/operations/model.mjs';
 import {assertLevel} from '../../packages/visible-bonds/protocol.mjs';
 import {canActivatePositions} from '../../packages/visible-bonds/index.mjs';
 import {readAcceptedEntries,readVisibleEntries,stem,releaseDigest,visiblePlayerFiles} from './content.mjs';
 import {levelPath,manifestPath,pointerPath} from '../../packages/offline-content/layout.mjs';
 import {inspectPairs} from './rearrange.mjs';
 import {read,write} from '../v0251/common.mjs';
+
+import {activationTrace} from './activation-trace.mjs';
 
 const before=await readAcceptedEntries(),after=await readVisibleEntries();
 const output='docs/v0262.1/visibility/';
@@ -16,57 +18,6 @@ const {manifest}=JSON.parse(files.get(manifestPath(pointer.releaseId)));
 assert.equal(pointer.sha256,releaseDigest(manifest));
 const rows=[];
 const pairKey=p=>[p.a.id,p.b.id].sort((a,b)=>a-b).join('/');
-function activationTrace(level,path){
-  const presets=new Set(inspectPairs(level.queue).map(pairKey));
-  const active=new Set(),observedStatic=new Set(),canceled=new Set(),dynamic=new Set(),activations=[];
-  let prior=new Map();
-  const {frames}=replayPath(level,path);
-  for(const frame of frames){
-    const positions=new Map();
-    frame.state.q.forEach((col,column)=>col.forEach((b,row)=>positions.set(b.id,{...b,column,row})));
-    const next=new Set();
-    for(const a of positions.values()){
-      assert.ok(a.pendingBond===undefined||a.bond===undefined);
-      const target=a.bond??a.pendingBond;
-      if(target===undefined)continue;
-      const b=positions.get(target);
-      assert.ok(b&&a.id!==b.id&&a.column!==b.column);
-      assert.equal(a.pendingBond!==undefined?b.pendingBond:b.bond,a.id);
-      if(a.id>b.id)continue;
-      const k=a.id+'/'+b.id;
-      if(a.pendingBond!==undefined){
-        assert.equal(canActivatePositions(a,b),false);
-        continue;
-      }
-      next.add(k);
-      if(active.has(k))continue;
-      assert.ok(canActivatePositions(a,b),level.id+' unreachable activation at step '+frame.step);
-      const isStatic=presets.has(k);
-      if(isStatic)observedStatic.add(k);
-      else{
-        assert.equal(Math.min(a.row,b.row),0);assert.equal(Math.max(a.row,b.row),1);
-        assert.equal(Math.abs(a.column-b.column),1);dynamic.add(k);
-      }
-      activations.push({step:frame.step,kind:isStatic?'static':'dynamic',ids:[a.id,b.id],positions:[[a.row,a.column],[b.row,b.column]]});
-    }
-    for(const [id,b] of prior){
-      if(b.pendingBond===undefined||!positions.has(id)||positions.has(b.pendingBond))continue;
-      assert.equal(positions.get(id).pendingBond,undefined);
-      canceled.add([id,b.pendingBond].sort((a,b)=>a-b).join('/'));
-    }
-    for(const k of active){
-      if(next.has(k))continue;
-      const ids=k.split('/').map(Number);
-      assert.ok(ids.every(id=>!positions.has(id)),'live pair separated at '+level.id+' step '+frame.step);
-      assert.ok(ids.every(id=>frame.selected.some(b=>b.id===id)),'joint removal must match selection');
-    }
-    active.clear();next.forEach(k=>active.add(k));prior=positions;
-  }
-  assert.equal(frames.at(-1).status,'win');
-  assert.equal(frames.at(-1).remainingPixels,0);
-  assert.equal(observedStatic.size+canceled.size,presets.size);
-  return {steps:frames.length-1,activations,pendingCanceled:[...canceled],staticActivated:observedStatic.size,dynamicActivated:dynamic.size};
-}
 for(const [i,entry] of after.entries()){
   const old=before[i],n=i+1;
   assertLevel(entry.level);await verifyProof(old);await verifyProof(entry);
@@ -87,7 +38,7 @@ for(const [i,entry] of after.entries()){
   const review=read('reports/v0262.1/visibility/difficulty/'+stem(n)+'.json');
   assert.equal(review.before.fingerprint,old.proof.fingerprint);assert.equal(review.after.fingerprint,entry.proof.fingerprint);
   assert.equal(review.before.seed,review.after.seed);
-  const newTrace=activationTrace(entry.level,entry.proof.path);
+  const newTrace=activationTrace(entry.level,entry.proof.path,canActivatePositions);
   const ctx=context(entry.level),solveBudget=25000;
   const solved=ctx.rules.solveLevel(ctx.initial,{budget:solveBudget,total:ctx.total,capacity:5});
   assert.ok(solved.verified&&solved.status==='solved');
@@ -100,7 +51,7 @@ for(const [i,entry] of after.entries()){
     before:review.before,after:review.after,protocol:true,conserved:counts,unchangedBoardAndBallProperties:true,webContentMatch:true});
 }
 const pkg=read('public/expert100-v2/release.json');
-pkg.payload.entries=after;const release=await exportPackage(pkg.payload);
+pkg.payload.entries=after;const release=await backupArchivedPackage(pkg.payload);
 write('public/visible-bonds/release.json',release);
 const more=rows.filter(r=>r.after.v2.value>r.before.v2.value).map(r=>r.order);
 const weaker=rows.filter(r=>r.after.policyResults.some((p,i)=>p.wins<r.before.policyResults[i].wins)).map(r=>r.order);

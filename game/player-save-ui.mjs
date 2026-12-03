@@ -1,3 +1,4 @@
+import {confirmDialog} from '../packages/ui/confirm-dialog.mjs';
 import {openBrowserSave} from '../packages/player-save/browser.mjs';
 import {createPlayerSave} from '../packages/player-save/model.mjs';
 
@@ -44,8 +45,8 @@ export async function mountPlayerSave({databaseName,storage}) {
   }
   if(save) {
     async function apply(prepared) {
-      if(!window.confirm((prepared.migration?prepared.migration+'。\n':'')+describe(prepared.data)+
-        '。恢复此存档并重新载入游戏？替换前的记录会保存在本机。'))return;
+      if(!await confirmDialog((prepared.migration?prepared.migration+'。\n':'')+describe(prepared.data)+
+        '。恢复此存档并重新载入游戏？替换前的记录会保存在本机。',{title:'恢复本地存档？'}))return;
       await save.restore(prepared);location.reload();
     }
     if(!error)button('导出完整存档',async()=>{

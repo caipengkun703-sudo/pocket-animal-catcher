@@ -111,7 +111,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       energy:{...this.getEnergy(),adAmount:c.adAmount,adDailyLimit:c.adDailyLimit,adUsed:this.economy.adDays[day]??0},
       signIn:{count:this.economy.signIn.count,claimedToday:day<=this.economy.signIn.lastDay,rewards:this.config.signIn.map(rewardText)},
       milestones:this.getMilestones().map(m=>({...m,reward:rewardText(m.reward)})),
-      simulatedAds:this.config.simulatedAds,rescue:{available,reason,limit:v?.reviveLimit??this.config.reviveLimit,used:v?.revives??0,chargeable:!!v?.chargeable}
+      simulatedAds:this.config.simulatedAds,rescue:{available,reason,limit:v?.reviveLimit??this.config.reviveLimit,used:v?.revives??0,chargeable:!!v?.chargeable,chargeOnExit:!!(v?.chargeable&&v.started)}
     };
     this.viewCache={second,revision,view};return view;
   }

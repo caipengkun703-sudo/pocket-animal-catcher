@@ -112,12 +112,13 @@ async function official(){
 async function editorImport(){
   const p=await browser.newPage({viewport:{width:1440,height:900}});
   p.on('pageerror',e=>errors.push(e.message));
-  p.on('dialog',dialog=>dialog.accept());
   await p.goto(new URL('/editor/',url).href);
   await p.getByRole('button',{name:'正式关卡管理',exact:true}).first().click();
   await p.getByRole('heading',{name:'正式关卡与动物资料'}).waitFor();
   const [chooser]=await Promise.all([p.waitForEvent('filechooser'),p.getByRole('button',{name:'导入关卡 / 目录 / 发布包'}).click()]);
   await chooser.setFiles('public/expert100/release.json');
+  const replace=p.getByRole('dialog',{name:'确认操作',exact:true}).filter({hasText:'以导入内容替换工作目录'});
+  await replace.getByRole('button',{name:'确定',exact:true}).click();
   try{await p.waitForFunction(()=>document.querySelectorAll('.ops-row[aria-label^="选择正式关卡"]').length===100,null,{timeout:20000});}
   catch(error){console.error('Importer status',await p.locator('[role=status],[role=alert]').allTextContents());throw error;}
   await p.locator('.ops-row').first().click();

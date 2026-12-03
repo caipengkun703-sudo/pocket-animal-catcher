@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {readDiagonalEntries} from '../../scripts/diagonal-bonds/release-entries.mjs'
 import {verifyLevel} from '../dist/content-gate.js'
 import {checked} from '../dist/content-store.js'
 import {playerLevel,dataHash} from '../dist/content-model.js'
@@ -10,9 +11,9 @@ import {FileAssetStore} from '../dist/content-assets.js'
 
 const pack=JSON.parse(await readFile(new URL('../../public/expert100-v2/release.json',import.meta.url),'utf8')).payload
 const row=pack.entries[0]
-const migrated=JSON.parse(await readFile(new URL('../../public/visible-bonds/release.json',import.meta.url),'utf8')).payload
+const migrated=await readDiagonalEntries()
 test('public projections preserve all 100 validated fingerprints, including the visible bond policy',async()=>{
-  for(const entry of migrated.entries){
+  for(const entry of migrated){
     const projected=playerLevel({...entry.level,proof:entry.proof,referenceSolution:{path:entry.proof.path,scope:'initial-queue-only'}})
     assert.equal(dataHash(projected),entry.proof.fingerprint)
     assert.deepEqual(projected,entry.level)
@@ -22,7 +23,7 @@ test('public projections preserve all 100 validated fingerprints, including the 
 test('the write and rollback gate rejects even a real legacy proof for an old bonded queue',async()=>{
   const old=pack.entries.find(e=>e.sortOrder===4)
   assert.equal((await verifyLevel(old.level,old.proof)).fingerprint,old.proof.fingerprint)
-  await assert.rejects(checked(old),e=>e.code==='CONTENT_INVALID'&&e.message.includes(old.levelId)&&e.message.includes('三格可视规则'))
+  await assert.rejects(checked(old),e=>e.code==='CONTENT_INVALID'&&e.message.includes(old.levelId)&&/斜对角|斜向/.test(e.message))
   const far=structuredClone(pack.entries.find(e=>e.sortOrder===5))
   far.level.rules.bondPolicy='visible-distance-3-v1'
   await assert.rejects(checked(far),e=>e.code==='CONTENT_INVALID'&&e.message.includes(far.levelId)&&e.message.includes('超过 3 格'))

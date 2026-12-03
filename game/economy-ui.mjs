@@ -1,3 +1,4 @@
+import {confirmDialog} from '../packages/ui/confirm-dialog.mjs';
 import './economy.css';
 import {economyObserver} from '../packages/analytics/economy-events.mjs';
 import {createSessionCommands,createRuntimeSession,rewardRecoveryMessage} from './session-commands.mjs';
@@ -12,6 +13,18 @@ const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 const button=(text,fn)=>{const b=el('button',text,'economy-button');b.type='button';b.onclick=fn;return b;};
 function dialog(title){const d=el('dialog','','economy-dialog');d.append(el('h2',title));document.body.append(d);return d;}
+function actions(...buttons){
+  const row=el('div','','confirm-actions');
+  row.append(...buttons);
+  return row;
+}
+export function confirmChallenge({restart=false,chargeable=false}={}){
+  return confirmDialog(restart?'重新开始会结束当前挑战。':'退出后将结束本次挑战。',{
+    title:restart?'重新开始挑战？':'退出当前挑战？',
+    extra:chargeable?'退出已开始的挑战将扣除 1 点体力。':'',
+    cancelLabel:'继续挑战',acceptLabel:restart?'重新开始':'退出挑战'
+  });
+}
 export async function createEconomyUI({campaign,levels,scope,legacyStorage,onResume,onRevive,onAbandon,onUpdate,analytics,adAdapter,scheduleRefresh,fullSaveAvailable=false}){
   let store,view,testLibrary,working=false;
   const onCommit=analytics?economyObserver(analytics,campaign?.databaseName??scope):undefined;
@@ -33,12 +46,12 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
     if(working)return;
     try{acceptView(await store.read());const current=view.state.sessions[view.state.activeSessionId];if(!current)throw Error('挑战已在其他页面结束，请选择关卡重新挑战');runtimeSession.load(current);await onResume(session());render();}catch(e){showError(e);}
   }
-  const resume=button('继续未结束的挑战',resumeLatest),exitSaved=button('放弃未结束挑战',()=>action(async()=>{if(!confirm('放弃当前未结束挑战？已开始操作且不受保护的关卡将扣1点体力。'))return;await command('finish',{status:'exited'});}));
+  const resume=button('继续未结束的挑战',resumeLatest),exitSaved=button('放弃未结束挑战',()=>action(async()=>{const current=view.state.sessions[view.state.activeSessionId];if(!await confirmChallenge({chargeable:current?.chargeable&&current.started}))return;await command('finish',{status:'exited'});}));
   box.append(energy,countdown,button('广告补充体力',()=>advert('energy')),button('道具背包',inventoryDialog),button('每日签到',signInDialog),resume,exitSaved,message);$('frontStart').before(box);
   const rewards=button('图鉴收集奖励',milestoneDialog);$('collectedText').after(rewards);
   const gameInventory=el('div','','economy-gamebar');const bag=button('背包',inventoryDialog);bag.setAttribute('aria-label','道具背包');gameInventory.append(bag);$('toolHelp').after(gameInventory);
   if(scope!=='official')box.prepend(el('p','测试模式 · 临时库存和奖励，不写入正式玩家数据'));
-  const rescueDialog=dialog('挑战受阻 · 失败救援');rescueDialog.oncancel=e=>e.preventDefault();
+  const rescueDialog=dialog('挑战受阻 · 失败救援');rescueDialog.classList.add('challenge-confirm');rescueDialog.oncancel=e=>e.preventDefault();
   function session(){return runtimeSession.session;}
   function showError(e){message.textContent=e.message;if($('status'))$('status').textContent=e.message;}
   function acceptView(next){
@@ -96,14 +109,14 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
       notice.setAttribute('role','status');notice.tabIndex=-1;d.children[0].after(notice);notice.focus?.();
     }
   }
-  function signInDialog(){const d=dialog('七日累计签到'),next=view.state.signIn.count%7;d.append(el('p',`累计签到 ${view.state.signIn.count} 天 · 中断不重置 · 今天${dayKey(Date.now())<=view.state.signIn.lastDay?'已领取或日期回退':'可领取'}`));view.config.signIn.forEach((r,i)=>d.append(el('p',`第${i+1}天：${rewardText(r)}${i===next?' · 下次领取':''}`)));const b=button('领取今日签到',()=>claimReward(d,b,{type:'sign-in'},signInDialog));b.disabled=dayKey(Date.now())<=view.state.signIn.lastDay;d.append(b,closeButton(d));return presentReward(d);}
+  function signInDialog(){const d=dialog('七日累计签到'),next=view.state.signIn.count%7;d.append(el('p',`累计签到 ${view.state.signIn.count} 天 · 中断不重置 · 今天${dayKey(Date.now())<=view.state.signIn.lastDay?'已领取或日期回退':'可领取'}`));view.config.signIn.forEach((r,i)=>d.append(el('p',`第${i+1}天：${rewardText(r)}${i===next?' · 下次领取':''}`)));const b=button('领取今日签到',()=>claimReward(d,b,{type:'sign-in'},signInDialog));b.disabled=dayKey(Date.now())<=view.state.signIn.lastDay;d.append(actions(b,closeButton(d)));return presentReward(d);}
   function milestoneDialog(){const d=dialog('图鉴分类收集奖励'),library=campaign?.library??emptyLibrary();for(const m of milestoneView(view.state,view.config,library,view.player)){const row=el('div','','economy-row');row.append(el('span',`${m.name} ${m.collected}/${m.count} · ${rewardText(m.reward)}`));const b=button(m.status==='claimed'?'已领取':m.status==='locked'?'未达成':'领取奖励',()=>claimReward(d,b,{type:'milestone',id:m.id},milestoneDialog));b.disabled=m.status!=='available';row.append(b);d.append(row);}d.append(closeButton(d));return presentReward(d);}
   function showRescue(){
     const s=session();if(!s)return;const blocked=adAdapter?.unavailable?.('revive')||(adAdapter?.kind==='simulated'&&!view.config.simulatedAds?'测试广告已关闭。':'');let reason=blocked||('观看'+adLabel+'可将两颗未完成球移至救援区。');let available=s.status==='rescue-pending'&&s.revives<s.reviveLimit&&!blocked&&!runtimeSession.stale(view.state);
     if(available)try{planRescue(runtimeFor(s.level),s.runtime);}catch(e){available=false;reason=e.message;}
     rescueDialog.replaceChildren(el('h2','挑战受阻 · 失败救援'),el('p',reason),el('p',`本局复活 ${s.revives}/${s.reviveLimit} · ${s.chargeable?'放弃后扣1体力':'本关免费，不扣体力'}`));
     const revive=button('观看'+adLabel+'复活',async()=>{if(working)return;revive.disabled=true;const r=await advert('revive');if(r?.status!=='rewarded')showRescue();});revive.disabled=!available;
-    const abandon=button('放弃挑战',()=>action(async()=>{await command('finish',{status:'lost'});rescueDialog.close();onAbandon();}));rescueDialog.append(revive,abandon);
+    const abandon=button('放弃挑战',()=>action(async()=>{await command('finish',{status:'lost'});rescueDialog.close();onAbandon();}));rescueDialog.append(actions(revive,abandon));
     if(runtimeSession.stale(view.state))rescueDialog.append(button('恢复最新挑战',async()=>{rescueDialog.close();await resumeLatest();}));
     if(!rescueDialog.open)rescueDialog.showModal();
   }

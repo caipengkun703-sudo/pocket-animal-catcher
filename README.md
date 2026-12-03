@@ -1,10 +1,10 @@
-# 动物捕捉器 V0.26.2.1 · 三格可视绑定修复
+# 动物捕捉器 V0.26.2.1 · 斜对角绑定与退出确认
 
-本机微信开发者工具导入 `D:/AnimalCatcher/v0262.1-visible/wechat-minigame/dist`。从交付 ZIP 解压后可直接导入 `wechat-dist`。测试广告与救援的隔离构建为 `wechat-dist-test`。构建分别运行 `npm run build:wechat` 和 `npm run build:wechat:test`。
+本机微信开发者工具可直接导入 `D:/AnimalCatcher/v0262.1-diagonal/wechat-minigame/dist`。从本版 ZIP 解压后，选择 `wechat-dist`。带模拟广告的隔离测试包位于 `wechat-dist-test`。在工程根目录运行 `npm ci`、`npm run build:wechat` 可重建正式包。
 
-静态绑定在两颗球都进入前三排、跨列且距离不超过 3 格时激活。伙伴未就位前可以先选其中一颗。升级前已经开始的挑战继续使用当时的关卡版本；从首页重新挑战会载入新队列。
+新挑战中，静态与动态绑定首次生效均要求两颗球分别位于第一、第二行及相邻两列。预设可以等到补位后激活。先取一端会取消尚未生效的预设。已生效的斜线可随补位变为横线，并继续按原伙伴联合选取。进行中的旧挑战按保存的关卡版本恢复。
 
-[本次根因与验收记录](docs/v0262.1/visibility/README.md) · [逐关绑定及难度报告](docs/v0262.1/visibility/关卡及难度复核.md) · [历史手机截图](docs/v0262.1/phone-before.png)
+退出确认弹窗按整个屏幕居中；“继续挑战”和“退出挑战”使用相同尺寸。关卡调整记录、逐关证据、截图及本版实体手机验收状态见[合并验收报告](docs/v0262.1/diagonal/README.md)。[前一版三格可视绑定报告](docs/v0262.1/visibility/README.md)保留供历史对照。
 
 ## 动物捕捉器 · 微信小游戏 V0.26.2
 

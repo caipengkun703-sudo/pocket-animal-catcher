@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {editQueue} from '../editor/src/queue-edit.mjs';
-import {editRules,bondPairs,defaultMilestones} from '../editor/src/rule-edit.mjs';
+import {editQueue as editQueueForPolicy} from '../editor/src/queue-edit.mjs';
+import {VISIBLE_BOND_POLICY} from '../packages/visible-bonds/policy.mjs';
+// These archived queue fixtures include pairs authored before diagonal-only activation.
+const editQueue=(q,action)=>editQueueForPolicy(q,action,VISIBLE_BOND_POLICY);
+import {editRules,bondPairs as inspectBonds,defaultMilestones} from '../editor/src/rule-edit.mjs';
 import {createDraft,changeDraft,createHistory,ruleFingerprint,queueNeedsUpdate,importAsDraft} from '../packages/editor-model/index.js';
 import {createWorkerSession,exportVerifiedLevel} from '../editor/src/editor-jobs.mjs';
 import {createRules} from '../packages/core/index.js';
 import {assertLevel} from '../packages/level-format/index.js';
 const q=()=>[[{id:1,c:0,n:4},{id:2,c:1,n:1}],[{id:3,c:0,n:2}],[],[]];
+const bondPairs=q=>inspectBonds(q,VISIBLE_BOND_POLICY);
 const bind=()=>editQueue(q(),{type:'bind',id:1,other:3});
 const sample=key=>JSON.parse(readFileSync(new URL(`../examples/v0234-${key}/level.level.json`,import.meta.url)));
 const base=sample('A');

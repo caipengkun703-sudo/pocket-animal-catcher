@@ -95,8 +95,9 @@ export class GameView {
         else if(m.modalBase==='levels')this.list({...m,screen:'levels'});
         else if(m.screen==='rewards'||m.modalBase==='album')this.list({...m,screen:'album'});
         else homeScreen(this.front(m));
-        if(base==='rescue'||base==='inventory'||base==='energy')economyPanel(this.front({...m,screen:base}));
-        this.targets=[];economyPanel(this.front(m),this.rewardList);break;
+        const viewport=rect(-this.frame.x,-this.frame.y,v.width,v.height);
+        if(base==='rescue'||base==='inventory'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
+        this.targets=[];economyPanel({...this.front(m),viewport},this.rewardList);break;
       }
       case 'play':active=this.battle(m,a,now);break;
       case 'win':case 'lose':active=this.result(m,a,now);break;

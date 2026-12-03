@@ -1,0 +1,81 @@
+{
+  "platform": "web",
+  "kind": "static",
+  "level": 4,
+  "levelId": "expert-animal-ocean-004",
+  "fingerprint": "cc41a044becd8cc73be20638803077ba7c5255a8bfcf48a8811eb1832511a527",
+  "ids": [
+    3,
+    4
+  ],
+  "start": 0,
+  "flat": 1,
+  "joint": 2,
+  "screens": [
+    "01-diagonal",
+    "02-horizontal",
+    "03-joint-pick"
+  ],
+  "touches": [
+    1,
+    1
+  ],
+  "steps": [
+    {
+      "turn": 0,
+      "positions": [
+        {
+          "column": 0,
+          "row": 1,
+          "mate": 4
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "mate": 3
+        }
+      ],
+      "occupied": 0,
+      "selected": []
+    },
+    {
+      "turn": 1,
+      "positions": [
+        {
+          "column": 0,
+          "row": 0,
+          "mate": 4
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "mate": 3
+        }
+      ],
+      "occupied": 1,
+      "selected": [
+        8
+      ]
+    },
+    {
+      "turn": 2,
+      "positions": [
+        null,
+        null
+      ],
+      "occupied": 3,
+      "selected": [
+        3,
+        4
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.107",
+  "environment": "Windows / Chrome, touch emulation. The prior level completions only unlock the chosen level.",
+  "binary": {
+    "file": "assets/index-DihE81Xa.js",
+    "sha256": "5564612e2dcf944074bb3ec9b9ec768af06f51bcd6f1bfddddf1e3aa65ce7c8a"
+  },
+  "passed": true
+}

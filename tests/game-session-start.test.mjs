@@ -28,7 +28,7 @@ function harness({official=false,existing=null,confirm=true}={}){
     active:0,arrivals:0,pressureLevel:0,done:false,highlight:false,hintIndex:-1,
     $:node,clearMotion(){calls.clear++;},render(){calls.render++;},stopHomeMusic(){},
     restoreState(state){calls.restored.push(structuredClone(state));},pump(){calls.pump++;},
-    confirm:()=>confirm,window:{scrollTo(){}},document:{querySelectorAll:()=>[],querySelector:()=>node('main'),body:{classList:{add(){}}}},
+    confirmChallenge:async()=>confirm,window:{scrollTo(){}},document:{querySelectorAll:()=>[],querySelector:()=>node('main'),body:{classList:{add(){}}}},
     generate(grid,seed,difficulty){calls.generate.push({seed,difficulty});return {q:structuredClone(generated)};}
   };
   context.economy={busy:false,session:existing,

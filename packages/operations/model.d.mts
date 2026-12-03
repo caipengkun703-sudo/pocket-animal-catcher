@@ -22,4 +22,7 @@ export function levelAccess(w:Library,p:Player):(Entry&{completed:boolean;access
 export function collection(w:Library,p:Player,categoryId?:string|null):{total:{collected:number;planned:number;opened:number;openedCollected:number};categories:(Category&{collected:number;planned:number;opened:number;openedCollected:number})[];animals:(Animal&{status:'unlocked'|'locked'|'planned';levels:Entry[]})[]};
 export function validateRelease(w:Library):Promise<Library>;export function validateAssets(w:Library):Promise<void>;
 export function exportPackage(w:Library):Promise<unknown>;export function importPackage(value:unknown):Promise<Library>;
+export function verifyArchivedRelease(w:Library):Promise<Library>;
+export function readArchivedPackage(value:unknown):Promise<Library>;
+export function backupArchivedPackage(w:Library):Promise<unknown>;
 export function exportCatalog(w:Library):unknown;export function importCatalog(w:Library,catalog:unknown):Promise<Library>;

@@ -1,3 +1,4 @@
+import {confirmDialog} from '../packages/ui/confirm-dialog.mjs';
 import {releaseControls} from './release-status.mjs';
 import {mountResearch} from './player-research.mjs';
 import './player-web.css';
@@ -70,7 +71,7 @@ export function mountExperience({storage,internalTest,testStore,testProfile,hasL
   }));
   section.open=true;
   const reset=button('重置测试玩家存档',async()=>{
-    if(!confirm('清空本浏览器的测试进度、库存、教学及匿名行为记录？此操作无法撤销。'))return;
+    if(!await confirmDialog('清空本浏览器的测试进度、库存、教学及匿名行为记录？此操作无法撤销。',{title:'重置测试玩家存档？'}))return;
     await admin.resetPlayer();await analytics.reset();tutorial.reset();resetFeedback();
     for(const key of ['captureSound','captureHomeMusic','captureVibration','animalCatcherToolsV019'])storage.removeItem('animal-catcher-internal:'+key);
     location.reload();

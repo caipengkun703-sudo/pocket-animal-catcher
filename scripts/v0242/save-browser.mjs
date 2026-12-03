@@ -36,10 +36,10 @@ async function backup(name='导出完整存档'){
   return JSON.parse(await readFile(await download.path(),'utf8'));
 }
 async function upload(file,decision){
-  if(decision!==undefined)page.once('dialog',d=>decision?d.accept():d.dismiss());
   await page.getByLabel('完整存档文件').setInputFiles({
     name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file)),
   });
+  if(decision!==undefined)await page.getByRole('dialog',{name:'恢复本地存档？'}).getByRole('button',{name:decision?'确定':'取消',exact:true}).click();
 }
 async function raw(store){
   return page.evaluate(store=>new Promise((ok,no)=>{
@@ -93,8 +93,8 @@ try{
   }));
   await page.reload();await page.getByRole('heading',{name:'本地存档需要恢复'}).waitFor();
   assert.equal((await backup('导出损坏数据')).data.economy.fault,'deliberate-acceptance-corruption');
-  await shot('02-recovery');page.once('dialog',d=>d.accept());
-  const recovered=page.waitForEvent('load');await btn('恢复上一次自动存档').click();await recovered;await ready();
+  await shot('02-recovery');
+  const recovered=page.waitForEvent('load');await btn('恢复上一次自动存档').click();await page.getByRole('dialog',{name:'恢复本地存档？'}).getByRole('button',{name:'确定',exact:true}).click();await recovered;await ready();
   const state=await raw('economy');assert.equal(state.signIn.count,1);assert.equal(state.format,'animal-catcher-economy');
   ok('人工损坏专用测试档后，界面保留异常原值并可导出诊断；用户确认后从上一自动快照恢复');
   assert.deepEqual(result.pageErrors,[]);assert.deepEqual(result.unexpected,[]);

@@ -9,7 +9,7 @@ import {dataHash,playerLevel} from '../../backend/dist/content-model.js'
 const root=new URL('../../',import.meta.url)
 const json=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'))
 const historical=(await json('public/expert100-v2/release.json')).payload
-const {readVisibleEntries}=await import('../visible-bonds/release-entries.mjs')
+const {readDiagonalEntries,readVisibleEntries}=await import('../diagonal-bonds/release-entries.mjs')
 const library=await json('assets/animal-library/manifest.json')
 const {Client}=createRequire(new URL('../../backend/package.json',import.meta.url))('pg')
 const db=new Client({connectionString:process.env.DATABASE_URL})
@@ -24,7 +24,9 @@ try{
   // Verify either the immutable earlier installation or a fresh visible-bond edition.
   const revised=await readVisibleEntries();
   const installedVisible=index.get(revised[3].levelId)?.fingerprint===revised[3].proof.fingerprint;
-  const baseline={entries:installedVisible?revised:historical.entries};
+  const diagonal=await readDiagonalEntries();
+  const installedDiagonal=index.get(diagonal[3].levelId)?.fingerprint===diagonal[3].proof.fingerprint;
+  const baseline={entries:installedDiagonal?diagonal:installedVisible?revised:historical.entries};
   const replay=[]
   for(const entry of baseline.entries){
     const v=index.get(entry.levelId)
@@ -55,6 +57,6 @@ try{
   }
   assert.equal(profiles.size,100);assert.equal(assets.length,500)
   await db.query('COMMIT')
-  const summary={source:installedVisible?'visible-distance-3-v1':'expert100-v2',releaseId:seed.id,animals:profiles.size,images:assets.length,categories:seed.manifest.categories.length,replays:replay.length}
+  const summary={source:installedDiagonal?'visible-diagonal-v1':installedVisible?'visible-distance-3-v1':'expert100-v2',releaseId:seed.id,animals:profiles.size,images:assets.length,categories:seed.manifest.categories.length,replays:replay.length}
   console.log(JSON.stringify(process.argv.includes('--summary')?summary:{...summary,proofs:replay,assets},null,2))
 }finally{await db.end()}

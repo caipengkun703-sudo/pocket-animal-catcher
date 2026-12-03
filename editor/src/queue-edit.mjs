@@ -1,9 +1,10 @@
 // Editor-only, immutable queue operations. No changes to runtime protocol.
+import {VISIBLE_BOND_POLICY,DIAGONAL_BOND_POLICY} from '../../packages/visible-bonds/policy.mjs';
 import {assertPresetQueue} from '../../packages/visible-bonds/authoring.mjs';
 import {editRules} from './rule-edit.mjs';
-export function editLevelQueue(level,action){return editRules({...level,queue:editQueue(level.queue,action)},{}).queue;}
+export function editLevelQueue(level,action){return editRules({...level,queue:editQueue(level.queue,action,level.rules.bondPolicy??VISIBLE_BOND_POLICY)},{}).queue;}
 const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
-export function editQueue(queue,action){
+export function editQueue(queue,action,policy=DIAGONAL_BOND_POLICY){
  const q=structuredClone(queue), all=()=>q.flat();
  const locate=id=>{for(let c=0;c<4;c++){const r=q[c].findIndex(b=>b.id===id);if(r>=0)return [c,r];}throw Error('捕捉球不存在');};
  const unique=()=>{const used=new Set(all().map(b=>b.id));let id=1;while(used.has(id))id++;return id;};
@@ -27,6 +28,6 @@ export function editQueue(queue,action){
  default:throw Error('未知队列操作');
  }}
  if(q.some(col=>col.length>1000))throw Error('列长度超限');
- assertPresetQueue(q);
+ assertPresetQueue(q,policy);
  return q;
 }

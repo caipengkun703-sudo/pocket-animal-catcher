@@ -1,5 +1,5 @@
 import {createRules as historicalRules,cloneState} from '../../core/index.js';
-import {syncVisibleBonds,isDynamicGeometry} from '../policy.mjs';
+import {syncVisibleBonds,isDynamicGeometry,DIAGONAL_BOND_POLICY,canActivateDiagonal,canActivatePositions} from '../policy.mjs';
 import {withVisibleQueue} from './legacy-kernel.js';
 
 /** The optional visibility policy changes selection timing, never pixel settlement. */
@@ -7,7 +7,8 @@ export function createRules(config) {
   const {size,levelIndex,seed=20261124,bondPolicy}=config;
   const base=historicalRules(config);
   const {selection, nextCaptureSlot, settle, milestones}=base;
-  const syncBonds=syncVisibleBonds;
+  const geometry=bondPolicy===DIAGONAL_BOND_POLICY ? canActivateDiagonal : canActivatePositions;
+  const syncBonds=(queue,slots)=>syncVisibleBonds(queue,slots,geometry);
   const legacy=withVisibleQueue(base,syncBonds);
 
   /** Preserve milestone, choice ordering and search budget; skip reserved presets. */

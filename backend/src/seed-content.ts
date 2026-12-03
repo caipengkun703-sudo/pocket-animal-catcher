@@ -15,10 +15,10 @@ const json = async (name: string) => JSON.parse(await readFile(resolve(root,name
 async function main() {
   const base = await json('public/expert100-v2/release.json')
   if (base.integrity?.digest !== '3ddee4494e3be4b6af2133163e0d5690c26eec7ae8a18c9766f9cfd796c78233') throw Error('基础包与指定 V2 基线不同')
-  const {importPackage} = await import(new URL('../../packages/operations/model.mjs', import.meta.url).href)
-  const payload = await importPackage(base)
-  const {readVisibleEntries,releaseDigest} = await import(new URL('../../scripts/visible-bonds/release-entries.mjs', import.meta.url).href)
-  payload.entries = await readVisibleEntries()
+  const {readArchivedPackage} = await import(new URL('../../packages/operations/model.mjs', import.meta.url).href)
+  const payload = await readArchivedPackage(base)
+  const {readDiagonalEntries,releaseDigest} = await import(new URL('../../scripts/diagonal-bonds/release-entries.mjs', import.meta.url).href)
+  payload.entries = await readDiagonalEntries()
   const library = await json('assets/animal-library/manifest.json')
   const source = new Map<string,Art>(library.animals.map((row:Art) => [row.animalId,row]))
   if (source.size !== 100 || library.animals.length !== 100 || payload.entries.length !== 100 ||

@@ -58,7 +58,7 @@ try{
  }
  await page.setViewportSize({width:844,height:390});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.setViewportSize({width:390,height:844});await screenshot('challenge');
- page.on('dialog',dlg=>dlg.accept());await page.locator('#gameHome').click();await page.waitForSelector('body:not(.screen-game)');
+ await page.locator('#gameHome').click();await page.waitForSelector('body:not(.screen-game)');
  await b('道具背包').tap();await page.getByRole('button',{name:'测试广告获取 +1'}).first().tap();await page.locator('dialog[open]').filter({hasText:'测试广告 ·'}).waitFor();await screenshot('mock-ad');await b('提前关闭').tap();
  await page.locator('dialog[open]').filter({hasText:'道具背包'}).waitFor();await b('关闭').tap();
  await page.goto('about:blank');await page.goto(server.url+'?campaign=internal');await ready();await page.locator('#frontSettings').tap();
@@ -67,7 +67,10 @@ try{
  for(const type of ['game_launch','game_exit','level_enter','ball_select','challenge_settled','ad_start','ad_cancel'])assert.ok(exported.events.some(e=>e.type===type),type);
  const fault=exported.events.find(e=>e.type==='client_error');assert.deepEqual(fault.params,{kind:'script'});assert.ok(!JSON.stringify(exported).includes('qa-private-marker'));
  assert.ok(exported.events.every(e=>e.gameVersion==='0.25.0'));const summary=JSON.parse(await file('导出测试摘要 JSON','qa-summary.json'));assert.equal(summary.levels[0].exits,1);
- await screenshot('test-settings');await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),b('重置测试玩家存档').click()]);await ready();
+ await screenshot('test-settings');
+ await b('重置测试玩家存档').click();
+ const reset=page.getByRole('dialog',{name:'重置测试玩家存档？',exact:true});
+ await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),reset.getByRole('button',{name:'确定',exact:true}).click()]);await ready();
  const after=await readGame('animal-catcher-operations-v1-expert100');assert.deepEqual(after,before);
  await page.goto(server.url);await ready();await context.setOffline(true);await page.reload();await ready();await page.locator('#frontStart').tap();await page.waitForSelector('body.screen-game');await page.locator('#queue > button:enabled').first().tap();
  await page.waitForFunction(()=>!document.getElementById('hint').disabled&&!document.querySelector('.flight,.pixel-flight'));await context.setOffline(false);

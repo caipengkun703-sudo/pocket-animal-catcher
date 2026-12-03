@@ -11,7 +11,7 @@ import {assertLevel} from '../packages/visible-bonds/protocol.mjs';
 import {verifyProof} from '../packages/operations/model.mjs';
 import {playerRulesPlugin} from '../scripts/v0250/web-rules.mjs';
 import {playerAudioFiles} from './music.mjs';
-import {readVisibleEntries} from '../scripts/visible-bonds/content.mjs';
+import {readDiagonalEntries} from '../scripts/diagonal-bonds/release-entries.mjs';
 
 const project = fileURLToPath(new URL('./',import.meta.url));
 const root = resolve(project,'..');
@@ -59,11 +59,11 @@ export async function prepareContent() {
   return {entries,images};
 }
 
-export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : 'V0.26.2.1 / visible-distance-3-v1';
+export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : 'V0.26.2.1 / visible-diagonal-v1';
 export const artPackage = order => order<=3 ? 'assets' : 'gallery'+String(Math.ceil(order/10)).padStart(2,'0');
 
 /** Pick the shipped boards; never ship paths, candidate data or editor analysis. */
-export const readReleaseEntries=readVisibleEntries;
+export const readReleaseEntries=readDiagonalEntries;
 
 export async function prepareReleaseContent(){
   const gallery=join(root,'assets/cartoon-gallery');

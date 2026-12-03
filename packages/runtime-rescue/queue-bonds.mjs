@@ -1,4 +1,4 @@
-import {VISIBLE_BOND_POLICY,canActivatePositions,isDynamicGeometry} from '../visible-bonds/policy.mjs';
+import {DIAGONAL_BOND_POLICY,usesVisibleBonds,canActivatePositions,isDynamicGeometry} from '../visible-bonds/policy.mjs';
 
 /** Queue coordinates are zero-based and describe the current checkpoint.
  * Slot balls may keep a historical bond to an already completed slot ball.
@@ -76,7 +76,9 @@ export function checkedActivation(rules,context) {
 export function assertQueueLineage(state,level,source=indexQueueBonds(level.queue)) {
   if (state.bondsActivated>level.rules.bondMilestones.length)
     throw Error('绑定存档中的触发次数超过关卡上限');
-  const visible=level.rules.bondPolicy===VISIBLE_BOND_POLICY;
+  const visible=usesVisibleBonds(level.rules.bondPolicy);
+  const diagonal=level.rules.bondPolicy===DIAGONAL_BOND_POLICY;
+  const eligible=diagonal?isDynamicGeometry:canActivatePositions;
   const rows=new Map();
   for (const column of state.queue) for(const [row,ball] of column.entries()) rows.set(ball.id,row);
   for (const [column,balls] of state.queue.entries()) {
@@ -91,11 +93,17 @@ export function assertQueueLineage(state,level,source=indexQueueBonds(level.queu
       if (ball.pendingBond!==undefined) {
         const mate=source.get(ball.pendingBond);
         if (!visible || ball.pendingBond!==original.ball.bond || !mate || !rows.has(ball.pendingBond) ||
-            canActivatePositions({column,row:rows.get(ball.id)},{column:mate.column,row:rows.get(ball.pendingBond)}))
+            eligible({column,row:rows.get(ball.id)},{column:mate.column,row:rows.get(ball.pendingBond)}))
           throw Error('Invalid pending static bond in checkpoint: '+ball.id);
       }
-      if (visible && ball.bond!==undefined && rows.get(ball.id)>=3)
+      if (visible && ball.bond!==undefined && rows.get(ball.id)>=(diagonal?2:3))
         throw Error('Active checkpoint bond outside visible rows: '+ball.id);
+      if (diagonal && ball.bond!==undefined) {
+        const here=rows.get(ball.id),there=rows.get(ball.bond);
+        const mate=source.get(ball.bond);
+        if (!mate || Math.abs(column-mate.column)!==1 || Math.min(here,there)!==0 || Math.max(here,there)>1)
+          throw Error('活动绑定必须曾在相邻列的首排和次排斜向激活：'+ball.id);
+      }
       if (ball.bond!==undefined && ball.bond!==original.ball.bond) {
         const partner=source.get(ball.bond);
         const row=rows.get(ball.id),mateRow=rows.get(ball.bond);

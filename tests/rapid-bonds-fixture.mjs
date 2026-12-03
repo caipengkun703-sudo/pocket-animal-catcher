@@ -22,6 +22,6 @@ export async function temporaryPack(level){
   const solved=ctx.rules.solveLevel(ctx.initial,{capacity:5,total:ctx.total,budget:5000});
   if(!solved.verified)throw Error('Missing verified test fixture');
   const entry=createEntry(library,level,{animalId:library.animals[0].animalId});
-  entry.proof=await createProof(level,solved.path);entry.enabled=true;library.entries.push(entry);
+  entry.proof=await createProof(entry.level,solved.path);entry.enabled=true;library.entries.push(entry);
   return exportPackage(library);
 }

@@ -1,5 +1,18 @@
 import {assertDraftLevel,clone} from '../../packages/editor-model/index.js';
 export function defaultMilestones(index){return index<3?[]:index===3?[.25,.5]:[.25,.5,.7];}
 export function editRules(level,patch){const next=clone(level);if(patch.percentages!==undefined){if(!Array.isArray(patch.percentages)||patch.percentages.some(x=>typeof x!=='number'||!Number.isFinite(x)))throw Error('请输入有效百分比');next.rules.bondMilestones=patch.percentages.map(x=>x/100);}if(patch.legacyLevelIndex!==undefined)next.rules.legacyLevelIndex=patch.legacyLevelIndex;if(patch.seed!==undefined)next.generation.seed=patch.seed;assertDraftLevel(next);if(next.rules.legacyLevelIndex===0&&next.queue.flat().some(b=>b.n>8))throw Error('首关规则容量不得超过8');delete next.referenceSolution;return next;}
-import {canActivatePositions} from '../../packages/visible-bonds/policy.mjs';
-export function bondPairs(queue){const positions=new Map();queue.forEach((col,c)=>col.forEach((b,r)=>positions.set(b.id,{b,c,r})));return [...positions.values()].filter(({b})=>b.bond!==undefined).map(({b,c,r})=>{const mate=positions.get(b.bond);const distance=mate?Math.abs(c-mate.c)+Math.abs(r-mate.r):Infinity;return {id:b.id,c,r,mateId:b.bond,distance,visible:!!mate&&canActivatePositions({column:c,row:r},{column:mate.c,row:mate.r}),valid:distance<=3&&!!mate&&mate.c!==c&&mate.b.bond===b.id&&mate.b.id!==b.id};});}
+import {canActivateDiagonal,canActivatePositions,isDiagonalPreset,DIAGONAL_BOND_POLICY} from '../../packages/visible-bonds/policy.mjs';
+export function bondPairs(queue,policy=DIAGONAL_BOND_POLICY){
+ const positions=new Map(),pairs=[];
+ for(const [column,balls] of queue.entries())for(const [row,ball] of balls.entries())positions.set(ball.id,{ball,column,row});
+ for(const a of positions.values()){
+  if(a.ball.bond===undefined)continue;
+  const b=positions.get(a.ball.bond);
+  const distance=b?Math.abs(a.column-b.column)+Math.abs(a.row-b.row):Infinity;
+  const diagonal=policy===DIAGONAL_BOND_POLICY;
+  const valid=!!b && a.column!==b.column && b.ball.bond===a.ball.id && (diagonal?isDiagonalPreset(a,b):distance<=3);
+  pairs.push({id:a.ball.id,c:a.column,r:a.row,mateId:a.ball.bond,distance,valid,
+    visible:valid&&(diagonal?canActivateDiagonal(a,b):canActivatePositions(a,b))});
+ }
+ return pairs;
+}

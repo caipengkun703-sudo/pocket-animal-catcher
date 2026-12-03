@@ -1,5 +1,5 @@
 import {context,replayPath} from '../../packages/analysis/index.mjs';
-import {validatePresetDistances} from '../../packages/visible-bonds/policy.mjs';
+import {validatePresetDistances,validateDiagonalPresets,DIAGONAL_BOND_POLICY} from '../../packages/visible-bonds/policy.mjs';
 import {indexQueueBonds} from '../../packages/runtime-rescue/queue-bonds.mjs';
 
 function originalGroups(entry){
@@ -35,7 +35,7 @@ export function planner(entry){
     return result;
   };
 }
-export function deal(groups,random,jitter){
+export function deal(groups,random,jitter,policy=DIAGONAL_BOND_POLICY){
   const scheduled=groups.map((balls,i)=>({balls,order:i+random()*jitter})).sort((a,b)=>a.order-b.order);
   const q=[[],[],[],[]];
   for(const {balls} of scheduled){
@@ -43,7 +43,9 @@ export function deal(groups,random,jitter){
     if(balls.length===2){
       // Keep the scheduler's first choices whenever the two insertion positions fit.
       const feasible=columns.flatMap(left=>columns.filter(right=>right.c!==left.c&&
-        Math.abs(q[left.c].length-q[right.c].length)+Math.abs(left.c-right.c)<=3)
+        (policy===DIAGONAL_BOND_POLICY?
+          Math.abs(left.c-right.c)===1&&Math.abs(q[left.c].length-q[right.c].length)===1:
+          Math.abs(q[left.c].length-q[right.c].length)+Math.abs(left.c-right.c)<=3))
         .map(right=>[left,right]));
       if(!feasible.length)return null;
       balls.forEach((b,i)=>q[feasible[0][i].c].push(b));
@@ -52,7 +54,7 @@ export function deal(groups,random,jitter){
   indexQueueBonds(q);
   return q;
 }
-export function mutate(queue,random){
+export function mutate(queue,random,policy=DIAGONAL_BOND_POLICY){
   const positions=indexQueueBonds(queue);
   const q=queue.map(a=>a.slice()),pick=n=>Math.floor(random()*n),nonempty=q.map((a,i)=>a.length?i:-1).filter(i=>i>=0);
   const a=nonempty[pick(nonempty.length)],i=pick(q[a].length),method=pick(5);
@@ -77,5 +79,5 @@ export function mutate(queue,random){
     for(const ball of pair){const lane=q.find(l=>l.includes(ball));lane.splice(lane.indexOf(ball),1);}
     const b=others[pick(others.length)];[a,b].forEach((c,k)=>q[c].splice(pick(q[c].length+1),0,pair[k]));
   }
-  return validatePresetDistances(q).length ? queue : q;
+  return (policy===DIAGONAL_BOND_POLICY?validateDiagonalPresets(q):validatePresetDistances(q)).length ? queue : q;
 }

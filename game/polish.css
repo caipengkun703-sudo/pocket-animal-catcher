@@ -126,3 +126,21 @@ body .end-dialog .first-capture canvas {image-rendering:pixelated}
  #front #homePage .front-note {margin:8px 0}
  #front #homePage .economy-home {padding:6px 8px;margin-block:6px}
 }
+
+/* Compact, centred choices in the player and standalone playtest. */
+body dialog.economy-dialog.challenge-confirm {
+  position:fixed; inset:0; margin:auto; box-sizing:border-box;
+  width:min(320px,calc(100vw - 28px)); max-height:calc(100dvh - 28px);
+  padding:16px; text-align:center;
+}
+body .challenge-confirm h2 {margin:0 0 6px}
+body .challenge-confirm p {margin:5px 0}
+body .economy-dialog .confirm-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  width:max-content; max-width:100%; gap:10px; margin:12px auto 0;
+}
+body .economy-dialog .confirm-actions .economy-button {
+  min-width:min(88px,100%); min-height:44px; height:100%; margin:0; line-height:1.25;
+}
+
+body dialog.challenge-confirm > p {white-space:pre-line}
