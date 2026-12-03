@@ -269,7 +269,7 @@ async function start(l,resuming=null,testOptions={}){
 }
 async function leaveGame(){
  if(operationPending||economy?.busy)return;operationPending=true;const before=grid?snapshot():null,wasNetBusy=netBusy;done=true;clearMotion();
- try{if(economy?.session&&!['won','lost','exited'].includes(economy.session.status)){if(!wasNetBusy)await checkpoint(undefined,false,before);await economy.finish('exited');}showPage('home');}
+ try{if(economy?.session&&!['won','lost','exited'].includes(economy.session.status)){if(!wasNetBusy&&economy.session.status!=='rescue-pending')await checkpoint(undefined,false,before);await economy.finish(economy.session.status==='rescue-pending'?'lost':'exited');}showPage('home');}
  catch(e){if(before)restoreState(before,false);economy.error(e);}finally{operationPending=false;}
 }
 
@@ -400,6 +400,10 @@ function updateQueue(bumps=[]){
 }
 async function showEnd(result,alreadySettled=false){
  const endingEpoch=epoch,endingSession=economy?.session?.id;
+ if(!alreadySettled&&result==='lose'){
+  if(economy?.session?.status==='rescue-pending'){economy.showRescue();return;}
+  alreadySettled=economy?.session?.status==='lost';
+ }
  if(!alreadySettled&&economy){try{await checkpoint(undefined,false);if(endingEpoch!==epoch||endingSession!==economy?.session?.id)return;if(result==='lose'){const state=await economy.fail();if(state==='pending')return;alreadySettled=true;}}catch(e){economy.error(e);return;}}
  if(endingEpoch!==epoch||endingSession!==economy?.session?.id)return;campaign?.reset();
  const win=result==='win',occupied=slots.filter(Boolean).length,available=queue.reduce((n,col)=>n+col.length,0);

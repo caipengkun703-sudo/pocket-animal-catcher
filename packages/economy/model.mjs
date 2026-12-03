@@ -81,11 +81,17 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
     let record={recorded:false,newAnimal:false};
     if(status==='won'){ensure(runtimeOutcome(runtimeFor(v.level),v.runtime)==='win','尚未通过共享引擎通关');try{record=completeLevel(library,p,v,{result:'win',usedTools:v.usedTools,now:new Date(effective).toISOString()},!!playtest&&v.testFreeChoice===true);p=record.player;}catch(e){record={...record,warning:e.message};}}
     const charge=v.chargeable&&(status==='lost'||status==='exited'&&v.started);
+    const energyBefore=s.energy.value;
     if(charge){if(s.energy.value>=config.energy.maximum)s.energy.anchor=effective;s.energy.value=Math.max(0,s.energy.value-1);}
     v.history=[]; // A settled session cannot be undone or resumed. Keep its result, board and receipts.
     v.status=status;v.settledAt=effective;v.energyCharged=charge?1:0;v.revision++;s.activeSessionId=null;
-    s.ledger.push({id:'settle-'+v.id,kind:'settlement',at:effective,sessionId:v.id,status,energy:charge?-1:0});
+    s.ledger.push({id:'settle-'+v.id,kind:'settlement',at:effective,sessionId:v.id,status,energy:charge?-1:0,energyBefore,energyAfter:s.energy.value,policy:v.energyPolicy??(v.chargeable?'chargeable':'protected')});
     return {...record,status,energyCharged:v.energyCharged};
+  };
+  const failConfirmed=v=>{
+    if(v.status==='rescue-pending')return {session:copy(v)};
+    if(v.revives>=v.reviveLimit)return finalize(v,'lost');
+    v.status='rescue-pending';v.revision++;return {session:copy(v)};
   };
   const claimAd=ad=>{
     ensure(ad,'广告流水不存在');if(ad.claimed)return {alreadyClaimed:true};
@@ -113,7 +119,7 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       ensure(keyValid(action.id)&&!s.sessions[action.id],'挑战ID无效或重复');
       const entries=levelAccess(library,p),index=entries.findIndex(e=>e.levelId===action.levelId),e=entries[index];ensure(e&&(e.accessible||playtest?.anyLevel),'关卡未开放');
       const chargeable=config.energy.enabled&&index>=config.energy.protectedLevels&&!p.completed[e.levelId];ensure(!chargeable||s.energy.value>0,'体力不足，免费关卡仍可挑战');
-      const v={id:action.id,levelId:e.levelId,animalId:e.animalId,version:e.version,level:copy(e.level),revision:0,status:'playing',started:false,chargeable,revives:0,reviveLimit:config.reviveLimit,usedTools:false,createdAt:effective,runtime:initialRuntime(e.level),history:[]};
+      const v={id:action.id,levelId:e.levelId,animalId:e.animalId,version:e.version,level:copy(e.level),revision:0,status:'playing',started:false,chargeable,energyPolicy:!config.energy.enabled?'disabled':index<config.energy.protectedLevels?'intro':p.completed[e.levelId]?'replay':'chargeable',revives:0,reviveLimit:config.reviveLimit,usedTools:false,createdAt:effective,runtime:initialRuntime(e.level),history:[]};
       if(playtest?.anyLevel)v.testFreeChoice=true;
       s.sessions[v.id]=v;s.activeSessionId=v.id;result={session:copy(v)};break;
     }
@@ -122,13 +128,16 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       assertRuntime(action.runtime);ensure(action.runtime.grid.length===v.level.board.cells.length,'棋盘尺寸不一致');
       const runtime=settleRuntime(runtimeFor(v.level),action.runtime).state;assertRuntime(runtime);
       if(action.tool){ensure(TOOLS.includes(action.tool)&&s.inventory[action.tool]>0,'道具库存不足');ensure(keyValid(action.operationId),'道具操作ID无效');ensure(!s.ledger.some(x=>x.id===action.operationId),'道具操作已执行');s.inventory[action.tool]--;v.usedTools=true;s.ledger.push({id:action.operationId,kind:'tool-use',tool:action.tool,amount:-1,at:effective,sessionId:v.id});}
-      v.runtime=runtime;v.history=copy(action.history??v.history).slice(-20);v.started=v.started||!!action.started;v.revision++;result={session:copy(v)};break;
+      v.runtime=runtime;v.history=copy(action.history??v.history).slice(-20);v.started=v.started||!!action.started;v.revision++;
+      result=action.resolveFailure && runtimeOutcome(runtimeFor(v.level),runtime)==='lose'
+        ?failConfirmed(v):{session:copy(v)};
+      break;
     }
     case 'fail': {
+      const recorded=session();
+      if(FINAL.includes(recorded.status)){result={alreadySettled:true,status:recorded.status};break;}
       const v=active();ensure(runtimeOutcome(runtimeFor(v.level),v.runtime)==='lose','引擎尚未确认失败');
-      if(v.status==='rescue-pending'){result={session:copy(v)};break;}
-      if(v.revives>=v.reviveLimit){result=finalize(v,'lost');break;}
-      v.status='rescue-pending';v.revision++;result={session:copy(v)};break;
+      result=failConfirmed(v);break;
     }
     case 'finish': {
       const v=session();if(FINAL.includes(v.status)){result={alreadySettled:true,status:v.status};break;}

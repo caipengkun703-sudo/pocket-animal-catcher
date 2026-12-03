@@ -28,7 +28,7 @@ function startGame(host:WxPlatform) {
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const storage=wxStorage(host,development?'test-0262:':'');
-  const session=new OperationsSession(stages,storage,{presentFailureAfterMotion:true,config:{...DEFAULT_CONFIG,
+  const session=new OperationsSession(stages,storage,{config:{...DEFAULT_CONFIG,
     energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}});
   let adState:AdState='loading',adReady=false,adScene:AdScene='energy';
   const simulator=development?new TestVideo((state,ready)=>{adState=state;adReady=ready;invalidate();}):null;
@@ -92,10 +92,6 @@ function startGame(host:WxPlatform) {
     let animating=view.draw(model(),display.view,now);
     if(settling&&!animationTime.paused&&!view.effectsActive(now)){
       settling=false;
-      if(session.outcome==='lose'){
-        const settled=session.settlePresentedFailure();
-        if(!settled.ok){leave('home');note(settled.message);invalidate();return;}
-      }
       screen=session.outcome==='win'?'win':session.rescuePending?'rescue':'lose';
       audio.play(screen==='win'?'win':'lose');
       if(screen==='win'&&session.firstCatch)audio.play('unlock');

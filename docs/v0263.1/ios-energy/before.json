@@ -1,0 +1,574 @@
+{
+  "environment": "Node, production OperationsSession, deterministic clock, isolated storage; no physical device",
+  "phase": "before",
+  "traces": [
+    {
+      "scenario": "abandon",
+      "event": "start",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "abandon",
+      "event": "terminal board, no rendering callback",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "abandon",
+      "event": "immediate close and reopen on home",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "abandon",
+      "event": "resume",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "rescue-pending",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "abandon",
+      "event": "abandon rescue",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": null,
+      "storedEnergy": 4,
+      "displayEnergy": 4,
+      "ledger": [
+        {
+          "id": "settle-qa-006-1",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-1",
+          "status": "lost",
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "scenario": "abandon",
+      "event": "reopen home after settlement",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": null,
+      "storedEnergy": 4,
+      "displayEnergy": 4,
+      "ledger": [
+        {
+          "id": "settle-qa-006-1",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-1",
+          "status": "lost",
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "scenario": "exhausted",
+      "event": "start",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 0,
+      "challengeId": "qa-006-0",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "exhausted",
+      "event": "terminal board, no rendering callback",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 0,
+      "challengeId": "qa-006-0",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "exhausted",
+      "event": "immediate close and reopen on home",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 0,
+      "challengeId": "qa-006-0",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "exhausted",
+      "event": "resume",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 0,
+      "challengeId": "qa-006-0",
+      "session": null,
+      "storedEnergy": 4,
+      "displayEnergy": 4,
+      "ledger": [
+        {
+          "id": "settle-qa-006-0",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-0",
+          "status": "lost",
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "scenario": "exhausted",
+      "event": "reopen home after settlement",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 0,
+      "challengeId": "qa-006-0",
+      "session": null,
+      "storedEnergy": 4,
+      "displayEnergy": 4,
+      "ledger": [
+        {
+          "id": "settle-qa-006-0",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-0",
+          "status": "lost",
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "start",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "terminal board, no rendering callback",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "test-ad rescue completed",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "revived",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "second terminal board, no rendering callback",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "revived",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "immediate close and reopen on home",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "revived",
+      "chargeable": true,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "resume",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": null,
+      "storedEnergy": 4,
+      "displayEnergy": 4,
+      "ledger": [
+        {
+          "id": "settle-qa-006-1",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-1",
+          "status": "lost",
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "scenario": "revive-and-lose",
+      "event": "reopen home after settlement",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": null,
+      "storedEnergy": 4,
+      "displayEnergy": 4,
+      "ledger": [
+        {
+          "id": "settle-qa-006-1",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-1",
+          "status": "lost",
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "scenario": "free-replay",
+      "event": "start",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": false,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "free-replay",
+      "event": "terminal board, no rendering callback",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": false,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "free-replay",
+      "event": "immediate close and reopen on home",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "playing",
+      "chargeable": false,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "free-replay",
+      "event": "resume",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": "rescue-pending",
+      "chargeable": false,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": []
+    },
+    {
+      "scenario": "free-replay",
+      "event": "abandon rescue",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": null,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": [
+        {
+          "id": "settle-qa-006-1",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-1",
+          "status": "lost",
+          "energy": 0
+        }
+      ]
+    },
+    {
+      "scenario": "free-replay",
+      "event": "reopen home after settlement",
+      "level": "expert-animal-forest-012",
+      "config": {
+        "enabled": true,
+        "initial": 5,
+        "maximum": 5,
+        "intervalMinutes": 10,
+        "protectedLevels": 5,
+        "adAmount": 2,
+        "adDailyLimit": 5
+      },
+      "reviveLimit": 1,
+      "challengeId": "qa-006-1",
+      "session": null,
+      "storedEnergy": 5,
+      "displayEnergy": 5,
+      "ledger": [
+        {
+          "id": "settle-qa-006-1",
+          "kind": "settlement",
+          "at": 1800000000000,
+          "sessionId": "qa-006-1",
+          "status": "lost",
+          "energy": 0
+        }
+      ]
+    }
+  ]
+}

@@ -177,7 +177,7 @@ export async function createEconomyUI({campaign,levels,scope,legacyStorage,onRes
       }
       const r=await store.dispatch({type:'begin',id:'session-'+crypto.randomUUID(),levelId:levels[index].id});runtimeSession.load(r.result.session);acceptView(r);return session();
     },
-    async checkpoint(runtime,history,tool,started=false){return command('checkpoint',{runtime,history,tool,started,operationId:tool?'use-'+crypto.randomUUID():undefined});},
+    async checkpoint(runtime,history,tool,started=false){return command('checkpoint',{runtime,history,tool,started,resolveFailure:started,operationId:tool?'use-'+crypto.randomUUID():undefined});},
     async finish(status){const r=await command('finish',{status});return r.result;},
     async fail(){const r=await command('fail');if(session().status==='rescue-pending'){showRescue();return 'pending';}return r.result.status;},
     showRescue,advert,render,offerTool,resumeLatest,updateStartButton,

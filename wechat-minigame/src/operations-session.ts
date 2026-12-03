@@ -8,7 +8,7 @@ import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type 
 import {SaveJournal,type OperationsSave} from './operations-save';
 import type {EconomyPresentation} from './view-model';
 
-interface Options {presentFailureAfterMotion?:boolean;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+interface Options {config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -28,7 +28,7 @@ function readLegacy(entries:readonly GameEntry[],storage:SaveStorage) {
  * The web reducer commits its runtime, inventory, settlement and collection together. */
 export class OperationsSession<T extends GameEntry=GameEntry> extends GameSession<T> {
   readonly config:EconomyConfig;
-  private readonly presentFailureAfterMotion:boolean;
+
   private readonly now:()=>number;
   private readonly makeId:()=>string;
   private readonly library:Library;
@@ -40,7 +40,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   constructor(entries:readonly T[],storage:SaveStorage,options:Options={}){
     super(entries,storage,false);
     this.config=assertConfig(structuredClone(options.config??{...DEFAULT_CONFIG,simulatedAds:false}));
-    this.presentFailureAfterMotion=!!options.presentFailureAfterMotion;
+
     this.now=options.now??Date.now;this.makeId=options.makeId??defaultId;
     this.journal=new SaveJournal(storage);
     this.library=emptyLibrary();
@@ -52,6 +52,11 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       if(saved)this.data=saved;
       else this.migrate(storage);
       this.apply([{type:'read'}]);
+      // Older builds could persist a terminal board before the final animation frame.
+      const pending=this.challenge;
+      if(pending && pending.status!=='rescue-pending' && runtimeOutcome(runtimeFor(pending.level),pending.runtime)==='lose'){
+        this.apply([{type:'fail',sessionId:pending.id,expectedRevision:pending.revision}]);
+      }
       if(this.journal.recovered)this.notice='已从上一份有效运营存档恢复进度。';
     }catch(e){
       this.blocked=true;this.notice=message(e);
@@ -137,7 +142,14 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
         }
       }
     }
-    try{this.journal.write(next);}catch{throw Error('进度保存失败，请检查微信存储空间后重试。');}
+    const verify=next.settlements!==this.data.settlements || result.session?.status==='rescue-pending';
+    try{this.journal.write(next,verify);}catch(error){
+      const id=actions.find(a=>a.sessionId)?.sessionId;
+      console.error('运营存档写入失败',id,actions.map(a=>a.type),message(error));
+      if(!verify)throw Error('进度保存失败，请检查微信存储空间后重试。');
+      // Retry the identical snapshot, never reapply the debit or reward.
+      try{this.journal.write(next,true);}catch{throw Error('结算保存失败，请检查微信存储空间后重试。');}
+    }
     this.data=next;this.syncStats();
     return result;
   }
@@ -147,20 +159,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(!v||!entry)return rejected('没有进行中的挑战。');
     this.show({...entry,level:v.level,version:v.version},v.runtime,runtimeFor(v.level));return accepted();
   }
-  settlePresentedFailure(){
-    return this.perform(()=>{
-      const v=this.challenge;
-      if(v && !this.rescuePending && this.runtime && this.rules && runtimeOutcome(this.rules,this.runtime)==='lose'){
-        this.apply([{type:'fail',sessionId:v.id,expectedRevision:v.revision}]);
-      }
-      return accepted();
-    });
-  }
-  override resume(){
-    const opened=this.openBoard();
-    // A restarted client has no pending animations. Resolve a terminal checkpoint once.
-    return opened.ok && this.outcome==='lose' ? this.settlePresentedFailure() : opened;
-  }
+  override resume(){return this.openBoard();}
   protected override openNew(entry:T){
     return this.perform(()=>{
       if(this.challenge)return rejected('请先继续或结束当前挑战。');
@@ -184,10 +183,11 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       return super.home();
     });
   }
-  abandonRescue(){
+  abandonRescue(challengeId=this.challenge?.id){
     return this.perform(()=>{
+      if(challengeId && this.data.settlements[challengeId]?.status==='lost')return accepted();
       const v=this.challenge;
-      if(!v||v.status!=='rescue-pending')return rejected('没有待救援的挑战。');
+      if(!v||v.id!==challengeId||v.status!=='rescue-pending')return rejected('没有待救援的挑战。');
       this.apply([{type:'finish',sessionId:v.id,expectedRevision:v.revision,status:'lost'}]);
       this.outcome='lose';this.firstCatch=false;return accepted();
     });
@@ -198,8 +198,8 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       if(!v||!this.rules)return rejected('本局已结束。');
       const outcome=runtimeOutcome(this.rules,state);
       const actions:Action[]=[{type:'checkpoint',sessionId:v.id,expectedRevision:v.revision,
-        started:true,tool,operationId:tool?v.id+'-'+v.revision:undefined,runtime:state,history}];
-      if(outcome==='win'||(outcome==='lose'&&!this.presentFailureAfterMotion))actions.push({type:outcome==='win'?'finish':'fail',status:'won',sessionId:v.id,expectedRevision:v.revision+1});
+        started:true,resolveFailure:outcome==='lose',tool,operationId:tool?v.id+'-'+v.revision:undefined,runtime:state,history}];
+      if(outcome==='win')actions.push({type:'finish',status:'won',sessionId:v.id,expectedRevision:v.revision+1});
       const result=this.apply(actions);
       this.runtime=this.challenge?.runtime??state;this.outcome=outcome;this.grabMode=false;this.firstCatch=result.newAnimal===true;
       return accepted(events);

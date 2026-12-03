@@ -78,7 +78,7 @@ export class SaveJournal {
     }
     if(primary||backup||unreadable)throw Error('运营存档及备份无法读取，已保留原数据，请先恢复备份。');
   }
-  write(save:OperationsSave){
+  write(save:OperationsSave,verify=false){
     const data=JSON.stringify(save);
     if(data.length>CHUNK*MAX_CHUNKS)throw Error('分块存档超过可恢复容量。');
     const header=(raw?:string)=>{try{return raw?pointer(raw):null;}catch{return null;}};
@@ -90,6 +90,7 @@ export class SaveJournal {
       try{
         for(let at=0;at<data.length;at+=CHUNK){
           this.storage.set(OPERATIONS_KEY+'.'+writingBank+'.'+written,data.slice(at,at+CHUNK));
+          if(verify && this.storage.get(OPERATIONS_KEY+'.'+writingBank+'.'+written)!==data.slice(at,at+CHUNK))throw Error('结算分块回读不符');
           written++;
         }
       }catch(error){
@@ -102,6 +103,7 @@ export class SaveJournal {
     try{
       if(this.good)this.storage.set(OPERATIONS_KEY+'.previous',this.good);
       this.storage.set(OPERATIONS_KEY,raw);
+      if(verify && this.storage.get(OPERATIONS_KEY)!==raw)throw Error('结算存档回读不符');
     }catch(error){
       // Some hosts can report failure after persisting a write. Only discard an unpublished bank.
       const head=this.storage.get(OPERATIONS_KEY);

@@ -203,15 +203,43 @@ test('微信运营：每个图鉴分类到25种可领徽章和四项道具，重
   const reloaded=new OperationsSession(entries,store);assert.equal(reloaded.claimMilestone('domestic-25').ok,false);
   assert.equal(reloaded.getMilestones('domestic').every(m=>m.status==='claimed'),true);
 });
-test('final failure waits for presentation; a suspended terminal checkpoint can resume once',()=>{
+test('rescue is persisted independently of presentation and a restarted session settles once',()=>{
  for(const restart of [false,true]){
-  const store=memory(5),options={presentFailureAfterMotion:true,now:()=>fixed};
+  const store=memory(5),options={now:()=>fixed};
   let s=new OperationsSession(levels,store,options);
   ok(s.start(paid.levelId));for(const c of winPath)ok(s.pick(c));
-  assert.equal(s.rescuePending,false);assert.equal(s.outcome,'lose');assert.equal(s.getEnergy().value,5);
+  assert.equal(s.rescuePending,true);assert.equal(s.outcome,'lose');assert.equal(s.getEnergy().value,5);
   if(restart){s=new OperationsSession(levels,store,options);ok(s.resume());}
-  else ok(s.settlePresentedFailure());
-  assert.equal(s.rescuePending,true);ok(s.settlePresentedFailure());
+  assert.equal(s.rescuePending,true);
   ok(s.abandonRescue());assert.equal(s.getEnergy().value,4);
  }
+});
+
+test('paid terminal move and debit survive immediate close without any animation callback',()=>{
+ const cfg=structuredClone(DEFAULT_CONFIG);cfg.reviveLimit=0;
+ const storage=memory(5),s=make(storage,()=>fixed,cfg);
+ ok(s.start(paid.levelId));const id=s.challenge.id;
+ for(const c of winPath)ok(s.pick(c));
+ const receipt=s.economy.ledger.find(e=>e.id==='settle-'+id);
+ assert.deepEqual([receipt.status,receipt.energy,receipt.energyBefore,receipt.energyAfter,receipt.policy],['lost',-1,5,4,'chargeable']);
+ const relaunched=make(storage,()=>fixed,cfg);
+ assert.equal(relaunched.challenge,null);assert.equal(relaunched.presentation().energy.value,4);
+ ok(relaunched.start(paid.levelId));ok(relaunched.abandonRescue(id));
+ assert.notEqual(relaunched.challenge.id,id);assert.equal(relaunched.getEnergy().value,4);
+});
+test('a silently dropped or failed final save never publishes a false failure screen or double debit',()=>{
+ const backing=memory(5);let mode='ok',dropped=0;
+ const storage={get:k=>backing.get(k),set:(k,v)=>{
+   if(k===OPERATIONS_KEY && mode!=='ok'){
+     dropped++;if(mode==='once')mode='ok';
+     return;
+   }
+   backing.set(k,v);
+ }};
+ const s=make(storage);fail(s,paid);const id=s.challenge.id;
+ mode='always';assert.equal(s.abandonRescue(id).ok,false);
+ assert.equal(s.rescuePending,true);assert.equal(s.getEnergy().value,5);assert(dropped>=2);
+ const reopened=make(storage);ok(reopened.resume());mode='once';ok(reopened.abandonRescue(id));ok(reopened.abandonRescue(id));
+ const final=make(storage);assert.equal(final.getEnergy().value,4);
+ assert.equal(final.economy.ledger.filter(e=>e.id==='settle-'+id).length,1);
 });

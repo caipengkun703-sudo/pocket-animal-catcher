@@ -7,7 +7,7 @@ import {readReleaseEntries} from '../../wechat-minigame/build.mjs';
 
 const [level]=await readReleaseEntries(),path=level.proof.path;
 const browser=await chromium.launch({channel:'chrome'}),server=await servePlayer({port:0});
-const output='docs/v0263.1/capacity/browser';await mkdir(output,{recursive:true});
+const output=(process.env.AC_QA_OUTPUT??'docs/v0263.1/capacity')+'/browser';await mkdir(output,{recursive:true});
 const results={browser:browser.version(),level:level.levelId,environment:'Windows desktop Chrome; production Web and compiled game.js on emulated wx APIs',cases:[]};
 async function web(n){
  const ctx=await browser.newContext({viewport:{width:390,height:844}}),page=await ctx.newPage();

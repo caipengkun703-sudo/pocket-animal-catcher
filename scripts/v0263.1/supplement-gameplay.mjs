@@ -13,7 +13,7 @@ import {emptyPlayer} from '../../packages/operations/model.mjs';
 
 const [phase,project,only,onlyWidth]=process.argv.slice(2);
 assert(['before','after'].includes(phase)&&project);
-const root=resolve(project),output=resolve('docs/v0263.1/supplement/ui',phase);
+const root=resolve(project),output=resolve(process.env.AC_QA_OUTPUT??'docs/v0263.1/supplement','ui',phase);
 const entries=await readReleaseEntries(),prior=entries.slice(0,5),six=entries[5];
 const inventory={undo:3,extra:3,grab:3,net:3};
 const wxSeed={version:1,active:null,stats:{completed:prior.map(e=>e.levelId),collected:prior.map(e=>e.animalId),inventory}};
@@ -104,7 +104,16 @@ async function runWx(r){
     await shot(h.page,r,'home');await h.tap('开始捕捉');await h.label('捕捉槽位');await shot(h.page,r,'battle');
     for(let i=0;i<(size.width===390?2:1);i++){
       const s=await h.session();assert.equal(s.levelId,six.levelId);assert(s.chargeable);assert(!s.started);
-      for(const c of lossPath)await h.pick(c,0,{delay:270});
+      for(const c of lossPath){
+        const head=(await h.session()).runtime.queue[c][0].id;
+        const limit=Date.now()+9000;
+        // A rejected contact while a shell is leaving is dropped. Send a fresh tap after release.
+        do{
+          await h.pick(c,0,{delay:270});
+          if((await h.session()).runtime.queue[c][0]?.id!==head)break;
+          assert(Date.now()<limit,'Queue head did not become selectable');
+        }while(true);
+      }
       await h.label('放弃挑战');assert.equal((await h.session()).status,'rescue-pending');
       const balance=(await h.saved()).economy.energy.value;assert.equal(balance,5-i);
       await h.tap('放弃挑战');await h.label('挑战失败！');await h.page.waitForTimeout(120);
