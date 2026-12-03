@@ -1,0 +1,778 @@
+{
+  "baseline": {
+    "cold": {
+      "n": 7,
+      "median": 135.6,
+      "p95": 236.3,
+      "max": 236.3
+    },
+    "warm": {
+      "n": 7,
+      "median": 15.8,
+      "p95": 21.4,
+      "max": 21.4
+    },
+    "coldScript": {
+      "n": 7,
+      "median": 95.5,
+      "p95": 126,
+      "max": 126
+    },
+    "warmScript": {
+      "n": 7,
+      "median": 8.9,
+      "p95": 11.6,
+      "max": 11.6
+    },
+    "firstArt": {
+      "n": 7,
+      "median": 216.7,
+      "p95": 257.1,
+      "max": 257.1
+    },
+    "resume": {
+      "n": 7,
+      "median": 1.9,
+      "p95": 24.6,
+      "max": 24.6
+    },
+    "coldPaints": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coldReads": {
+      "n": 7,
+      "median": 0.4,
+      "p95": 0.9,
+      "max": 0.9
+    },
+    "coldImages": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "coldAudio": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "coldSubpackages": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "gameFrames": 1727,
+    "fps": 140.71,
+    "intervals": {
+      "n": 1722,
+      "median": 6.9,
+      "p95": 7,
+      "max": 145.9
+    },
+    "above33": 3,
+    "callback": {
+      "n": 1727,
+      "median": 0.3,
+      "p95": 0.6,
+      "max": 1.2
+    },
+    "touch": {
+      "n": 35,
+      "median": 3.7,
+      "p95": 5.8,
+      "max": 6.2
+    },
+    "heap": [
+      {
+        "round": 0,
+        "pre": 3.9967041015625,
+        "post": 2.1631011962890625,
+        "engineHeap": 0.674468994140625,
+        "backing": 0.49982738494873047,
+        "documents": 1,
+        "nodes": 17,
+        "jsEventListeners": 21,
+        "imagesCreated": 1,
+        "audioCreated": 0,
+        "audioDestroyed": 0,
+        "offscreenSurfacesCreated": 0,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 1,
+        "storedUTF16Chars": 650,
+        "settlements": 0,
+        "activeSession": null
+      },
+      {
+        "round": 5,
+        "pre": 5.216041564941406,
+        "post": 4.0266876220703125,
+        "engineHeap": 2.099761962890625,
+        "backing": 0.5296716690063477,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 73,
+        "audioDestroyed": 66,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 33582,
+        "settlements": 5,
+        "activeSession": null
+      },
+      {
+        "round": 10,
+        "pre": 4.548881530761719,
+        "post": 4.107414245605469,
+        "engineHeap": 2.05413818359375,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 23264,
+        "settlements": 10,
+        "activeSession": null
+      },
+      {
+        "round": 15,
+        "pre": 5.962795257568359,
+        "post": 4.120758056640625,
+        "engineHeap": 2.01031494140625,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 28037,
+        "settlements": 15,
+        "activeSession": null
+      },
+      {
+        "round": 20,
+        "pre": 5.283626556396484,
+        "post": 4.131328582763672,
+        "engineHeap": 2.00640869140625,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 32818,
+        "settlements": 20,
+        "activeSession": null
+      },
+      {
+        "round": 25,
+        "pre": 6.140110015869141,
+        "post": 4.143039703369141,
+        "engineHeap": 2.00640869140625,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 37591,
+        "settlements": 25,
+        "activeSession": null
+      },
+      {
+        "round": 30,
+        "pre": 6.1593780517578125,
+        "post": 4.175956726074219,
+        "engineHeap": 2.0983200073242188,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 42370,
+        "settlements": 30,
+        "activeSession": null
+      },
+      {
+        "round": 35,
+        "pre": 5.385547637939453,
+        "post": 4.185752868652344,
+        "engineHeap": 2.0895004272460938,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 47135,
+        "settlements": 35,
+        "activeSession": null
+      },
+      {
+        "round": 40,
+        "pre": 5.363548278808594,
+        "post": 4.204902648925781,
+        "engineHeap": 2.0983200073242188,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 51937,
+        "settlements": 40,
+        "activeSession": null
+      },
+      {
+        "round": 45,
+        "pre": 4.700355529785156,
+        "post": 4.214847564697266,
+        "engineHeap": 2.0934066772460938,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 56750,
+        "settlements": 45,
+        "activeSession": null
+      },
+      {
+        "round": 50,
+        "pre": 4.810211181640625,
+        "post": 4.234561920166016,
+        "engineHeap": 2.0983200073242188,
+        "backing": 0.500544548034668,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 48,
+        "imagesCreated": 1,
+        "audioCreated": 76,
+        "audioDestroyed": 69,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 61569,
+        "settlements": 50,
+        "activeSession": null
+      }
+    ],
+    "idleDraws": 0
+  },
+  "candidate": {
+    "cold": {
+      "n": 7,
+      "median": 193.6,
+      "p95": 233.8,
+      "max": 233.8
+    },
+    "warm": {
+      "n": 7,
+      "median": 13.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "coldScript": {
+      "n": 7,
+      "median": 94.6,
+      "p95": 130.4,
+      "max": 130.4
+    },
+    "warmScript": {
+      "n": 7,
+      "median": 6.4,
+      "p95": 8.1,
+      "max": 8.1
+    },
+    "firstArt": {
+      "n": 7,
+      "median": 212.9,
+      "p95": 281.7,
+      "max": 281.7
+    },
+    "resume": {
+      "n": 7,
+      "median": 16.2,
+      "p95": 31,
+      "max": 31
+    },
+    "coldPaints": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coldReads": {
+      "n": 7,
+      "median": 0.4,
+      "p95": 0.5,
+      "max": 0.5
+    },
+    "coldImages": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "coldAudio": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "coldSubpackages": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "gameFrames": 1722,
+    "fps": 141.99,
+    "intervals": {
+      "n": 1717,
+      "median": 6.9,
+      "p95": 7,
+      "max": 104.1
+    },
+    "above33": 2,
+    "callback": {
+      "n": 1722,
+      "median": 0.3,
+      "p95": 0.6,
+      "max": 1.2
+    },
+    "touch": {
+      "n": 35,
+      "median": 3.9,
+      "p95": 5.7,
+      "max": 5.7
+    },
+    "heap": [
+      {
+        "round": 0,
+        "pre": 2.8017234802246094,
+        "post": 1.8480758666992188,
+        "engineHeap": 0.67364501953125,
+        "backing": 0.26839542388916016,
+        "documents": 1,
+        "nodes": 17,
+        "jsEventListeners": 19,
+        "imagesCreated": 1,
+        "audioCreated": 0,
+        "audioDestroyed": 0,
+        "offscreenSurfacesCreated": 0,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 1,
+        "storedUTF16Chars": 650,
+        "settlements": 0,
+        "activeSession": null
+      },
+      {
+        "round": 5,
+        "pre": 5.270210266113281,
+        "post": 3.710216522216797,
+        "engineHeap": 2.39349365234375,
+        "backing": 0.29822826385498047,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 68,
+        "audioDestroyed": 61,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 33558,
+        "settlements": 5,
+        "activeSession": null
+      },
+      {
+        "round": 10,
+        "pre": 4.746894836425781,
+        "post": 3.7996482849121094,
+        "engineHeap": 2.1117706298828125,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 23232,
+        "settlements": 10,
+        "activeSession": null
+      },
+      {
+        "round": 15,
+        "pre": 4.872550964355469,
+        "post": 3.815814971923828,
+        "engineHeap": 2.1545562744140625,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 28012,
+        "settlements": 15,
+        "activeSession": null
+      },
+      {
+        "round": 20,
+        "pre": 5.804084777832031,
+        "post": 3.8271026611328125,
+        "engineHeap": 2.1171188354492188,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 32763,
+        "settlements": 20,
+        "activeSession": null
+      },
+      {
+        "round": 25,
+        "pre": 5.860137939453125,
+        "post": 3.8390235900878906,
+        "engineHeap": 2.0506515502929688,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 37534,
+        "settlements": 25,
+        "activeSession": null
+      },
+      {
+        "round": 30,
+        "pre": 5.036346435546875,
+        "post": 3.871417999267578,
+        "engineHeap": 2.1336593627929688,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 42299,
+        "settlements": 30,
+        "activeSession": null
+      },
+      {
+        "round": 35,
+        "pre": 5.209354400634766,
+        "post": 3.8820877075195312,
+        "engineHeap": 2.0506515502929688,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 47071,
+        "settlements": 35,
+        "activeSession": null
+      },
+      {
+        "round": 40,
+        "pre": 4.385536193847656,
+        "post": 3.8969497680664062,
+        "engineHeap": 2.1336593627929688,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 51882,
+        "settlements": 40,
+        "activeSession": null
+      },
+      {
+        "round": 45,
+        "pre": 4.428596496582031,
+        "post": 3.909374237060547,
+        "engineHeap": 2.0888900756835938,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 56693,
+        "settlements": 45,
+        "activeSession": null
+      },
+      {
+        "round": 50,
+        "pre": 4.466209411621094,
+        "post": 3.9300689697265625,
+        "engineHeap": 2.15338134765625,
+        "backing": 0.26911258697509766,
+        "documents": 1,
+        "nodes": 33,
+        "jsEventListeners": 46,
+        "imagesCreated": 1,
+        "audioCreated": 71,
+        "audioDestroyed": 64,
+        "offscreenSurfacesCreated": 2,
+        "platformSubscriptions": 7,
+        "framePending": 0,
+        "storageKeys": 2,
+        "storedUTF16Chars": 61498,
+        "settlements": 50,
+        "activeSession": null
+      }
+    ],
+    "idleDraws": 0
+  },
+  "crossover": {
+    "navHead": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "median": 23.9,
+        "p95": 100.1,
+        "max": 100.1
+      },
+      "after": {
+        "n": 12,
+        "median": 16.85,
+        "p95": 108.3,
+        "max": 108.3
+      },
+      "pairedChange": {
+        "n": 12,
+        "median": -9.35,
+        "p95": 91.3,
+        "max": 91.3
+      }
+    },
+    "navHome": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "median": 78,
+        "p95": 205.5,
+        "max": 205.5
+      },
+      "after": {
+        "n": 12,
+        "median": 71.4,
+        "p95": 205.4,
+        "max": 205.4
+      },
+      "pairedChange": {
+        "n": 12,
+        "median": -8.15,
+        "p95": 141,
+        "max": 141
+      }
+    },
+    "tagToHome": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "median": 49.85,
+        "p95": 110,
+        "max": 110
+      },
+      "after": {
+        "n": 12,
+        "median": 50.75,
+        "p95": 97.9,
+        "max": 97.9
+      },
+      "pairedChange": {
+        "n": 12,
+        "median": -0.65,
+        "p95": 49.7,
+        "max": 49.7
+      }
+    },
+    "navArt": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "median": 152.55,
+        "p95": 222.9,
+        "max": 222.9
+      },
+      "after": {
+        "n": 12,
+        "median": 147.95,
+        "p95": 218.7,
+        "max": 218.7
+      },
+      "pairedChange": {
+        "n": 12,
+        "median": -4.2,
+        "p95": 139,
+        "max": 139
+      }
+    },
+    "preloadedToHome": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "median": 44.7,
+        "p95": 46.6,
+        "max": 46.6
+      },
+      "after": {
+        "n": 12,
+        "median": 43.25,
+        "p95": 48.7,
+        "max": 48.7
+      },
+      "pairedChange": {
+        "n": 12,
+        "median": -1.05,
+        "p95": 2.9,
+        "max": 2.9
+      }
+    },
+    "preloadedAndInit": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "median": 47.25,
+        "p95": 49.4,
+        "max": 49.4
+      },
+      "after": {
+        "n": 12,
+        "median": 46,
+        "p95": 51.2,
+        "max": 51.2
+      },
+      "pairedChange": {
+        "n": 12,
+        "median": -0.85,
+        "p95": 2.3,
+        "max": 2.3
+      }
+    }
+  }
+}

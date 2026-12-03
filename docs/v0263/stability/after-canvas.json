@@ -1,0 +1,578 @@
+{
+  "mode": "after",
+  "environment": "Windows desktop Chrome 158.0.8127.107; offline native Canvas/API host with real HTML audio and touch input; no physical device",
+  "checks": {
+    "testVideo": {
+      "touches": [
+        "道具背包",
+        "测试广告获取 +1",
+        "测试广告获取 +1",
+        "模拟失败",
+        "测试广告获取 +1",
+        "完整观看"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist-test/game.js",
+        "sha256": "d765c5263a319512a67df7cc95757e805555c5ce3235049a8b04b9123dd9ed39"
+      },
+      "musicPausedDuringAdvert": true,
+      "receiptAfterHide": "closed",
+      "afterFailure": 3,
+      "adReceipts": [
+        {
+          "state": "closed",
+          "claimed": false
+        },
+        {
+          "state": "play-failed",
+          "claimed": false
+        },
+        {
+          "state": "completed",
+          "claimed": true
+        }
+      ],
+      "finished": true
+    },
+    "wrongBackupType": {
+      "touches": [
+        "每日签到",
+        "领取今日签到",
+        "开始捕捉"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+        "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+      },
+      "signIns": 1,
+      "playable": true,
+      "labels": [
+        "库存 3",
+        "捕捉网",
+        "库存 3",
+        "背包",
+        "捕捉球",
+        "剩余捕捉球：62 个",
+        "选择合适颜色的捕捉球",
+        "提示"
+      ],
+      "finished": true
+    },
+    "captureDuringVideo": {
+      "touches": [
+        "开始捕捉",
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        "背包",
+        "测试广告获取 +1",
+        "提前关闭",
+        "关闭"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist-test/game.js",
+        "sha256": "d765c5263a319512a67df7cc95757e805555c5ce3235049a8b04b9123dd9ed39"
+      },
+      "boardRevision": 1,
+      "resumedAfterCancel": true,
+      "finalPixelFlights": 109,
+      "finished": true
+    },
+    "atomicActions": {
+      "touches": [
+        "每日签到",
+        "领取今日签到",
+        "每日签到",
+        "今天已领取",
+        "关闭",
+        "开始捕捉",
+        "+1槽",
+        "继续上次挑战",
+        "⌂ 首页",
+        "退出挑战",
+        "开始捕捉",
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "x": 150,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "x": 330,
+          "y": 645
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "x": 240,
+          "y": 645
+        }
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+        "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+      },
+      "signIns": 1,
+      "settlement": "exited",
+      "remainingEnergy": 5,
+      "extraToolLedger": 1,
+      "win": {
+        "animalId": "animal-domestic-001",
+        "version": 2,
+        "firstAt": "2026-12-03T04:25:25.245Z",
+        "usedTools": false
+      },
+      "unlocked": {
+        "levelId": "expert-animal-domestic-001",
+        "firstAt": "2026-12-03T04:25:25.245Z"
+      },
+      "finished": true
+    },
+    "rescueAndForcedRestart": {
+      "touches": [
+        "开始捕捉",
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        {
+          "column": 0,
+          "row": 0,
+          "x": 60,
+          "y": 645
+        },
+        "继续上次挑战",
+        "观看测试广告复活",
+        "继续上次挑战",
+        "观看测试广告复活",
+        "完整观看",
+        "继续上次挑战"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist-test/game.js",
+        "sha256": "d765c5263a319512a67df7cc95757e805555c5ce3235049a8b04b9123dd9ed39"
+      },
+      "remaining": [
+        {
+          "id": 49,
+          "n": 8
+        },
+        {
+          "id": 16,
+          "n": 7
+        }
+      ],
+      "reviveTransactions": 1,
+      "finished": true
+    },
+    "productionAds": {
+      "touches": [
+        "道具背包",
+        "广告获取 +1"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+        "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+      },
+      "ads": 0,
+      "balance": 3,
+      "feedback": [
+        "广告暂不可用，可继续游戏。"
+      ],
+      "finished": true
+    }
+  },
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,576 @@
+{
+  "environment": "Windows 158.0.8127.107 Chrome, 390 × 844 CSS pixels, local Canvas host, real offline PNG reads and simulated wx callbacks.",
+  "fixture": "One test-only migrated V1 save with stage 1 completed and collected.",
+  "phase": "after",
+  "errors": [],
+  "screens": [
+    {
+      "name": "album-after-scroll",
+      "sha256": "486b0f45c8d75ac0aa441ac923279f287b3236d298cb9fa0105c92b8707c136f"
+    },
+    {
+      "name": "unlocked-detail",
+      "sha256": "6718072fec908a38d775046593e6b631777c555d02eb0f06b2941f49df61fe67"
+    }
+  ],
+  "touches": [
+    "我的动物",
+    "家养动物 1/25",
+    "森林动物 0/25",
+    "草原动物 0/25",
+    "海洋动物 0/25",
+    "全部 1/100",
+    "001 · 小鸡",
+    "关闭",
+    "返回"
+  ],
+  "categories": [
+    {
+      "category": "家养动物",
+      "firstVisible": [
+        "001 · 小鸡",
+        "002 · 小猫",
+        "003 · 狗",
+        "004 · 奶牛",
+        "005 · 水牛",
+        "006 · 黄牛",
+        "007 · 小猪",
+        "008 · 绵羊",
+        "009 · 山羊"
+      ],
+      "afterDrag": [
+        "007 · 小猪",
+        "008 · 绵羊",
+        "009 · 山羊",
+        "010 · 马",
+        "011 · 驴",
+        "012 · 骆驼",
+        "013 · 羊驼",
+        "014 · 家兔",
+        "015 · 公鸡",
+        "016 · 母鸡",
+        "017 · 鸭子",
+        "018 · 大鹅"
+      ],
+      "drawnAfterDrag": [
+        "gallery01/animal-domestic-007-silhouette.png",
+        "gallery01/animal-domestic-008-silhouette.png",
+        "gallery01/animal-domestic-009-silhouette.png",
+        "gallery01/animal-domestic-010-silhouette.png",
+        "gallery01/animal-domestic-011-silhouette.png",
+        "gallery01/animal-domestic-012-silhouette.png",
+        "gallery02/animal-domestic-013-silhouette.png",
+        "gallery02/animal-domestic-014-silhouette.png",
+        "gallery02/animal-domestic-015-silhouette.png",
+        "gallery02/animal-domestic-016-silhouette.png",
+        "gallery02/animal-domestic-017-silhouette.png",
+        "gallery02/animal-domestic-018-silhouette.png"
+      ]
+    },
+    {
+      "category": "森林动物",
+      "firstVisible": [
+        "026 · 赤狐",
+        "027 · 棕熊",
+        "028 · 黑熊",
+        "029 · 灰狼",
+        "030 · 梅花鹿",
+        "031 · 驼鹿",
+        "032 · 松鼠",
+        "033 · 刺猬",
+        "034 · 野猪"
+      ],
+      "afterDrag": [
+        "032 · 松鼠",
+        "033 · 刺猬",
+        "034 · 野猪",
+        "035 · 大熊猫",
+        "036 · 小熊猫",
+        "037 · 浣熊",
+        "038 · 獾",
+        "039 · 猞猁",
+        "040 · 东北虎",
+        "041 · 金丝猴",
+        "042 · 树懒",
+        "043 · 考拉"
+      ],
+      "drawnAfterDrag": [
+        "gallery03/animal-forest-007-silhouette.png",
+        "gallery03/animal-forest-008-silhouette.png",
+        "gallery03/animal-forest-009-silhouette.png",
+        "gallery03/animal-forest-010-silhouette.png",
+        "gallery03/animal-forest-011-silhouette.png",
+        "gallery03/animal-forest-012-silhouette.png",
+        "gallery04/animal-forest-013-silhouette.png",
+        "gallery04/animal-forest-014-silhouette.png",
+        "gallery04/animal-forest-015-silhouette.png",
+        "gallery04/animal-forest-016-silhouette.png",
+        "gallery04/animal-forest-017-silhouette.png",
+        "gallery04/animal-forest-018-silhouette.png"
+      ]
+    },
+    {
+      "category": "草原动物",
+      "firstVisible": [
+        "051 · 狮子",
+        "052 · 非洲象",
+        "053 · 长颈鹿",
+        "054 · 斑马",
+        "055 · 白犀牛",
+        "056 · 猎豹",
+        "057 · 河马",
+        "058 · 非洲水牛",
+        "059 · 角马"
+      ],
+      "afterDrag": [
+        "057 · 河马",
+        "058 · 非洲水牛",
+        "059 · 角马",
+        "060 · 瞪羚",
+        "061 · 黑斑羚",
+        "062 · 跳羚",
+        "063 · 斑鬣狗",
+        "064 · 胡狼",
+        "065 · 狐獴",
+        "066 · 疣猪",
+        "067 · 鸵鸟",
+        "068 · 秘书鸟"
+      ],
+      "drawnAfterDrag": [
+        "gallery05/animal-grassland-007-silhouette.png",
+        "gallery05/animal-grassland-008-silhouette.png",
+        "gallery05/animal-grassland-009-silhouette.png",
+        "gallery05/animal-grassland-010-silhouette.png",
+        "gallery05/animal-grassland-011-silhouette.png",
+        "gallery05/animal-grassland-012-silhouette.png",
+        "gallery06/animal-grassland-013-silhouette.png",
+        "gallery06/animal-grassland-014-silhouette.png",
+        "gallery06/animal-grassland-015-silhouette.png",
+        "gallery06/animal-grassland-016-silhouette.png",
+        "gallery06/animal-grassland-017-silhouette.png",
+        "gallery06/animal-grassland-018-silhouette.png"
+      ]
+    },
+    {
+      "category": "海洋动物",
+      "firstVisible": [
+        "076 · 海豚",
+        "077 · 蓝鲸",
+        "078 · 虎鲸",
+        "079 · 座头鲸",
+        "080 · 抹香鲸",
+        "081 · 大白鲨",
+        "082 · 鲸鲨",
+        "083 · 锤头鲨",
+        "084 · 海龟"
+      ],
+      "afterDrag": [
+        "082 · 鲸鲨",
+        "083 · 锤头鲨",
+        "084 · 海龟",
+        "085 · 章鱼",
+        "086 · 乌贼",
+        "087 · 鱿鱼",
+        "088 · 海马",
+        "089 · 小丑鱼",
+        "090 · 蓝倒吊",
+        "091 · 蝠鲼",
+        "092 · 河豚",
+        "093 · 水母"
+      ],
+      "drawnAfterDrag": [
+        "gallery07/animal-ocean-007-silhouette.png",
+        "gallery07/animal-ocean-008-silhouette.png",
+        "gallery07/animal-ocean-009-silhouette.png",
+        "gallery07/animal-ocean-010-silhouette.png",
+        "gallery07/animal-ocean-011-silhouette.png",
+        "gallery07/animal-ocean-012-silhouette.png",
+        "gallery08/animal-ocean-013-silhouette.png",
+        "gallery08/animal-ocean-014-silhouette.png",
+        "gallery08/animal-ocean-015-silhouette.png",
+        "gallery08/animal-ocean-016-silhouette.png",
+        "gallery08/animal-ocean-017-silhouette.png",
+        "gallery08/animal-ocean-018-silhouette.png"
+      ]
+    }
+  ],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+    "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+  },
+  "home": {
+    "drawn": [
+      "assets/animal-domestic-001-collection.png"
+    ],
+    "requestedPackages": []
+  },
+  "observations": {
+    "subpackages": [
+      "gallery01",
+      "gallery02",
+      "gallery03",
+      "gallery04",
+      "gallery05",
+      "gallery06",
+      "gallery07",
+      "gallery08"
+    ],
+    "decoded": [
+      {
+        "path": "gallery01/animal-domestic-004-silhouette.png",
+        "elapsedMs": 2.8999999994412065
+      },
+      {
+        "path": "gallery01/animal-domestic-005-silhouette.png",
+        "elapsedMs": 2.8999999994412065
+      },
+      {
+        "path": "gallery01/animal-domestic-002-silhouette.png",
+        "elapsedMs": 3
+      },
+      {
+        "path": "gallery01/animal-domestic-003-silhouette.png",
+        "elapsedMs": 3
+      },
+      {
+        "path": "gallery01/animal-domestic-006-silhouette.png",
+        "elapsedMs": 8.700000000186265
+      },
+      {
+        "path": "gallery01/animal-domestic-007-silhouette.png",
+        "elapsedMs": 8.599999999627471
+      },
+      {
+        "path": "gallery01/animal-domestic-008-silhouette.png",
+        "elapsedMs": 8.700000000186265
+      },
+      {
+        "path": "gallery01/animal-domestic-009-silhouette.png",
+        "elapsedMs": 8.700000000186265
+      },
+      {
+        "path": "gallery01/animal-domestic-012-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery01/animal-domestic-010-silhouette.png",
+        "elapsedMs": 1.6000000005587935
+      },
+      {
+        "path": "gallery01/animal-domestic-011-silhouette.png",
+        "elapsedMs": 1.599999999627471
+      },
+      {
+        "path": "gallery02/animal-domestic-015-silhouette.png",
+        "elapsedMs": 1.7999999998137355
+      },
+      {
+        "path": "gallery02/animal-domestic-013-silhouette.png",
+        "elapsedMs": 2
+      },
+      {
+        "path": "gallery02/animal-domestic-014-silhouette.png",
+        "elapsedMs": 1.8999999994412065
+      },
+      {
+        "path": "gallery02/animal-domestic-018-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery02/animal-domestic-016-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery02/animal-domestic-017-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "assets/animal-forest-001-silhouette.png",
+        "elapsedMs": 5.6000000005587935
+      },
+      {
+        "path": "gallery03/animal-forest-002-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery03/animal-forest-003-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery03/animal-forest-004-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery03/animal-forest-005-silhouette.png",
+        "elapsedMs": 6.2000000001862645
+      },
+      {
+        "path": "gallery03/animal-forest-006-silhouette.png",
+        "elapsedMs": 6.2000000001862645
+      },
+      {
+        "path": "gallery03/animal-forest-007-silhouette.png",
+        "elapsedMs": 9.400000000372529
+      },
+      {
+        "path": "gallery03/animal-forest-008-silhouette.png",
+        "elapsedMs": 9.400000000372529
+      },
+      {
+        "path": "gallery03/animal-forest-009-silhouette.png",
+        "elapsedMs": 2.7999999998137355
+      },
+      {
+        "path": "gallery03/animal-forest-012-silhouette.png",
+        "elapsedMs": 1.5
+      },
+      {
+        "path": "gallery03/animal-forest-010-silhouette.png",
+        "elapsedMs": 1.6000000005587935
+      },
+      {
+        "path": "gallery03/animal-forest-011-silhouette.png",
+        "elapsedMs": 1.6000000005587935
+      },
+      {
+        "path": "gallery04/animal-forest-013-silhouette.png",
+        "elapsedMs": 1.7999999998137355
+      },
+      {
+        "path": "gallery04/animal-forest-014-silhouette.png",
+        "elapsedMs": 1.7000000001862645
+      },
+      {
+        "path": "gallery04/animal-forest-015-silhouette.png",
+        "elapsedMs": 1.7000000001862645
+      },
+      {
+        "path": "gallery04/animal-forest-018-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery04/animal-forest-016-silhouette.png",
+        "elapsedMs": 1.5
+      },
+      {
+        "path": "gallery04/animal-forest-017-silhouette.png",
+        "elapsedMs": 1.599999999627471
+      },
+      {
+        "path": "assets/animal-grassland-001-silhouette.png",
+        "elapsedMs": 6
+      },
+      {
+        "path": "gallery05/animal-grassland-002-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery05/animal-grassland-003-silhouette.png",
+        "elapsedMs": 1.2000000001862645
+      },
+      {
+        "path": "gallery05/animal-grassland-004-silhouette.png",
+        "elapsedMs": 1.2000000001862645
+      },
+      {
+        "path": "gallery05/animal-grassland-005-silhouette.png",
+        "elapsedMs": 5.900000000372529
+      },
+      {
+        "path": "gallery05/animal-grassland-006-silhouette.png",
+        "elapsedMs": 5.900000000372529
+      },
+      {
+        "path": "gallery05/animal-grassland-007-silhouette.png",
+        "elapsedMs": 5.900000000372529
+      },
+      {
+        "path": "gallery05/animal-grassland-008-silhouette.png",
+        "elapsedMs": 5.900000000372529
+      },
+      {
+        "path": "gallery05/animal-grassland-009-silhouette.png",
+        "elapsedMs": 5.699999999254942
+      },
+      {
+        "path": "gallery05/animal-grassland-012-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery05/animal-grassland-010-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery05/animal-grassland-011-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "gallery06/animal-grassland-015-silhouette.png",
+        "elapsedMs": 1.2000000001862645
+      },
+      {
+        "path": "gallery06/animal-grassland-013-silhouette.png",
+        "elapsedMs": 1.2000000001862645
+      },
+      {
+        "path": "gallery06/animal-grassland-014-silhouette.png",
+        "elapsedMs": 1.2000000001862645
+      },
+      {
+        "path": "gallery06/animal-grassland-016-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery06/animal-grassland-017-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery06/animal-grassland-018-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery07/animal-ocean-004-silhouette.png",
+        "elapsedMs": 1.599999999627471
+      },
+      {
+        "path": "gallery07/animal-ocean-001-silhouette.png",
+        "elapsedMs": 1.7999999998137355
+      },
+      {
+        "path": "gallery07/animal-ocean-002-silhouette.png",
+        "elapsedMs": 1.699999999254942
+      },
+      {
+        "path": "gallery07/animal-ocean-003-silhouette.png",
+        "elapsedMs": 1.699999999254942
+      },
+      {
+        "path": "gallery07/animal-ocean-005-silhouette.png",
+        "elapsedMs": 6.8999999994412065
+      },
+      {
+        "path": "gallery07/animal-ocean-006-silhouette.png",
+        "elapsedMs": 6.7999999998137355
+      },
+      {
+        "path": "gallery07/animal-ocean-007-silhouette.png",
+        "elapsedMs": 10.799999999813735
+      },
+      {
+        "path": "gallery07/animal-ocean-008-silhouette.png",
+        "elapsedMs": 10.700000000186265
+      },
+      {
+        "path": "gallery07/animal-ocean-009-silhouette.png",
+        "elapsedMs": 3.2999999998137355
+      },
+      {
+        "path": "gallery07/animal-ocean-010-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery07/animal-ocean-011-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery07/animal-ocean-012-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery08/animal-ocean-015-silhouette.png",
+        "elapsedMs": 1.2000000001862645
+      },
+      {
+        "path": "gallery08/animal-ocean-013-silhouette.png",
+        "elapsedMs": 1.3999999994412065
+      },
+      {
+        "path": "gallery08/animal-ocean-014-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery08/animal-ocean-016-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery08/animal-ocean-017-silhouette.png",
+        "elapsedMs": 1.2999999998137355
+      },
+      {
+        "path": "gallery08/animal-ocean-018-silhouette.png",
+        "elapsedMs": 1.400000000372529
+      },
+      {
+        "path": "assets/animal-domestic-001-collection.png",
+        "elapsedMs": 6
+      },
+      {
+        "path": "gallery01/animal-domestic-002-silhouette.png",
+        "elapsedMs": 5.8999999994412065
+      },
+      {
+        "path": "gallery01/animal-domestic-003-silhouette.png",
+        "elapsedMs": 5.8999999994412065
+      },
+      {
+        "path": "gallery01/animal-domestic-004-silhouette.png",
+        "elapsedMs": 5.8999999994412065
+      },
+      {
+        "path": "gallery01/animal-domestic-005-silhouette.png",
+        "elapsedMs": 0.2999999998137355
+      },
+      {
+        "path": "gallery01/animal-domestic-006-silhouette.png",
+        "elapsedMs": 0.2999999998137355
+      },
+      {
+        "path": "gallery01/animal-domestic-007-silhouette.png",
+        "elapsedMs": 0.2999999998137355
+      },
+      {
+        "path": "gallery01/animal-domestic-008-silhouette.png",
+        "elapsedMs": 0.2999999998137355
+      },
+      {
+        "path": "gallery01/animal-domestic-009-silhouette.png",
+        "elapsedMs": 0.2999999998137355
+      }
+    ],
+    "requests": [
+      {
+        "name": "gallery01",
+        "at": 349
+      },
+      {
+        "name": "gallery02",
+        "at": 720.2999999998137
+      },
+      {
+        "name": "gallery03",
+        "at": 1090.5
+      },
+      {
+        "name": "gallery04",
+        "at": 1331.5999999996275
+      },
+      {
+        "name": "gallery05",
+        "at": 1715.5
+      },
+      {
+        "name": "gallery06",
+        "at": 1949.5999999996275
+      },
+      {
+        "name": "gallery07",
+        "at": 2322.199999999255
+      },
+      {
+        "name": "gallery08",
+        "at": 2567.899999999441
+      }
+    ]
+  },
+  "imageErrors": []
+}

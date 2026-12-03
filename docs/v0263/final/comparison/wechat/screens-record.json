@@ -1,0 +1,114 @@
+{
+  "scenario": "screens",
+  "environment": "Windows Chrome 158.0.8127.107; emitted game.js in local file WeChat API Canvas host; simulated touch; network offline; physical phone and official DevTools simulator not represented",
+  "viewport": [
+    390,
+    844
+  ],
+  "crop": {
+    "x": 0,
+    "y": 69,
+    "width": 390,
+    "height": 757
+  },
+  "touches": [
+    "每日签到",
+    "领取今日签到",
+    "今天已领取",
+    "关闭",
+    "道具背包",
+    "广告获取 +1",
+    "关闭",
+    "我的动物",
+    "家养动物 0/25",
+    "森林动物 0/25",
+    "草原动物 0/25",
+    "海洋动物 0/25",
+    "全部 0/100",
+    "001 · 小鸡",
+    "关闭",
+    "图鉴收集奖励",
+    "关闭",
+    "返回",
+    "每日签到",
+    "每日签到"
+  ],
+  "fixtures": [],
+  "screens": [
+    {
+      "name": "signin",
+      "sha256": "70fd4fbb407fc74bfcbc2153bb101e20c0f060d82d588294139e9c56c86fa106"
+    },
+    {
+      "name": "inventory",
+      "sha256": "efc59c2683b568413e288d677c7e4577591fa9413ccc47ef706fd936a88496b1"
+    },
+    {
+      "name": "ad-unavailable",
+      "sha256": "ba7becdd8ffb2ad62f6a0971ad9c524eab406ff688c59d83a8a32374192ef200"
+    },
+    {
+      "name": "album",
+      "sha256": "b36c15c830f07b36620a740cc74e726ff4656464ec592d00ce41711a7b8558f1"
+    },
+    {
+      "name": "detail",
+      "sha256": "a7643905b0ebd78d2e1d420f2415da86812114c273cec11bbef715912dee38b0"
+    },
+    {
+      "name": "milestones",
+      "sha256": "4ab27153a2b5295ce96888538548dee781b540c014e4e1e442d13b71fe318503"
+    },
+    {
+      "name": "signin-after-album",
+      "sha256": "aca0936809a885892dc3ad041009e3bf6f3841956fd9b2f6ba32cbaf557cc8e6"
+    }
+  ],
+  "movies": [],
+  "errors": [],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+    "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+  },
+  "productionAd": {
+    "labels": [
+      "广告获取 +1",
+      "广告获取 +1",
+      "广告获取 +1",
+      "广告获取 +1",
+      "广告暂不可用，可继续游戏。"
+    ],
+    "inventory": {
+      "undo": 3,
+      "extra": 3,
+      "grab": 3,
+      "net": 3
+    },
+    "ads": {}
+  },
+  "visibleAfterAlbumScroll": [
+    "082 · 鲸鲨",
+    "083 · 锤头鲨",
+    "084 · 海龟",
+    "085 · 章鱼",
+    "086 · 乌贼",
+    "087 · 鱿鱼",
+    "088 · 海马",
+    "089 · 小丑鱼",
+    "090 · 蓝倒吊",
+    "091 · 蝠鲼",
+    "092 · 河豚",
+    "093 · 水母"
+  ],
+  "returnFromAlbum": {
+    "routing": [
+      "图鉴收集奖励",
+      "关闭",
+      "返回",
+      "每日签到"
+    ],
+    "visibleHome": true,
+    "staleAlbum": false
+  },
+  "passed": true
+}

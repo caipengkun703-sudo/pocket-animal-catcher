@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-03",
+  "documents": [
+    {
+      "title": "小游戏分包加载",
+      "url": "https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html",
+      "httpStatus": 200,
+      "sha256Html": "21c026f76ee50e6d99d88ade4bca545c9d817edc2199dacd0eeab85f45e8f0d4",
+      "summary": "主包不超过4M，所有代码包合计不超过30M；普通分包无单个大小限制，独立分包不超过4M。"
+    },
+    {
+      "title": "wx.loadSubpackage",
+      "url": "https://developers.weixin.qq.com/minigame/dev/api/base/subpackage/wx.loadSubpackage.html",
+      "httpStatus": 200,
+      "sha256Html": "7076a41d603736600be11eb94a1230981b2a3f28ddb0a9e824401f3dbadd5ca2",
+      "summary": "按 game.json 中的名称加载指定分包，通过 success、fail 观察结果。"
+    },
+    {
+      "title": "LoadSubpackageTask.onProgressUpdate",
+      "url": "https://developers.weixin.qq.com/minigame/dev/api/base/subpackage/LoadSubpackageTask.onProgressUpdate.html",
+      "httpStatus": 200,
+      "sha256Html": "745aca293e818d38f7c2b18193a8fcde3046d475615a47a93243a2072c912b40",
+      "summary": "任务可监听下载进度，progress 记录下载百分比。"
+    }
+  ]
+}

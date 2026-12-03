@@ -1,0 +1,101 @@
+{
+  "platform": "wechat",
+  "kind": "static",
+  "level": 4,
+  "levelId": "expert-animal-ocean-004",
+  "fingerprint": "cc41a044becd8cc73be20638803077ba7c5255a8bfcf48a8811eb1832511a527",
+  "ids": [
+    3,
+    4
+  ],
+  "start": 0,
+  "flat": 1,
+  "joint": 2,
+  "screens": [
+    {
+      "name": "01-diagonal",
+      "sha256": "c7b2f9805f6b23fefe3edba842c9dbe533a5e6639ce46cb401d2c89dbf3be1d8"
+    },
+    {
+      "name": "02-horizontal",
+      "sha256": "a0763fa4fffdfd75c9cb31366f308a9ae3bb38fd5567e61a2344ecdbf112743c"
+    },
+    {
+      "name": "03-joint-pick",
+      "sha256": "b2aa9eaf562804b03b13219c346f2f580bb85d9f579806f91ced59616faab6ac"
+    }
+  ],
+  "touches": [
+    "开始捕捉",
+    {
+      "column": 0,
+      "row": 0,
+      "x": 60,
+      "y": 645
+    },
+    {
+      "column": 0,
+      "row": 0,
+      "x": 60,
+      "y": 645
+    }
+  ],
+  "steps": [
+    {
+      "turn": 0,
+      "positions": [
+        {
+          "column": 0,
+          "row": 1,
+          "mate": 4
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "mate": 3
+        }
+      ],
+      "occupied": 0,
+      "selected": []
+    },
+    {
+      "turn": 1,
+      "positions": [
+        {
+          "column": 0,
+          "row": 0,
+          "mate": 4
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "mate": 3
+        }
+      ],
+      "occupied": 1,
+      "selected": [
+        8
+      ]
+    },
+    {
+      "turn": 2,
+      "positions": [
+        null,
+        null
+      ],
+      "occupied": 3,
+      "selected": [
+        3,
+        4
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.107",
+  "environment": "Windows / Chrome, touch emulation. The prior level completions only unlock the chosen level.",
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+    "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+  },
+  "passed": true
+}

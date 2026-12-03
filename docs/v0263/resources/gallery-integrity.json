@@ -1,0 +1,1712 @@
+{
+  "animals": 100,
+  "categories": {
+    "domestic": 25,
+    "forest": 25,
+    "grassland": 25,
+    "ocean": 25
+  },
+  "missing": [],
+  "rows": [
+    {
+      "animalId": "animal-domestic-001",
+      "name": "小鸡",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-001",
+      "collection": {
+        "path": "assets/animal-domestic-001-collection.png",
+        "bytes": 163821,
+        "sha256": "5f928348d87368f9edb8aa56839cfa485ffd4fe396aad54b3a9654169b7cec26"
+      },
+      "silhouette": {
+        "path": "assets/animal-domestic-001-silhouette.png",
+        "bytes": 20517,
+        "sha256": "0e04f2b6eb5989780f463e4edaf7954357cc81a696a671b77d3aa7e8fbc902ee"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-001",
+      "name": "赤狐",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-001",
+      "collection": {
+        "path": "assets/animal-forest-001-collection.png",
+        "bytes": 193094,
+        "sha256": "8e057d2fedc180352b2b8020a2e6f4c7da89fdafe9e6b53ba8fe2240b4230af2"
+      },
+      "silhouette": {
+        "path": "assets/animal-forest-001-silhouette.png",
+        "bytes": 24857,
+        "sha256": "d2b151f9cf38a043f8b59cde6c12ea3477422e6ec24930bfae8564a5b50b5205"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-001",
+      "name": "狮子",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-001",
+      "collection": {
+        "path": "assets/animal-grassland-001-collection.png",
+        "bytes": 249805,
+        "sha256": "0a3499263f335ef026a937d382db03a67b7d1c01fd13c346e3c67f363cd2296a"
+      },
+      "silhouette": {
+        "path": "assets/animal-grassland-001-silhouette.png",
+        "bytes": 29470,
+        "sha256": "cca110716e9448a6695855c6a9520bc69ea89bc566950e4786b845e281edb93f"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-004",
+      "name": "座头鲸",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-004",
+      "collection": {
+        "path": "gallery07/animal-ocean-004-collection.png",
+        "bytes": 188122,
+        "sha256": "dd19bb0cf00e61120d5343a5b025d1324feeecd7a860d244f6e87f0486dd96c3"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-004-silhouette.png",
+        "bytes": 24060,
+        "sha256": "fff32fda40290e850b4c211acffc666ed5c05241791d4d5fc73cb49c14d8acd9"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-003",
+      "name": "黑熊",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-003",
+      "collection": {
+        "path": "gallery03/animal-forest-003-collection.png",
+        "bytes": 211699,
+        "sha256": "c14d05ae7b003df70e1f94b11fc9c37466f62d9787bd243358cc6181547665cb"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-003-silhouette.png",
+        "bytes": 28344,
+        "sha256": "98632533ab529ed6fb0bb24253ad8bde576cb9e5150b9af4159ad1e73c2602e7"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-012",
+      "name": "浣熊",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-012",
+      "collection": {
+        "path": "gallery03/animal-forest-012-collection.png",
+        "bytes": 278179,
+        "sha256": "ae7b43f78d83aa66ee911715487cd1040dc3134ce820fb333efd1db43a37b3f3"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-012-silhouette.png",
+        "bytes": 45712,
+        "sha256": "164549856a2d2aae2860bc14c52014efb40ccfae6c8b33828906e4208532d38c"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-002",
+      "name": "棕熊",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-002",
+      "collection": {
+        "path": "gallery03/animal-forest-002-collection.png",
+        "bytes": 241984,
+        "sha256": "fcfa98794ac788d1754914d3dbd41cf516c222af710c9970a06848151139087d"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-002-silhouette.png",
+        "bytes": 24254,
+        "sha256": "9e8f8235100c26130f545d208d13595e66dfebdd35a2d7a028546a506f8a1e48"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-013",
+      "name": "獾",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-013",
+      "collection": {
+        "path": "gallery04/animal-forest-013-collection.png",
+        "bytes": 243406,
+        "sha256": "250db4c37726b51e2eb1c046639a505b6d3e30eed3501272366f2137a41f0061"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-013-silhouette.png",
+        "bytes": 26418,
+        "sha256": "2ed108f13eadbf74ba3fc0149a49e56b7a175e3cc661fff84c8a1b64e003423f"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-005",
+      "name": "抹香鲸",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-005",
+      "collection": {
+        "path": "gallery07/animal-ocean-005-collection.png",
+        "bytes": 197589,
+        "sha256": "428427c2454fa9a87d8cc9932d012239c016c317e0200b6f1a3d7273c7481d15"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-005-silhouette.png",
+        "bytes": 19109,
+        "sha256": "c545f3f0d9e476fdc1c09ad24a6efeb3cdbacedec4551cd02a92f83e95f6da33"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-013",
+      "name": "斑鬣狗",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-013",
+      "collection": {
+        "path": "gallery06/animal-grassland-013-collection.png",
+        "bytes": 241405,
+        "sha256": "e2ca311892cd66106e1c44c013a4566157c5cedf8b16019563baf90504a1b611"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-013-silhouette.png",
+        "bytes": 30569,
+        "sha256": "56fbd625c28d3c0adbf56088068138d7a53dfa7ecfd0eecc7ab23cbd00bf1930"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-018",
+      "name": "秘书鸟",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-018",
+      "collection": {
+        "path": "gallery06/animal-grassland-018-collection.png",
+        "bytes": 138382,
+        "sha256": "97ad36c382617fcaed794021d8d49fd29f2445fc2555188aa955882fa61dadb7"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-018-silhouette.png",
+        "bytes": 31500,
+        "sha256": "4b4459e01f0cee83a79d9652c25e36e3079c3fca60dfb386dca53ae76996ffac"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-020",
+      "name": "火烈鸟",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-020",
+      "collection": {
+        "path": "gallery06/animal-grassland-020-collection.png",
+        "bytes": 109252,
+        "sha256": "3964c34c59395908840938e8e0aa8937acf2cca6258e88e77220ad01fa8f01da"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-020-silhouette.png",
+        "bytes": 21559,
+        "sha256": "c9930a6f28b5921f7afbc0ae57aeaf74e88b2f21774c2439501d0ff948e785f5"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-020",
+      "name": "猫头鹰",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-020",
+      "collection": {
+        "path": "gallery04/animal-forest-020-collection.png",
+        "bytes": 271338,
+        "sha256": "e040153dab6a75575b58605d1db2626975d240591f99b61a3d198a5d36fc43c1"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-020-silhouette.png",
+        "bytes": 25326,
+        "sha256": "98d0d9da73ec58ec713eeaacc9b5a86608ed7db1a3ac0869976209e351ad7f76"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-017",
+      "name": "鸭子",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-017",
+      "collection": {
+        "path": "gallery02/animal-domestic-017-collection.png",
+        "bytes": 193167,
+        "sha256": "605c5e060162ed0d3a52477c0e9fa394257bda60dcb01c46de8461913d418f1c"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-017-silhouette.png",
+        "bytes": 21729,
+        "sha256": "eff438eb8b4df843771df306659fa9bb581c4ab38291e9aabe2fcb54869a2fb3"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-021",
+      "name": "袋鼠",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-021",
+      "collection": {
+        "path": "gallery06/animal-grassland-021-collection.png",
+        "bytes": 156933,
+        "sha256": "42614182348e061744aaae03c7c7b32dd1755b4287ca66adc1fdb9b888b7fa57"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-021-silhouette.png",
+        "bytes": 22492,
+        "sha256": "6af88306748de97b8c5a8e5cfa67973302fa0e8246c1e678a8e6de4d4865ba55"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-017",
+      "name": "鸵鸟",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-017",
+      "collection": {
+        "path": "gallery06/animal-grassland-017-collection.png",
+        "bytes": 140028,
+        "sha256": "3046ec1d2ee910b8d37f91f4c48abd6ecf397023e2c945a3fe58d5bf5415dbc2"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-017-silhouette.png",
+        "bytes": 24455,
+        "sha256": "6e7b9e0cca9f395da3176df6af4f860b34b4df9c72b2771eb6137668d9a45468"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-020",
+      "name": "鸽子",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-020",
+      "collection": {
+        "path": "gallery02/animal-domestic-020-collection.png",
+        "bytes": 203779,
+        "sha256": "29922fbbf3dbfbe3abaa300ad81be92ade15da7f8725e856ac88a4d528eebca2"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-020-silhouette.png",
+        "bytes": 20714,
+        "sha256": "98a7e1f4d48f8264eea2ee6ee2adb9d3fe253b027aaabcf5fc4fe623f4774a5f"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-017",
+      "name": "树懒",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-017",
+      "collection": {
+        "path": "gallery04/animal-forest-017-collection.png",
+        "bytes": 238681,
+        "sha256": "fc80178863cd8976dbf522419dbd43a763525f4caa790091a4ffbd1d791a8df7"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-017-silhouette.png",
+        "bytes": 21690,
+        "sha256": "092ab3169e4c7485c19f967f337a8876cd9e49f3581ec2986f17871a44d88d3d"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-023",
+      "name": "豚鼠",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-023",
+      "collection": {
+        "path": "gallery02/animal-domestic-023-collection.png",
+        "bytes": 234972,
+        "sha256": "a60924649d7703c2a049fc3e0a4152b58882698e16553c39fec76a9d05490803"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-023-silhouette.png",
+        "bytes": 19205,
+        "sha256": "086e66c6a82323a5f578c5185c74656e703e4f39251373d4c9e77ff34e6821fe"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-025",
+      "name": "赛加羚羊",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-025",
+      "collection": {
+        "path": "gallery06/animal-grassland-025-collection.png",
+        "bytes": 157571,
+        "sha256": "b9ee37f037b4b1f84d9d670062254434d3ebce48b2a4cd66b8a11c013654d319"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-025-silhouette.png",
+        "bytes": 28612,
+        "sha256": "e553a6437564c8cf60b15f07005bd0588a81722ad4c09aabc5956cde7c7a165a"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-025",
+      "name": "貘",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-025",
+      "collection": {
+        "path": "gallery04/animal-forest-025-collection.png",
+        "bytes": 190449,
+        "sha256": "55ba3648191fc9486ddb66344ffb7af69107c48088b83e3e170bfd7aca3a9e9b"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-025-silhouette.png",
+        "bytes": 19774,
+        "sha256": "b0df015550c4cf7bb17d60aeb04981a704782596954727887b78382fb5332f95"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-021",
+      "name": "龙虾",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-021",
+      "collection": {
+        "path": "gallery08/animal-ocean-021-collection.png",
+        "bytes": 228120,
+        "sha256": "0b30b032839573331ca84c7d214536dec7ad6a3830a5197149f4d950f8e72992"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-021-silhouette.png",
+        "bytes": 41239,
+        "sha256": "55e87939306fe004bf25a710ae0bb001694669e5c8600ba2e8268cb4950771fa"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-018",
+      "name": "大鹅",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-018",
+      "collection": {
+        "path": "gallery02/animal-domestic-018-collection.png",
+        "bytes": 131454,
+        "sha256": "da86e480724cd74873245cf84014e30913493898a88984481ad97a4d7f5d2dde"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-018-silhouette.png",
+        "bytes": 17938,
+        "sha256": "89a5363d3a1ea95a555dfb6fad3d8f6fd2473bd4a1bfa12ffe5f63512a267f4e"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-021",
+      "name": "啄木鸟",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-021",
+      "collection": {
+        "path": "gallery04/animal-forest-021-collection.png",
+        "bytes": 201464,
+        "sha256": "bb704231fd7bca7df5e6f183b8df625980e437065007e8d0d6c97e2c78c1b773"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-021-silhouette.png",
+        "bytes": 27635,
+        "sha256": "60e34fbfc5795501e8aa875193d169449e685d803cdbe9bcde08f3868782df21"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-019",
+      "name": "火鸡",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-019",
+      "collection": {
+        "path": "gallery02/animal-domestic-019-collection.png",
+        "bytes": 320167,
+        "sha256": "aeb0521e64991fb86e1dc895553b932c1a152b5439fc363602d3b1ebdb584ed4"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-019-silhouette.png",
+        "bytes": 33029,
+        "sha256": "683460632f4f0cece0f75040327282a8abb55bff83e539ffdfe73a9f3ab0782b"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-022",
+      "name": "海豹",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-022",
+      "collection": {
+        "path": "gallery08/animal-ocean-022-collection.png",
+        "bytes": 242329,
+        "sha256": "60fd5fa520d6f5b197e50bcf732c148bc38020b9566fed3372ef7ae1f0010a39"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-022-silhouette.png",
+        "bytes": 22344,
+        "sha256": "6ae524c1c59a4ac0d45e8832c88b70e86dd67a54f2468afd149bf18748717e8c"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-002",
+      "name": "蓝鲸",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-002",
+      "collection": {
+        "path": "gallery07/animal-ocean-002-collection.png",
+        "bytes": 169406,
+        "sha256": "2f1c33a73f0195e0c03c4c1254e46184687cb63e690eb607118987cef680cb83"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-002-silhouette.png",
+        "bytes": 20514,
+        "sha256": "2c43f8aac3d0bf3fbb6faab861b8b4f3957bd0a8c268ccc344239c25fd29ec65"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-014",
+      "name": "猞猁",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-014",
+      "collection": {
+        "path": "gallery04/animal-forest-014-collection.png",
+        "bytes": 214043,
+        "sha256": "9a070aae2fe634289f3b308113ec3f52366d537ce09b032ad1e0b48486fc5c6c"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-014-silhouette.png",
+        "bytes": 26941,
+        "sha256": "51bf3c0ec2e6da710dfd1d26142681f2a41d8eb663fde89148a4a4707c7b0f17"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-016",
+      "name": "疣猪",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-016",
+      "collection": {
+        "path": "gallery06/animal-grassland-016-collection.png",
+        "bytes": 241313,
+        "sha256": "5bfc0521f1512903b985b096db6cf47a4072e4e2df21b7393d5a3065c6263e86"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-016-silhouette.png",
+        "bytes": 37027,
+        "sha256": "24a7fb09c5f1583da9cbd4fef9d80be79ccc6d02d3a1927853c7d0d844fa55c9"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-009",
+      "name": "山羊",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-009",
+      "collection": {
+        "path": "gallery01/animal-domestic-009-collection.png",
+        "bytes": 186491,
+        "sha256": "56b80fe05c118ae9fa1358c86f329fe61e772b1c2cc25bb91aefc84b0c49742a"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-009-silhouette.png",
+        "bytes": 30393,
+        "sha256": "60fbeda689ebe15fd19417310625d49fccdd58267e86d5f07caded833f5b8084"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-006",
+      "name": "黄牛",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-006",
+      "collection": {
+        "path": "gallery01/animal-domestic-006-collection.png",
+        "bytes": 226918,
+        "sha256": "558b56c048c51a27a8975259edbadee8d0f7aedb66f02fb52520d739ec229f37"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-006-silhouette.png",
+        "bytes": 25711,
+        "sha256": "94f0d434ae7202f6f6d3b91de3369a60e894d0a5593969500c9c260335f682cf"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-001",
+      "name": "海豚",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-001",
+      "collection": {
+        "path": "gallery07/animal-ocean-001-collection.png",
+        "bytes": 127712,
+        "sha256": "f97a6fbecbf50d4532ca3b339face92a13a6f3324ea62ed559cb80d9cbfaddd2"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-001-silhouette.png",
+        "bytes": 16708,
+        "sha256": "aa1adca1468202c90ab05d99ec268015a477402d10e43d6372980fdc0c70795d"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-005",
+      "name": "白犀牛",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-005",
+      "collection": {
+        "path": "gallery05/animal-grassland-005-collection.png",
+        "bytes": 242993,
+        "sha256": "6587a4de99e1d52c64969277ccbf766da78099aa91380dd15f1440511f0ef178"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-005-silhouette.png",
+        "bytes": 24873,
+        "sha256": "827476f29bd983a0b97ad7dab12c336265be89fdbfce5f69afb306ecf64bf657"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-015",
+      "name": "蓝倒吊",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-015",
+      "collection": {
+        "path": "gallery08/animal-ocean-015-collection.png",
+        "bytes": 164144,
+        "sha256": "e74895ecc63709cf8f0ab1f52d7a54436125c83cf19aae9ee3db4c876c59a0fd"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-015-silhouette.png",
+        "bytes": 17115,
+        "sha256": "0cd76172defc7e49228b12d1319ab544065428d4c464df9505b764acd9433050"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-010",
+      "name": "马",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-010",
+      "collection": {
+        "path": "gallery01/animal-domestic-010-collection.png",
+        "bytes": 193632,
+        "sha256": "ba9c9bf016f9aca5c9f9ea8f8a2102b7366a4fbe5c2926cee56535e6df1f2add"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-010-silhouette.png",
+        "bytes": 30552,
+        "sha256": "be6a1d030eee1e1cf460d3ef70421f4b0ba88394fff64cccbc63bf2a2bd1b3cd"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-023",
+      "name": "变色龙",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-023",
+      "collection": {
+        "path": "gallery04/animal-forest-023-collection.png",
+        "bytes": 243108,
+        "sha256": "c7095ba5f4ed4c3ae4f2457092587cb5f4e7d51553e1e6316568232ee6906187"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-023-silhouette.png",
+        "bytes": 27681,
+        "sha256": "0fe0db99a82ddf8ca0504a78b1efd5604df204c4d9c95a68d0623caa024bda37"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-023",
+      "name": "海狮",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-023",
+      "collection": {
+        "path": "gallery08/animal-ocean-023-collection.png",
+        "bytes": 177758,
+        "sha256": "f81807502a0e0e6a5f28046905409dc8f65bfec1b10ec39ced5d80a537220f59"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-023-silhouette.png",
+        "bytes": 19631,
+        "sha256": "c73947d31869714b8ad8ab999a2d9dda14480bf36bd453d3f8d290d8c8ba96d5"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-016",
+      "name": "蝠鲼",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-016",
+      "collection": {
+        "path": "gallery08/animal-ocean-016-collection.png",
+        "bytes": 173324,
+        "sha256": "4519d9cc6b126841cbd5541a42c2b69d50fe2adba6205b6fbdb214d97f432d73"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-016-silhouette.png",
+        "bytes": 19384,
+        "sha256": "59f6a2c1474b89349ea3c2ef3bdceccc7726610db9b9467496ea967ff6bb4c45"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-011",
+      "name": "小熊猫",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-011",
+      "collection": {
+        "path": "gallery03/animal-forest-011-collection.png",
+        "bytes": 249789,
+        "sha256": "5908995b6844a3756189655f8a0285427dfc694ce255d2a609a2c29fc305be3e"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-011-silhouette.png",
+        "bytes": 33343,
+        "sha256": "6b254d642ed320b951f8309f9c1a8bc93671b5c7b40eadadf8e3f691aedc481b"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-019",
+      "name": "红毛猩猩",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-019",
+      "collection": {
+        "path": "gallery04/animal-forest-019-collection.png",
+        "bytes": 260102,
+        "sha256": "3130ff8edaeecd2a2ff40659411a692c3bd6ac6eb7b53cac0c0d8f5827b99dea"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-019-silhouette.png",
+        "bytes": 39388,
+        "sha256": "abd7bf7556684c3637cdf3e55ea0d736d53c081ddf94bbcc799da7c19cdded22"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-010",
+      "name": "大熊猫",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-010",
+      "collection": {
+        "path": "gallery03/animal-forest-010-collection.png",
+        "bytes": 223342,
+        "sha256": "b651114c4b442b8eb3c235850f79eec2f165570a781536f1b67ba765397be6c7"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-010-silhouette.png",
+        "bytes": 25694,
+        "sha256": "2ed9716bfb939ee3018a10b01caf627d0647a62cc9b6c2a81609601cec0ddeda"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-008",
+      "name": "刺猬",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-008",
+      "collection": {
+        "path": "gallery03/animal-forest-008-collection.png",
+        "bytes": 271095,
+        "sha256": "f5e10d26595a516b0bd7aac752a253596d9f6d140b445ca890bcd86e5af51f1e"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-008-silhouette.png",
+        "bytes": 29668,
+        "sha256": "4b960c3413d35b3a7d41a512846e3d04f90a25aed98ee221d921b1463522bb99"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-011",
+      "name": "驴",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-011",
+      "collection": {
+        "path": "gallery01/animal-domestic-011-collection.png",
+        "bytes": 160957,
+        "sha256": "acf80543c0f5553e033ff44819f6f9e7576d6aa7afae12035ba45c998b10969c"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-011-silhouette.png",
+        "bytes": 23831,
+        "sha256": "1b964c18bc21e132af7a3a202686bce7e57450584acb6ff36d6199251fc4cb48"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-003",
+      "name": "虎鲸",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-003",
+      "collection": {
+        "path": "gallery07/animal-ocean-003-collection.png",
+        "bytes": 164459,
+        "sha256": "da02cf232593c6a7313f69aba1f84fa76e80cc9ffb4ae76ada5da457456c53a0"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-003-silhouette.png",
+        "bytes": 19249,
+        "sha256": "fdb4eb95903319de310488e9bdebde11899a8e786a271b08c69efb1378feedc0"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-002",
+      "name": "小猫",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-002",
+      "collection": {
+        "path": "gallery01/animal-domestic-002-collection.png",
+        "bytes": 246197,
+        "sha256": "556e464f5d782a2df77fcd0c44687ecc7f3d87a12264e05866a38633e681abda"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-002-silhouette.png",
+        "bytes": 31107,
+        "sha256": "c2915fa4b93624f6fbdd2e871a7aae3b73fc1c62916a3d32ae535d3f50eb64c5"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-024",
+      "name": "穿山甲",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-024",
+      "collection": {
+        "path": "gallery04/animal-forest-024-collection.png",
+        "bytes": 249124,
+        "sha256": "24e0ba51a6fe755d88ee52c7a727d072c1b4a17d986ad7c5b4c399373067b69a"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-024-silhouette.png",
+        "bytes": 23597,
+        "sha256": "78fedce19bc3a203c93ba8a826cc52e468c3542ca3af38b03ee9141832d94da2"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-008",
+      "name": "绵羊",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-008",
+      "collection": {
+        "path": "gallery01/animal-domestic-008-collection.png",
+        "bytes": 233064,
+        "sha256": "4b94eea0237a2d47f15dcfb6a761e3bd5626e3ef826c3e84b65065a0291c64d1"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-008-silhouette.png",
+        "bytes": 20818,
+        "sha256": "4fd1db82ab1ff3a119ae7109f6210cd2d2dc9bc43ac165d4adbc6964cd995e88"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-020",
+      "name": "螃蟹",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-020",
+      "collection": {
+        "path": "gallery08/animal-ocean-020-collection.png",
+        "bytes": 189970,
+        "sha256": "4464c14a08ed377e7409375cf003ac7e10a218264bb34a81059b655248507ba6"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-020-silhouette.png",
+        "bytes": 25790,
+        "sha256": "8b2467575803b14a0d2eb9193ccb5f4514c64cfe1ba8561f26bee437e13fac7c"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-014",
+      "name": "家兔",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-014",
+      "collection": {
+        "path": "gallery02/animal-domestic-014-collection.png",
+        "bytes": 179825,
+        "sha256": "0a0a53ffe841b12eaa944ea39da110502d1c271012faee8eeb0cffea50ee3a95"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-014-silhouette.png",
+        "bytes": 19990,
+        "sha256": "37db4a9542e0e1748ac81418f2f8bc20fe4bf228ef4683ea8b17a4496ab119fd"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-015",
+      "name": "东北虎",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-015",
+      "collection": {
+        "path": "gallery04/animal-forest-015-collection.png",
+        "bytes": 306554,
+        "sha256": "7c947f70a493db520695a891fcdc7b96da14bd6ea321a25ba82190913f0aa89f"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-015-silhouette.png",
+        "bytes": 34116,
+        "sha256": "efbb338cf8ecc50aa9bd00876fb6427242e0c83851b1acc9f921101c255e0571"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-002",
+      "name": "非洲象",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-002",
+      "collection": {
+        "path": "gallery05/animal-grassland-002-collection.png",
+        "bytes": 253160,
+        "sha256": "25764cd350b78da3929da614cf4c5b93d22a0790494a152881dec7de3f25c4f7"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-002-silhouette.png",
+        "bytes": 23528,
+        "sha256": "500085e526fcca8b4b158f6afd4163b983f46ca6cf69e078cd81a34d40cadd77"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-006",
+      "name": "大白鲨",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-006",
+      "collection": {
+        "path": "gallery07/animal-ocean-006-collection.png",
+        "bytes": 151259,
+        "sha256": "4d82904809fff5c547472c472cea2d20a60a384526cf8760d2cb16aed3798227"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-006-silhouette.png",
+        "bytes": 20026,
+        "sha256": "0abd6d7fcebec2c07a7f8596a4b3434b88db5e47aed4f0231824bb257463fb37"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-014",
+      "name": "胡狼",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-014",
+      "collection": {
+        "path": "gallery06/animal-grassland-014-collection.png",
+        "bytes": 217667,
+        "sha256": "128638290cc4b085fb2998d06c6044a96099474d03ce96b4ebff6a70a290a1d8"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-014-silhouette.png",
+        "bytes": 31367,
+        "sha256": "f53ef51f11d92d55c063a95f509cfb836035cfb9be383252fc9cd6e8f6a60ed2"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-013",
+      "name": "羊驼",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-013",
+      "collection": {
+        "path": "gallery02/animal-domestic-013-collection.png",
+        "bytes": 168718,
+        "sha256": "c3adb27107d0f3843db066e1651896f4bed883bf0d47456c8c7e9762d2f755f1"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-013-silhouette.png",
+        "bytes": 18777,
+        "sha256": "ee933d744d3da44222bd2c8efe709fd90599ed75e1616f4f959493367cea93be"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-012",
+      "name": "跳羚",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-012",
+      "collection": {
+        "path": "gallery05/animal-grassland-012-collection.png",
+        "bytes": 137029,
+        "sha256": "a40ad772dc0c5710701b49adba68b05483c8ae9417b97a00ed0d95637b3d5414"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-012-silhouette.png",
+        "bytes": 25663,
+        "sha256": "9ed3c8acfb569e9e94fb91e1a2ea4d0f0ab54e1e3a8eb3177c2e52fb7bc29373"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-011",
+      "name": "乌贼",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-011",
+      "collection": {
+        "path": "gallery07/animal-ocean-011-collection.png",
+        "bytes": 207919,
+        "sha256": "07b70929fa4e8ff9840e004c4545fa71415cc3908bc0cbfa8bf9b60964b8dbc7"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-011-silhouette.png",
+        "bytes": 20963,
+        "sha256": "d0137ee51b4a45be51875404bb078798b87ddeb58302bf11f226b9e2443c7ff2"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-004",
+      "name": "奶牛",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-004",
+      "collection": {
+        "path": "gallery01/animal-domestic-004-collection.png",
+        "bytes": 208348,
+        "sha256": "a28bd7312eb27c4eaf7ff2896dcaafd2de7d9c0cce3ac79d72883b3ccb79a90c"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-004-silhouette.png",
+        "bytes": 26625,
+        "sha256": "159f42a48640dbeda121f2eb134441f1dcc831927cd3ab5809e06ebe095a1563"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-007",
+      "name": "小猪",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-007",
+      "collection": {
+        "path": "gallery01/animal-domestic-007-collection.png",
+        "bytes": 203098,
+        "sha256": "43eb95121bbf4153ab079a12078b7c8c50f20d0ca8f0b0db437c2d9105c40372"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-007-silhouette.png",
+        "bytes": 20258,
+        "sha256": "a4421fd9387b1813c47dd2d03f60c83993b5f34981e5e17144d527d539dd8e61"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-008",
+      "name": "非洲水牛",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-008",
+      "collection": {
+        "path": "gallery05/animal-grassland-008-collection.png",
+        "bytes": 215803,
+        "sha256": "26478d4583f6f4b36eb3f880183c6c195178c30869dfa9f243f8b1e02d66fab0"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-008-silhouette.png",
+        "bytes": 29414,
+        "sha256": "71808ef580fc1786ff390c557aa93de27b76ff4e46eb4147fbf538acb3305940"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-012",
+      "name": "鱿鱼",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-012",
+      "collection": {
+        "path": "gallery07/animal-ocean-012-collection.png",
+        "bytes": 220532,
+        "sha256": "b80d445dde3b7acf18402dc6f3113ea06c5769fd7083e6f8d8793b7c43fd7751"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-012-silhouette.png",
+        "bytes": 32675,
+        "sha256": "39a4a6d1ed680b3e7b507db41d85b987759dfd3dbb51b8b91822eaae6ebf5ee7"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-017",
+      "name": "河豚",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-017",
+      "collection": {
+        "path": "gallery08/animal-ocean-017-collection.png",
+        "bytes": 201365,
+        "sha256": "6d107e1c567511e4c4335a7779a943d304b45ccc69e3d108af0f059681b8bd93"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-017-silhouette.png",
+        "bytes": 23142,
+        "sha256": "99aca9e90b6c0cab2b0f0772b7e3a898207838ce7624dc1fc73021af38f31c76"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-022",
+      "name": "草原犬鼠",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-022",
+      "collection": {
+        "path": "gallery06/animal-grassland-022-collection.png",
+        "bytes": 183514,
+        "sha256": "cd4192d47a8c6eecdf22788fb19ddb35203bd6e058228e557b0626943617f153"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-022-silhouette.png",
+        "bytes": 21959,
+        "sha256": "1ffcf44d5379acedf3c2fd842946516215f6841075f9c5a4d22e666bfc778bb6"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-022",
+      "name": "仓鼠",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-022",
+      "collection": {
+        "path": "gallery02/animal-domestic-022-collection.png",
+        "bytes": 224642,
+        "sha256": "a9213ec273744ba8ca1ec6dd185b407dfcb532a202b22d33991636bccda9e0d6"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-022-silhouette.png",
+        "bytes": 21955,
+        "sha256": "f93e3d55b46d4eaaca50b39000344b67c474463c762a3fa39ac2927e3f14e6b3"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-016",
+      "name": "金丝猴",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-016",
+      "collection": {
+        "path": "gallery04/animal-forest-016-collection.png",
+        "bytes": 289361,
+        "sha256": "4f564cff3424cb864f92c4b139f43434840084319a03de03ed93ee48b0ef78f2"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-016-silhouette.png",
+        "bytes": 35107,
+        "sha256": "5fe6def5753d6444de3e0f63a8bf866256d06d11306891317524807e875333c8"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-018",
+      "name": "考拉",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-018",
+      "collection": {
+        "path": "gallery04/animal-forest-018-collection.png",
+        "bytes": 263209,
+        "sha256": "57c66fbbd2ddc310f82713bf5cb848d0573a26a0cd90a62a2b742606c1cc74df"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-018-silhouette.png",
+        "bytes": 27977,
+        "sha256": "619081392e53233004c00ffc8d9d7cf1c08702402a68debb5a0359f1ba327e63"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-019",
+      "name": "秃鹫",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-019",
+      "collection": {
+        "path": "gallery06/animal-grassland-019-collection.png",
+        "bytes": 226509,
+        "sha256": "78bd8adb35236a1c8d91c6cc92b7bfcc234394e9836adfba82cd59b9e5911e0d"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-019-silhouette.png",
+        "bytes": 27488,
+        "sha256": "a80930f611537ba74f202a9c9f6aa03b6946eb0128b38350b58a4faa265e105e"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-016",
+      "name": "母鸡",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-016",
+      "collection": {
+        "path": "gallery02/animal-domestic-016-collection.png",
+        "bytes": 218762,
+        "sha256": "074d9aa4dd0d7ee0244acaa3e840ac1b4b94e89e20cbc5dee7d4b5a92c3bbc37"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-016-silhouette.png",
+        "bytes": 18967,
+        "sha256": "5ac6da272b2bc17253000779ce177fbff3075b67d231cb5c0e5bf1079a6de9fd"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-021",
+      "name": "鹌鹑",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-021",
+      "collection": {
+        "path": "gallery02/animal-domestic-021-collection.png",
+        "bytes": 221458,
+        "sha256": "1caa91d52fb760072c5d17586c9e23e24577b7efa6e6365c4e7d336247f9b012"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-021-silhouette.png",
+        "bytes": 23164,
+        "sha256": "e648eab27850aae368c6136c2d66545ba946a1192473290e0528c3e2dd74c551"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-024",
+      "name": "海象",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-024",
+      "collection": {
+        "path": "gallery08/animal-ocean-024-collection.png",
+        "bytes": 211556,
+        "sha256": "506d2c771fd141cb39dbc2a77f8e5fa789dfd38a36fa9b46c3c32f5dc255c010"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-024-silhouette.png",
+        "bytes": 17007,
+        "sha256": "83fb45f94bf53c89a3fb34e9df83fa5ed4bfcca02b511cbe7d2882d3044bccdb"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-025",
+      "name": "锦鲤",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-025",
+      "collection": {
+        "path": "gallery02/animal-domestic-025-collection.png",
+        "bytes": 183399,
+        "sha256": "edebac814709b134980928c8afc1f143e74871e4230a461d303dd34a48912e38"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-025-silhouette.png",
+        "bytes": 22988,
+        "sha256": "4cde4b4254f03084ed4e4ffd55564ef6fa34b9b7d83d4b63e4d2eb8cb9a9f54a"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-004",
+      "name": "斑马",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-004",
+      "collection": {
+        "path": "gallery05/animal-grassland-004-collection.png",
+        "bytes": 190962,
+        "sha256": "5d11d5d9a079a93b116263c27c32b3a75379bd35a1e5dd8e783a0eeee29cd8c0"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-004-silhouette.png",
+        "bytes": 26116,
+        "sha256": "0310bb346d70537380eaa720e6bb6f99b1445d21c87e392d20d5ce17c7bb7696"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-010",
+      "name": "章鱼",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-010",
+      "collection": {
+        "path": "gallery07/animal-ocean-010-collection.png",
+        "bytes": 273606,
+        "sha256": "972fcc6d2eca16cbee9e077cb450e7244fed22bf03131401ced2ba34e4892f7f"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-010-silhouette.png",
+        "bytes": 36434,
+        "sha256": "1cb75fb765b6b2a97371fa6b12829091b6ea6efc2f2e6e3d2a29094d5ac78e0b"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-010",
+      "name": "瞪羚",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-010",
+      "collection": {
+        "path": "gallery05/animal-grassland-010-collection.png",
+        "bytes": 160247,
+        "sha256": "f299d303a209b3929835cdd15f584d0fb8bb754f94515498cf08f5deff52038b"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-010-silhouette.png",
+        "bytes": 33056,
+        "sha256": "ee990c2aecd92391b82b546131eaa60e0d682f0954b0460c773f868ccd226d48"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-004",
+      "name": "灰狼",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-004",
+      "collection": {
+        "path": "gallery03/animal-forest-004-collection.png",
+        "bytes": 212559,
+        "sha256": "0e5defd955bf10ec19c6ad376fcbef209108a1910a7ebe689267b4ad5a297b4b"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-004-silhouette.png",
+        "bytes": 30025,
+        "sha256": "bf5fdd93d8d2f39b8667fe2da65c641111af91146b4ef23fcaa9f531a70f35be"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-011",
+      "name": "黑斑羚",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-011",
+      "collection": {
+        "path": "gallery05/animal-grassland-011-collection.png",
+        "bytes": 127629,
+        "sha256": "7de4b01e0cebf084d135b6c9a9ff76225994d875387fe4fe15ac17615fc01624"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-011-silhouette.png",
+        "bytes": 26618,
+        "sha256": "71d12e55a2dc7aa59b66bbc8194509a9339881b48ed8303405df3c430121af63"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-009",
+      "name": "野猪",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-009",
+      "collection": {
+        "path": "gallery03/animal-forest-009-collection.png",
+        "bytes": 290755,
+        "sha256": "240b71bce81521e341382455b593c8c28182cdaa1eac97e57b9a3032ec685009"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-009-silhouette.png",
+        "bytes": 33477,
+        "sha256": "401e611c2597e885c747442b14f695d42be7767274f55f7a6304f76a5d39ce49"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-008",
+      "name": "锤头鲨",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-008",
+      "collection": {
+        "path": "gallery07/animal-ocean-008-collection.png",
+        "bytes": 155021,
+        "sha256": "efb4acb2e208db18a0e9e35a4fc410aa2e1aa8a99a71f0f90f945da81e016328"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-008-silhouette.png",
+        "bytes": 19850,
+        "sha256": "8e605dfb0058cc6ce083a5e8a01e798a6d4da9dd65aa55af786431955f8ff657"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-003",
+      "name": "狗",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-003",
+      "collection": {
+        "path": "gallery01/animal-domestic-003-collection.png",
+        "bytes": 231807,
+        "sha256": "829227b9dbfa61b89c36c666ca8bd1c035cbe697099043ebfe5072152473d34a"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-003-silhouette.png",
+        "bytes": 24286,
+        "sha256": "917d9ffd0dcaf7f2927f6d80cea46630e461628a5a75dc8077b763fe1430993a"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-012",
+      "name": "骆驼",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-012",
+      "collection": {
+        "path": "gallery01/animal-domestic-012-collection.png",
+        "bytes": 264209,
+        "sha256": "d5f6759be74f919174d10456e313e98f3df334db420ec28563a3779278fa8169"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-012-silhouette.png",
+        "bytes": 33419,
+        "sha256": "837db56af8d9ba50b17fb65479f3e78de801679f680f3ee42ad2f7562f1bd2fe"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-007",
+      "name": "河马",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-007",
+      "collection": {
+        "path": "gallery05/animal-grassland-007-collection.png",
+        "bytes": 200901,
+        "sha256": "43acb84ddb32d9f7e0615804014e23848dbc2e73a7162512c069b3eb3967f31d"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-007-silhouette.png",
+        "bytes": 16550,
+        "sha256": "53d2ab2fc8613a65a6647f7b66c3f21ec9dce8a265d8af401e1f70dc2827bcbb"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-003",
+      "name": "长颈鹿",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-003",
+      "collection": {
+        "path": "gallery05/animal-grassland-003-collection.png",
+        "bytes": 137718,
+        "sha256": "f2358138206794717c3769c6c3beabae99457da32f6469e12ddf0a38eedc341a"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-003-silhouette.png",
+        "bytes": 23357,
+        "sha256": "476535bf2b481782f0c575f149f90c0c954e3304691d036c099f716226966f4b"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-015",
+      "name": "狐獴",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-015",
+      "collection": {
+        "path": "gallery06/animal-grassland-015-collection.png",
+        "bytes": 190410,
+        "sha256": "73c38f199072c24575a4a0161c02f12680e25b74accda1557704af2756cdc05c"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-015-silhouette.png",
+        "bytes": 22917,
+        "sha256": "d2649ec6acb969a78f2f3684c44a089e6eb5a3091708e13eda65faefd90f5341"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-024",
+      "name": "野马",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-024",
+      "collection": {
+        "path": "gallery06/animal-grassland-024-collection.png",
+        "bytes": 213774,
+        "sha256": "a949b0d5ffb0deda6c3c7a2419304f2b3e2755bfc20bf6ebd42ec9049750489e"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-024-silhouette.png",
+        "bytes": 30870,
+        "sha256": "57829af9607681eef4f8b82dad1043c4fdd92d33040d5c8d1ac719c509a76680"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-023",
+      "name": "土豚",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-023",
+      "collection": {
+        "path": "gallery06/animal-grassland-023-collection.png",
+        "bytes": 213478,
+        "sha256": "9ce72ecf721cbdf61006cbfc9bea71c3e125b311951bc0f08c4302bf6cd87452"
+      },
+      "silhouette": {
+        "path": "gallery06/animal-grassland-023-silhouette.png",
+        "bytes": 30757,
+        "sha256": "180428cbf215f5a236616cf1f01cfd6d10ed62ec208c73f963d7e422420e524c"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-015",
+      "name": "公鸡",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-015",
+      "collection": {
+        "path": "gallery02/animal-domestic-015-collection.png",
+        "bytes": 251019,
+        "sha256": "82a629f08f933841837f421a8f343b7ba0cf4a8d52318a4e3bc155f011cddc5a"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-015-silhouette.png",
+        "bytes": 34961,
+        "sha256": "bd085176b0dff4b15a2c5920568c685b3d37042b8815fc56f89c9167819eb4dd"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-009",
+      "name": "海龟",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-009",
+      "collection": {
+        "path": "gallery07/animal-ocean-009-collection.png",
+        "bytes": 198488,
+        "sha256": "08873b1c057cae896d0a05dd6cf1a1d1a86161a7ddf03c7c881fea9d432aa3b0"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-009-silhouette.png",
+        "bytes": 21173,
+        "sha256": "1fa67fc79cb86f034b4560d1cf4b0ebfacfbfba82b74b4dddfe3009527f1d7b6"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-005",
+      "name": "梅花鹿",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-005",
+      "collection": {
+        "path": "gallery03/animal-forest-005-collection.png",
+        "bytes": 153515,
+        "sha256": "a8457f4cbd4afd61ae483a68734fabb4541f6def4ee3bd233e3e290ebfdd3c37"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-005-silhouette.png",
+        "bytes": 27520,
+        "sha256": "3cb2a6a79a7e850243f8dccb05c051acdd6b57d9c66f88733626bea03287303d"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-007",
+      "name": "鲸鲨",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-007",
+      "collection": {
+        "path": "gallery07/animal-ocean-007-collection.png",
+        "bytes": 184397,
+        "sha256": "aa4eddb692eca20641b70f7352350405c527b9c2f19736a3ba4962cbda6c77c9"
+      },
+      "silhouette": {
+        "path": "gallery07/animal-ocean-007-silhouette.png",
+        "bytes": 17317,
+        "sha256": "21738636768a5644cce46217638207cadd7b07e9dafe156f85556f870b7c3a88"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-022",
+      "name": "犀鸟",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-022",
+      "collection": {
+        "path": "gallery04/animal-forest-022-collection.png",
+        "bytes": 198640,
+        "sha256": "12d9aa05af2e10d06f7787ede57c2597abf94738ecd299f072c1a486cfcc6080"
+      },
+      "silhouette": {
+        "path": "gallery04/animal-forest-022-silhouette.png",
+        "bytes": 25986,
+        "sha256": "ab32d643fb70f3879c6c5f158fa7f37bf117e148ce1412049856718e5a88fede"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-009",
+      "name": "角马",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-009",
+      "collection": {
+        "path": "gallery05/animal-grassland-009-collection.png",
+        "bytes": 225965,
+        "sha256": "4cbdc44f4c3576d74bbb284f2bb7ce9ade6a99f3c01277e3cf20d312319e4bf3"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-009-silhouette.png",
+        "bytes": 34685,
+        "sha256": "f09bc7c3807df11d31f6c95abcd06480dbffd290d497a39d1a73db99bbf0a141"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-018",
+      "name": "水母",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-018",
+      "collection": {
+        "path": "gallery08/animal-ocean-018-collection.png",
+        "bytes": 250775,
+        "sha256": "f149c9fa70904abeea8eb0b0c97e79a7dca897745d6de9323568693ed1b4cb19"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-018-silhouette.png",
+        "bytes": 51303,
+        "sha256": "57484d2c5723b39325879cc80867e26dfdeeb74298afaf8f0887cf14d716abe1"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-014",
+      "name": "小丑鱼",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-014",
+      "collection": {
+        "path": "gallery08/animal-ocean-014-collection.png",
+        "bytes": 168384,
+        "sha256": "84fe98900db55deeb9f9f6c4a8b1d86d2e1bf33be267278ff8ef46d5eb56c31a"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-014-silhouette.png",
+        "bytes": 17962,
+        "sha256": "b5f14d6cda272fed196d244a5f93be937c00d7f8f9d82b070d4cb70004fd4657"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-007",
+      "name": "松鼠",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-007",
+      "collection": {
+        "path": "gallery03/animal-forest-007-collection.png",
+        "bytes": 249889,
+        "sha256": "31fb7180e55355c08add48bcb6dacde2581b34075433f313e75ade65381826e2"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-007-silhouette.png",
+        "bytes": 38640,
+        "sha256": "a3679fd981f777a874b93c4f3cf5efaa4fdc746bbc20a044bfbe9966be11ffe1"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-013",
+      "name": "海马",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-013",
+      "collection": {
+        "path": "gallery08/animal-ocean-013-collection.png",
+        "bytes": 150900,
+        "sha256": "9739dd45503d6fe030d6a98b3964844bd460773480ec2d043a0540a0fc46b640"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-013-silhouette.png",
+        "bytes": 20523,
+        "sha256": "a65bac01ef1d464b72a9e5ff6c69cfc6ffe8384efb84613c21e7080e58599b81"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-024",
+      "name": "金鱼",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-024",
+      "collection": {
+        "path": "gallery02/animal-domestic-024-collection.png",
+        "bytes": 280202,
+        "sha256": "84c8a5a15172c781277b247705f802898760f6d4cb8705b897a83a9d444d27f5"
+      },
+      "silhouette": {
+        "path": "gallery02/animal-domestic-024-silhouette.png",
+        "bytes": 30630,
+        "sha256": "6c64a529c2b683371f6b72370d31f44756b43c8bd0974856491c92a3037ec9bb"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-019",
+      "name": "海星",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-019",
+      "collection": {
+        "path": "gallery08/animal-ocean-019-collection.png",
+        "bytes": 200816,
+        "sha256": "9f908f1b1a395822f8e67f20b662c4b38d092fa6be6c85253be88f6242c3083e"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-019-silhouette.png",
+        "bytes": 19942,
+        "sha256": "5ddc2a370a618db993ee5423de7ff4b3f45221a40169635570f30171553a4490"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-grassland-006",
+      "name": "猎豹",
+      "categoryId": "grassland",
+      "levelId": "expert-animal-grassland-006",
+      "collection": {
+        "path": "gallery05/animal-grassland-006-collection.png",
+        "bytes": 183865,
+        "sha256": "8789e2e17f81755fcfa4086529e89aa65c517852ed8a1742d72769b86de3086c"
+      },
+      "silhouette": {
+        "path": "gallery05/animal-grassland-006-silhouette.png",
+        "bytes": 30007,
+        "sha256": "7478fa9ab6b02b722708ebd2c3b636ea37d32e888c3780c6d8522827396b8c04"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-domestic-005",
+      "name": "水牛",
+      "categoryId": "domestic",
+      "levelId": "expert-animal-domestic-005",
+      "collection": {
+        "path": "gallery01/animal-domestic-005-collection.png",
+        "bytes": 208392,
+        "sha256": "be2c074c15ea5e548c76a7ef7bc1b80eb9159e587a1c61dd42b94dd2bcd3a1a6"
+      },
+      "silhouette": {
+        "path": "gallery01/animal-domestic-005-silhouette.png",
+        "bytes": 23260,
+        "sha256": "afdac1879151ac23c56e5dda77f7c0c5a0e362c144c490ce41a37d559676f543"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-forest-006",
+      "name": "驼鹿",
+      "categoryId": "forest",
+      "levelId": "expert-animal-forest-006",
+      "collection": {
+        "path": "gallery03/animal-forest-006-collection.png",
+        "bytes": 210268,
+        "sha256": "64d300949ad13d5e4f1f2a497214312e1c3d945ab7e75ffc8365c063e86492d5"
+      },
+      "silhouette": {
+        "path": "gallery03/animal-forest-006-silhouette.png",
+        "bytes": 30297,
+        "sha256": "71ada25c17d96765052b28c2dbfbed9da958a9895a904d982f7c4c52f19893ed"
+      },
+      "identicalAlpha": true
+    },
+    {
+      "animalId": "animal-ocean-025",
+      "name": "帝企鹅",
+      "categoryId": "ocean",
+      "levelId": "expert-animal-ocean-025",
+      "collection": {
+        "path": "gallery08/animal-ocean-025-collection.png",
+        "bytes": 170009,
+        "sha256": "bb132c3d6dbf4da3559dc6c380f33bf9a6aa034e332ab9efbc06bd2c9636766e"
+      },
+      "silhouette": {
+        "path": "gallery08/animal-ocean-025-silhouette.png",
+        "bytes": 19447,
+        "sha256": "1ec651e4a4768104ef472dbcb5168a102c6c7162ad97f61220f5ba2e50925e60"
+      },
+      "identicalAlpha": true
+    }
+  ]
+}

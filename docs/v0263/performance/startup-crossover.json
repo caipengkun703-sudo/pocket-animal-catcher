@@ -1,0 +1,640 @@
+{
+  "version": "1",
+  "started": "2026-12-03T04:23:30.994Z",
+  "environment": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "offline": true,
+    "cpuThrottle": "none",
+    "physicalPhone": false,
+    "browser": "158.0.8127.107"
+  },
+  "builds": {
+    "before": "e40cfb418b4d89db07c9ef00aef4e103f9452d5100cdae870bc4be3c3753f5fa",
+    "after": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+  },
+  "pairs": [
+    {
+      "index": 1,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "nav": {
+          "toScriptTag": 93.40000000037253,
+          "toHome": 186.90000000037253,
+          "tagToHome": 93.5,
+          "tagToReturn": 107.70000000018626,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 201.5,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 48.90000000037253,
+          "parseToHomeMs": 45.799999999813735,
+          "storageReads": 7,
+          "storageReadMs": 0.40000000037252903,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "after": {
+        "nav": {
+          "toScriptTag": 10.200000000186265,
+          "toHome": 58.799999999813735,
+          "tagToHome": 48.59999999962747,
+          "tagToReturn": 59.59999999962747,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 73.79999999981374,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 51.200000000186265,
+          "parseToHomeMs": 48.700000000186265,
+          "storageReads": 7,
+          "storageReadMs": 0.5,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "nav": {
+          "toScriptTag": 102,
+          "toHome": 199.90000000037253,
+          "tagToHome": 97.90000000037253,
+          "tagToReturn": 112.20000000018626,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 214.5,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 45.799999999813735,
+          "parseToHomeMs": 42.89999999944121,
+          "storageReads": 7,
+          "storageReadMs": 0.30000000074505806,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "before": {
+        "nav": {
+          "toScriptTag": 10.700000000186265,
+          "toHome": 58.90000000037253,
+          "tagToHome": 48.200000000186265,
+          "tagToReturn": 60.299999999813735,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 75.5,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 48.69999999925494,
+          "parseToHomeMs": 46.09999999962747,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "nav": {
+          "toScriptTag": 100.09999999962747,
+          "toHome": 205.5,
+          "tagToHome": 105.40000000037253,
+          "tagToReturn": 122.1000000005588,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 222.8999999994412,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 49.40000000037253,
+          "parseToHomeMs": 46.60000000055879,
+          "storageReads": 7,
+          "storageReadMs": 0.39999999944120646,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "after": {
+        "nav": {
+          "toScriptTag": 29.899999999441206,
+          "toHome": 78.79999999981374,
+          "tagToHome": 48.90000000037253,
+          "tagToReturn": 60.700000000186265,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 95.29999999981374,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 46.200000000186265,
+          "parseToHomeMs": 43.5,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "nav": {
+          "toScriptTag": 17,
+          "toHome": 73.3999999994412,
+          "tagToHome": 56.39999999944121,
+          "tagToReturn": 69.29999999981374,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 204.20000000018626,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 46.89999999944121,
+          "parseToHomeMs": 43.89999999944121,
+          "storageReads": 7,
+          "storageReadMs": 0.20000000018626451,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "before": {
+        "nav": {
+          "toScriptTag": 28.800000000745058,
+          "toHome": 76.40000000037253,
+          "tagToHome": 47.59999999962747,
+          "tagToReturn": 58.69999999925494,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 97.70000000018626,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 45,
+          "parseToHomeMs": 42.5,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "nav": {
+          "toScriptTag": 17.399999999441206,
+          "toHome": 69.09999999962747,
+          "tagToHome": 51.700000000186265,
+          "tagToReturn": 63.60000000055879,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 204.8999999994412,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 47.09999999962747,
+          "parseToHomeMs": 44.59999999962747,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "after": {
+        "nav": {
+          "toScriptTag": 8.799999999813735,
+          "toHome": 55.799999999813735,
+          "tagToHome": 47,
+          "tagToReturn": 59.09999999962747,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 70.09999999962747,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 45.59999999962747,
+          "parseToHomeMs": 43,
+          "storageReads": 7,
+          "storageReadMs": 0.19999999925494194,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "nav": {
+          "toScriptTag": 98.59999999962747,
+          "toHome": 193.90000000037253,
+          "tagToHome": 95.30000000074506,
+          "tagToReturn": 109.6000000005588,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 208.40000000037253,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 46.799999999813735,
+          "parseToHomeMs": 44.200000000186265,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "before": {
+        "nav": {
+          "toScriptTag": 32.40000000037253,
+          "toHome": 81.59999999962747,
+          "tagToHome": 49.19999999925494,
+          "tagToReturn": 61.09999999962747,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 103.59999999962747,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 47,
+          "parseToHomeMs": 44,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "nav": {
+          "toScriptTag": 99.29999999981374,
+          "toHome": 192.8999999994412,
+          "tagToHome": 93.59999999962747,
+          "tagToReturn": 107.29999999981374,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 206.8999999994412,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 47.40000000037253,
+          "parseToHomeMs": 44.90000000037253,
+          "storageReads": 7,
+          "storageReadMs": 0.30000000074505806,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "after": {
+        "nav": {
+          "toScriptTag": 30.700000000186265,
+          "toHome": 77.80000000074506,
+          "tagToHome": 47.10000000055879,
+          "tagToReturn": 59.10000000055879,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 93.70000000018626,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 45.19999999925494,
+          "parseToHomeMs": 42.59999999962747,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "nav": {
+          "toScriptTag": 14.299999999813735,
+          "toHome": 69.40000000037253,
+          "tagToHome": 55.10000000055879,
+          "tagToReturn": 67,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 200.6000000005588,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 45.69999999925494,
+          "parseToHomeMs": 42.799999999813735,
+          "storageReads": 7,
+          "storageReadMs": 0.20000000018626451,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "before": {
+        "nav": {
+          "toScriptTag": 8.399999999441206,
+          "toHome": 54.299999999813735,
+          "tagToHome": 45.90000000037253,
+          "tagToReturn": 57.200000000186265,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 67.69999999925494,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 47.39999999944121,
+          "parseToHomeMs": 44.799999999813735,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 9,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "nav": {
+          "toScriptTag": 18.90000000037253,
+          "toHome": 128.90000000037253,
+          "tagToHome": 110,
+          "tagToReturn": 121.69999999925494,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 204,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 48.700000000186265,
+          "parseToHomeMs": 46.09999999962747,
+          "storageReads": 7,
+          "storageReadMs": 0.20000000018626451,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "after": {
+        "nav": {
+          "toScriptTag": 8.799999999813735,
+          "toHome": 52.89999999944121,
+          "tagToHome": 44.09999999962747,
+          "tagToReturn": 56,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 75.70000000018626,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 48.5,
+          "parseToHomeMs": 45.60000000055879,
+          "storageReads": 7,
+          "storageReadMs": 0.30000000074505806,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 10,
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "nav": {
+          "toScriptTag": 108.30000000074506,
+          "toHome": 205.40000000037253,
+          "tagToHome": 97.09999999962747,
+          "tagToReturn": 110.19999999925494,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 218.70000000018626,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 44.59999999962747,
+          "parseToHomeMs": 42,
+          "storageReads": 7,
+          "storageReadMs": 0.30000000074505806,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "before": {
+        "nav": {
+          "toScriptTag": 31.40000000037253,
+          "toHome": 79.59999999962747,
+          "tagToHome": 48.19999999925494,
+          "tagToReturn": 59.59999999962747,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 93.5,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 44.700000000186265,
+          "parseToHomeMs": 42.200000000186265,
+          "storageReads": 7,
+          "storageReadMs": 0.40000000037252903,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 11,
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "nav": {
+          "toScriptTag": 19,
+          "toHome": 66.5,
+          "tagToHome": 47.5,
+          "tagToReturn": 59.700000000186265,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 204,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 46.10000000055879,
+          "parseToHomeMs": 43.40000000037253,
+          "storageReads": 7,
+          "storageReadMs": 0.19999999925494194,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "after": {
+        "nav": {
+          "toScriptTag": 8.900000000372529,
+          "toHome": 53,
+          "tagToHome": 44.09999999962747,
+          "tagToReturn": 54.59999999962747,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 74,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 42.89999999944121,
+          "parseToHomeMs": 40.39999999944121,
+          "storageReads": 7,
+          "storageReadMs": 0.2999999998137355,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    },
+    {
+      "index": 12,
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "nav": {
+          "toScriptTag": 16.699999999254942,
+          "toHome": 69.29999999981374,
+          "tagToHome": 52.60000000055879,
+          "tagToReturn": 64.90000000037253,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 204.3999999994412,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 46.69999999925494,
+          "parseToHomeMs": 43.89999999944121,
+          "storageReads": 7,
+          "storageReadMs": 0.40000000037252903,
+          "images": 1,
+          "audios": 0
+        }
+      },
+      "before": {
+        "nav": {
+          "toScriptTag": 9.399999999441206,
+          "toHome": 59.89999999944121,
+          "tagToHome": 50.5,
+          "tagToReturn": 62.90000000037253,
+          "scriptStart": null,
+          "scriptDuration": null,
+          "responseEnd": null,
+          "responseEndToHome": null,
+          "toFirstArt": 75.69999999925494,
+          "images": 1
+        },
+        "isolated": {
+          "parseAndInitMs": 46.5,
+          "parseToHomeMs": 43.60000000055879,
+          "storageReads": 7,
+          "storageReadMs": 0.20000000018626451,
+          "images": 1,
+          "audios": 0
+        }
+      }
+    }
+  ],
+  "screens": {
+    "before": "475e451443029c5fca4e299412cfb3681642cf0a6e9b98a48f959421e8790b07",
+    "after": "475e451443029c5fca4e299412cfb3681642cf0a6e9b98a48f959421e8790b07"
+  },
+  "errors": [],
+  "passed": true,
+  "ended": "2026-12-03T04:23:45.998Z"
+}

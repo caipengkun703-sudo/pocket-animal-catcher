@@ -1,0 +1,43 @@
+{
+  "scenario": "rewards",
+  "environment": "Windows Chrome 158.0.8127.107; emitted game.js in local file WeChat API Canvas host; simulated touch; network offline; physical phone and official DevTools simulator not represented",
+  "viewport": [
+    390,
+    844
+  ],
+  "crop": {
+    "x": 0,
+    "y": 69,
+    "width": 390,
+    "height": 757
+  },
+  "touches": [
+    "我的动物",
+    "图鉴收集奖励",
+    "领取奖励",
+    "已领取",
+    "关卡选择",
+    "006 · 浣熊"
+  ],
+  "fixtures": [
+    "Isolated V1 save with actual IDs of levels 1–5 plus five unique domestic animals completed with default tools; exercises normal V2 migration.",
+    "Set only energy value and recovery anchor/clock on the disposable migrated snapshot to test insufficient energy."
+  ],
+  "screens": [
+    {
+      "name": "milestone-claimed",
+      "sha256": "892133bccae6d283e1da3d82643571b306fdc91ac43a64e8ddd2233e07ef923e"
+    },
+    {
+      "name": "energy",
+      "sha256": "aed80f72c59c507ebf3012f26b12f3467f236b62520931a775507203d58610c5"
+    }
+  ],
+  "movies": [],
+  "errors": [],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+    "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+  },
+  "passed": true
+}

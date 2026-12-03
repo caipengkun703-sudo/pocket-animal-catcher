@@ -1,0 +1,68 @@
+{
+  "mode": "before",
+  "environment": "Windows desktop Chrome 158.0.8127.107; offline native Canvas/API host with real HTML audio and touch input; no physical device",
+  "checks": {
+    "testVideo": {
+      "touches": [
+        "道具背包",
+        "测试广告获取 +1",
+        "测试广告获取 +1",
+        "模拟失败",
+        "测试广告获取 +1",
+        "完整观看"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0262.1-diagonal\\wechat-minigame\\dist-test/game.js",
+        "sha256": "7a8c51830cd99af984694d816918a060d02eaa5b08002490e671b5fcf4c3df8b"
+      },
+      "musicPausedDuringAdvert": false,
+      "receiptAfterHide": "closed",
+      "afterFailure": 3,
+      "adReceipts": [
+        {
+          "state": "closed",
+          "claimed": false
+        },
+        {
+          "state": "play-failed",
+          "claimed": false
+        },
+        {
+          "state": "completed",
+          "claimed": true
+        }
+      ],
+      "finished": true
+    },
+    "wrongBackupType": {
+      "touches": [
+        "每日签到",
+        "领取今日签到",
+        "开始捕捉"
+      ],
+      "errors": [],
+      "screens": [],
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0262.1-diagonal\\wechat-minigame\\dist/game.js",
+        "sha256": "e40cfb418b4d89db07c9ef00aef4e103f9452d5100cdae870bc4be3c3753f5fa"
+      },
+      "signIns": 1,
+      "playable": false,
+      "labels": [
+        "每日签到",
+        "开始捕捉",
+        "关卡选择",
+        "玩法说明",
+        "我的动物",
+        "设置",
+        "已收集 0 / 100 · 当前开放 100 种动物",
+        "本地存档类型无效"
+      ],
+      "finished": true
+    }
+  },
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,87 @@
+{
+  "scenario": "tools",
+  "environment": "Windows Chrome 158.0.8127.107; emitted game.js in local file WeChat API Canvas host; simulated touch; network offline; physical phone and official DevTools simulator not represented",
+  "viewport": [
+    390,
+    844
+  ],
+  "crop": {
+    "x": 0,
+    "y": 69,
+    "width": 390,
+    "height": 757
+  },
+  "touches": [
+    "开始捕捉",
+    "撤回",
+    "+1槽",
+    "+1槽",
+    {
+      "column": 2,
+      "row": 0,
+      "x": 240,
+      "y": 645
+    },
+    "撤回",
+    "随手拿",
+    {
+      "column": 0,
+      "row": 1,
+      "x": 60,
+      "y": 695
+    },
+    "捕捉网"
+  ],
+  "fixtures": [],
+  "screens": [],
+  "movies": [
+    {
+      "name": "four-tools",
+      "frames": 320,
+      "durationSeconds": 6.644218969345093,
+      "sha256": "3e6cf62019d3650c65d0ca395a642c3042aa125aa95c3a5ecff80c9ddbfa4017",
+      "observations": {
+        "initialInventory": {
+          "undo": 3,
+          "extra": 3,
+          "grab": 3,
+          "net": 3
+        },
+        "inventory": {
+          "undo": 2,
+          "extra": 2,
+          "grab": 2,
+          "net": 2
+        },
+        "usage": [
+          {
+            "tool": "extra",
+            "amount": -1
+          },
+          {
+            "tool": "undo",
+            "amount": -1
+          },
+          {
+            "tool": "grab",
+            "amount": -1
+          },
+          {
+            "tool": "net",
+            "amount": -1
+          }
+        ],
+        "expandedSlots": 6,
+        "pixelsBeforeNet": 476,
+        "pixelsAfterNet": 454,
+        "grabbedSecondRowId": 16
+      }
+    }
+  ],
+  "errors": [],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263\\wechat-minigame\\dist/game.js",
+    "sha256": "99e68ebb1a3e3b8ee4d998986e581eb4e726f4216096290fba31029c835df9cc"
+  },
+  "passed": true
+}
