@@ -47,7 +47,7 @@ function witnessing(kind){
 const [platform,kind]=process.argv.slice(2);
 assert(['wechat','web'].includes(platform)&&['static','dynamic'].includes(kind));
 const {entry,index,frames,ids,start,flat,joint}=witnessing(kind);
-const output=resolve('docs/v0262.1/diagonal/gameplay/'+platform+'-'+kind);
+const output=resolve(process.env.AC_QA_OUTPUT??'docs/v0262.1/diagonal','gameplay',platform+'-'+kind);
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({channel:'chrome'});
 const report={platform,kind,level:entry.sortOrder,levelId:entry.levelId,fingerprint:entry.proof.fingerprint,ids,

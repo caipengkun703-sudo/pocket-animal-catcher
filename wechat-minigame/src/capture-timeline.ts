@@ -49,10 +49,15 @@ export class CaptureTimeline {
   // Each visible particle borrows one of twelve records; queued events have no canvas objects.
   private pool:Airborne[]=Array.from({length:MOTION.pool},()=>({pixel:0,color:0,ballId:0,slot:0,zone:'normal',t:0}));
   private visible:Airborne[]=[];
+  // Engine turns replace the grid. Between particle launches its on-screen colors are identical.
+  private engineGrid: number[]|null=null;
+  private engineRemaining=0;
+  private projection: {grid:number[];from:number;until:number}|null=null;
   constructor(private sound:(cue:CaptureCue)=>void=()=>{}) {}
   reset(){
     this.lanes.clear();this.flights.length=0;this.bumps.clear();this.cues.length=0;
     this.workers.forEach(w=>{w.length=0;});this.visible.length=0;this.tail=-Infinity;
+    this.engineGrid=null;this.projection=null;
   }
   active(now:number){return now<this.tail;}
   private announce(now:number){
@@ -140,6 +145,7 @@ export class CaptureTimeline {
   }
   private schedule(events:readonly Event[],now:number){
     if(!events.length)return;
+    this.projection=null;
     this.workers=this.workers.map(group=>group.filter(f=>f.end>now));
     const groups=new Map<number,Event[]>();
     for(const e of events){
@@ -179,7 +185,7 @@ export class CaptureTimeline {
       this.tail=Math.max(this.tail,Math.min(r.lane.depart,r.end+MOTION.shell));
     }
   }
-  frame(state:State,now:number):MotionFrame{
+  frame(state:State,now:number,immutable=false):MotionFrame{
     this.advance(now);
     const visual=(b:Ball):BallVisual=>({id:b.id,color:b.c,remaining:b.n,visible:true,open:0,scale:1,alpha:1,dy:0,impact:0});
     // Elastic sixth slots may retire in the engine before their last visible particle lands.
@@ -190,18 +196,28 @@ export class CaptureTimeline {
       list.forEach((b,i)=>{if(b&&!this.lanes.has(b.id))out[i]=visual(b);});
     }
     const arrivals:FlyingBall[]=[];
-    let cells=state.grid,remaining=0;
-    for(const v of state.grid)if(v>=0)remaining++;
+    if(!immutable||state.grid!==this.engineGrid){
+      this.engineGrid=state.grid;this.projection=null;
+      this.engineRemaining=state.grid.reduce((n,color)=>n+Number(color>=0),0);
+    }
+    const remaining=this.engineRemaining+this.flights.length;
+    const previous=this.projection;
+    const reusable=previous && now>=previous.from && now<previous.until;
+    let cells=reusable?previous.grid:state.grid,nextLaunch=Infinity;
     this.visible.length=0;
     for(const f of this.flights){
-      remaining++;
       if(f.start>now){
-        if(cells===state.grid)cells=state.grid.slice();cells[f.event.pixel]=f.event.color;continue;
+        if(!reusable){
+          if(cells===state.grid)cells=state.grid.slice();
+          cells[f.event.pixel]=f.event.color;nextLaunch=Math.min(nextLaunch,f.start);
+        }
+        continue;
       }
       const p=this.pool[this.visible.length];
       p.pixel=f.event.pixel;p.color=f.event.color;p.ballId=f.lane.id;p.zone=f.lane.zone;
       p.slot=f.lane.slot;p.t=clip((now-f.start)/MOTION.fly);this.visible.push(p);
     }
+    if(!reusable)this.projection={grid:cells,from:now,until:nextLaunch};
     for(const lane of this.lanes.values()){
       if(now<lane.start)continue;
       const outgoing=Number.isFinite(lane.depart)?clip((now-lane.depart+MOTION.depart)/MOTION.depart):0;

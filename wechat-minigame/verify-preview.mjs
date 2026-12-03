@@ -49,9 +49,15 @@ export async function verifyCandidateReceipt(invoicePath, directory) {
 }
 
 async function verify(){
-  const invoicePath=fileURLToPath(new URL('./preview-local/preview-info.json',import.meta.url));
-  const result=await verifyCandidateReceipt(invoicePath);
-  await writeFile(new URL('../docs/v0262.1/preview-sizes.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
-  console.log('官方预览已核对 '+result.packages.length+' 个包，合计 '+result.total+' 字节');
+  for(const [folder,build,report] of [
+    ['preview-local','dist','preview-sizes'],
+    ['preview-test-local','dist-test','preview-test-sizes']
+  ]){
+    const invoice=fileURLToPath(new URL('./'+folder+'/preview-info.json',import.meta.url));
+    const directory=fileURLToPath(new URL('./'+build,import.meta.url));
+    const result=await verifyCandidateReceipt(invoice,directory);
+    await writeFile(new URL('../docs/v0263/'+report+'.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
+    console.log(build+': '+result.packages.length+' packages, '+result.total+' bytes verified');
+  }
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)await verify();

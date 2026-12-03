@@ -17,9 +17,11 @@ function initial(config:EconomyConfig,now:number):OperationsSave {
   return {version:2,player:emptyPlayer(),economy:newEconomy(config,now),settlements:{},reviveAds:{},legacyCompleted:[],legacyCollected:[]};
 }
 function readLegacy(entries:readonly GameEntry[],storage:SaveStorage) {
-  const primary=storage.get(SAVE_KEY),backup=storage.get(SAVE_KEY+'.previous');
+  let unreadable=false;
+  const read=(key:string)=>{try{return storage.get(key);}catch{unreadable=true;return undefined;}};
+  const primary=read(SAVE_KEY),backup=read(SAVE_KEY+'.previous');
   for(const raw of [primary,backup])if(raw){try{return {save:parseSave(raw,entries),recovered:raw!==primary};}catch{/* Use last valid v1. */}}
-  if(primary||backup)throw Error('旧存档及备份无法读取，原数据已保留。');
+  if(primary||backup||unreadable)throw Error('旧存档及备份无法读取，原数据已保留。');
 }
 
 /** Gameplay still uses the existing platform-neutral pick/tool implementation.

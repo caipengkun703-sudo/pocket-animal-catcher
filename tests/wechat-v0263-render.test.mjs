@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadRendering,probeView} from '../wechat-minigame/tests/render-probe.mjs';
+const {CaptureTimeline,BoardTexture}=await loadRendering();
+test('同一回合的帧复用12颗球的合法选取结果，随手拿及下一回合重新查询',async()=>{
+  const result=await probeView(process.cwd());
+  assert.equal(result.initialSelectReads,12);
+  assert.equal(result.grabSelectReads,12);
+  assert.equal(result.stateSelectReads,12);
+  assert.ok(result.beforeRelease.every(([w,h])=>w>1&&h>1));
+  assert.deepEqual(result.afterRelease,[[1,1],[1,1]]);
+});
+test('同一批像素起飞之间复用动画棋盘，新增事件、下一批起飞和撤销全部刷新',()=>{
+  const clock=new CaptureTimeline();
+  const state={queue:[[],[],[],[]],slots:Array(5).fill(null),grid:Array(8).fill(-1)};
+  const events=(offset,count,id,slot)=>Array.from({length:count},(_,i)=>({ballId:id,slot,color:2,pixel:offset+i,remaining:count-i-1}));
+  clock.enqueue(events(0,4,7,0),0);
+  const first=clock.frame(state,10,true);
+  const second=clock.frame(state,42,true);
+  assert.equal(second.grid,first.grid);
+  assert.deepEqual(first.grid,[-1,-1,2,2,-1,-1,-1,-1]);
+  clock.enqueue(events(4,4,8,1),50);
+  const parallel=clock.frame(state,60,true);
+  assert.notEqual(parallel.grid,first.grid);
+  assert.deepEqual(parallel.grid,[-1,-1,2,2,-1,-1,2,2]);
+  const later=clock.frame(state,221,true);
+  assert.deepEqual(later.grid,[-1,-1,-1,-1,-1,-1,2,2]);
+  assert.equal(later.remaining,6);
+  clock.reset();const newState={...state,grid:[1,2,-1,-1,-1,-1,-1,-1]};
+  const reset=clock.frame(newState,222,true);assert.equal(reset.grid,newState.grid);assert.equal(reset.remaining,2);
+});
+test('纹理直接复用不可变棋盘；新棋盘、清理显存或调用方提供可变数组后重扫',()=>{
+  let reads=0,fills=0;
+  const ctx={fillRect(){fills++},strokeRect(){},clearRect(){}},screen={save(){},restore(){},drawImage(){}};
+  const texture=new BoardTexture((width,height)=>({width,height,getContext:()=>ctx}));
+  const target=[1,0,-1,0];
+  const cells=new Proxy(target,{get:(obj,key)=>{if(/^\d+$/.test(String(key)))reads++;return obj[key];}});
+  const card={levelId:'x',level:{palette:['#000','#fff'],board:{width:2,height:2}}};
+  const paint=(grid,immutable=true)=>texture.paint(screen,card,grid,{x:0,y:0,w:20,h:20},{x:0,y:0},2,immutable);
+  paint(cells);const firstReads=reads,firstFills=fills;
+  for(let i=0;i<120;i++)paint(cells);
+  assert.equal(reads,firstReads);assert.equal(fills,firstFills);
+  paint(cells,false);assert.ok(reads>firstReads);
+  texture.release();paint(cells);assert.equal(fills,firstFills*2);
+  paint([1,-1,-1,0]);assert.ok(fills>=firstFills*2);
+});

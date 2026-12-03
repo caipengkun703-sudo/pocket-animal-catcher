@@ -12,8 +12,14 @@ export class BoardTexture {
   private xEdges:number[]=[];
   private yEdges:number[]=[];
   private failed=false;
+  private snapshot:readonly number[]|null=null;
   constructor(private factory?:LayerFactory){}
-  paint(ctx:Ctx,a:AnimalCard,grid:readonly number[],area:Rect,origin:{x:number;y:number},dpr:number) {
+  release(){
+    if(this.layer){this.layer.width=1;this.layer.height=1;}
+    this.draw=null;this.snapshot=null;this.identity='';this.previous=[];this.bottom=[];
+    this.xEdges=[];this.yEdges=[];
+  }
+  paint(ctx:Ctx,a:AnimalCard,grid:readonly number[],area:Rect,origin:{x:number;y:number},dpr:number,immutable=false) {
     if(!this.factory||this.failed)return false;
     const left=Math.round((origin.x+area.x)*dpr),top=Math.round((origin.y+area.y)*dpr);
     const width=Math.round((origin.x+area.x+area.w)*dpr)-left,height=Math.round((origin.y+area.y+area.h)*dpr)-top;
@@ -26,10 +32,10 @@ export class BoardTexture {
       }catch{this.failed=true;return false;}
       this.xEdges=Array.from({length:cols+1},(_,i)=>Math.round((origin.x+area.x+i*area.w/cols)*dpr)-left);
       this.yEdges=Array.from({length:rows+1},(_,i)=>Math.round((origin.y+area.y+i*area.h/rows)*dpr)-top);
-      this.previous=Array(grid.length).fill(-1);this.bottom=Array(cols).fill(-1);this.identity=key;
+      this.previous=Array(grid.length).fill(-1);this.bottom=Array(cols).fill(-1);this.identity=key;this.snapshot=null;
     }
     const c=this.draw!;
-    for(let col=0;col<cols;col++){
+    if(!immutable||grid!==this.snapshot)for(let col=0;col<cols;col++){
       let lowest=-1;for(let row=rows-1;row>=0;row--){if(grid[row*cols+col]>=0){lowest=row;break;}}
       const old=this.bottom[col];this.bottom[col]=lowest;
       for(let row=0;row<rows;row++){
@@ -44,6 +50,7 @@ export class BoardTexture {
         c.strokeRect(x+border/2,y+border/2,w-border,h-border);
       }
     }
+    this.snapshot=immutable?grid:null;
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(this.layer!,left/dpr-origin.x,top/dpr-origin.y,width/dpr,height/dpr);ctx.restore();return true;
   }
 }

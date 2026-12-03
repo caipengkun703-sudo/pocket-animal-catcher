@@ -10,8 +10,8 @@ import {installCanvasHost} from './canvas-host.mjs';
 const viewport={width:390,height:844};
 export const crop={x:0,y:69,width:390,height:757};
 export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-const bundle=await build({entryPoints:['wechat-minigame/src/web-layout.ts'],bundle:true,format:'esm',write:false});
-const {webBattleLayout}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+const bundle=await build({stdin:{contents:"export {webBattleLayout} from './wechat-minigame/src/web-layout';export {fitPage} from './wechat-minigame/src/layout';",resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
+const {webBattleLayout,fitPage}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 
 function observeParticles(){
   const proto=CanvasRenderingContext2D.prototype,move=proto.moveTo,fill=proto.fill;
@@ -27,14 +27,16 @@ function observeParticles(){
     return fill.apply(this,args);
   };
 }
-export async function openHost(browser,{dev=false,seed,output,report,directory,size=viewport}){
+export async function openHost(browser,{dev=false,seed,output,report,directory,size=viewport,display}){
   const dist=resolve(directory??('wechat-minigame/'+(dev?'dist-test':'dist'))),prefix=dev?'test-0262:':'';
   const config=JSON.parse(await readFile(join(dist,'game.json')));
   const dir=await mkdtemp(join(tmpdir(),'ac-operations-'));
   const shell=join(dir,'host.html');
   await writeFile(shell,'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+pathToFileURL(dist+'/').href+'"><style>*{margin:0}canvas{width:100vw;height:100vh;display:block;touch-action:none}</style><body><script src="game.js"></script>');
-  const ctx=await browser.newContext({viewport:size,isMobile:true,hasTouch:true,deviceScaleFactor:1,offline:true});
-  await ctx.addInitScript(installCanvasHost,{prefix:prefix+'animal-catcher.wechat.player.v1',packages:config.subpackages.map(p=>p.name),seed});
+  const frame=fitPage({...size,left:0,right:0,top:Math.max(display?.top??28,(display?.capsuleBottom??65)+4),bottom:display?.bottom??18});
+  const area={x:frame.x,y:frame.y,width:360*frame.scale,height:frame.h*frame.scale};
+  const ctx=await browser.newContext({viewport:size,isMobile:true,hasTouch:true,deviceScaleFactor:display?.dpr??1,offline:true});
+  await ctx.addInitScript(installCanvasHost,{prefix:prefix+'animal-catcher.wechat.player.v1',packages:config.subpackages.map(p=>p.name),seed,display});
   await ctx.addInitScript(()=>{wx.createOffscreenCanvas=({width,height})=>new OffscreenCanvas(width,height);});
   await ctx.addInitScript(observeParticles);
   const page=await ctx.newPage();
@@ -69,13 +71,13 @@ export async function openHost(browser,{dev=false,seed,output,report,directory,s
     const active=await session();assert.ok(active,'Active game');
     const runtime=active.runtime;
     const rescueCount=active.revives||runtime.rescueSlots.some(Boolean)?2:0;
-    const r=webBattleLayout(crop.width,crop.height,runtime.slots.length,rescueCount).queue[column][row];
-    const x=Math.round(r.x+r.w/2),y=Math.round(crop.y+r.y+r.h/2);
+    const r=webBattleLayout(area.width,area.height,runtime.slots.length,rescueCount).queue[column][row];
+    const x=Math.round(area.x+r.x+r.w/2),y=Math.round(area.y+r.y+r.h/2);
     await page.touchscreen.tap(x,y);report.touches.push({column,row,x,y});await page.waitForTimeout(delay);
   }
   async function shot(name){
     await page.waitForTimeout(180);
-    const bytes=await page.screenshot({path:join(output,name+'.png'),clip:crop});
+    const bytes=await page.screenshot({path:join(output,name+'.png'),clip:area});
     report.screens.push({name,sha256:digest(bytes)});console.log('captured',name);
   }
   async function movie(name,fn){

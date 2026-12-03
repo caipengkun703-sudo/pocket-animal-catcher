@@ -11,6 +11,10 @@ export class BallAtlas {
   private next=0;
   private unavailable=false;
   constructor(private create?:LayerFactory){}
+  release(){
+    if(this.layer){this.layer.width=1;this.layer.height=1;}
+    this.context=null;this.slots.clear();this.cell=0;this.next=0;
+  }
   draw(c:Ctx,x:number,y:number,r:number,color:string,n:number,dpr:number){
     if(!this.create||this.unavailable){webBall(c,x,y,r,color,n);return;}
     const pad=7,size=Math.ceil((r+pad)*2*dpr);

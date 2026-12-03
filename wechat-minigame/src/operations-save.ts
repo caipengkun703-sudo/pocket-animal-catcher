@@ -41,12 +41,12 @@ function validate(s:OperationsSave) {
 
 // Rotate three chunk banks. Only the last, small pointer write publishes a new generation.
 // Most saves fit one key. Larger saves stay below WeChat's per-key storage quota.
-const CHUNK=160_000;
+const CHUNK=160_000, MAX_CHUNKS=80;
 interface Pointer {type:'wx-chunks';bank:number;count:number;length:number}
 function pointer(raw:string):Pointer|null{
   if(!raw.startsWith('{"type":"wx-chunks"'))return null;
   const p=JSON.parse(raw);
-  if(!Number.isInteger(p.bank)||p.bank<0||p.bank>2||!Number.isSafeInteger(p.count)||p.count<1||p.count>80||
+  if(!Number.isInteger(p.bank)||p.bank<0||p.bank>2||!Number.isSafeInteger(p.count)||p.count<1||p.count>MAX_CHUNKS||
      !Number.isSafeInteger(p.length)||Math.ceil(p.length/CHUNK)!==p.count)throw Error('分块存档目录无效');
   return p;
 }
@@ -56,7 +56,12 @@ export class SaveJournal {
   recovered=false;
   constructor(private storage:SaveStorage){}
   read():OperationsSave|undefined {
-    const primary=this.storage.get(OPERATIONS_KEY),backup=this.storage.get(OPERATIONS_KEY+'.previous');
+    let unreadable=false;
+    const readSlot=(key:string)=>{
+      try{return this.storage.get(key);}catch{unreadable=true;return undefined;}
+    };
+    // A wrong-typed key or a failed host read must not mask the other valid generation.
+    const primary=readSlot(OPERATIONS_KEY),backup=readSlot(OPERATIONS_KEY+'.previous');
     this.previous=backup;
     for(const raw of [primary,backup]){
       if(!raw)continue;
@@ -71,19 +76,47 @@ export class SaveJournal {
         return save;
       }catch{/* Try the other complete generation without overwriting it. */}
     }
-    if(primary||backup)throw Error('运营存档及备份无法读取，已保留原数据，请先恢复备份。');
+    if(primary||backup||unreadable)throw Error('运营存档及备份无法读取，已保留原数据，请先恢复备份。');
   }
   write(save:OperationsSave){
     const data=JSON.stringify(save);
-    let raw=data;
+    if(data.length>CHUNK*MAX_CHUNKS)throw Error('分块存档超过可恢复容量。');
+    const header=(raw?:string)=>{try{return raw?pointer(raw):null;}catch{return null;}};
+    const retired=header(this.previous),current=header(this.good);
+    let raw=data,writingBank=-1,written=0;
     if(data.length>CHUNK){
-      const occupied=[this.good,this.previous].flatMap(r=>{try{const p=r&&pointer(r);return p?[p.bank]:[];}catch{return [];}});
-      const bank=[0,1,2].find(n=>!occupied.includes(n))!;
-      let count=0;
-      for(let at=0;at<data.length;at+=CHUNK) this.storage.set(OPERATIONS_KEY+'.'+bank+'.'+count++,data.slice(at,at+CHUNK));
-      raw=JSON.stringify({type:'wx-chunks',bank,count,length:data.length});
+      writingBank=[0,1,2].find(n=>n!==current?.bank&&n!==retired?.bank)!;
+
+      try{
+        for(let at=0;at<data.length;at+=CHUNK){
+          this.storage.set(OPERATIONS_KEY+'.'+writingBank+'.'+written,data.slice(at,at+CHUNK));
+          written++;
+        }
+      }catch(error){
+        // The pointer is still unchanged; this bank cannot be either published generation.
+        this.releaseBank(writingBank,written+1);
+        throw error;
+      }
+      raw=JSON.stringify({type:'wx-chunks',bank:writingBank,count:written,length:data.length});
     }
-    if(this.good)this.storage.set(OPERATIONS_KEY+'.previous',this.good);
-    this.storage.set(OPERATIONS_KEY,raw);this.previous=this.good;this.good=raw;
+    try{
+      if(this.good)this.storage.set(OPERATIONS_KEY+'.previous',this.good);
+      this.storage.set(OPERATIONS_KEY,raw);
+    }catch(error){
+      // Some hosts can report failure after persisting a write. Only discard an unpublished bank.
+      const head=this.storage.get(OPERATIONS_KEY);
+      if(head!==raw){
+        if(writingBank>=0)this.releaseBank(writingBank,written);
+        throw error;
+      }
+    }
+    this.previous=this.good;this.good=raw;
+    if(retired&&retired.bank!==current?.bank&&retired.bank!==writingBank)this.releaseBank(retired.bank,retired.count);
+  }
+  private releaseBank(bank:number,count:number){
+    if(!this.storage.remove)return;
+    for(let i=0;i<count;i++){
+      try{this.storage.remove(OPERATIONS_KEY+'.'+bank+'.'+i);}catch{/* Committed records remain valid if garbage collection is unavailable. */}
+    }
   }
 }

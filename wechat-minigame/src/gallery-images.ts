@@ -1,54 +1,125 @@
 import type {WxPlatform} from './platform';
 
-/** Only visible pages request images. Levels and their pixel artwork are always in the main package. */
+const MAX_IMAGES=18,MAX_DECODE=4,MAX_DOWNLOAD=2;
+const retryDelays=[1500,6000];
+type Failure={attempts:number;retryAt:number};
+type Download={progress?:number;task?:{onProgressUpdate?(callback:(event:{progress:number})=>void):void}};
+
+/** The viewport supplies its current paths. Downloads and decoders have independent
+ * limits, so a package in transit never occupies an image decoder. */
 export class GalleryImages {
   private readonly ready=new Map<string,HTMLImageElement>();
-  private readonly packages=new Map<string,Promise<void>>();
-  private readonly active=new Set<string>();
-  private readonly retryAt=new Map<string,number>();
-  private wanted=new Set<string>();
+  private readonly packages=new Set<string>();
+  private readonly downloads=new Map<string,Download>();
+  private readonly decoding=new Set<string>();
+  private readonly failures=new Map<string,Failure>();
+  private readonly wanted=new Set<string>();
+  private epoch=0;
+  private visible=true;
+  private timer?:ReturnType<typeof setTimeout>;
+  private deadline=Infinity;
 
   constructor(private host:WxPlatform,private refresh:()=>void) {}
 
-  beginFrame(){this.wanted=new Set();}
+  beginFrame(){this.wanted.clear();}
   get(path:string):HTMLImageElement|null {
-    const image=this.ready.get(path);
-    if(image){this.ready.delete(path);this.ready.set(path,image);return image;}
     this.wanted.add(path);
-    return null;
+    const image=this.ready.get(path);
+    if(image){this.ready.delete(path);this.ready.set(path,image);}
+    return image??null;
   }
+  status(path:string){
+    const group=path.split('/')[0],failed=this.failures.get(path)??this.failures.get(group);
+    if(failed)return failed.retryAt===Infinity?'轻触重试':'正在重试';
+    const percent=this.downloads.get(group)?.progress;
+    return percent===undefined?'':percent+'%';
+  }
+
+  private fail(key:string){
+    const attempts=(this.failures.get(key)?.attempts??0)+1;
+    this.failures.set(key,{attempts,retryAt:attempts<=retryDelays.length?Date.now()+retryDelays[attempts-1]:Infinity});
+  }
+
+  private schedule(deadline:number){
+    if(this.deadline===deadline)return;
+    if(this.timer!==undefined)clearTimeout(this.timer);
+    this.timer=undefined;this.deadline=deadline;
+    if(Number.isFinite(deadline)&&this.visible)this.timer=setTimeout(()=>{
+      this.timer=undefined;this.deadline=Infinity;this.refresh();
+    },Math.max(0,deadline-Date.now()));
+  }
+
   endFrame(){
+    if(!this.visible)return;
+    const now=Date.now();
+    let next=Infinity;
     for(const path of this.wanted){
-      if(this.active.size>=4)break;
-      if(this.active.has(path)||(this.retryAt.get(path)??0)>Date.now())continue;
-      this.active.add(path);
-      void this.load(path).then(image=>{
-        this.ready.set(path,image);
-        while(this.ready.size>28)this.ready.delete(this.ready.keys().next().value!);
-        this.retryAt.delete(path);
-      }).catch(()=>{this.retryAt.set(path,Date.now()+12000);})
-        .finally(()=>{this.active.delete(path);this.refresh();});
+      if(this.ready.has(path)||this.decoding.has(path))continue;
+      const group=path.split('/')[0];
+      const wait=Math.max(this.failures.get(group)?.retryAt??0,this.failures.get(path)?.retryAt??0);
+      if(wait>now){next=Math.min(next,wait);continue;}
+      if(group!=='assets'&&!this.packages.has(group)){
+        if(this.downloads.size<MAX_DOWNLOAD&&!this.downloads.has(group))this.download(group);
+      }else if(this.decoding.size<MAX_DECODE)this.decode(path);
     }
+    this.schedule(next);
   }
-  resume(){this.retryAt.clear();}
-  trim(){this.ready.clear();}
-  private async load(path:string){
-    const group=path.split('/')[0];
-    if(group!=='assets'){
-      if(!/^gallery\d{2}$/.test(group)||!this.host.loadSubpackage)throw Error('图鉴分包不可用');
-      let pending=this.packages.get(group);
-      if(!pending){
-        pending=new Promise<void>((resolve,reject)=>this.host.loadSubpackage!({name:group,success:resolve,fail:reject}));
-        this.packages.set(group,pending);
-        void pending.catch(()=>{this.packages.delete(group);});
+
+  private download(group:string){
+    if(!/^gallery\d{2}$/.test(group)||!this.host.loadSubpackage){this.fail(group);this.refresh();return;}
+    const job:Download={};
+    this.downloads.set(group,job);
+    const finish=(ok:boolean)=>{
+      if(this.downloads.get(group)!==job)return;
+      this.downloads.delete(group);
+      if(ok){this.packages.add(group);this.failures.delete(group);}else this.fail(group);
+      if(this.visible)this.refresh();
+    };
+    try{
+      job.task=this.host.loadSubpackage({name:group,success:()=>finish(true),fail:()=>finish(false)}) as Download['task'];
+      job.task?.onProgressUpdate?.(({progress})=>{
+        if(this.downloads.get(group)!==job||!Number.isFinite(progress))return;
+        const percent=Math.min(100,Math.max(0,Math.floor(progress/10)*10));
+        if(job.progress!==percent){job.progress=percent;if(this.visible)this.refresh();}
+      });
+    }catch{finish(false);}
+  }
+
+  private decode(path:string){
+    const epoch=this.epoch;
+    this.decoding.add(path);
+    let image:HTMLImageElement|undefined;
+    const done=(ok:boolean)=>{
+      if(image){image.onload=null;image.onerror=null;}
+      this.decoding.delete(path);
+      if(this.epoch===epoch&&this.visible&&this.wanted.has(path)){
+        if(ok&&image){
+          this.failures.delete(path);
+          this.ready.set(path,image);
+          const limit=Math.max(MAX_IMAGES,Math.min(28,this.wanted.size));
+          while(this.ready.size>limit){
+            const oldest=this.ready.keys().next().value!;
+            this.ready.delete(oldest);
+          }
+        }else this.fail(path);
       }
-      await pending;
-    }
-    return new Promise<HTMLImageElement>((resolve,reject)=>{
-      const image=this.host.createImage();
-      image.onload=()=>resolve(image);
-      image.onerror=()=>reject(Error('未能读取 '+path));
-      image.src=path;
-    });
+      if(this.visible)this.refresh();
+    };
+    try{
+      image=this.host.createImage();image.onload=()=>done(true);image.onerror=()=>done(false);image.src=path;
+    }catch{done(false);}
   }
+
+  retryVisible(){
+    let retry=false;
+    for(const path of this.wanted){
+      const group=path.split('/')[0];
+      if(this.failures.delete(path))retry=true;
+      if(this.failures.delete(group))retry=true;
+    }
+    if(retry)this.refresh();
+  }
+  hide(){this.visible=false;this.wanted.clear();this.schedule(Infinity);this.epoch++;}
+  resume(){this.visible=true;this.failures.clear();}
+  trim(){this.epoch++;this.ready.clear();}
 }

@@ -1,3 +1,9 @@
+# 动物捕捉器 V0.26.3 · 微信小游戏性能与资源优化
+
+微信开发者工具可直接导入 `D:/AnimalCatcher/v0263/wechat-minigame/dist`。在其他电脑上请选择交付 ZIP 中的 `wechat-dist/`。正式包使用本地存档，测试广告和故障复验使用隔离的 `wechat-dist-test/`。两份预览码分别位于 ZIP 的 `preview/` 和 `preview-test/`。
+
+[运行说明、性能证据和 30 项验收](../docs/v0263/README.md)
+
 # 动物捕捉器 V0.26.2.1 · 斜对角绑定与退出确认
 
 本机微信开发者工具可直接导入 `D:/AnimalCatcher/v0262.1-diagonal/wechat-minigame/dist`。从本版 ZIP 解压后，选择 `wechat-dist`。带模拟广告的隔离测试包位于 `wechat-dist-test`。在工程根目录运行 `npm ci`、`npm run build:wechat` 可重建正式包。

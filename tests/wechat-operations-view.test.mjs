@@ -5,7 +5,7 @@ import {DEFAULT_CONFIG, rewardText} from '../packages/economy/config.mjs';
 import {readFile} from 'node:fs/promises';
 
 async function source(filename){
-  const {outputFiles}=await build({entryPoints:['wechat-minigame/src/'+filename],bundle:true,write:false,format:'esm',platform:'neutral'});
+  const {outputFiles}=await build({entryPoints:['wechat-minigame/src/'+filename],bundle:true,write:false,format:'esm',platform:'neutral',define:{__WECHAT_DEV_ADS__:'true'}});
   return import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 }
 const {GameView}=await source('view.ts'),{NetMotion}=await source('net-motion.ts');

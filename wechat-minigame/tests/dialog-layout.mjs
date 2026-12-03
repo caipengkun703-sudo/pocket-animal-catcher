@@ -6,7 +6,7 @@ import {openHost} from './operations-host.mjs';
 
 const before=process.argv.includes('--before');
 const source=process.argv.find(x=>x.startsWith('--dist='))?.slice(7)??'wechat-minigame/dist';
-const output=resolve('docs/v0262.1/diagonal/dialogs');
+const output=resolve(process.env.AC_QA_OUTPUT??'docs/v0262.1/diagonal','dialogs');
 await mkdir(output,{recursive:true});
 const report={environment:'Windows Chrome, real compiled game.js in a local WeChat API Canvas host (not a physical phone)',cases:[]};
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--allow-file-access-from-files']});

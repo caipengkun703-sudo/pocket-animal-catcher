@@ -32,6 +32,7 @@ export class GameAudio {
   musicEnabled=true;
   private hidden=false;
   private interrupted=false;
+  private advert=false;
   private unlocked=false;
   private music?:LocalPlayer;
   private requestedAt=-Infinity;
@@ -56,6 +57,8 @@ export class GameAudio {
     }catch{/* Private diagnostics are optional when storage is unavailable. */}
     try {
       host.setInnerAudioOption?.({obeyMuteSwitch:false,fail:error=>this.warn('option',error)});
+    }catch(error){this.warn('option',error);}
+    try {
       host.onAudioInterruptionBegin?.(()=>{this.record('interruption-begin');this.interrupted=true;this.pauseAll();});
       host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;this.syncMusic();});
     } catch(error){this.warn('session',error);}
@@ -67,7 +70,7 @@ export class GameAudio {
     this.reported.add(key);
     console.warn('微信音频 '+key,error instanceof Error?error.message:error);
   }
-  private get allowed(){return this.unlocked&&!this.hidden&&!this.interrupted;}
+  private get allowed(){return this.unlocked&&!this.hidden&&!this.interrupted&&!this.advert;}
   private create():LocalPlayer|undefined {
     try {
       const p=this.host.createInnerAudioContext?.();
@@ -162,6 +165,12 @@ export class GameAudio {
   private stopEffects(){
     this.last.clear();
     for(const v of this.voices)if(v.busy){v.busy=false;try{if(v.player.stop)v.player.stop();else v.player.pause();}catch{}}
+  }
+  /** Drop idle decoders on host memory pressure. Active effects and the looping track keep playing. */
+  trim(){for(const voice of [...this.voices])if(!voice.busy)this.discard(voice);}
+  setAdvertActive(active:boolean){
+    if(this.advert===active)return;
+    this.advert=active;if(active)this.pauseAll();else this.syncMusic();
   }
   private pauseAll(){this.pauseMusic();this.stopEffects();}
   hide(){this.record('hide');this.hidden=true;this.pauseAll();}

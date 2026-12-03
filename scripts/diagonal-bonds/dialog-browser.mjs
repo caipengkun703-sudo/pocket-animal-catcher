@@ -5,7 +5,7 @@ import {chromium} from 'playwright-core';
 import {preview} from 'vite';
 import {servePlayer} from '../v0242/serve-player.mjs';
 
-const out=resolve('docs/v0262.1/diagonal/dialogs');await mkdir(out,{recursive:true});
+const out=resolve(process.env.AC_QA_OUTPUT ?? 'docs/v0262.1/diagonal','dialogs');await mkdir(out,{recursive:true});
 const server=await servePlayer({port:0});
 const dev=await preview({configFile:false,logLevel:'error',build:{outDir:resolve('dist')},preview:{host:'127.0.0.1',port:0}});
 const base='http://127.0.0.1:'+dev.httpServer.address().port;

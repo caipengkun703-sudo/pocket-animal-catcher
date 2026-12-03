@@ -85,7 +85,7 @@ export function settingsScreen(s:Front){
   label(c,'本地存档',r.x+12,r.y+205,14,'#344e40',700);
   label(c,'已通关 '+m.cards.filter(a=>a.completed).length+' / '+m.cards.length,r.x+r.w-12,r.y+205,13,'#527762',500,'right');
   if(r.bottom>r.y+285){surface(c,box(r.x,r.y+241,r.w,43),12,'#f2f9ec');label(c,'百关资源随小游戏安装，可离线继续挑战。',r.x+12,r.y+262,13,'#527762',500);}
-  label(c,'微信小游戏 V0.26.2',r.x,r.bottom-21,14,'#344e40',500);
+  label(c,'微信小游戏 V0.26.3',r.x,r.bottom-21,14,'#344e40',500);
   back(s,r.bottom+13);
 }
 export function infoScreen(s:Front){

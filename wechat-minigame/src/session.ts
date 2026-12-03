@@ -12,7 +12,7 @@ export type Outcome = 'play' | 'win' | 'lose';
 export interface GameEntry {
   levelId:string; animalId:string; version:number; fingerprint?:string; level:Level;
 }
-export interface SaveStorage { get(key:string):string|undefined; set(key:string,value:string):void }
+export interface SaveStorage { get(key:string):string|undefined; set(key:string,value:string):void; remove?(key:string):void }
 export interface PlayerStats { completed:string[]; collected:string[]; inventory:Record<Tool,number> }
 export interface ActionResult { ok:boolean; message:string; events:CaptureEvent[]; net?:{pixels:number[];color:number} }
 interface Challenge {

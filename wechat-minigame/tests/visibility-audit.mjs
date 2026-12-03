@@ -8,7 +8,7 @@ import {assertLevel} from '../../packages/visible-bonds/protocol.mjs';
 import {initialRuntime,runtimeFor,runtimeOutcome} from '../../packages/runtime-rescue/index.mjs';
 import {confirmSelection} from '../../game/capture-turn.mjs';
 const diagonal=isMainThread?process.argv.includes('--diagonal'):workerData.diagonal;
-const folder=new URL('../../docs/v0262.1/'+(diagonal?'diagonal':'visibility')+'/',import.meta.url);
+const folder=new URL('../../'+(process.env.AC_QA_OUTPUT??('docs/v0262.1/'+(diagonal?'diagonal':'visibility'))) +'/',import.meta.url);
 const entries=await (diagonal?(await import('../build.mjs')).readReleaseEntries():readVisibleEntries());
 const digest=s=>createHash('sha256').update(s).digest('hex');
 function inspect(queue,key){

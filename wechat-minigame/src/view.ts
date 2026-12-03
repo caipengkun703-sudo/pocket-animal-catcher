@@ -14,6 +14,14 @@ import {homeScreen,settingsScreen,infoScreen,frontHeader,stageTitle} from './web
 import type {AnimalCard,FlightEvent,HitRegion,Rect,Screen,Tool,ViewAction,ViewModel,Viewport} from './view-model';
 
 type Runtime=NonNullable<ViewModel['runtime']>;
+function inspectQueue(m:ViewModel,state:Runtime){
+  const headIds=new Set(state.queue.map(column=>column[0]?.id));
+  const free=state.slots.filter(ball=>!ball).length;
+  const selectable=state.queue.map((column,col)=>column.slice(0,3).map((ball,row)=>
+    m.canSelect?.(col,row)??(row===0?(!ball.bond||(headIds.has(ball.bond)&&free>=2)):m.grabMode&&!ball.bond)));
+  return {state,grab:m.grabMode,screen:m.screen,selectable,links:queueBondDisplay(state.queue),
+    count:state.queue.reduce((sum,column)=>sum+column.length,0)};
+}
 type PictureLookup=(path:string)=>CanvasImageSource|null|undefined;
 const center=(r:Rect)=>({x:r.x+r.w/2,y:r.y+r.h/2});
 const rect=(x:number,y:number,w:number,h:number):Rect=>({x,y,w,h});
@@ -41,7 +49,10 @@ export class GameView {
   private rewardList=new PanelScroll();
   private readonly texture:BoardTexture;
   private readonly spheres:BallAtlas;
-  constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory){
+  private queueInfo:ReturnType<typeof inspectQueue>|null=null;
+  private originalBoard:{cells:number[];total:number}|null=null;
+  private geometry:{w:number;h:number;slots:number;rescue:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
+  constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
     this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
   get regions():readonly HitRegion[]{return this.targets;}
@@ -55,13 +66,22 @@ export class GameView {
   scrollBy(distance:number){const list=this.current==='levels'?this.stageList:this.current==='album'?this.albumList:this.current==='rewards'?this.rewardList:null;return list?.scroll(distance)??false;}
   locateCurrent(){this.locate=true;}
   resetEffects(){this.motion.reset();this.net.reset();this.revealAt=null;}
+  releaseResources(){
+    this.queueInfo=null;this.originalBoard=null;this.geometry=null;
+    this.texture.release();this.spheres.release();
+  }
   effectsActive(now:number){return this.motion.active(now)||this.net.active(now);}
   netBusy(now:number){return this.net.active(now);}
   animateNet(pixels:readonly number[],color:number,now:number){this.net.begin(pixels,color,now);}
   animatePick(before:Runtime,after:Runtime,events:readonly FlightEvent[],now:number){this.motion.pick(before,after,events,now);}
   animate(events:readonly FlightEvent[],now:number){this.motion.enqueue(events,Math.max(now,this.net.resolvedAt));}
   private picture=(path:string,area:Rect)=>{
-    const img=this.lookup(path);if(!img)return false;
+    const img=this.lookup(path);
+    if(!img){
+      const status=this.pictureStatus?.(path);
+      if(status)label(this.ctx,status,area.x+area.w/2,area.y+area.h/2,12,'#527e63',500,'center');
+      return false;
+    }
     const side=Math.min(area.w,area.h);
     this.ctx.drawImage(img,area.x+(area.w-side)/2,area.y+(area.h-side)/2,side,side);
     return true;
@@ -71,6 +91,7 @@ export class GameView {
   }
   private front(m:ViewModel){return {c:this.ctx,w:this.w,h:this.h,target:this.target,picture:this.picture,m};}
   draw(m:ViewModel,v:Viewport,now:number){
+    if(!m.runtime&&this.queueInfo)this.releaseResources();
     this.frame=fitPage(v);this.ratio=v.pixelRatio||this.ctx.canvas?.width/v.width||1;
     this.w=360*this.frame.scale;this.h=this.frame.h*this.frame.scale;this.targets=[];
     const c=this.ctx,fg=!['play','lose','win','rescue','exit-confirm'].includes(m.screen)&&m.modalBase!=='play'&&m.modalBase!=='rescue';
@@ -182,9 +203,9 @@ export class GameView {
     for(const ch of text){if(row&&c.measureText(row+ch).width>=width){label(c,row,this.w/2,y,size,'#58665e',500,'center');y+=22;row='';}row+=ch;}
     if(row)label(c,row,this.w/2,y,size,'#58665e',500,'center');
   }
-  private pixelBoard(a:AnimalCard,grid:readonly number[],area:Rect){
+  private pixelBoard(a:AnimalCard,grid:readonly number[],area:Rect,immutable:boolean){
     const {ctx:c,frame:f,ratio:p}=this,{width:cols,height:rows}=a.level.board;
-    if(this.texture.paint(c,a,grid,area,f,p))return;
+    if(this.texture.paint(c,a,grid,area,f,p,immutable))return;
     // Quantize shared edges in physical pixels; the board, source pixels and flights use the same geometry.
     const x=Array.from({length:cols+1},(_,i)=>(Math.round((f.x+area.x+i*area.w/cols)*p)/p-f.x)/f.scale);
     const y=Array.from({length:rows+1},(_,i)=>(Math.round((f.y+area.y+i*area.h/rows)*p)/p-f.y)/f.scale);
@@ -202,9 +223,16 @@ export class GameView {
   }
   private battle(m:ViewModel,a:AnimalCard,now:number){
     const {ctx:c,w,h}=this,r=m.runtime;if(!r)return false;
-    const visual=this.motion.frame(r,now),rescued=visual.rescueSlots.some(Boolean)||(m.economy?.rescue.used??0)>0;
-    const g=webBattleLayout(w,h,visual.slots.length,rescued?visual.rescueSlots.length:0);
-    const grid=this.net.pending(visual.grid,now),{inner,innerWidth,panelPad}=g,total=a.level.board.cells.reduce((n,k)=>n+Number(k>=0),0);
+    const immutable=m.immutableRuntime===true;
+    const visual=this.motion.frame(r,now,immutable),rescued=visual.rescueSlots.some(Boolean)||(m.economy?.rescue.used??0)>0;
+    const slots=visual.slots.length,rescue=rescued?visual.rescueSlots.length:0,geometry=this.geometry;
+    if(!geometry||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue){
+      this.geometry={w,h,slots,rescue,layout:webBattleLayout(w,h,slots,rescue)};
+    }
+    const g=this.geometry!.layout;
+    const cells=a.level.board.cells;
+    if(!immutable||this.originalBoard?.cells!==cells)this.originalBoard={cells,total:cells.reduce((n,k)=>n+Number(k>=0),0)};
+    const grid=this.net.pending(visual.grid,now),{inner,innerWidth,panelPad}=g,total=this.originalBoard.total;
     const captured=total-(grid===visual.grid?visual.remaining:grid.reduce((n,k)=>n+Number(k>=0),0));
     const hy=g.tiny?3:7,small=w<345;
     label(c,'动物捕捉器',8,hy+16,small?15:17,'#234337',750);
@@ -215,7 +243,7 @@ export class GameView {
     label(c,captured+' / '+total+' 像素',inner+innerWidth,g.field.y+panelPad+8,11,'#506457',400,'right');
     surface(c,rect(inner,g.field.y+panelPad+21,innerWidth,4),2,'#d8dfce');
     if(captured>0)surface(c,rect(inner,g.field.y+panelPad+21,innerWidth*captured/total,4),2,'#56856a');
-    surface(c,g.boardRim,6,'#e6e9db','#c5cfc1',1.5);this.pixelBoard(a,grid,g.board);
+    surface(c,g.boardRim,6,'#e6e9db','#c5cfc1',1.5);this.pixelBoard(a,grid,g.board,immutable);
     surface(c,g.zone,9,'#eef2e7');
     const occupied=visual.slots.filter(Boolean).length;
     if(occupied>=4)surface(c,rect(g.zone.x+3,g.zone.y+(g.compact?3:18),g.zone.w-6,g.zone.h-(g.compact?6:21)),12,occupied>=5?'#f2d3cd':'#f7edce',occupied>=5?'#d44e48':'#d9a83a',2);
@@ -241,28 +269,28 @@ export class GameView {
     this.button(g.inventory,'背包',{type:'inventory'},'#eef2e7','#365849',11,'#bdcdb6');
     surface(c,g.queuePanel,13,'#fffef6','#ced9c7');
     label(c,'捕捉球',inner,g.queuePanel.y+panelPad+7,12,'#234337',700);
-    label(c,'剩余捕捉球：'+r.queue.reduce((n,col)=>n+col.length,0)+' 个',inner+innerWidth,g.queuePanel.y+panelPad+7,11,'#506457',400,'right');
-    const visible=new Map<number,PaintedBall>();
-    const links=queueBondDisplay(r.queue);
-    const topIds=new Set(r.queue.map(col=>col[0]?.id));
+    if(!immutable||this.queueInfo?.state!==r||this.queueInfo.grab!==m.grabMode||this.queueInfo.screen!==m.screen)this.queueInfo=inspectQueue(m,r);
+    const {count,links,selectable}=this.queueInfo;
+    label(c,'剩余捕捉球：'+count+' 个',inner+innerWidth,g.queuePanel.y+panelPad+7,11,'#506457',400,'right');
+    const visible=(links.pairs.length||links.hidden.length)?new Map<number,PaintedBall>():null;
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const ball=r.queue[col]?.[row];if(!ball)continue;
       const box=g.queue[col][row],p=center(box);p.y+=visual.queueOffset(col,row);
-      const can=m.canSelect?.(col,row)??(row===0?(!ball.bond||(topIds.has(ball.bond)&&r.slots.filter(b=>!b).length>=2)):m.grabMode&&!ball.bond);
+      const can=selectable[col][row];
       c.save();if(!can)c.globalAlpha=.60;
       if(can||ball.bond){c.beginPath();c.arc(p.x,p.y,g.ballRadius+(can?3:1),0,Math.PI*2);c.lineWidth=can?2:1.5;c.strokeStyle=can?'#83a68a':'#e7c47f';c.stroke();}
       this.spheres.draw(c,p.x,p.y,g.ballRadius,a.level.palette[ball.c],ball.n,this.ratio);
       if(row===0&&col===m.hintColumn){c.beginPath();c.arc(p.x,p.y,g.ballRadius+5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#e6b94d';c.stroke();}
       c.restore();
-      visible.set(ball.id,{...p,id:ball.id,r:g.ballRadius});this.target(box,{type:'pick',column:col,row});
+      visible?.set(ball.id,{...p,id:ball.id,r:g.ballRadius});this.target(box,{type:'pick',column:col,row});
     }
-    const painted=[...visible.values()],routes:ReturnType<typeof bondRoute>[]=[];
+    const painted=visible?[...visible.values()]:[],routes:ReturnType<typeof bondRoute>[]=[];
     for(const {from,to} of links.pairs){
-      const points=bondRoute(visible.get(from.ball.id)!,visible.get(to.ball.id)!,painted,routes,m.visibleBondPolicy);
+      const points=bondRoute(visible!.get(from.ball.id)!,visible!.get(to.ball.id)!,painted,routes,m.visibleBondPolicy);
       routes.push(points);this.link(points);
     }
     for(const {from,to} of links.hidden){
-      const p=visible.get(from.ball.id)!,dir=to.column>from.column?1:-1;
+      const p=visible!.get(from.ball.id)!,dir=to.column>from.column?1:-1;
       const x=p.x+dir*p.r*.72,y=p.y-p.r*.70;
       surface(c,rect(x-9,y-6,18,12),5,'#fff4cf','#855020',1);
       label(c,partnerMarker(from,to),x,y+1,9,'#613d17',700,'center');

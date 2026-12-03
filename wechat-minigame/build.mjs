@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {mkdir,readFile,rename,rm,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,rename,rm,rmdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {dirname,join,relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -10,6 +10,8 @@ import {canonical} from '../packages/analysis/index.mjs';
 import {assertLevel} from '../packages/visible-bonds/protocol.mjs';
 import {verifyProof} from '../packages/operations/model.mjs';
 import {playerRulesPlugin} from '../scripts/v0250/web-rules.mjs';
+import {packPng} from './pack-png.mjs';
+import {packStage,openStage} from './packed-level.mjs';
 import {playerAudioFiles} from './music.mjs';
 import {readDiagonalEntries} from '../scripts/diagonal-bonds/release-entries.mjs';
 
@@ -60,7 +62,14 @@ export async function prepareContent() {
 }
 
 export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : 'V0.26.2.1 / visible-diagonal-v1';
-export const artPackage = order => order<=3 ? 'assets' : 'gallery'+String(Math.ceil(order/10)).padStart(2,'0');
+export function artPackage(order,animalId){
+  if(order<=3)return 'assets';
+  const match=/^animal-(domestic|forest|grassland|ocean)-(\d{3})$/.exec(animalId);
+  assert(match&&+match[2]>0&&+match[2]<=25,'Unmapped gallery animal '+animalId);
+  const category=['domestic','forest','grassland','ocean'].indexOf(match[1]);
+  const part=1+2*category+Number(+match[2]>12);
+  return 'gallery'+String(part).padStart(2,'0');
+}
 
 /** Pick the shipped boards; never ship paths, candidate data or editor analysis. */
 export const readReleaseEntries=readDiagonalEntries;
@@ -91,7 +100,7 @@ export async function prepareReleaseContent(){
       const bytes=await readFile(join(gallery,art.animalId,role+'.png'));
       assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
       assert.equal(bytes.readUInt32BE(16),512);assert.equal(bytes.readUInt32BE(20),512);
-      const path=artPackage(order)+'/'+art.animalId+'-'+role+'.png';
+      const path=artPackage(order,art.animalId)+'/'+art.animalId+'-'+role+'.png';
       images.set(path,bytes);stage[role]=path;
     }
     entries.push(stage);
@@ -128,6 +137,9 @@ export async function buildWechat({prepareOnly=false,devAds=false}={}) {
   await emit(join(project,'generated/catalog.json'),JSON.stringify(legacy.entries)+'\n');
   const {entries,images} = await prepareReleaseContent();
   await emit(join(project,'generated/campaign.json'),JSON.stringify(entries)+'\n');
+  const packed=entries.map(packStage);
+  for(const [index,stage] of packed.entries())assert.deepEqual(openStage(stage),entries[index]);
+  await emit(join(project,'generated/runtime-campaign.json'),JSON.stringify(packed)+'\n');
   if(prepareOnly)return;
   const out = join(project,devAds?'dist-test':'dist');
   const template = await readJson(join(project,'templates/project.config.json'));
@@ -139,7 +151,7 @@ export async function buildWechat({prepareOnly=false,devAds=false}={}) {
     const existing=prior ? JSON.parse(prior).appid : null;
     if(typeof existing==='string' && /^wx[0-9a-f]{16}$/.test(existing))appid=existing;
   }
-  const config = makeProjectConfig({...template,projectname:devAds?'animal-catcher-v0262-1-test':'animal-catcher-v0262-1'},appid);
+  const config = makeProjectConfig({...template,projectname:devAds?'animal-catcher-v0263-test':'animal-catcher-v0263'},appid);
   const require = createRequire(import.meta.url);
   const check = spawnSync(process.execPath,[require.resolve('typescript/bin/tsc'),'-p',join(project,'tsconfig.json')],{cwd:root,stdio:'inherit'});
   if(check.status!==0)throw Error('小游戏 TypeScript 检查未通过');
@@ -159,8 +171,9 @@ export async function buildWechat({prepareOnly=false,devAds=false}={}) {
   for(const id of modules){
     assert.ok(!/(?:^|\/)(?:analysis|solver|admin|backend|editor|tests|scripts)(?:\/|$)/.test(id),'非玩家模块：'+id);
   }
-  const files = new Map([...images,...await playerAudioFiles()]);
-  const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order)))];
+  const files = new Map(await playerAudioFiles());
+  for(const [path,png] of images)files.set(path,packPng(png));
+  const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order,e.animalId)))].sort();
   const game=await readJson(join(project,'templates/game.json'));
   game.subpackages=packages.map(name=>({name,root:name+'/'}));
   for(const name of packages)files.set(name+'/game.js',Buffer.from('"use strict";\n'));
@@ -172,10 +185,23 @@ export async function buildWechat({prepareOnly=false,devAds=false}={}) {
   assert.ok(mainBytes<4*1024*1024,'主包超出 4 MiB');
   assert.ok(bytes<30*1024*1024,'总包超出 30 MiB');
   for(const [file,data] of files)await emit(join(out,file),data);
+  // Remove only artefacts emitted by the previous order-based layout. Keep any
+  // Developer Tools configuration or unrelated files in an existing import directory.
+  for(const stage of entries.slice(3)){
+    const previous='gallery'+String(Math.ceil(stage.level.order/10)).padStart(2,'0');
+    for(const role of ['collection','silhouette']){
+      const path=previous+'/'+stage.animalId+'-'+role+'.png';
+      if(!files.has(path))await rm(join(out,path),{force:true});
+    }
+  }
+  for(const old of ['gallery09','gallery10']){
+    await rm(join(out,old,'game.js'),{force:true});
+    try{await rmdir(join(out,old));}catch(error){if(!['ENOENT','ENOTEMPTY'].includes(error.code))throw error;}
+  }
   // This file was generated by V0.26.1 and is superseded by the original web recording.
   await rm(join(out,'assets/audio/battle.mp3'),{force:true});
   console.log('微信小游戏目录 '+out);
-  console.log('V0.26.2.1 · 100 关 · 200 张原样透明 PNG · '+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
+  console.log('V0.26.3 · 100 关 · 200 张无损透明 PNG · '+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
   console.log(config.appid?'已采用本地配置的 AppID。':'项目未设置 AppID，请在微信开发者工具中填写自己的小游戏 AppID。');
 }
 

@@ -25,9 +25,10 @@ for stage in stages:
         if not actual.is_file() or not original.is_file():
             missing.append(str(actual))
             continue
-        assert original.read_bytes() == actual.read_bytes()
-        with Image.open(actual) as im:
-            rgba = im.convert("RGBA")
+        with Image.open(actual) as im, Image.open(original) as source:
+            assert im.format == source.format == 'PNG' and im.size == source.size
+            rgba = im.convert('RGBA')
+            assert rgba.tobytes() == source.convert('RGBA').tobytes(), str(actual)
         assert rgba.size == (512,512)
         alpha = rgba.getchannel("A")
         lo,hi = alpha.getextrema()
@@ -42,7 +43,7 @@ for stage in stages:
 groups = dict(Counter(r["categoryId"] for r in rows))
 assert len(groups)==4 and set(groups.values())=={25}
 report = {"animals":len(rows),"categories":groups,"missing":missing,"rows":rows}
-(root / "docs/v0262/gallery.json").write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode())
+(root / "docs/v0263/resources/gallery-integrity.json").write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode())
 if missing:
     raise SystemExit("Missing art: "+", ".join(missing))
-print("100 animals; 200 approved PNGs identical to source; all portrait/silhouette alpha channels match.")
+print("100 animals; 200 decoded RGBA images identical to approved artwork; all portrait/silhouette alpha channels match.")

@@ -24,9 +24,13 @@ test('100 release boards match the selected sources by content and stable identi
   assert.equal(new Set(release.entries.map(s=>s.animalId)).size,100);
   assert.equal(new Set(release.entries.map(s=>s.levelId)).size,100);
   for(const [i,stage] of release.entries.entries()){
-    const entry=i<3 ? await json('campaign/v0251/stage1/levels/00'+(i+1)+'.json') : await json('campaign/v0262.1-visible/entries/'+String(i+1).padStart(3,'0')+'.json');
+    const filename=String(i+1).padStart(3,'0')+'.json';
+    const entry=i<3 ? await json('campaign/v0251/stage1/levels/00'+(i+1)+'.json') : await json('campaign/v0262.1-diagonal/entries/'+filename);
     if(i>=3){
-      assert.equal(entry.previousFingerprint,original[i].proof.fingerprint);
+      const previous=await json('campaign/v0262.1-visible/entries/'+filename);
+      assert.equal(previous.previousFingerprint,original[i].proof.fingerprint);
+      assert.equal(entry.previousFingerprint,previous.proof.fingerprint);
+      assert.equal(entry.level.rules.bondPolicy,'visible-diagonal-v1');
       assert.deepEqual(entry.level.board,original[i].level.board);
       assert.deepEqual(entry.level.palette,original[i].level.palette);
       const sorted=q=>q.flat().sort((a,b)=>a.id-b.id);
@@ -48,7 +52,7 @@ test('every animal uses both shipped, distinct lossless gallery files and resolv
     assert.equal(stage.displayNumber,animal.displayNumber);assert.equal(stage.name,animal.name);
     for(const role of ['collection','silhouette']){
       const path=stage[role],bytes=release.images.get(path);
-      assert.equal(path.split('/')[0],artPackage(stage.level.order));assert.ok(bytes);
+      assert.equal(path.split('/')[0],artPackage(stage.level.order,stage.animalId));assert.ok(bytes);
       assert.equal(path.endsWith('.png'),true);
       assert.deepEqual(bytes,await readFile(fromRoot('assets/cartoon-gallery/'+animal.animalId+'/'+role+'.png')));
       paths.add(path);

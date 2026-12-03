@@ -1,5 +1,6 @@
 import type { PolicyLevel as Level } from '../../packages/visible-bonds/index.mjs';
-import catalog from '../generated/campaign.json';
+import {openStage,type PackedStage} from '../packed-level.mjs';
+import catalog from '../generated/runtime-campaign.json';
 
 /** Local, version-pinned player content. Gallery paths are relative to game.js. */
 export interface Stage {
@@ -18,4 +19,4 @@ export interface Stage {
 }
 
 // The build validates every level against the formal protocol and verifies its proof.
-export const stages = catalog as Stage[];
+export const stages:Stage[] = (catalog as PackedStage[]).map(openStage);

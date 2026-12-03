@@ -10,7 +10,7 @@ import {DIAGONAL_BOND_POLICY,canActivateDiagonal} from '../../packages/visible-b
 import {readDiagonalEntries} from './release-entries.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const out=join(root,'docs/v0262.1/diagonal/editor');
+const out=join(root,process.env.AC_QA_OUTPUT ?? 'docs/v0262.1/diagonal','editor');
 const entry=(await readDiagonalEntries()).find(e=>e.sortOrder===5);
 await mkdir(out,{recursive:true});
 const cache=await mkdtemp(join(tmpdir(),'animal-diagonal-editor-'));

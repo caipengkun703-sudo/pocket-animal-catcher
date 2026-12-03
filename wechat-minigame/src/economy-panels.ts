@@ -55,6 +55,7 @@ function control(s:Panel,r:Rect,text:string,action?:ViewAction,primary=false){
 function line(c:Ctx,x:number,y:number,w:number){
   c.strokeStyle='#d9e4d4';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke();
 }
+declare const __WECHAT_DEV_ADS__:boolean;
 export function economyPanel(s:Panel,scroll?:PanelScroll){
   const {c,m,w,h}=s,e=m.economy;
   const headings:Partial<Record<ViewModel['screen'],string>>={
@@ -143,6 +144,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       if(e.rescue.chargeOnExit)centered('退出已开始的挑战将扣除 1 点体力。',y+82,13);
       pair('继续挑战',{type:'cancel-exit'},'退出挑战',{type:'confirm-exit'});break;
     case 'advert':{
+      if(!__WECHAT_DEV_ADS__)break;
       const text=m.adState==='loading'?'正在加载测试广告…':m.adState==='playing'?'测试广告播放中':m.adState==='rewarded'?'完整观看，奖励已发放。':m.adState==='closed'?'已提前关闭，未发放奖励。':m.adState==='unavailable'?'广告暂不可用。':'广告播放失败，未发放奖励。';
       label(c,text,center,y+71,16,green,650,'center');
       centered('仅供开发验收。完整观看后可领取'+(m.adScene==='revive'?'本局救援':m.adScene==='energy'?'体力':m.adScene?toolNames[m.adScene]:'奖励')+'。',y+101,13);

@@ -4,6 +4,8 @@ import {readdir,readFile} from 'node:fs/promises';
 import {join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {artPackage,prepareReleaseContent,readReleaseEntries} from './build.mjs';
+import {packStage} from './packed-level.mjs';
+import {packPng} from './pack-png.mjs';
 import {playerAudioFiles} from './music.mjs';
 
 const out=fileURLToPath(new URL('./dist/',import.meta.url));
@@ -17,8 +19,8 @@ const config=await json('project.config.json'),game=await json('game.json');
 assert.equal(config.compileType,'game');
 assert.equal(game.deviceOrientation,'portrait');
 if(config.appid!==undefined)assert.match(config.appid,/^wx[0-9a-f]{16}$/);
-const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order)))];
-assert.equal(packages.length,10);
+const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order,e.animalId)))].sort();
+assert.equal(packages.length,8);
 assert.deepEqual(game.subpackages,packages.map(name=>({name,root:name+'/'})));
 const members=await readdir(out,{recursive:true,withFileTypes:true});
 const actual=members.filter(item=>item.isFile()).map(item=>relative(out,join(item.parentPath,item.name)).replaceAll('\\','/'))
@@ -29,7 +31,9 @@ const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
 assert.doesNotMatch(script,/\bwx\.(?:request|connectSocket|uploadFile|downloadFile)\s*\(/);
 assert.doesNotMatch(script,/跳过教学|重新体验教学|animal-catcher-tutorial-v1|T05 绑定/,'正式小游戏不得载入历史教学');
-for(const [path,original] of images)assert.equal(sha(await read(path)),sha(original));
+assert.doesNotMatch(script,/vconsole|模拟失败|仅供开发验收|test-0262:|任意关卡解锁|自动通关/i);
+for(const [path,original] of images)assert.equal(sha(await read(path)),sha(packPng(original)));
+const galleryBytes=(await Promise.all([...images.keys()].map(async p=>(await read(p)).length))).reduce((a,b)=>a+b,0);
 for(const [path,original] of music)assert.equal(sha(await read(path)),sha(original));
 for(const [i,entry] of entries.entries()){
   assert.ok(script.includes(entry.fingerprint),'缺少真实队列指纹 '+entry.levelId);
@@ -45,14 +49,15 @@ assert.ok(main<=4*1024*1024 && total<=30*1024*1024);
 const report={
   gameJsSha256:sha(script),gameJsBytes:Buffer.byteLength(script),mainPackageBytesIncludingProjectConfig:main,
   buildBytesIncludingProjectConfig:total,files:actual.length,configuredAppId:Boolean(config.appid),
-  gallery:{files:images.size,bytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Original transparent 512 x 512 PNG'},
+  gallery:{files:images.size,bytes:galleryBytes,sourceBytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Losslessly repacked 512 x 512 PNG'},
+  packedStageJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(packStage))),
   rawLevelJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(e=>e.level))),
-  levelDataMeasurement:'Canonical compact JSON length of the 100 boards, before TypeScript bundling; already represented in game.js.',
+  levelDataMeasurement:'Canonical compact JSON length of the 100 boards, before lossless level packing; encoded fields are included in game.js.',
   mediaAudioBytes:[...music.values()].reduce((sum,b)=>sum+b.length,0),
   audioMedia:Object.fromEntries([...music].map(([path,b])=>[path,b.length])),
   audioNote:'The original web MP3 is shared by home and battle; 17 local sound clips render all 13 web cues, including tone variants.',
   subpackages:Object.fromEntries([...groups].filter(([name])=>name!=='main')),
-  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-02',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
+  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-03',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
   levels:entries.map(({levelId,animalId,version,level,fingerprint})=>({order:level.order,levelId,animalId,version,fingerprint}))
 };
 console.log(JSON.stringify(report,null,2));

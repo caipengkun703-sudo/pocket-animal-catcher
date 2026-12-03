@@ -21,6 +21,9 @@ try{
   await page.addInitScript(installCanvasHost,{prefix:'animal-catcher.wechat.player.v1',packages:[]});
   await page.addInitScript(()=>{
     window.audioLog=[];window.players=[];
+    window.interrupt={};
+    wx.onAudioInterruptionBegin=fn=>{interrupt.begin=fn;};
+    wx.onAudioInterruptionEnd=fn=>{interrupt.end=fn;};
     // Instrument the real media element behind each native context including canplay/play/ended and pause.
     window.wx.createInnerAudioContext=()=>{
       const e=new Audio();players.push(e);let filename='',stopRevision=0;
@@ -60,6 +63,13 @@ try{
   await page.waitForFunction(()=>audioLog.some(e=>e.kind==='playing'&&e.filename.endsWith('full.mp3')));
   await page.evaluate(()=>testProbe.hide.forEach(fn=>fn()));await page.waitForFunction(()=>players.every(p=>p.paused));
   await page.evaluate(()=>testProbe.show.forEach(fn=>fn()));await page.waitForFunction(()=>!players.find(p=>p.src.endsWith('/home.mp3')).paused);
+  if(operations){
+    await page.evaluate(()=>interrupt.begin());await page.waitForFunction(()=>players.every(p=>p.paused));
+    await page.evaluate(()=>{testProbe.hide.forEach(fn=>fn());interrupt.end();});
+    assert.ok(await page.evaluate(()=>players.every(p=>p.paused)),'Background must still hold after an interrupt ends');
+    await page.evaluate(()=>testProbe.show.forEach(fn=>fn()));
+    await page.waitForFunction(()=>!players.find(p=>p.src.endsWith('/home.mp3')).paused);
+  }
   // Capture both outcome sounds from actual first-stage decisions, including a genuine failed run.
   await label('重开');
   for(let i=0;i<5;i++)await pick(0);
@@ -79,7 +89,7 @@ try{
   assert.deepEqual(samples.filter(r=>r.kind==='error'||r.kind==='rejected'),[]);
   assert.equal(createHash('sha256').update(await readFile(join(dist,'game.js'))).digest('hex'),createHash('sha256').update(bytes).digest('hex'),'测试期间构建已变更，请重新执行');
   const metadata={verifiedAt:new Date().toISOString(),environment:'Windows Chrome with real local MP3 playback via WX API host adapter, offline. Physical device and speaker unverified.',browser:browser.version(),gameJsSha256:createHash('sha256').update(bytes).digest('hex'),
-    homeSeconds,battleSeconds,sameMusicResource:home,pathsPlayed:[...new Set(samples.filter(x=>x.kind==='playing').map(x=>x.filename))],foregroundMusicResumed:true,firstStageProofMoves:entry.proof.path.length,fullLossAndWin:true,independentSettingsAfterReload:true,pageErrors:errors,mediaEvents:samples};
+    interruptionCallbacksViaDesktopHost:operations,homeSeconds,battleSeconds,sameMusicResource:home,pathsPlayed:[...new Set(samples.filter(x=>x.kind==='playing').map(x=>x.filename))],foregroundMusicResumed:true,firstStageProofMoves:entry.proof.path.length,fullLossAndWin:true,independentSettingsAfterReload:true,pageErrors:errors,mediaEvents:samples};
   await writeFile(join(docs,'player-playback.json'),JSON.stringify(metadata,null,2)+'\n');
   console.log(JSON.stringify({pathsPlayed:metadata.pathsPlayed,homeSeconds,battleSeconds,foregroundMusicResumed:true}));
 }finally{await browser.close();await unlink(shell);await rmdir(temp);}

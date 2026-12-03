@@ -1,5 +1,5 @@
 // All instrumentation is on the host side of the native platform boundary.
-export function installCanvasHost({prefix,packages=[],seed}) {
+export function installCanvasHost({prefix,packages=[],seed,display}) {
   const canvas=document.createElement('canvas'),c=canvas.getContext('2d');
   const probe=window.testProbe={labels:[],art:[],loaded:[],imageErrors:[],modals:[],show:[],hide:[],writes:0};
   if(!sessionStorage.fixture){
@@ -15,9 +15,9 @@ export function installCanvasHost({prefix,packages=[],seed}) {
     return text(t,x,y,...rest);
   };
   c.drawImage=(img,...rest)=>{if(img.dataset?.asset)probe.art.push(img.dataset.asset);return draw(img,...rest);};
-  const info=()=>({windowWidth:innerWidth,windowHeight:innerHeight,pixelRatio:devicePixelRatio,safeArea:{top:28,left:0,right:innerWidth,bottom:innerHeight-18}});
+  const info=()=>({windowWidth:innerWidth,windowHeight:innerHeight,pixelRatio:devicePixelRatio,safeArea:{top:display?.top??28,left:0,right:innerWidth,bottom:innerHeight-(display?.bottom??18)}});
   window.GameGlobal=window;window.wx={
-    getWindowInfo:info,getSystemInfoSync:info,getMenuButtonBoundingClientRect:()=>({left:innerWidth-94,top:34,right:innerWidth-10,bottom:65}),
+    getWindowInfo:info,getSystemInfoSync:info,getMenuButtonBoundingClientRect:()=>({left:innerWidth-94,top:(display?.capsuleBottom??65)-31,right:innerWidth-10,bottom:display?.capsuleBottom??65}),
     createCanvas(){document.body.appendChild(canvas);return canvas;},
     createImage(){
       const img=new Image(),setter=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src').set;
@@ -36,6 +36,7 @@ export function installCanvasHost({prefix,packages=[],seed}) {
         onError(f){e.addEventListener('error',f);},onEnded(f){e.addEventListener('ended',f);}};
     },
     getStorageSync:k=>localStorage.getItem(k)??'',
+    removeStorageSync:k=>localStorage.removeItem(k),
     setStorageSync(k,v){localStorage.setItem(k,String(v));probe.writes++;},
     onHide:f=>probe.hide.push(f),onShow:f=>probe.show.push(f),
     showModal:o=>probe.modals.push(o.content),

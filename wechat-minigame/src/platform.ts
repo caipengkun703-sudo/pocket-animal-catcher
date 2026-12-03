@@ -14,6 +14,7 @@ export interface WxPlatform {
   getMenuButtonBoundingClientRect?(): Area;
   getStorageSync(key:string): unknown;
   setStorageSync(key:string,value:string):void;
+  removeStorageSync?(key:string):void;
   createWebAudioContext?(): AudioContext;
   createInnerAudioContext?(): LocalMusicPlayer;
   loadSubpackage?(options:{name:string;success:()=>void;fail:(reason:unknown)=>void}):unknown;
@@ -69,6 +70,7 @@ export function wxStorage(host:WxPlatform,prefix='') {
       if (typeof value!=='string') throw Error('本地存档类型无效');
       return value;
     },
-    set(key:string,value:string){host.setStorageSync(prefix+key,value);}
+    set(key:string,value:string){host.setStorageSync(prefix+key,value);},
+    remove(key:string){host.removeStorageSync?.(prefix+key);}
   };
 }

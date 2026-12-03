@@ -33,6 +33,8 @@ export interface ViewModel {
   /** Active level or animal detail ID; the first card is used when absent. */
   selectedId: string;
   runtime: { grid: number[]; queue: Ball[][]; slots: (Ball | null)[]; rescueSlots?: (Ball | null)[] } | null;
+  /** True only for a producer that replaces its runtime on every committed change. */
+  immutableRuntime?:boolean;
   inventory: Record<Tool, number>;
   categoryId?:string;
   modalBase?:'home'|'album'|'play'|'rescue'|'levels';
