@@ -9,6 +9,7 @@ import {TestVideo,rewardedAds,makeReceiptId} from './rewarded-ads';
 import type {AdScene,AdState,EconomyPresentation,Tool} from './view-model';
 declare const __WECHAT_DEV_ADS__:boolean;
 declare const __WECHAT_ENERGY__:boolean;
+import {trialClock} from './trial-report';
 import {GameView} from './view';
 import {GalleryImages} from './gallery-images';
 import {GameAudio} from './player-audio';
@@ -31,7 +32,11 @@ function startGame(host:WxPlatform) {
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const storage=wxStorage(host,development?'test-0262:':'');
-  const analytics=videoAnalytics(storage,development,makeReceiptId);
+  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.28.0');
+  analytics.event('game_launch');
+  host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
+  host.onUnhandledRejection?.(()=>analytics.event('client_error',{kind:'promise'}));
+  const time=trialClock(storage);
   const session=new OperationsSession(stages,storage,{onRescueSettlement:(summary,receipt)=>{
     analytics.record('rescue-'+summary.status,'revive',receipt.id,summary,receipt.provider);
   },config:{...DEFAULT_CONFIG,
@@ -98,9 +103,16 @@ function startGame(host:WxPlatform) {
         :presentation;
       cachedLedger=session.economy;tick=second;
     }
-    return {canExportAds:development&&typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    return {canExportAds:typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>session.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
+  }
+  let heartbeat:ReturnType<typeof setInterval>|undefined;
+  function syncTracking(){
+    const running=visible&&!ads.busy&&screen!=='advert';
+    time.setRunning(running);
+    if(running&&heartbeat===undefined)heartbeat=setInterval(time.snapshot,30000);
+    if(!running&&heartbeat!==undefined){clearInterval(heartbeat);heartbeat=undefined;}
   }
   let offer:AdScene|undefined;
   function redraw(){
@@ -157,7 +169,7 @@ function startGame(host:WxPlatform) {
     if(disabled){analytics.record('unavailable',scene,null,session.challenge);note(disabled);invalidate();return;}
     adScene=scene;adReturn=screen;adState='loading';adReady=false;
     if(adAdapter){animationTime.pause('advert');audio.setAdvertActive(true);}
-    screen='advert';invalidate();
+    screen='advert';syncTracking();invalidate();
     try{
       const result=await ads.show(scene,session.challenge);
       screen=adReturn;
@@ -167,7 +179,7 @@ function startGame(host:WxPlatform) {
         else {screen='play';requestedTool=undefined;note('已获得道具');}
       }else note(result.message??(result.status==='closed'?'完整观看视频后可获得奖励。':native?.failure??'视频加载失败，请稍后重试。'));
     }catch(error){screen=adReturn;note(error instanceof Error?error.message:'奖励保存失败，请重试');}
-    finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}invalidate();}
+    finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}syncTracking();invalidate();}
   }
   function go(target:Screen){
     if(screen==='play'){
@@ -180,7 +192,13 @@ function startGame(host:WxPlatform) {
     if(!['pick','tool','sound'].includes(action.type))audio.play('click');
     switch(action.type){
       case 'export-ad-events':
-        if(development)void analytics.exportData('json').then(data=>host.setClipboardData?.({data:JSON.stringify(data),success:()=>note('广告测试记录已复制')})).catch(()=>note('导出失败，请重试'));
+        void analytics.exportData('json').then(events=>{
+          const timing=time.snapshot();
+          const data={format:'pocket-animal-trial',version:1,build:'0.28.0',scope:development?'internal':'official',
+            timing,gameplay:session.testHistory(timing.since),events};
+          const feedback=(message:string)=>{note(message);invalidate();};
+          host.setClipboardData?.({data:JSON.stringify(data),success:()=>feedback('测试记录已复制'),fail:()=>feedback('复制失败，请重试')});
+        }).catch(()=>{note('导出失败，请重试');invalidate();});
         break;
       case 'music': {
         const enabled=!audio.musicEnabled;
@@ -313,14 +331,14 @@ function startGame(host:WxPlatform) {
   host.onTouchCancel(()=>{touch=null;});
   host.onHide(()=>{
     images.hide();
-    visible=false;touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
+    visible=false;syncTracking();analytics.event('game_background');touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
     audio.hide();
   });
-  host.onShow(()=>{animationTime.resume('background');visible=true;images.resume();resize();audio.show();});
+  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show();});
   host.onMemoryWarning?.(()=>{images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;resize();});
-  resize(false);redraw();
+  resize(false);redraw();syncTracking();
 }
 try{startGame(wx);}catch(error){
   if(typeof __WECHAT_DEV_ADS__!=='undefined'&&__WECHAT_DEV_ADS__)console.error('口袋动物捕捉启动失败',error);

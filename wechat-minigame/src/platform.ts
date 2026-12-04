@@ -20,6 +20,8 @@ export interface WxPlatform extends VideoHost {
   createWebAudioContext?(): AudioContext;
   createInnerAudioContext?(): LocalMusicPlayer;
   loadSubpackage?(options:{name:string;success:()=>void;fail:(reason:unknown)=>void}):unknown;
+  onError?(callback:(message:string)=>void):void;
+  onUnhandledRejection?(callback:(event:unknown)=>void):void;
   onMemoryWarning?(callback:()=>void):void;
   onShareAppMessage?(callback:()=>{title:string}):void;
   showModal?(options:{title:string;content:string;showCancel:boolean}):void;

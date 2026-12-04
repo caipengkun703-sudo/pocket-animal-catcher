@@ -18,7 +18,7 @@ export interface Economy {
   energy:{value:number;anchor:number};inventory:Record<Tool,number>;signIn:{count:number;lastDay:number};
   milestones:Record<string,{at:number;count:number}>;badges:string[];ads:Record<string,AdReceipt>;
   adDays:Record<string,number>;sessions:Record<string,ChallengeRecord>;activeSessionId:string|null;
-  ledger:{id:string;kind:string;at:number;status?:string;sessionId?:string;energy?:number}[];
+  ledger:{id:string;kind:string;at:number;status?:string;sessionId?:string;tool?:Tool;energy?:number}[];
 }
 export interface EconomyResult {recoveredRewards?:string[];session?:ChallengeRecord;newAnimal?:boolean;recorded?:boolean;status?:string;warning?:string;reward?:Reward;alreadyClaimed?:boolean;receipt?:AdReceipt}
 export interface Update {state:Economy;player:Player;result:EconomyResult}

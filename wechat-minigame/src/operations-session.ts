@@ -5,6 +5,7 @@ import {
 import {emptyLibrary,emptyPlayer,type Library} from '../../packages/operations/model.mjs';
 import {runtimeFor,runtimeOutcome,planRescue,type RuntimeState,type CaptureEvent} from '../../packages/runtime-rescue/index.mjs';
 import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type GameEntry,type SaveStorage,type PlayerStats,type Tool} from './session';
+import {trialHistory} from './trial-report';
 import {SaveJournal,type OperationsSave} from './operations-save';
 import type {EconomyPresentation} from './view-model';
 
@@ -102,6 +103,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       completed:completed.length===before.completed.length&&completed.every((v,i)=>v===before.completed[i])?before.completed:completed,
       collected:collected.length===before.collected.length&&collected.every((v,i)=>v===before.collected[i])?before.collected:collected};
   }
+  testHistory(since:number){return trialHistory(this.data,since);}
   get economy(){return this.data.economy;}
   get challenge():ChallengeRecord|null {const id=this.economy.activeSessionId;return id?this.economy.sessions[id]:null;}
   get rescuePending(){return this.challenge?.status==='rescue-pending';}

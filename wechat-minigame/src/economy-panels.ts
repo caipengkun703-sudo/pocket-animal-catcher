@@ -62,7 +62,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     settings:'设置',rules:'玩法说明','get-tool':'获取'+(m.requestedTool?toolNames[m.requestedTool]:'道具'),energy:e?.energy.value===0?'体力不足':'补充体力',
     rewards:'图鉴分类收集奖励',rescue:'挑战受阻 · 失败救援',advert:m.economy?.simulatedAds?'测试广告':'激励视频', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={settings:__WECHAT_DEV_ADS__&&m.canExportAds?270:244,rules:343,'get-tool':170,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const heights:Partial<Record<ViewModel['screen'],number>>={settings:m.canExportAds?292:244,rules:343,'get-tool':170,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
   const viewport=s.viewport??box(0,0,w,h);
   surface(c,viewport,0,'rgba(20,35,29,.80)');
   const natural=['settings','get-tool','rules'].includes(m.screen)?342:m.screen==='rescue'?(e?.simulatedAds?316:270):m.screen==='exit-confirm'?320:494;
@@ -86,8 +86,8 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   if(m.screen==='settings'){
     control(s,box(left,y+55,inner,43),'背景音乐：'+(m.music===false?'关':'开'),{type:'music'});
     control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
-    if(__WECHAT_DEV_ADS__&&m.canExportAds)control(s,box(center-80,y+148,160,32),'导出广告测试记录',{type:'export-ad-events'});
-    else label(c,'微信小游戏 V0.27.0',center,y+170,12,secondary,500,'center');
+    if(m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
+    label(c,'微信小游戏 V0.28.0',center,y+(m.canExportAds?213:170),12,secondary,500,'center');
     close();return;
   }
   if(m.screen==='rules'){
