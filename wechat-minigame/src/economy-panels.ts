@@ -87,7 +87,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     control(s,box(left,y+55,inner,43),'背景音乐：'+(m.music===false?'关':'开'),{type:'music'});
     control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
     if(m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
-    label(c,'微信小游戏 V0.28.0',center,y+(m.canExportAds?213:170),12,secondary,500,'center');
+    label(c,'微信小游戏 V0.28.1',center,y+(m.canExportAds?213:170),12,secondary,500,'center');
     close();return;
   }
   if(m.screen==='rules'){
@@ -98,7 +98,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       surface(c,box(left,ry,inner,row-4),9,'#f2f9ec');
       label(c,text,left+8,ry+(row-4)/2,Math.min(14,(inner-16)/text.length),secondary,500);
     });
-    close();return;
+    pair('重新体验捕捉',{type:'practice-book'},'关闭',{type:'back'});return;
   }
   if(!e){wrapped(c,'运营存档尚未读取。',left,y+72,inner);close();return;}
   const centered=(message:string,at:number,size=14)=>wrapped(c,message,center,at,inner,size,20,secondary,'center');

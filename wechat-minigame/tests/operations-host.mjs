@@ -27,7 +27,7 @@ function observeParticles(){
     return fill.apply(this,args);
   };
 }
-export async function openHost(browser,{dev=false,seed,output,report,directory,size=viewport,display,storagePrefix}){
+export async function openHost(browser,{dev=false,seed,output,report,directory,size=viewport,display,storagePrefix,practiceStatus='completed'}){
   const dist=resolve(directory??('wechat-minigame/'+(dev?'dist-test':'dist'))),prefix=dev?'test-0262:':'';
   const config=JSON.parse(await readFile(join(dist,'game.json')));
   const dir=await mkdtemp(join(tmpdir(),'ac-operations-'));
@@ -36,7 +36,7 @@ export async function openHost(browser,{dev=false,seed,output,report,directory,s
   const frame=fitPage({...size,left:0,right:0,top:Math.max(display?.top??28,(display?.capsuleBottom??65)+4),bottom:display?.bottom??18});
   const area={x:frame.x,y:frame.y,width:360*frame.scale,height:frame.h*frame.scale};
   const ctx=await browser.newContext({viewport:size,isMobile:true,hasTouch:true,deviceScaleFactor:display?.dpr??1,offline:true});
-  await ctx.addInitScript(installCanvasHost,{prefix:prefix+'animal-catcher.wechat.player.v1',packages:config.subpackages.map(p=>p.name),seed,display});
+  await ctx.addInitScript(installCanvasHost,{prefix:prefix+'animal-catcher.wechat.player.v1',packages:config.subpackages.map(p=>p.name),seed,display,practiceStatus});
   await ctx.addInitScript(()=>{wx.createOffscreenCanvas=({width,height})=>new OffscreenCanvas(width,height);});
   await ctx.addInitScript(observeParticles);
   const page=await ctx.newPage();

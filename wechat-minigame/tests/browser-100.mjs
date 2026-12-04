@@ -51,7 +51,7 @@ async function run(order) {
   try{
     const page=await ctx.newPage();page.setDefaultTimeout(7500);
     page.on('pageerror',e=>record.errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))record.network.push(r.url());});
-    await page.addInitScript(installCanvasHost,{prefix:KEY,packages:(config.subPackages??config.subpackages??[]).map(p=>p.name??p.root),seed:order===1?null:seed});
+    await page.addInitScript(installCanvasHost,{prefix:KEY,practiceStatus:'completed',packages:(config.subPackages??config.subpackages??[]).map(p=>p.name??p.root),seed:order===1?null:seed});
     await page.goto(pathToFileURL(shell).href);await hostReady(page);
     const saved=()=>page.evaluate(k=>JSON.parse(wx.getStorageSync(k)),KEY);
     if(order===1){

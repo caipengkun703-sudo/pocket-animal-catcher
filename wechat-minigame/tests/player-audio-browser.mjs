@@ -18,7 +18,7 @@ try{
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,offline:true});
   const page=await context.newPage();page.setDefaultTimeout(10000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(installCanvasHost,{prefix:'animal-catcher.wechat.player.v1',packages:[]});
+  await page.addInitScript(installCanvasHost,{prefix:'animal-catcher.wechat.player.v1',practiceStatus:'completed',packages:[]});
   await page.addInitScript(()=>{
     window.audioLog=[];window.players=[];
     window.interrupt={};

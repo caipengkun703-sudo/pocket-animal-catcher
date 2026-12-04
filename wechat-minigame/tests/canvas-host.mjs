@@ -1,8 +1,9 @@
 // All instrumentation is on the host side of the native platform boundary.
-export function installCanvasHost({prefix,packages=[],seed,display}) {
+export function installCanvasHost({prefix,packages=[],seed,display,practiceStatus}) {
   const canvas=document.createElement('canvas'),c=canvas.getContext('2d');
   const probe=window.testProbe={labels:[],art:[],loaded:[],imageErrors:[],modals:[],show:[],hide:[],writes:0};
   if(!sessionStorage.fixture){
+    if(practiceStatus)localStorage.setItem(prefix.replace(/animal-catcher\.wechat\.player\.v1$/,'animal-catcher.wechat.capture-practice.v1'),practiceStatus);
     if(seed)localStorage.setItem(prefix,JSON.stringify(seed));
     sessionStorage.fixture='installed';
   }

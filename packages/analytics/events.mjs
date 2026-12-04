@@ -10,6 +10,9 @@ const energy = {amount:int, reason:oneOf('natural','ad-energy','sign-in','milest
 export const SCOPES = Object.freeze(['official','internal','preview','history']);
 const fields = {
   game_launch:{}, game_exit:{}, game_background:{}, game_foreground:{}, album_visit:{},
+  practice_enter:{origin:oneOf('first','book')},practice_complete:{origin:oneOf('first','book'),elapsedMs:int},
+  practice_fail:{origin:oneOf('first','book')},practice_skip:{origin:oneOf('first','book')},
+  practice_retry:{origin:oneOf('first','book')},practice_first_level:{origin:oneOf('first','book')},
   tutorial_start:{lesson}, tutorial_complete:{lesson}, tutorial_skip:{lesson},
   level_enter:{}, level_retry:{previousSessionId:key}, challenge_exit:{started:bool},
   ball_select:{column:n=>int(n)&&n<4, row:n=>int(n)&&n<3, ballIds:v=>Array.isArray(v)&&v.length>0&&v.length<=2&&v.every(int), bound:bool},

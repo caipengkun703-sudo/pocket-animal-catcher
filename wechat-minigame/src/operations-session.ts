@@ -103,6 +103,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       completed:completed.length===before.completed.length&&completed.every((v,i)=>v===before.completed[i])?before.completed:completed,
       collected:collected.length===before.collected.length&&collected.every((v,i)=>v===before.collected[i])?before.collected:collected};
   }
+  get hasFormalProgress(){return this.resumable||this.stats.completed.length>0||this.stats.collected.length>0||Object.keys(this.data.settlements).length>0;}
   testHistory(since:number){return trialHistory(this.data,since);}
   get economy(){return this.data.economy;}
   get challenge():ChallengeRecord|null {const id=this.economy.activeSessionId;return id?this.economy.sessions[id]:null;}

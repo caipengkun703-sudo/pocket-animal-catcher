@@ -25,10 +25,14 @@ export async function playerAudioFiles(){
   const js=await readFile(new URL('../game/game.js',import.meta.url),'utf8');
   const recipe=js.slice(js.indexOf('function tone('),js.indexOf('const feedback='));
   if(hash(recipe)!==recipeSha256)throw Error('网页音效已变更，请运行 node wechat-minigame/music/render-web-cues.mjs');
+  const mixed=new URL('./music/leveled-cues/',import.meta.url);
+  const manifest=JSON.parse(await readFile(new URL('manifest.json',mixed),'utf8'));
   for(const [name,info] of Object.entries(files)){
     const bytes=await readFile(new URL(name+'.mp3',root));
     if(hash(bytes)!==info.sha256)throw Error('音效资源不完整 '+name);
-    assets.set('assets/audio/sfx/'+name+'.mp3',bytes);
+    const clip=await readFile(new URL(name+'.mp3',mixed)),levels=manifest[name];
+    if(levels?.before.sha256!==info.sha256||levels.after.sha256!==hash(clip))throw Error('响度校准素材不匹配 '+name);
+    assets.set('assets/audio/sfx/'+name+'.mp3',clip);
   }
   return assets;
 }

@@ -28,6 +28,7 @@ export interface EconomyPresentation {
 }
 export interface ViewModel {
   screen: Screen;
+  practice?:{card:AnimalCard;step:number;book:boolean;resumeOther:boolean};
   cards: AnimalCard[];
   /** Active level or animal detail ID; the first card is used when absent. */
   selectedId: string;
@@ -59,7 +60,7 @@ export interface ViewModel {
 /** Logical pixels. Inset values are distances from each screen edge. Include the capsule in top. */
 export interface Viewport { width: number; height: number; top: number; right: number; bottom: number; left: number; pixelRatio?: number }
 export type ViewAction =
-  | {type:'export-ad-events'}
+  | {type:'export-ad-events'|'practice-book'|'practice-skip'|'practice-formal'|'practice-home'}
   | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'music' | 'locate' | 'rules' | 'hint' | 'energy' | 'rewards' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }

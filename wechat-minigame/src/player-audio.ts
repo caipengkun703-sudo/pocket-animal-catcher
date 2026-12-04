@@ -1,3 +1,5 @@
+import mix from '../music/mix-profile.json';
+
 /** WX native playback of the actual web player's soundtrack and pre-rendered effects. */
 export interface LocalPlayer {
   src:string; volume:number; loop:boolean;
@@ -26,7 +28,9 @@ const timing:Partial<Record<Cue,[string,number]>> = {
   click:['pick',55], bond:['pick',55], suck:['suction',130], hit:['suction',130],
   open:['shell',110], close:['shell',110], land:['shell',110], full:['complete',115]
 };
-interface Voice {player:LocalPlayer;path:string;busy:boolean;playing:boolean;started:number}
+const peakPerCue=10**(mix.normalization.ceilingDbTP/20);
+const completionPeak=10**(mix.normalization.completionCeilingDbTP/20);
+interface Voice {volume:number;peak:number;player:LocalPlayer;path:string;busy:boolean;playing:boolean;started:number}
 export class GameAudio {
   enabled=true;
   musicEnabled=true;
@@ -84,7 +88,7 @@ export class GameAudio {
       const p=this.create();
       if(!p)return;
       this.music=p;
-      p.loop=true;p.volume=.24;
+      p.loop=true;p.volume=mix.music;
       p.onPlay?.(()=>{this.record('onPlay','home.mp3');this.musicPlaying=true;if(!this.allowed||!this.musicEnabled)this.pauseMusic();});
       const stopped=()=>{this.musicPlaying=false;this.requestedAt=-Infinity;};
       p.onPause?.(()=>{this.record('onPause','home.mp3');stopped();});p.onStop?.(stopped);p.onEnded?.(stopped);
@@ -132,7 +136,7 @@ export class GameAudio {
       else return;
     }
     const p=this.create();if(!p)return;
-    const v:Voice={player:p,path,busy:false,playing:false,started:now};
+    const v:Voice={player:p,path,volume:0,peak:peakPerCue,busy:false,playing:false,started:now};
     const ended=()=>{v.busy=false;v.playing=false;};
     p.onPlay?.(()=>{this.record('onPlay',path);v.playing=true;if(!v.busy||!this.enabled||!this.allowed){try{p.stop?.();}catch{}}});
     p.onCanplay?.(()=>{
@@ -142,7 +146,7 @@ export class GameAudio {
     });
     p.onEnded?.(ended);p.onStop?.(ended);
     p.onError?.(error=>{this.discard(v);this.warn(path,error);});
-    p.loop=false;p.volume=1;
+    p.loop=false;p.volume=0;
     this.voices.push(v);
     try{p.src=path;}catch(error){this.discard(v);this.warn(path,error);return;}
     return v;
@@ -157,6 +161,15 @@ export class GameAudio {
       const v=this.voiceFor(path,['win','fail','unlock','full'].includes(cue));
       if(!v)return;
       if(v.busy)return;
+      // Reserve headroom for overlapping effects and the unchanged stereo BGM.
+      // Attenuate only if necessary. Running voices never swell when another voice ends.
+      const active=this.voices.filter(voice=>voice.busy);
+      const desired=mix.eventVolume[event];
+      v.peak=cue==='full'?completionPeak:peakPerCue;
+      const predicted=active.reduce((total,voice)=>total+voice.volume*voice.peak,desired*v.peak);
+      const scale=Math.min(1,mix.effectPeakBudget/predicted);
+      if(scale<1)for(const voice of active){voice.volume*=scale;voice.player.volume=voice.volume;}
+      v.volume=desired*scale;v.player.volume=v.volume;
       v.busy=true;v.playing=false;v.started=now;
       if(group)this.last.set(group[0],now);
       this.record('request',path);v.player.play();

@@ -9,6 +9,7 @@ import {TestVideo,rewardedAds,makeReceiptId} from './rewarded-ads';
 import type {AdScene,AdState,EconomyPresentation,Tool} from './view-model';
 declare const __WECHAT_DEV_ADS__:boolean;
 declare const __WECHAT_ENERGY__:boolean;
+import {CapturePractice,practiceCard} from './capture-practice';
 import {trialClock} from './trial-report';
 import {GameView} from './view';
 import {GalleryImages} from './gallery-images';
@@ -32,7 +33,7 @@ function startGame(host:WxPlatform) {
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const storage=wxStorage(host,development?'test-0262:':'');
-  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.28.0');
+  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.28.1');
   analytics.event('game_launch');
   host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
   host.onUnhandledRejection?.(()=>analytics.event('client_error',{kind:'promise'}));
@@ -59,6 +60,7 @@ function startGame(host:WxPlatform) {
   }},adAdapter);
   const audio=new GameAudio(host);
   const animationTime=new PresentationClock();
+  const practice=new CapturePractice(storage,analytics.event,makeReceiptId,()=>animationTime.now());
   try { audio.setEnabled(storage.get(SOUND)!=='off'); } catch { audio.setEnabled(true); }
   try { audio.setMusicEnabled(storage.get(MUSIC)!=='off'); } catch { audio.setMusicEnabled(true); }
   let screen:Screen='home',selectedId=stages[0].levelId;
@@ -103,9 +105,10 @@ function startGame(host:WxPlatform) {
         :presentation;
       cachedLedger=session.economy;tick=second;
     }
-    return {canExportAds:typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:session.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
-      canSelect:(column,row)=>session.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
-      lastAnimalId:stats.collected[stats.collected.length-1],hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
+    const board=practice.game??session;
+    return {practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+      canSelect:(column,row)=>board.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
+      lastAnimalId:stats.collected[stats.collected.length-1],hintColumn:practice.game&&practice.step===0?practice.recommended:hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
   let heartbeat:ReturnType<typeof setInterval>|undefined;
   function syncTracking(){
@@ -123,9 +126,9 @@ function startGame(host:WxPlatform) {
     let animating=view.draw(model(),display.view,now);
     if(settling&&!animationTime.paused&&!view.effectsActive(now)){
       settling=false;
-      screen=session.outcome==='win'?'win':session.rescuePending?'rescue':'lose';
+      screen=practice.game?(practice.game.outcome==='win'?'win':'lose'):session.outcome==='win'?'win':session.rescuePending?'rescue':'lose';
       audio.play(screen==='win'?'win':'lose');
-      if(screen==='win'&&session.firstCatch)audio.play('unlock');
+      if(screen==='win'&&!practice.game&&session.firstCatch)audio.play('unlock');
       animating=view.draw(model(),display.view,now);
     }
     images.endFrame();
@@ -137,7 +140,7 @@ function startGame(host:WxPlatform) {
     }
     const overBattle=['advert','get-tool','settings','energy'].includes(screen)&&modalBase==='play';
     audio.setScene(overBattle||['play','rescue','exit-confirm'].includes(screen)||screen==='advert'&&adReturn==='rescue'?'battle':'home');
-    if(!countdown&&(['home','levels','album','play','energy'].includes(screen))&&cachedEconomy?.energy.enabled&&cachedEconomy.energy.remainingMs>0){
+    if(!practice.game&&!countdown&&(['home','levels','album','play','energy'].includes(screen))&&cachedEconomy?.energy.enabled&&cachedEconomy.energy.remainingMs>0){
       countdown=setTimeout(()=>{countdown=undefined;invalidate();},1000);
     }
     if((animating||settling)&&!animationTime.paused)invalidate();
@@ -148,6 +151,19 @@ function startGame(host:WxPlatform) {
   function note(text:string) {
     toast=text;toastUntil=Date.now()+2700;
     clearTimeout(toastTimer);toastTimer=setTimeout(invalidate,2750);
+  }
+  function startPractice(origin:'first'|'book',retry=false){
+    if(retry)practice.retry();else practice.start(origin);
+    hintColumn=null;toast='';settling=false;modalBase='home';screen='play';view.resetEffects();
+  }
+  function exitPractice(skip:boolean){
+    if(!(skip?practice.skip():practice.confirmCompletion())){note('体验状态保存失败，请重试');return;}
+    if(skip&&practice.origin==='book'){practice.close();leave('home');return;}
+    const resumeOther=!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId;
+    const result=resumeOther?session.resume():session.start(stages[0].levelId);
+    if(!result.ok){note(result.message);return;}
+    if(!resumeOther)practice.formalEntered();
+    practice.close();enter(result);
   }
   function enter(action:ActionResult){
     if(!action.ok){
@@ -194,7 +210,7 @@ function startGame(host:WxPlatform) {
       case 'export-ad-events':
         void analytics.exportData('json').then(events=>{
           const timing=time.snapshot();
-          const data={format:'pocket-animal-trial',version:1,build:'0.28.0',scope:development?'internal':'official',
+          const data={format:'pocket-animal-trial',version:1,build:'0.28.1',scope:development?'internal':'official',
             timing,gameplay:session.testHistory(timing.since),events};
           const feedback=(message:string)=>{note(message);invalidate();};
           host.setClipboardData?.({data:JSON.stringify(data),success:()=>feedback('测试记录已复制'),fail:()=>feedback('复制失败，请重试')});
@@ -239,9 +255,16 @@ function startGame(host:WxPlatform) {
         catch{note('声音设置保存失败，请重试。');}
         break;
       }
-      case 'start': enter(session.start(action.levelId));break;
+      case 'practice-book':if(screen==='rules')startPractice('book');break;
+      case 'practice-skip':if(practice.game)exitPractice(true);break;
+      case 'practice-formal':if(practice.game?.outcome==='win')exitPractice(false);break;
+      case 'practice-home':practice.close();leave('home');break;
+      case 'start':
+        if(screen==='home'&&practice.shouldOffer(session.hasFormalProgress))startPractice('first');
+        else enter(session.start(action.levelId));
+        break;
       case 'resume': enter(session.resume());break;
-      case 'retry': enter(session.retry());break;
+      case 'retry':if(practice.game)startPractice(practice.origin,true);else enter(session.retry());break;
       case 'next': {
         const index=stages.findIndex(s=>s.levelId===session.entry?.levelId);
         if(index>=0&&index+1<stages.length)enter(session.start(stages[index+1].levelId));else leave('home');
@@ -257,15 +280,17 @@ function startGame(host:WxPlatform) {
       case 'detail': selectedId=action.animalId;screen='detail';toast='';break;
       case 'pick': case 'tool': {
         if(screen!=='play'||view.netBusy(animationTime.now()))return;
+        const board=practice.game??session;
+        if(practice.game&&action.type==='tool')return;
         if(action.type==='tool'&&session.stats.inventory[action.tool]<=0){
           requestedTool=action.tool;modalBase='play';screen='get-tool';break;
         }
         if(action.type==='tool'&&(action.tool==='extra'||action.tool==='net')&&view.effectsActive(animationTime.now())){
           note('请等本次捕捉完成');break;
         }
-        const before=session.runtime;
+        const before=board.runtime;
         if(action.type==='pick'&&(!before||!view.hasRoom(before,action.column,action.row,animationTime.now())))return;
-        const result=action.type==='pick'?session.pick(action.column,action.row):session.tool(action.tool);
+        const result=action.type==='pick'?(practice.game?practice.pick(action.column,action.row):session.pick(action.column,action.row)):session.tool(action.tool);
         if(!result.ok){
           const ball=action.type==='pick'?before?.queue[action.column]?.[action.row]:null;
           let detail='';
@@ -279,18 +304,18 @@ function startGame(host:WxPlatform) {
         }
         hintColumn=null;toast='';
         if(action.type==='tool'&&(action.tool==='undo'||action.tool==='net'))view.resetEffects();
-        if(action.type==='pick'&&before&&session.runtime)view.animatePick(before,session.runtime,result.events,animationTime.now());
+        if(action.type==='pick'&&before&&board.runtime)view.animatePick(before,board.runtime,result.events,animationTime.now());
         else {
           if(result.net)view.animateNet(result.net.pixels,result.net.color,animationTime.now());
           view.animate(result.events,animationTime.now());
         }
         if(action.type==='tool')audio.play('tool');
         else {
-          const paired=before&&session.runtime&&before.queue.flat().length-session.runtime.queue.flat().length===2;
+          const paired=before&&board.runtime&&before.queue.flat().length-board.runtime.queue.flat().length===2;
           audio.play(paired?'bond':'tap');
         }
         if(result.message)note(result.message);
-        if(session.outcome==='win'||session.outcome==='lose')settling=true;
+        if(board.outcome==='win'||board.outcome==='lose')settling=true;
         break;
       }
     }

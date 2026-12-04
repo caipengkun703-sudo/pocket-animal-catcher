@@ -4,6 +4,7 @@ import {BoardTexture,type LayerFactory} from './board-texture';
 import {drawSymbol} from './web-symbols';
 import {fitPage} from './layout';
 import {webBattleLayout} from './web-layout';
+import {guide} from './capture-practice';
 import {CardList} from './card-list';
 import {CaptureTimeline,drawCaptureMotion,type CaptureCue} from './capture-timeline';
 import {NetMotion} from './net-motion';
@@ -33,6 +34,7 @@ const toolbarColors=[['#eaf8ed','#b5d7be','#395d43'],['#f3eaff','#d5bcec','#7554
 export class GameView {
   private ctx:Ctx;
   private lookup:PictureLookup;
+  private safeCenterY=0;
   private frame=fitPage({width:360,height:650,left:0,right:0,top:0,bottom:0});
   private ratio=1;
   private w=360;
@@ -96,13 +98,13 @@ export class GameView {
   private front(m:ViewModel){return {c:this.ctx,w:this.w,h:this.h,target:this.target,picture:this.picture,m};}
   draw(m:ViewModel,v:Viewport,now:number){
     if(!m.runtime&&this.queueInfo)this.releaseResources();
-    this.frame=fitPage(v);this.ratio=v.pixelRatio||this.ctx.canvas?.width/v.width||1;
+    this.frame=fitPage(v);this.safeCenterY=v.height/2-this.frame.y;this.ratio=v.pixelRatio||this.ctx.canvas?.width/v.width||1;
     this.w=360*this.frame.scale;this.h=this.frame.h*this.frame.scale;this.targets=[];
     const c=this.ctx,fg=!['play','lose','win','rescue','exit-confirm'].includes(m.screen)&&m.modalBase!=='play'&&m.modalBase!=='rescue';
     c.fillStyle=fg?vertical(c,0,v.height,'#c5f2e1','#f8f3d5'):'#e7f4e6';c.fillRect(0,0,v.width,v.height);
     c.save();c.translate(this.frame.x,this.frame.y);
     if(this.current!==m.screen){this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
-    const a=m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
+    const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
     let active=false;
     if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
     else switch(m.screen){
@@ -238,14 +240,19 @@ export class GameView {
     const captured=total-(grid===visual.grid?visual.remaining:grid.reduce((n,k)=>n+Number(k>=0),0));
     const hy=g.tiny?3:7,small=w<345;
     const front=this.front(m);
+    if(m.practice){
+      label(c,'口袋动物捕捉',8,hy+16,16,'#234337',750);
+      this.button(rect(w-90,hy,81,32),'跳过试玩',{type:'practice-skip'});
+    }else{
     energyBadge(front,rect(8,hy,72,32),true);
     const titleSize=Math.max(9,Math.min(17,(w-235)/6));
     label(c,'口袋动物捕捉',85,hy+16,titleSize,'#234337',750);
     this.button(rect(w-147,hy,54,32),'⌂ 首页',{type:'home'});
     this.button(rect(w-87,hy,42,32),'重开',{type:'retry'});
     headerIcon(front,rect(w-39,hy,32,32),'settings');
+    }
     surface(c,g.field,13,'#fffef6','#ced9c7');
-    label(c,'第 '+a.level.order+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
+    label(c,m.practice?'捕捉体验 · 小鸡':'第 '+a.level.order+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
     label(c,captured+' / '+total+' 像素',inner+innerWidth,g.field.y+panelPad+8,11,'#506457',400,'right');
     surface(c,rect(inner,g.field.y+panelPad+21,innerWidth,4),2,'#d8dfce');
     if(captured>0)surface(c,rect(inner,g.field.y+panelPad+21,innerWidth*captured/total,4),2,'#56856a');
@@ -264,6 +271,13 @@ export class GameView {
       c.save();c.setLineDash?.([4,3]);surface(c,rect(inner,ry-g.ballRadius-3,innerWidth,2*g.ballRadius+6),12,'#e5f3f1','#6a969c');c.restore();
       label(c,'救援区',inner+8,ry,12,'#285e60',650);drawSlots(g.rescueSlots,visual.rescueSlots);
     }
+    if(m.practice){
+      surface(c,g.toolPanel,13,'#fff9e9','#dfd5aa');
+      const at=center(g.toolPanel),text=guide[m.practice.step];
+      label(c,text,at.x,at.y,Math.min(15,(g.toolPanel.w-22)/text.length),'#315640',650,'center');
+      const focus=m.practice.step===1?g.boardRim:m.practice.step===3?g.zone:null;
+      if(focus){c.save();c.strokeStyle='#d6a742';c.lineWidth=2;roundPath(c,focus.x,focus.y,focus.w,focus.h,6);c.stroke();c.restore();}
+    }else{
     surface(c,g.toolPanel,13,'#fffef6','#ced9c7');if(!g.compact)label(c,'道具',inner,g.toolPanel.y+panelPad+6,11,'#234337',700);
     for(const [i,t] of g.tools.entries()){
       const tool=tools[i],colors=toolbarColors[i],disabled=m.inventory[tool]===0||(tool==='undo'&&captured===0&&!r.slots.some(Boolean));
@@ -271,6 +285,7 @@ export class GameView {
       surface(c,t,9,colors[0],m.grabMode&&tool==='grab'?'#f0ad30':colors[1],2);
       const p=center(t);if(w>380)drawSymbol(c,tool,p.x-15,p.y-6,15);label(c,toolNames[i],p.x+(w>380?8:0),p.y-6,11,colors[2],800,'center');
       label(c,'库存 '+m.inventory[tool],p.x,p.y+9,10,colors[2],500,'center');c.restore();this.target(t,{type:'tool',tool});
+    }
     }
     surface(c,g.queuePanel,13,'#fffef6','#ced9c7');
     label(c,'捕捉球',inner,g.queuePanel.y+panelPad+7,12,'#234337',700);
@@ -286,7 +301,7 @@ export class GameView {
       c.save();if(!can)c.globalAlpha=.60;
       if(can||ball.bond){c.beginPath();c.arc(p.x,p.y,g.ballRadius+(can?3:1),0,Math.PI*2);c.lineWidth=can?2:1.5;c.strokeStyle=can?'#83a68a':'#e7c47f';c.stroke();}
       this.spheres.draw(c,p.x,p.y,g.ballRadius,a.level.palette[ball.c],ball.n,this.ratio);
-      if(row===0&&col===m.hintColumn){c.beginPath();c.arc(p.x,p.y,g.ballRadius+5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#e6b94d';c.stroke();}
+      if(row===0&&(col===m.hintColumn||m.practice?.step===2&&can)){c.beginPath();c.arc(p.x,p.y,g.ballRadius+5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#e6b94d';c.stroke();}
       c.restore();
       visible?.set(ball.id,{...p,id:ball.id,r:g.ballRadius});if(room)this.target(box,{type:'pick',column:col,row});
     }
@@ -301,8 +316,10 @@ export class GameView {
       surface(c,rect(x-9,y-6,18,12),5,'#fff4cf','#855020',1);
       label(c,partnerMarker(from,to),x,y+1,9,'#613d17',700,'center');
     }
+    if(!m.practice){
     label(c,m.grabMode?'随手拿：选择可见捕捉球':visual.active?'捕捉中 · 可继续选择':'选择合适颜色的捕捉球',8,g.footer+15,11,'#234337',700);
     this.button(rect(w-64,g.footer,56,30),'提示',{type:'hint'},'#fff','#273a30',12);
+    }
     drawCaptureMotion(c,visual,{...g,width:a.level.board.width,height:a.level.board.height},a.level.palette,webBall);
     this.net.draw(c,g.board,a.level.board.width,a.level.board.height,a.level.palette,now,()=>this.sound?.('capture'));
     return visual.active||this.net.active(now);
@@ -322,11 +339,23 @@ export class GameView {
     const {ctx:c,w,h}=this;this.battle(m,a,now);this.targets=[];
     surface(c,rect(0,0,w,h),0,'rgba(20,36,29,.80)');
     const win=m.screen==='win',fresh=win&&m.firstCatch,width=Math.min(350,w*.92),height=fresh?Math.min(448,h-22):win?225:187;
-    const x=(w-width)/2,y=(h-height)/2,mid=w/2;
+    const x=(w-width)/2,mid=w/2;
+    const y=m.practice?Math.max(0,Math.min(h-height,this.safeCenterY-height/2)):(h-height)/2;
     surface(c,rect(x,y,width,height),18,'#fffdf4',win?'#bcccb6':'#bd6256');
     if(win){drawSymbol(c,'celebrate',mid,y+32,32);}
     else{c.save();c.translate(mid,y+32);c.beginPath();c.moveTo(-2,13);c.bezierCurveTo?.(-23,-2,-14,-19,-2,-9);c.lineTo(2,-4);c.lineTo(-2,0);c.lineTo(3,4);c.closePath();c.fillStyle='#bd6256';c.fill();c.beginPath();c.moveTo(4,11);c.lineTo(6,4);c.lineTo(2,0);c.lineTo(6,-5);c.bezierCurveTo?.(20,-20,25,-1,4,11);c.fill();c.restore();}
     label(c,fresh?'新动物解锁！':win?'捕捉成功！':'挑战失败！',mid,y+61,23,'#273a30',900,'center');
+    if(m.practice){
+      this.paragraph(win?'你已经掌握捕捉技巧，快去收集更多动物吧！':'再试一次，先选底部同色的球。',y+98,width-42,14);
+      const by=y+height-62,gap=10,two=!win||m.practice.book;
+      const bw=two?(width-38-gap)/2:width-48;
+      this.button(rect(two?x+19:mid-bw/2,by,bw,44),win?(m.practice.resumeOther?'继续上次挑战':'开始正式挑战'):'免费重新体验',
+        {type:win?'practice-formal':'retry'},'#397658','#fff',14,'#397658');
+      if(two)this.button(rect(x+19+bw+gap,by,bw,44),win?'返回首页':'跳过试玩',{type:win?'practice-home':'practice-skip'});
+      if(win){this.revealAt??=now;const t=Math.min(1,(now-this.revealAt)/580);
+        if(t<1){for(const side of [-1,1])star(c,mid+side*(34+12*t),y+33-9*t,5*Math.sin(Math.PI*t),'#e6af3c');return true;}}
+      return false;
+    }
     this.paragraph(fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':'捕捉槽位已满。',y+96,width-42,14);
     let animating=false;
     if(fresh){

@@ -1,0 +1,45 @@
+{
+  "browser": "158.0.8127.107",
+  "level": "expert-animal-domestic-001",
+  "environment": "Windows desktop Chrome; production Web and compiled game.js on emulated wx APIs",
+  "cases": [
+    {
+      "platform": "web",
+      "capacity": 5,
+      "blockedTaps": 4,
+      "queued": false,
+      "freshTapAccepted": true,
+      "animationPlaybackRate": 0.35
+    },
+    {
+      "platform": "wechat",
+      "capacity": 5,
+      "blockedTaps": 4,
+      "queued": false,
+      "freshTapAccepted": true,
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263.1-ui\\wechat-minigame\\dist/game.js",
+        "sha256": "e9d38f78134461569fed87a86a3d7e215e3d8a2d3a61cfdb06ad5c238f4907d3"
+      }
+    },
+    {
+      "platform": "web",
+      "capacity": 6,
+      "blockedTaps": 4,
+      "queued": false,
+      "freshTapAccepted": true,
+      "animationPlaybackRate": 0.35
+    },
+    {
+      "platform": "wechat",
+      "capacity": 6,
+      "blockedTaps": 4,
+      "queued": false,
+      "freshTapAccepted": true,
+      "binary": {
+        "file": "D:\\AnimalCatcher\\v0263.1-ui\\wechat-minigame\\dist/game.js",
+        "sha256": "e9d38f78134461569fed87a86a3d7e215e3d8a2d3a61cfdb06ad5c238f4907d3"
+      }
+    }
+  ]
+}
