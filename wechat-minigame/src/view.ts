@@ -102,6 +102,11 @@ export class GameView {
     this.w=360*this.frame.scale;this.h=this.frame.h*this.frame.scale;this.targets=[];
     const c=this.ctx,fg=!['play','lose','win','rescue','exit-confirm'].includes(m.screen)&&m.modalBase!=='play'&&m.modalBase!=='rescue';
     c.fillStyle=fg?vertical(c,0,v.height,'#c5f2e1','#f8f3d5'):'#e7f4e6';c.fillRect(0,0,v.width,v.height);
+    if(m.screen==='home'||(m.modalBase==='home'&&['settings','rules','energy','advert'].includes(m.screen))){
+      const end=this.frame.y+86;
+      c.fillStyle='#d6efdf';c.fillRect(0,0,v.width,end);
+      if(end<v.height){c.fillStyle=vertical(c,end,v.height-end,'#d6efdf','#f8f3d5');c.fillRect(0,end,v.width,v.height-end);}
+    }
     c.save();c.translate(this.frame.x,this.frame.y);
     if(this.current!==m.screen){this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
     const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];

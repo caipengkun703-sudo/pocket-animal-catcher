@@ -2,13 +2,27 @@
 // keep the same subjects and colors without depending on a phone's emoji font.
 import {circle,line,roundPath,type Ctx} from './paint';
 
-type SymbolName='energy'|'map'|'book'|'paw'|'settings'|'undo'|'extra'|'grab'|'net'|'celebrate';
+type SymbolName='homeBolt'|'homeBook'|'homeGear'|'energy'|'map'|'book'|'paw'|'settings'|'undo'|'extra'|'grab'|'net'|'celebrate';
 export function drawSymbol(c:Ctx,name:SymbolName,x:number,y:number,size:number) {
   c.save();c.translate(x,y);c.scale(size/20,size/20);c.lineJoin='round';c.lineCap='round';c.lineWidth=1.2;
   const path=(points:number[][],fill:string,edge?:string)=>{
     c.beginPath();c.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))c.lineTo(p[0],p[1]);c.closePath();c.fillStyle=fill;c.fill();if(edge){c.strokeStyle=edge;c.stroke();}
   };
   switch(name) {
+    case 'homeBolt':
+      path([[1,-9],[-8,2],[-1,2],[-3,9],[8,-3],[1,-3],[3,-9]],'#fffaf0','#d89b27');break;
+    case 'homeBook':{
+      c.strokeStyle='#8296b3';c.lineWidth=1.8;
+      for(const direction of [-1,1]){
+        c.save();c.scale(direction,1);c.beginPath();c.moveTo(0,-4);c.quadraticCurveTo(4,-7,8.5,-6.7);
+        c.lineTo(8.5,6);c.quadraticCurveTo(4,5.4,0,8);c.closePath();c.stroke();c.restore();
+      }break;
+    }
+    case 'homeGear':{
+      const points:number[][]=[];
+      for(let i=0;i<36;i++){const angle=i*Math.PI/18,r=[7.1,7.1,8.9,9.2,8.9,7.1][i%6];points.push([Math.cos(angle)*r,Math.sin(angle)*r]);}
+      c.lineWidth=1.8;path(points,'#fffaf0','#9581b1');c.beginPath();c.arc(0,0,2.6,0,Math.PI*2);c.stroke();break;
+    }
     case 'energy':
       path([[1,-9],[-6,2],[-1,2],[-3,9],[7,-3],[2,-3],[4,-9]],'#edbd53','#aa822f');break;
     case 'map':

@@ -31,10 +31,14 @@ function installClubProbe(){
   };
   wx.createGameClubButton=options=>{
     state.created++;state.style=options.style;
-    return {style:options.style,onTap(f){state.tap=f;},
-      show(){state.visible=true;state.events.push('show');},
-      hide(){state.visible=false;state.events.push('hide');},
-      destroy(){state.visible=false;state.events.push('destroy');}};
+    const icon=document.createElement('img');icon.src=options.image;
+    icon.alt='游戏圈';icon.style.position='fixed';document.body.append(icon);
+    const update=r=>Object.assign(icon.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    update(options.style);
+    return {style:new Proxy(options.style,{set(obj,key,value){obj[key]=value;update(obj);return true;}}),onTap(f){state.tap=f;icon.onclick=f;},
+      show(){state.visible=true;icon.hidden=false;state.events.push('show');},
+      hide(){state.visible=false;icon.hidden=true;state.events.push('hide');},
+      destroy(){state.visible=false;icon.remove();state.events.push('destroy');}};
   };
 }
 const output=resolve('docs/v0290'),report={environment:'Chromium Canvas host with native widget and lifecycle test doubles',touches:[],screens:[],errors:[],checks:[]};
@@ -52,13 +56,16 @@ try{
   };
   const headerTap=async(which)=>{
     const {left,top,width,height}=await page.evaluate(()=>({...clubProbe.style}));
-    await page.touchscreen.tap(left+(width+8)*which+width/2,top+height/2);
+    await page.touchscreen.tap(left+(width+10)*which+width/2,top+height/2);
   };
   const assets=async()=>{
     const save=await host.saved();assert(save?.player && save.economy);
     return {player:save.player,inventory:save.economy.inventory,energy:save.economy.energy.value,settlements:save.settlements};
   };
   await host.label('开始捕捉');
+  await page.locator('img[alt="游戏圈"]').evaluate(img=>img.decode());
+  const iconTop=await page.evaluate(()=>clubProbe.style.top);
+  await page.screenshot({path:resolve(output,'home-toolbar.png'),clip:{x:0,y:Math.round(iconTop-10),width:390,height:86}});
   const playerBefore=await assets();
   assert(Object.hasOwn(playerBefore.player.completed,first.levelId));
   assert(Object.hasOwn(playerBefore.player.unlocked,first.animalId));
@@ -66,7 +73,8 @@ try{
   await shown(true,'首页仅创建一次');
   await headerTap(1);await host.tap('关闭');
   await page.waitForFunction(()=>clubProbe.playing.music>0);
-  await page.evaluate(()=>{clubProbe.tap();clubProbe.interrupt();testProbe.hide.forEach(f=>f());});await shown(false,'退后台隐藏入口');
+  await page.locator('img[alt="游戏圈"]').tap({position:{x:22,y:61}});
+  await page.evaluate(()=>{clubProbe.interrupt();testProbe.hide.forEach(f=>f());});await shown(false,'退后台隐藏入口');
   assert(await page.evaluate(()=>clubProbe.musicPauses>0));
   const paused=await page.evaluate(()=>clubProbe.musicPlays);
   const playedBefore=await page.evaluate(()=>({...clubProbe.playing}));

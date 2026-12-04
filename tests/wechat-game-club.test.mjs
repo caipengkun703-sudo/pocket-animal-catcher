@@ -61,7 +61,7 @@ for(const [width,height,top,bottom,left,right,dpr] of [
     assert.equal(actual.x,club.x+left+(width-left-right-fitWidth)/2);
     assert.equal(actual.y,club.y+top+((height-top-bottom)-Math.min(815,(height-top-bottom)/scale)*scale)/2);
     assert(actual.y>=top && actual.y+actual.h<=height-bottom);
-    assert.equal(actual.w,book.w);assert.equal(actual.h,settings.h);
+    assert.equal(actual.w,book.w);assert.equal(actual.h,settings.h*72/45);
     assert.deepEqual(actual,gameClubWindowRect({...view,pixelRatio:1}));
   });
 }

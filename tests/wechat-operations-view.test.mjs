@@ -131,11 +131,11 @@ test('微信首页双图标等大并列，局内和首页仅在独立设置弹�
   const {draw,view,labels}=mounted();
   const home=draw('home');
   assert.equal(home.length,6);
-  assert.ok(labels.includes('口袋动物捕捉')&&!labels.includes('设置')&&!labels.includes('玩法说明'));
+  assert.ok(labels.includes('口袋动物捕捉')&&labels.includes('玩法')&&labels.includes('设置')&&!labels.includes('玩法说明'));
   const region=name=>view.regions.find(r=>r.action.type===name);
   const book=region('rules'),gear=region('settings'),energy=region('energy');
   assert.ok(energy.x+energy.w<book.x);assert.ok(book.w>=44&&book.h>=44);
-  assert.equal(book.w,gear.w);assert.equal(book.h,gear.h);assert.equal(book.y,gear.y);assert.equal(gear.x-book.x-book.w,8);
+  assert.equal(book.w,gear.w);assert.equal(book.h,gear.h);assert.equal(book.y,gear.y);assert.equal(gear.x-book.x-book.w,10);
   for(const base of ['home','play']){
     const baseActions=draw(base);
     assert.ok(baseActions.some(a=>a.type==='settings')&&baseActions.some(a=>a.type==='energy'));

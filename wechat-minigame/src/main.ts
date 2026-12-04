@@ -21,6 +21,8 @@ import {usesVisibleBonds} from '../../packages/visible-bonds/index.mjs';
 import type {ViewAction, ViewModel, Screen, AnimalCard} from './view-model';
 
 declare const wx: WxPlatform;
+declare const __CLUB_AUDIO_CHECK__:boolean;
+import {audioCheckText} from './club-audio-check';
 const SOUND='animal-catcher.wechat.preferences.sound.v1';
 const MUSIC='animal-catcher.wechat.preferences.music.v1';
 
@@ -111,7 +113,7 @@ function startGame(host:WxPlatform) {
     }
     const board=practice.game??session;
     const gameClubShown=gameClub.sync(visible && screen==='home'?gameClubWindowRect(display.view):null);
-    return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:(typeof __CLUB_AUDIO_CHECK__!=='undefined'&&__CLUB_AUDIO_CHECK__)||typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>board.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn:practice.game&&practice.step===0?practice.recommended:hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
@@ -213,6 +215,9 @@ function startGame(host:WxPlatform) {
     if(!['pick','tool','sound'].includes(action.type))audio.play('click');
     switch(action.type){
       case 'export-ad-events':
+        if(typeof __CLUB_AUDIO_CHECK__!=='undefined' && __CLUB_AUDIO_CHECK__){
+          host.showModal?.({title:'游戏圈声音诊断',content:audioCheckText(audio.clubAudioReport(),audio.musicEnabled,audio.enabled),showCancel:false});break;
+        }
         void analytics.exportData('json').then(events=>{
           const timing=time.snapshot();
           const data={format:'pocket-animal-trial',version:1,build:'0.29.0',scope:development?'internal':'official',

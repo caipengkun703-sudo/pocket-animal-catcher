@@ -33,20 +33,37 @@ export function energyBadge(s:Front,r:Rect,compact=false){
   }
 }
 export function frontHeader(s:Front){
-  const {energy,club,book,settings}=homeHeaderLayout(s.w,s.m.screen==='home' && !!s.m.gameClubShown);
-  energyBadge(s,energy,energy.w<120);
-  if(club)surface(s.c,club,12,'#fffaf2','#b1ccb6',1,'#b3d6b7',2);
-  headerIcon(s,book,'book');
-  headerIcon(s,settings,'settings');
+  const w=s.w;
+  energyBadge(s,box(12,6,Math.min(151,w-130),44));
+  headerIcon(s,box(w-108,6,44,44),'book');
+  headerIcon(s,box(w-56,6,44,44),'settings');
 }
 export function homeScreen(s:Front){
-  const {c,w,h,m}=s;frontHeader(s);
+  const {c,w,h,m}=s;
+  const header=homeHeaderLayout(w,m.screen==='home' && !!m.gameClubShown);
+  const power=m.economy?.energy;
+  if(power){
+    const r=header.energy,cy=r.y+r.h/2,remaining=power.enabled&&power.remainingMs>0;
+    surface(c,r,15,'#fffaf0');
+    const narrow=r.w<90;
+    drawSymbol(c,'homeBolt',r.x+(narrow?13:20),cy,18);
+    centered(c,power.enabled?power.value+'/'+power.maximum:'免费',r.x+r.w/2,cy-(remaining?7:0),narrow?14:17,'#242821',700);
+    if(remaining)centered(c,recoveryTime(power.remainingMs),r.x+r.w/2,cy+12,narrow?8:9,'#506a55',500);
+    if(power.enabled){centered(c,'+',r.x+r.w-15,cy,18,'#60806a',500);s.target(r,{type:'energy'});}
+  }
+  for(const kind of ['book','settings'] as const){
+    const r=header[kind],cx=r.x+r.w/2;
+    surface(c,r,r.w/3,'#fffaf0');
+    drawSymbol(c,kind==='book'?'homeBook':'homeGear',cx,r.y+r.h/2,r.w*.49);
+    centered(c,kind==='book'?'玩法':'设置',cx,r.y+r.h*60.5/45,r.w/3,'#486650',500);
+    s.target({...r,h:r.h*72/45},{type:kind==='book'?'rules':'settings'});
+  }
   const stage=(m.resumable?m.cards.find(a=>a.levelId===m.resumeLevelId):undefined)??m.cards.find(a=>a.unlocked&&!a.completed)??m.cards[m.cards.length-1];
   const captured=m.cards.filter(x=>x.collected),featured=captured.find(x=>x.animalId===m.lastAnimalId)??captured[captured.length-1]??stage;
   const x=12,width=w-2*x,mid=w/2,gap=12,frameGap=18;
   const btnH=h<510?45:52,size=Math.min(42,w*.093);
   const titleInset=Math.min(44,w*.11),artInset=titleInset+size*.65+8;
-  const actionsH=frameGap+btnH*2+gap,topClear=62,bottomClear=12,artPadding=15;
+  const actionsH=frameGap+btnH*2+gap,topClear=86,bottomClear=12,artPadding=15;
   const side=Math.max(0,Math.min(w*.66,h-topClear-bottomClear-actionsH-artInset-artPadding));
   const cardH=artInset+side+artPadding;
   const top=topClear+Math.max(0,(h-topClear-bottomClear-cardH-actionsH)/2);

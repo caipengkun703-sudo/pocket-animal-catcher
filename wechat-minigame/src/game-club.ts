@@ -12,24 +12,24 @@ interface NativeButton {
   onTap?(callback:()=>void):void;
 }
 export interface GameClubHost {
-  createGameClubButton?(options:{type:'image'; icon:'green'; style:ButtonStyle}):NativeButton;
+  createGameClubButton?(options:{type:'image'; icon:'green'; image:string; style:ButtonStyle}):NativeButton;
 }
 
 export function homeHeaderLayout(width:number, includeClub:boolean) {
-  const gap=includeClub && width<250?4:8;
-  const side=includeClub?Math.min(44,Math.max(20,Math.floor((width-24-3*gap-78)/3))):44;
-  const right=width-12;
-  const tile=(index:number):Rect=>({x:right-side-index*(side+gap),y:6,w:side,h:side});
+  const gap=width<250?4:10;
+  const side=Math.min(45,Math.max(20,Math.floor((width-20-3*gap-78)/(includeClub?3:2))));
+  const right=width-10;
+  const tile=(index:number):Rect=>({x:right-side-index*(side+gap),y:10,w:side,h:side});
   const settings=tile(0), book=tile(1), candidate=tile(2);
   const club=includeClub && candidate.x>=76 ? candidate : null;
-  const energy:Rect={x:12,y:6,w:Math.min(151,(club??book).x-gap-12),h:side};
+  const energy:Rect={x:10,y:21,w:Math.min(97,(club??book).x-gap-10),h:49};
   return {club,book,settings,energy};
 }
 
 export function gameClubWindowRect(view:Viewport):Rect|null {
   const frame=fitPage(view);
   const tile=homeHeaderLayout(PAGE_WIDTH*frame.scale,true).club;
-  return tile && {...tile,x:tile.x+frame.x,y:tile.y+frame.y};
+  return tile && {...tile,x:tile.x+frame.x,y:tile.y+frame.y,h:tile.h*72/45};
 }
 
 // WeChat owns navigation and hit testing. Canvas only paints the matching tile.
@@ -49,8 +49,8 @@ export class HomeGameClub {
         return false;
       }
       if(!this.button){
-        this.button=this.host.createGameClubButton({type:'image',icon:'green',
-          style:{left:rect.x,top:rect.y,width:rect.w,height:rect.h,backgroundColor:'#fffaf2',borderRadius:12}});
+        this.button=this.host.createGameClubButton({type:'image',icon:'green',image:'assets/ui/game-club-home.png',
+          style:{left:rect.x,top:rect.y,width:rect.w,height:rect.h,backgroundColor:'rgba(0,0,0,0)',borderRadius:0}});
         this.button.onTap?.(this.onGesture);
       } else if(!this.previous || rect.x!==this.previous.x || rect.y!==this.previous.y ||
                 rect.w!==this.previous.w || rect.h!==this.previous.h){
