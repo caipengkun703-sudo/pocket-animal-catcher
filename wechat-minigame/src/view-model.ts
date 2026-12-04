@@ -28,6 +28,7 @@ export interface EconomyPresentation {
 }
 export interface ViewModel {
   screen: Screen;
+  gameClubShown?:boolean;
   practice?:{card:AnimalCard;step:number;book:boolean;resumeOther:boolean};
   cards: AnimalCard[];
   /** Active level or animal detail ID; the first card is used when absent. */

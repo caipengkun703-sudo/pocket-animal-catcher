@@ -1,3 +1,4 @@
+import {homeHeaderLayout} from './game-club';
 import {drawSymbol} from './web-symbols';
 import {label, type Ctx} from './paint';
 import {surface,webButton} from './web-paint';
@@ -32,10 +33,11 @@ export function energyBadge(s:Front,r:Rect,compact=false){
   }
 }
 export function frontHeader(s:Front){
-  const {w}=s,y=6,side=44,gap=8,right=12;
-  energyBadge(s,box(12,y,Math.min(151,w-130),side));
-  headerIcon(s,box(w-right-2*side-gap,y,side,side),'book');
-  headerIcon(s,box(w-right-side,y,side,side),'settings');
+  const {energy,club,book,settings}=homeHeaderLayout(s.w,s.m.screen==='home' && !!s.m.gameClubShown);
+  energyBadge(s,energy,energy.w<120);
+  if(club)surface(s.c,club,12,'#fffaf2','#b1ccb6',1,'#b3d6b7',2);
+  headerIcon(s,book,'book');
+  headerIcon(s,settings,'settings');
 }
 export function homeScreen(s:Front){
   const {c,w,h,m}=s;frontHeader(s);

@@ -9,7 +9,7 @@ const adsFailed = {...ad, stage:oneOf('load-failed','play-failed')};
 const energy = {amount:int, reason:oneOf('natural','ad-energy','sign-in','milestone','lost','exited')};
 export const SCOPES = Object.freeze(['official','internal','preview','history']);
 const fields = {
-  game_launch:{}, game_exit:{}, game_background:{}, game_foreground:{}, album_visit:{},
+  game_launch:{}, game_exit:{}, game_background:{}, game_foreground:{}, game_club_tap:{}, album_visit:{},
   practice_enter:{origin:oneOf('first','book')},practice_complete:{origin:oneOf('first','book'),elapsedMs:int},
   practice_fail:{origin:oneOf('first','book')},practice_skip:{origin:oneOf('first','book')},
   practice_retry:{origin:oneOf('first','book')},practice_first_level:{origin:oneOf('first','book')},

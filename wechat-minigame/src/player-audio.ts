@@ -3,7 +3,7 @@ import mix from '../music/mix-profile.json';
 /** WX native playback of the actual web player's soundtrack and pre-rendered effects. */
 export interface LocalPlayer {
   src:string; volume:number; loop:boolean;
-  paused?:boolean; obeyMuteSwitch?:boolean;
+  paused?:boolean; obeyMuteSwitch?:boolean; currentTime?:number; startTime?:number;
   play():void; pause():void; stop?():void; seek?(position:number):void; destroy():void;
   onPlay?(fn:()=>void):void; onPause?(fn:()=>void):void; onStop?(fn:()=>void):void;
   onCanplay?(fn:()=>void):void; onEnded?(fn:()=>void):void; onError?(fn:(error:unknown)=>void):void;
@@ -13,7 +13,7 @@ declare const GameGlobal:Record<string,unknown>;
 interface NativeAudioHost {
   getStorageSync?:(key:string)=>unknown;
   createInnerAudioContext?:()=>LocalPlayer;
-  setInnerAudioOption?:(options:{obeyMuteSwitch:boolean; fail:(error:unknown)=>void})=>void;
+  setInnerAudioOption?:(options:{obeyMuteSwitch:boolean; success?:()=>void; fail:(error:unknown)=>void})=>void;
   onAudioInterruptionBegin?:(fn:()=>void)=>void;
   onAudioInterruptionEnd?:(fn:()=>void)=>void;
 }
@@ -37,6 +37,30 @@ export class GameAudio {
   private hidden=false;
   private interrupted=false;
   private advert=false;
+  private clubVisit:'away'|'returned'|null=null;
+  private musicPosition=0;
+  private resumeTimer?:ReturnType<typeof setTimeout>;
+  private clubTrace?:{since:number;events:AudioTrace[]};
+  clubAudioReport(){return this.clubTrace?.events.slice()??[];}
+  private stopResumeCheck(){clearTimeout(this.resumeTimer);this.resumeTimer=undefined;}
+  private checkResume(attempt=0,previousTime=this.music?.currentTime){
+    this.stopResumeCheck();
+    if(!this.allowed || !this.musicEnabled || attempt>=4)return;
+    this.resumeTimer=setTimeout(()=>{
+      this.resumeTimer=undefined;
+      if(!this.allowed || !this.musicEnabled)return;
+      const p=this.music,time=p?.currentTime;
+      const moving=typeof time==='number' && typeof previousTime==='number' && Math.abs(time-previousTime)>.03;
+      this.record('resume-check',undefined,typeof time==='number'?Math.round(time*1000):'unavailable');
+      if(moving || (time===undefined && this.musicPlaying && p?.paused!==true)){
+        if(this.clubVisit==='returned')this.clubVisit=null;
+        return;
+      }
+      if(attempt===1)this.replaceClubPlayers();
+      this.requestedAt=-Infinity;this.musicPlaying=false;
+      this.syncMusic();this.checkResume(attempt+1,time);
+    },[320,680,1100,1600][attempt]);
+  }
   private unlocked=false;
   private music?:LocalPlayer;
   private requestedAt=-Infinity;
@@ -47,6 +71,9 @@ export class GameAudio {
   private trace?:AudioTrace[];
   private traceSince=0;
   private record(event:string,file?:string,code?:string|number){
+    if(this.clubTrace && this.clubTrace.events.length<60){
+      this.clubTrace.events.push({ms:this.now()-this.clubTrace.since,event,file,code});
+    }
     if(!this.trace)return;
     if(this.trace.length===80)this.trace.shift();
     this.trace.push({ms:this.now()-this.traceSince,event,file,code});
@@ -59,13 +86,23 @@ export class GameAudio {
         scope.__animalCatcherAudioTrace=this.trace;this.record('init');
       }
     }catch{/* Private diagnostics are optional when storage is unavailable. */}
+    this.configureSession();
     try {
-      host.setInnerAudioOption?.({obeyMuteSwitch:false,fail:error=>this.warn('option',error)});
-    }catch(error){this.warn('option',error);}
-    try {
-      host.onAudioInterruptionBegin?.(()=>{this.record('interruption-begin');this.interrupted=true;this.pauseAll();});
-      host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;this.syncMusic();});
+      host.onAudioInterruptionBegin?.(()=>{
+        this.stopResumeCheck();this.record('interruption-begin');this.interrupted=true;this.pauseAll();
+        // Some hosts deliver the native panel's interruption after foregrounding.
+        // Give hide/end a chance to arrive before retrying this specific return.
+        if(this.clubVisit==='returned' && !this.hidden && !this.advert)
+          this.resumeTimer=setTimeout(()=>{if(this.clubVisit==='returned'&&!this.hidden&&!this.advert)this.restoreClubAudio();},700);
+      });
+      host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;
+        if(this.clubVisit==='away'&&!this.hidden)this.restoreClubAudio();
+        this.syncMusic();});
     } catch(error){this.warn('session',error);}
+  }
+  private configureSession(){
+    try{this.host.setInnerAudioOption?.({obeyMuteSwitch:false,success:()=>this.record('audio-option-ready'),fail:error=>this.warn('option',error)});}
+    catch(error){this.warn('option',error);}
   }
   private warn(key:string,error:unknown){
     const code=(error as {errCode?:number}|null)?.errCode;
@@ -89,11 +126,12 @@ export class GameAudio {
       if(!p)return;
       this.music=p;
       p.loop=true;p.volume=mix.music;
-      p.onPlay?.(()=>{this.record('onPlay','home.mp3');this.musicPlaying=true;if(!this.allowed||!this.musicEnabled)this.pauseMusic();});
-      const stopped=()=>{this.musicPlaying=false;this.requestedAt=-Infinity;};
+      if(this.musicPosition>0){try{p.startTime=this.musicPosition;}catch{/* Older audio hosts start at the beginning. */}this.musicPosition=0;}
+      p.onPlay?.(()=>{if(this.music!==p)return;this.record('onPlay','home.mp3');this.musicPlaying=true;if(!this.allowed||!this.musicEnabled)this.pauseMusic();});
+      const stopped=()=>{if(this.music!==p)return;this.musicPlaying=false;this.requestedAt=-Infinity;};
       p.onPause?.(()=>{this.record('onPause','home.mp3');stopped();});p.onStop?.(stopped);p.onEnded?.(stopped);
-      p.onCanplay?.(()=>{this.record('onCanplay','home.mp3');if(!this.musicPlaying)this.requestMusic(true);});
-      p.onError?.(error=>{stopped();this.warn('assets/audio/home.mp3',error);});
+      p.onCanplay?.(()=>{if(this.music!==p)return;this.record('onCanplay','home.mp3');if(!this.musicPlaying)this.requestMusic(true);});
+      p.onError?.(error=>{if(this.music!==p)return;stopped();this.warn('assets/audio/home.mp3',error);});
       try{p.src='assets/audio/home.mp3';}catch(error){this.warn('music source',error);this.music=undefined;try{p.destroy();}catch{}return;}
     }
     this.requestMusic(false);
@@ -114,12 +152,48 @@ export class GameAudio {
   }
   /** The production webpage has a single original cue. Both screens share one native loop. */
   setScene(_scene:'home'|'battle'){}
-  unlock(){if(!this.unlocked)this.record('first touch');this.unlocked=true;this.syncMusic();}
-  setMusicEnabled(on:boolean){this.musicEnabled=on;if(on)this.syncMusic();else this.pauseMusic();}
+  leaveForGameClub(){
+    this.stopResumeCheck();this.clubTrace={since:this.now(),events:[]};
+    this.unlocked=true;
+    // A native tap can be delivered after onShow. Only WeChat lifecycle events
+    // pause playback; a tap notification alone is not evidence the game is hidden.
+    this.clubVisit='away';this.record('club-tap');
+    this.syncMusic();
+  }
+  private restoreClubAudio(){
+    this.clubVisit='returned';this.interrupted=false;
+    this.replaceClubPlayers();this.record('club-return');
+    this.syncMusic();this.checkResume();
+  }
+  private replaceClubPlayers(){
+    const oldMusic=this.music;
+    this.music=undefined;this.musicPlaying=false;this.requestedAt=-Infinity;
+    if(oldMusic){
+      try{const time=oldMusic.currentTime;if(time && Number.isFinite(time))this.musicPosition=time;}catch{}
+      try{oldMusic.destroy();}catch{}
+    }
+    for(const voice of [...this.voices])this.discard(voice);
+    this.last.clear();this.configureSession();
+  }
+  unlock(){
+    if(this.hidden)return;
+    if(!this.unlocked)this.record('first touch');
+    this.unlocked=true;
+    // Some native panels omit the foreground or interruption-end callback. A touch
+    // on the game canvas confirms the user has actually returned from that panel.
+    if(this.clubVisit==='away')this.restoreClubAudio();
+    if(this.clubVisit==='returned'){
+      this.clubVisit=null;this.interrupted=false;
+      if(!this.musicPlaying || this.music?.paused===true)this.requestedAt=-Infinity;
+    }
+    this.syncMusic();
+  }
+  setMusicEnabled(on:boolean){this.musicEnabled=on;if(on)this.syncMusic();else {this.stopResumeCheck();this.pauseMusic();}}
   setEnabled(on:boolean){this.enabled=on;if(!on)this.stopEffects();}
   private discard(voice:Voice){
     const index=this.voices.indexOf(voice);
-    if(index>=0)this.voices.splice(index,1);
+    if(index<0)return;
+    this.voices.splice(index,1);
     try{voice.player.destroy();}catch{}
   }
   private voiceFor(path:string,important:boolean):Voice|undefined {
@@ -183,9 +257,26 @@ export class GameAudio {
   trim(){for(const voice of [...this.voices])if(!voice.busy)this.discard(voice);}
   setAdvertActive(active:boolean){
     if(this.advert===active)return;
-    this.advert=active;if(active)this.pauseAll();else this.syncMusic();
+    this.advert=active;if(active){this.stopResumeCheck();this.pauseAll();}else this.syncMusic();
   }
   private pauseAll(){this.pauseMusic();this.stopEffects();}
-  hide(){this.record('hide');this.hidden=true;this.pauseAll();}
-  show(){this.record('show');this.hidden=false;this.syncMusic();}
+  hide(home=false){
+    if(home&&!this.clubTrace)this.clubTrace={since:this.now(),events:[]};
+    this.stopResumeCheck();this.record('hide');this.hidden=true;this.pauseAll();
+  }
+  show(home=false){
+    const wasHidden=this.hidden;
+    this.record('show');this.hidden=false;
+    if(this.clubVisit==='away')this.restoreClubAudio();
+    else if(wasHidden && home){
+      // Native controls can consume the first gesture without notifying Canvas.
+      // A fresh interruption or another hide cancels this foreground recovery.
+      this.unlocked=true;
+      if(this.interrupted && !this.advert){
+        this.stopResumeCheck();
+        this.resumeTimer=setTimeout(()=>{if(!this.hidden&&!this.advert&&this.interrupted)this.restoreClubAudio();},700);
+      } else {this.syncMusic();this.checkResume();}
+    }
+    this.syncMusic();
+  }
 }

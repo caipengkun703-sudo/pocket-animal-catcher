@@ -6,7 +6,8 @@ interface WindowInfo { SDKVersion?:string; windowWidth:number; windowHeight:numb
 export interface TouchPoint {identifier:number;clientX:number;clientY:number}
 export interface Touches {touches:TouchPoint[];changedTouches:TouchPoint[]}
 import type {VideoHost} from './wechat-video';
-export interface WxPlatform extends VideoHost {
+import type {GameClubHost} from './game-club';
+export interface WxPlatform extends VideoHost, GameClubHost {
   setClipboardData?(options:{data:string;success?:()=>void;fail?:()=>void}):void;
   createCanvas(): HTMLCanvasElement;
   createOffscreenCanvas?(options:{type:'2d';width:number;height:number}):HTMLCanvasElement;

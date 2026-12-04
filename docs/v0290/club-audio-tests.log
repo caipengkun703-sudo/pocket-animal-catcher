@@ -1,0 +1,33 @@
+✔ Home requests one official image button and leaves circle routing to WeChat (1.6916ms)
+✔ A single button follows window changes while hidden and visible (0.1577ms)
+✔ Missing or failing optional native capability leaves the game usable (0.3226ms)
+✔ Club, energy, book and settings fit the safe area at 320×568 (0.4235ms)
+✔ Club, energy, book and settings fit the safe area at 360×640 (0.1353ms)
+✔ Club, energy, book and settings fit the safe area at 375×667 (0.0939ms)
+✔ Club, energy, book and settings fit the safe area at 390×844 (0.0836ms)
+✔ Club, energy, book and settings fit the safe area at 393×852 (0.1023ms)
+✔ Club, energy, book and settings fit the safe area at 430×932 (0.0982ms)
+✔ Club, energy, book and settings fit the safe area at 844×390 (0.1319ms)
+✔ Club, energy, book and settings fit the safe area at 1024×1366 (0.086ms)
+微信音频 create audio device unavailable
+✔ 玩家首页与战斗循环同一份正式网页原曲；首次触摸和加载回调运行，快点不重新播放 (23.8344ms)
+✔ 未收到播放回调的请求可在下一次触摸重试；关闭音乐与微信中断不复播 (0.303ms)
+✔ 正式微信运行对没有振荡器的宿主播放17种本地音效变体，16毫秒内的五条吸附轨迹共用一次音效 (0.3972ms)
+✔ 复用已播完的原生音效，池上限6路，保留结算音效，后台立即停响 (0.3385ms)
+✔ 应用内音频实现不可用或初始化抛错时仍可继续选球与切换页面 (0.3548ms)
+✔ 真机音频诊断须主动启用，只保存最近80个宿主回调，无持久化或联网写入 (0.2984ms)
+✔ 游戏圈返回缺少 interruption-end 时重建音乐与音效，旧播放器回调不影响新实例 (0.4275ms)
+✔ 游戏圈原生页未触发 hide/show 时首次真实触摸可恢复，迟到中断也可恢复 (0.3278ms)
+✔ 返回游戏圈入口后遵守两个声音开关及广告暂停，重复前台不会重建播放器 (0.2182ms)
+✔ 游戏圈点击晚于前台通知时没有新触屏也不会暂停音乐或拦截音效 (0.2422ms)
+✔ 返回后原生播放器第一声 play 无效时自动重试，无需点屏 (460.7619ms)
+✔ 前台先到、中断通知迟到且没有 end 时自动恢复两种声音 (855.6323ms)
+✔ 原生首页按钮未上报 tap，平台只发送前后台且中断结束缺失时可自动恢复 (856.782ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3877.5138

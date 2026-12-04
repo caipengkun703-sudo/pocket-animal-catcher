@@ -13,6 +13,7 @@ import {CapturePractice,practiceCard} from './capture-practice';
 import {trialClock} from './trial-report';
 import {GameView} from './view';
 import {GalleryImages} from './gallery-images';
+import {gameClubWindowRect,HomeGameClub} from './game-club';
 import {GameAudio} from './player-audio';
 import {PresentationClock} from './presentation-clock';
 import {ensureRuntimeCompatibility, readDisplay, wxStorage, type Touches, type WxPlatform} from './platform';
@@ -33,7 +34,7 @@ function startGame(host:WxPlatform) {
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const storage=wxStorage(host,development?'test-0262:':'');
-  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.28.1');
+  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.29.0');
   analytics.event('game_launch');
   host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
   host.onUnhandledRejection?.(()=>analytics.event('client_error',{kind:'promise'}));
@@ -66,6 +67,9 @@ function startGame(host:WxPlatform) {
   let screen:Screen='home',selectedId=stages[0].levelId;
   let toast=session.notice??'',toastUntil=Date.now()+4000;
   let visible=true,settling=false,frameId:number|null=null,toastTimer:ReturnType<typeof setTimeout>|undefined;
+  const gameClub=new HomeGameClub(host,()=>{
+    if(screen==='home'){audio.leaveForGameClub();analytics.event('game_club_tap');}
+  });
   let display=readDisplay(host);
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;
   const cancelFrame=(id:number)=>typeof cancelAnimationFrame==='function'?cancelAnimationFrame(id):clearTimeout(id);
@@ -106,7 +110,8 @@ function startGame(host:WxPlatform) {
       cachedLedger=session.economy;tick=second;
     }
     const board=practice.game??session;
-    return {practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    const gameClubShown=gameClub.sync(visible && screen==='home'?gameClubWindowRect(display.view):null);
+    return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,requestedTool,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>board.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn:practice.game&&practice.step===0?practice.recommended:hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
@@ -210,8 +215,8 @@ function startGame(host:WxPlatform) {
       case 'export-ad-events':
         void analytics.exportData('json').then(events=>{
           const timing=time.snapshot();
-          const data={format:'pocket-animal-trial',version:1,build:'0.28.1',scope:development?'internal':'official',
-            timing,gameplay:session.testHistory(timing.since),events};
+          const data={format:'pocket-animal-trial',version:1,build:'0.29.0',scope:development?'internal':'official',
+            gameClubAudio:{revision:2,musicEnabled:audio.musicEnabled,effectsEnabled:audio.enabled,events:audio.clubAudioReport()},timing,gameplay:session.testHistory(timing.since),events};
           const feedback=(message:string)=>{note(message);invalidate();};
           host.setClipboardData?.({data:JSON.stringify(data),success:()=>feedback('测试记录已复制'),fail:()=>feedback('复制失败，请重试')});
         }).catch(()=>{note('导出失败，请重试');invalidate();});
@@ -355,12 +360,13 @@ function startGame(host:WxPlatform) {
   });
   host.onTouchCancel(()=>{touch=null;});
   host.onHide(()=>{
+    gameClub.sync(null);
     images.hide();
     visible=false;syncTracking();analytics.event('game_background');touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
-    audio.hide();
+    audio.hide(screen==='home');
   });
-  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show();});
+  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show(screen==='home');});
   host.onMemoryWarning?.(()=>{images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;resize();});
   resize(false);redraw();syncTracking();

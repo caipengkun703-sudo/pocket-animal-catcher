@@ -74,3 +74,66 @@ test('真机音频诊断须主动启用，只保存最近80个宿主回调，无
     assert.equal(globalThis.__animalCatcherAudioTrace.length,80);
   }finally{delete globalThis.__animalCatcherAudioTrace;}
 });
+
+test('游戏圈返回缺少 interruption-end 时重建音乐与音效，旧播放器回调不影响新实例',()=>{
+  const s=nativeSession(),a=s.audio;
+  a.unlock();const old=s.players[0];old.Play();old.currentTime=12.5;
+  a.play('tap');const click=s.players[1];click.Play();
+  a.leaveForGameClub();s.interrupt();a.hide();
+  const count=s.players.length;a.play('full');assert.equal(s.players.length,count);
+  a.show();const resumed=s.players.at(-1);
+  assert.notEqual(resumed,old);assert.equal(old.destroys,1);assert.equal(click.destroys,1);
+  assert.equal(resumed.startTime,12.5);assert.equal(resumed.plays,1);
+  resumed.Play();old.Ready();old.Pause();old.Error({errCode:1});old.Play();
+  s.clock=1000;a.unlock();assert.equal(resumed.plays,1);a.play('click');
+  assert.equal(s.players.at(-1).src,'assets/audio/sfx/click.mp3');assert.equal(s.players.at(-1).plays,1);
+  s.interrupt();const before=s.players.length;a.unlock();a.play('full');assert.equal(s.players.length,before);
+  s.resume();assert.equal(resumed.plays,2);
+});
+test('游戏圈原生页未触发 hide/show 时首次真实触摸可恢复，迟到中断也可恢复',()=>{
+  for(const lifecycle of ['none','late-begin','early-end']){
+    const s=nativeSession(),a=s.audio;a.leaveForGameClub();s.interrupt();
+    if(lifecycle==='late-begin'){a.hide();a.show();s.interrupt();}
+    if(lifecycle==='early-end'){s.resume();a.hide();a.show();}
+    a.unlock();a.play('tap');
+    assert(s.players.some(p=>p.src.endsWith('home.mp3')&&p.plays>0));
+    assert(s.players.some(p=>p.src.endsWith('click.mp3')&&p.plays>0));
+  }
+});
+test('返回游戏圈入口后遵守两个声音开关及广告暂停，重复前台不会重建播放器',()=>{
+  const s=nativeSession(),a=s.audio;a.setMusicEnabled(false);a.setEnabled(false);
+  a.leaveForGameClub();a.hide();a.show();a.unlock();a.play('tap');assert.equal(s.players.length,0);
+  a.setAdvertActive(true);a.setMusicEnabled(true);a.setEnabled(true);a.leaveForGameClub();a.hide();a.show();
+  a.unlock();a.play('full');assert.equal(s.players.length,0);
+  a.setAdvertActive(false);const bg=s.players[0];bg.Play();a.show();a.show();
+  assert.equal(s.players.length,1);assert.equal(bg.plays,1);
+});
+
+test('游戏圈点击晚于前台通知时没有新触屏也不会暂停音乐或拦截音效',()=>{
+  const s=nativeSession(),a=s.audio;a.unlock();const bg=s.players[0];bg.Play();
+  a.hide();a.show(true);bg.Play();const pauses=bg.pauses;
+  a.leaveForGameClub();
+  assert.equal(bg.pauses,pauses);s.clock+=200;a.play('tap');assert.equal(s.players.at(-1).plays,1);a.hide();
+});
+test('返回后原生播放器第一声 play 无效时自动重试，无需点屏',async()=>{
+  const s=nativeSession(),a=s.audio;a.unlock();a.leaveForGameClub();s.interrupt();a.hide();a.show();
+  const recovered=s.players.at(-1);recovered.currentTime=0;
+  assert.equal(recovered.plays,1);
+  await new Promise(resolve=>setTimeout(resolve,450));
+  assert(recovered.plays>=2);assert(a.clubAudioReport().some(e=>e.event==='resume-check'));
+  a.hide();
+});
+test('前台先到、中断通知迟到且没有 end 时自动恢复两种声音',async()=>{
+  const s=nativeSession(),a=s.audio;a.unlock();a.leaveForGameClub();a.hide();a.show();s.interrupt();
+  const before=s.players.length;
+  await new Promise(resolve=>setTimeout(resolve,850));
+  assert(s.players.length>before);assert.equal(s.players.at(-1).plays,1);
+  a.play('full');assert(s.players.at(-1).src.endsWith('/full.mp3'));a.hide();
+});
+
+test('原生首页按钮未上报 tap，平台只发送前后台且中断结束缺失时可自动恢复',async()=>{
+  const s=nativeSession(),a=s.audio;s.interrupt();a.hide(true);a.show(true);
+  await new Promise(resolve=>setTimeout(resolve,850));
+  assert.equal(s.players[0].plays,1);a.play('full');assert(s.players.at(-1).src.endsWith('/full.mp3'));
+  assert(a.clubAudioReport().some(x=>x.event==='show'));a.hide();
+});
