@@ -130,7 +130,7 @@ test('救援完成后仍展示两个可见救援槽，和解锁进度使用各�
 test('微信首页双图标等大并列，局内和首页仅在独立设置弹窗内提供音频开关',()=>{
   const {draw,view,labels}=mounted();
   const home=draw('home');
-  assert.equal(home.length,6);
+  assert.equal(home.length,7);assert.ok(home.some(a=>a.type==='pet'));
   assert.ok(labels.includes('口袋动物捕捉')&&labels.includes('玩法')&&labels.includes('设置')&&!labels.includes('玩法说明'));
   const region=name=>view.regions.find(r=>r.action.type===name);
   const book=region('rules'),gear=region('settings'),energy=region('energy');

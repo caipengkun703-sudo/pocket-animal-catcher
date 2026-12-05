@@ -11,6 +11,7 @@ import {NetMotion} from './net-motion';
 import {albumCategories,economyPanel,PanelScroll} from './economy-panels';
 import {circle,label,roundPath,star,type Ctx} from './paint';
 import {surface,webBall,webButton,slotRing,vertical} from './web-paint';
+import {HomeVisit} from './home-scene';
 import {homeScreen,frontHeader,headerIcon,energyBadge,stageTitle} from './web-front';
 import type {AnimalCard,FlightEvent,HitRegion,Rect,Screen,Tool,ViewAction,ViewModel,Viewport} from './view-model';
 
@@ -43,6 +44,8 @@ export class GameView {
   private stageList=new CardList();
   private albumList=new CardList();
   private current:Screen|null=null;
+  private homeVisit=new HomeVisit();
+  pet(now:number){return this.current==='home'&&this.homeVisit.tap(now);}
   private locate=true;
   private revealAt:number|null=null;
   private readonly motion:CaptureTimeline;
@@ -108,12 +111,12 @@ export class GameView {
       if(end<v.height){c.fillStyle=vertical(c,end,v.height-end,'#d6efdf','#f8f3d5');c.fillRect(0,end,v.width,v.height-end);}
     }
     c.save();c.translate(this.frame.x,this.frame.y);
-    if(this.current!==m.screen){this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
+    if(this.current!==m.screen){if(this.current==='home')this.homeVisit.leave();this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
     const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
     let active=false;
     if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
     else switch(m.screen){
-      case 'home':homeScreen(this.front(m));break;
+      case 'home':this.homeVisit.enter(m.cards);homeScreen(this.front(m),this.homeVisit,now,this.lookup);break;
       case 'levels':case 'album':this.list(m);break;
       case 'detail':
         if(a.categoryId||a.category){this.list({...m,screen:'album'});this.targets=[];}
@@ -124,7 +127,7 @@ export class GameView {
         if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
         else if(m.modalBase==='levels')this.list({...m,screen:'levels'});
         else if(m.screen==='rewards'||m.modalBase==='album')this.list({...m,screen:'album'});
-        else homeScreen(this.front(m));
+        else homeScreen(this.front(m),this.homeVisit,0,this.lookup);
         const viewport=rect(-this.frame.x,-this.frame.y,v.width,v.height);
         if(base==='rescue'||base==='get-tool'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
         this.targets=[];economyPanel({...this.front(m),viewport},this.rewardList);break;

@@ -1,3 +1,4 @@
+import {animalScene,homeLayout,HomeVisit,pageNature} from './home-scene';
 import {homeHeaderLayout} from './game-club';
 import {drawSymbol} from './web-symbols';
 import {label, type Ctx} from './paint';
@@ -38,8 +39,10 @@ export function frontHeader(s:Front){
   headerIcon(s,box(w-108,6,44,44),'book');
   headerIcon(s,box(w-56,6,44,44),'settings');
 }
-export function homeScreen(s:Front){
+export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined){
   const {c,w,h,m}=s;
+  const layout=homeLayout(w,h);
+  pageNature(c,w,h,layout);
   const header=homeHeaderLayout(w,m.screen==='home' && !!m.gameClubShown);
   const power=m.economy?.energy;
   if(power){
@@ -59,24 +62,22 @@ export function homeScreen(s:Front){
     s.target({...r,h:r.h*72/45},{type:kind==='book'?'rules':'settings'});
   }
   const stage=(m.resumable?m.cards.find(a=>a.levelId===m.resumeLevelId):undefined)??m.cards.find(a=>a.unlocked&&!a.completed)??m.cards[m.cards.length-1];
-  const captured=m.cards.filter(x=>x.collected),featured=captured.find(x=>x.animalId===m.lastAnimalId)??captured[captured.length-1]??stage;
-  const x=12,width=w-2*x,mid=w/2,gap=12,frameGap=18;
-  const btnH=h<510?45:52,size=Math.min(42,w*.093);
-  const titleInset=Math.min(44,w*.11),artInset=titleInset+size*.65+8;
-  const actionsH=frameGap+btnH*2+gap,topClear=86,bottomClear=12,artPadding=15;
-  const side=Math.max(0,Math.min(w*.66,h-topClear-bottomClear-actionsH-artInset-artPadding));
-  const cardH=artInset+side+artPadding;
-  const top=topClear+Math.max(0,(h-topClear-bottomClear-cardH-actionsH)/2);
-  const titleY=top+titleInset,artMid=top+artInset+side/2,start=top+cardH+frameGap;
-  surface(c,box(x,top,width,cardH),28,'#fffdf2','#8abb99',3,'#9ccba6',7);
-  centered(c,'口袋动物捕捉',mid+2,titleY+3,size,'#d2e9b6',800);centered(c,'口袋动物捕捉',mid,titleY,size,'#408c62',800);
-  s.picture(featured.collected?featured.portrait:featured.silhouette,box(mid-side/2,artMid-side/2,side,side));
-  centered(c,'✦',mid-side*.55,artMid-side*.25,16,'#e5b85a');centered(c,'✧',mid+side*.55,artMid+side*.22,16,'#e5b85a');
+  const {x,width,gap,card,animal,start,btnH}=layout,mid=w/2;
+  animalScene(c,layout,visit,now,lookup,s.picture);
+  if(visit.featured)s.target(animal,{type:'pet'});
+  const progressY=card.y+card.h+17,barW=Math.min(107,width*.32);
+  const caption='已捕捉 '+visit.collected+'/'+m.cards.length;
+  const textWidth=caption.length*8.3,groupX=mid-(textWidth+12+barW)/2;
+  centered(c,caption,groupX+textWidth/2,progressY,13,'#4a7357',700);
+  const bar=box(groupX+textWidth+12,progressY-3,barW,6);
+  surface(c,bar,3,'#d0ddbd');
+  if(visit.collected>0)surface(c,{...bar,w:barW*visit.collected/m.cards.length},3,'#63a574');
   action(s,box(x,start,width,btnH),m.resumable?'继续上次挑战':'开始捕捉',m.resumable?{type:'resume'}:{type:'start',levelId:stage.levelId},'#70bf89','#fff',19,'#438b60',5,15);
+  centered(c,(m.resumable?'继续挑战':stage.completed?'再次挑战':'待挑战')+' · 第 '+String(stage.level.order).padStart(3,'0')+' 关',mid,start+btnH+16,12,'#527762',600);
   const gw=(width-gap)/2;
   const links=[['关卡选择','levels','map','#ffdf9b','#765c35','#d8b472'],['我的动物','album','paw','#f4dded','#925b7c','#d4b4ce']] as const;
   links.forEach(([title,type,icon,bg,fg,shadow],i)=>{
-    const r=box(x+i*(gw+gap),start+btnH+gap,gw,btnH),cx=r.x+r.w/2,cy=r.y+r.h/2;
+    const r=box(x+i*(gw+gap),layout.links,gw,btnH),cx=r.x+r.w/2,cy=r.y+r.h/2;
     surface(c,r,12,bg,undefined,1,shadow,4);s.target(r,{type});
     drawSymbol(c,icon,cx-title.length*7.5-3,cy,16);centered(c,title,cx+10,cy,15,fg,800);
   });

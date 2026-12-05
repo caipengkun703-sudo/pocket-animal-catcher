@@ -49,11 +49,11 @@ test('微信首页画框紧随立绘收边，开始及继续按钮通栏，下�
       view.draw({...model,screen:'home',cards:[cards[0],owned],lastAnimalId:owned.animalId,
         resumable,resumeLevelId:cards[0].levelId},{width,height,top,bottom,left:0,right:0},0);
       const frame=surfaces.find(r=>r.fill==='#fffdf2'),primary=surfaces.find(r=>r.fill==='#70bf89');
-      const [art]=imageBounds;
-      assert.deepEqual(images,[owned.portrait]);
+      const art=imageBounds[images.indexOf(owned.portrait)];
+      assert.deepEqual(images,['assets/ui/home-meadow.jpg',owned.portrait]);
       assert.ok(art.y>frame.top&&art.x>=frame.left&&art.x+art.w<=frame.right);
       assert.ok(frame.bottom-art.y-art.h>=8&&frame.bottom-art.y-art.h<=20);
-      assert.ok(primary.top-frame.bottom>=12&&primary.top-frame.bottom<=26);
+      assert.ok(primary.top-frame.bottom>=40&&primary.top-frame.bottom<=50);
       assert.ok(Math.abs(primary.left-frame.left)<2&&Math.abs(primary.right-frame.right)<2);
       const targets=view.regions.slice(-3),[start,levels,album]=targets;
       assert.deepEqual(targets.map(r=>r.action.type),[resumable?'resume':'start','levels','album']);

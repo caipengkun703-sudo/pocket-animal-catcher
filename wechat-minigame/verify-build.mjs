@@ -26,7 +26,8 @@ const members=await readdir(out,{recursive:true,withFileTypes:true});
 const actual=members.filter(item=>item.isFile()).map(item=>relative(out,join(item.parentPath,item.name)).replaceAll('\\','/'))
   .filter(path=>path!=='project.private.config.json').sort();
 assert.deepEqual(await read('assets/ui/game-club-home.png'),await readFile(new URL('./art/game-club-home.png',import.meta.url)));
-const expected=['game.js','game.json','project.config.json','assets/ui/game-club-home.png',...images.keys(),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
+assert.deepEqual(await read('assets/ui/home-meadow.jpg'),await readFile(new URL('./art/home-meadow.jpg',import.meta.url)));
+const expected=['assets/ui/home-meadow.jpg','game.js','game.json','project.config.json','assets/ui/game-club-home.png',...images.keys(),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
 assert.deepEqual(actual,expected,'构建目录必须只含已登记的玩家文件');
 const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);

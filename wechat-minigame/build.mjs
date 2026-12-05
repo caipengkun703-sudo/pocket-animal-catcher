@@ -133,7 +133,7 @@ async function emit(file,bytes) {
   }finally{await rm(tmp,{force:true});}
 }
 
-export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck=false}={}) {
+export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck=false,homePerf=false}={}) {
   const legacy=await prepareContent();
   await emit(join(project,'generated/catalog.json'),JSON.stringify(legacy.entries)+'\n');
   const {entries,images} = await prepareReleaseContent();
@@ -142,8 +142,8 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   for(const [index,stage] of packed.entries())assert.deepEqual(openStage(stage),entries[index]);
   await emit(join(project,'generated/runtime-campaign.json'),JSON.stringify(packed)+'\n');
   if(prepareOnly)return;
-  if(devAds && clubAudioCheck)throw Error('请选择一种测试构建');
-  const out = join(project,clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
+  if([devAds,clubAudioCheck,homePerf].filter(Boolean).length>1)throw Error('请选择一种测试构建');
+  const out = join(project,homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
   const template = await readJson(join(project,'templates/project.config.json'));
   const configured = await textIfPresent(join(project,'appid.local.txt'));
   let appid = configured;
@@ -159,7 +159,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   if(check.status!==0)throw Error('小游戏 TypeScript 检查未通过');
   const units=devAds?{}:parseAdUnits(await textIfPresent(join(project,'ad-units.local.json')));
   const compiled = await build({
-    define:{__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
+    define:{__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
     build:{target:'es2018',write:false,sourcemap:false,minify:'esbuild',
       lib:{entry:join(project,'src/main.ts'),formats:['iife'],name:'AnimalCatcher'},
       rollupOptions:{output:{inlineDynamicImports:true}}},
@@ -175,6 +175,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
     assert.ok(!/(?:^|\/)(?:analysis|solver|admin|backend|editor|tests|scripts)(?:\/|$)/.test(id),'非玩家模块：'+id);
   }
   const files = new Map(await playerAudioFiles());
+  files.set('assets/ui/home-meadow.jpg',await readFile(join(project,'art/home-meadow.jpg')));
   files.set('assets/ui/game-club-home.png',await readFile(join(project,'art/game-club-home.png')));
   for(const [path,png] of images)files.set(path,packPng(png));
   const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order,e.animalId)))].sort();
@@ -210,5 +211,5 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
 }
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  await buildWechat({prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio')});
+  await buildWechat({prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
 }

@@ -1,0 +1,65 @@
+{
+  "environment": "Chromium Canvas host with native widget and lifecycle test doubles",
+  "touches": [
+    "关闭",
+    "关闭",
+    "背景音乐：开",
+    "关闭",
+    "关卡选择",
+    "返回",
+    "我的动物",
+    "返回",
+    "重新体验捕捉"
+  ],
+  "screens": [],
+  "errors": [],
+  "checks": [
+    "首页仅创建一次",
+    "退后台隐藏入口",
+    "回到前台复用入口",
+    "前台恢复时重新请求原音乐",
+    "书本可点击，弹窗隐藏原生按钮",
+    "操作按钮可再次播放音效",
+    "关闭说明恢复入口",
+    "设置可点击，弹窗隐藏原生按钮",
+    "音乐关闭后返回首页",
+    "开关和前后台状态保持一致",
+    "关卡选择隐藏入口",
+    "从关卡选择返回恢复入口",
+    "图鉴隐藏入口",
+    "从图鉴返回恢复入口",
+    "改变窗口后书本仍可用，体验关隐藏入口",
+    "导入旧存档后的通关、收藏、道具和体力与进入游戏圈前一致"
+  ],
+  "binary": {
+    "file": "D:\\AnimalCatcher\\v0263.1-ui\\wechat-minigame\\dist/game.js",
+    "sha256": "724b392d2abefb510098e8850c0d86a0e8c1e584cbc6981aab5d51f0d12d2250"
+  },
+  "browser": "158.0.8127.107",
+  "mediaPlayingEvents": {
+    "music": 2,
+    "effects": 9
+  },
+  "nativeCalls": {
+    "created": 1,
+    "visibility": [
+      "show",
+      "hide",
+      "show",
+      "hide",
+      "show",
+      "hide",
+      "show",
+      "hide",
+      "show",
+      "hide",
+      "show",
+      "hide",
+      "show",
+      "hide",
+      "show",
+      "hide"
+    ]
+  },
+  "status": "passed"
+}
