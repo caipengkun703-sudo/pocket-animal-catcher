@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {improveQueue} from './queue-search.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {rulesForLevel,DIAGONAL_BOND_POLICY} from '../../packages/visible-bonds/index.mjs';
 import {createProof,verifyProof} from '../../packages/operations/model.mjs';
@@ -38,18 +39,33 @@ for(const s of samples){
     }
     return wins;
   };
-  // Prefer forgiving schedules while keeping all twelve visible positions in use.
-  // The longer lane paces new colours; short support lanes offer recoverable choices.
-  let chosen=path.slice(),best=-1;const rng=rules.rng(9021+order);
+  // Deal the verified capture order in groups of four. Each group visits every lane
+  // once, so even a short final group can only change column lengths by one.
+  const rng=rules.rng(9021+order);
+  let chosen=path.slice(),best=-1;
   for(let trial=0;trial<64;trial++){
-    const seq=balls.map((_,i)=>i<12?i%4:rng()<.70?0:Math.floor(rng()*4));
-    if(trial%4===0){const main=trial%3;for(let i=12;i<seq.length;i++)seq[i]=main;}
-    arrange(seq);const score=simulate(43210+order,30);
-    if(score>best){best=score;chosen=seq;}
+    const sequence=[];
+    while(sequence.length<balls.length){
+      const lanes=[0,1,2,3];
+      if(trial>0){
+        for(let i=lanes.length-1;i>0;i--){
+          const j=Math.floor(rng()*(i+1));
+          [lanes[i],lanes[j]]=[lanes[j],lanes[i]];
+        }
+      }
+      sequence.push(...lanes.slice(0,balls.length-sequence.length));
+    }
+    arrange(sequence);
+    const score=simulate(43210+order,30);
+    if(score>best){best=score;chosen=sequence;}
     if(score===30)break;
   }
-  arrange(chosen);path.splice(0,path.length,...chosen);
-  const proof=await createProof(level,path),entry={level,levelId:level.id,version:2,sortOrder:order,animalId,proof};
+  arrange(chosen);
+  const optimized=improveQueue(level,chosen);
+  level.queue=optimized.queue;
+  path.splice(0,path.length,...optimized.path);
+  assert(Math.max(...level.queue.map(q=>q.length))-Math.min(...level.queue.map(q=>q.length))<=1);
+  const proof=await createProof(level,path),entry={level,levelId:level.id,version:3,sortOrder:order,animalId,proof};
   const ctx=context(level),solution=ctx.rules.solveLevel(ctx.initial,{budget:9000});
   assert(solution.verified);assert(await verifyProof(entry));
   let random=rules.rng(level.generation.seed),wins=0;
@@ -61,7 +77,8 @@ for(const s of samples){
     if(ctx.rules.outcome(st)==='win')wins++;
   }
   await writeFile(new URL(folder+'levels/'+animalId+'.json',root),JSON.stringify(entry)+'\n');
-  report.push({id:level.id,animalId,width,height,pixels:cells.filter(c=>c>=0).length,balls:path.length,verified:true,solverVisits:solution.visits,randomWins:wins,randomRuns:200,seed:level.generation.seed,fingerprint:proof.fingerprint});
+  console.log(name,level.queue.map(lane=>lane.length),wins+'/200');
+  report.push({id:level.id,animalId,width,height,pixels:cells.filter(c=>c>=0).length,balls:path.length,columnLengths:level.queue.map(lane=>lane.length),verified:true,solverVisits:solution.visits,randomWins:wins,randomRuns:200,seed:level.generation.seed,fingerprint:proof.fingerprint});
 }
 const legacy=[];
 for(const entry of await readDiagonalEntries()){

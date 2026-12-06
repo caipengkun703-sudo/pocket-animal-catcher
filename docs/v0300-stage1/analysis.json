@@ -8,20 +8,20 @@
     "status": "complete",
     "score": {
       "version": "1.0.0",
-      "value": 6,
+      "value": 17,
       "rating": "入门",
       "confidence": "完整覆盖",
       "coverage": 1,
       "range": [
-        6,
-        6
+        17,
+        18
       ],
       "components": [
         {
           "key": "pressure",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.375,
+          "points": 11.25,
           "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
         },
         {
@@ -63,15 +63,21 @@
     },
     "pressure": {
       "steps": 60,
-      "averageOccupancy": 0,
-      "peakOccupancy": 0,
-      "highPressureSteps": 0,
-      "highPressureRatio": 0,
-      "longestHighPressureRun": 0,
-      "highPressureIntervals": [],
+      "averageOccupancy": 0.2633333333333333,
+      "peakOccupancy": 0.8,
+      "highPressureSteps": 1,
+      "highPressureRatio": 0.016666666666666666,
+      "longestHighPressureRun": 1,
+      "highPressureIntervals": [
+        {
+          "start": 45,
+          "end": 45,
+          "length": 1
+        }
+      ],
       "doubleSlotChoices": 0,
       "doubleSlotLoad": 0,
-      "allocationPeak": 1,
+      "allocationPeak": 5,
       "instantaneousPeak": null
     },
     "verifiedSteps": 60,
@@ -87,20 +93,20 @@
     "status": "complete",
     "score": {
       "version": "1.0.0",
-      "value": 5,
+      "value": 14,
       "rating": "入门",
       "confidence": "完整覆盖",
       "coverage": 1,
       "range": [
-        4,
-        5
+        13,
+        14
       ],
       "components": [
         {
           "key": "pressure",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.2948936170212766,
+          "points": 8.846808510638297,
           "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
         },
         {
@@ -142,15 +148,15 @@
     },
     "pressure": {
       "steps": 47,
-      "averageOccupancy": 0,
-      "peakOccupancy": 0,
+      "averageOccupancy": 0.2297872340425532,
+      "peakOccupancy": 0.6,
       "highPressureSteps": 0,
       "highPressureRatio": 0,
       "longestHighPressureRun": 0,
       "highPressureIntervals": [],
       "doubleSlotChoices": 0,
       "doubleSlotLoad": 0,
-      "allocationPeak": 1,
+      "allocationPeak": 4,
       "instantaneousPeak": null
     },
     "verifiedSteps": 47,
@@ -166,27 +172,27 @@
     "status": "complete",
     "score": {
       "version": "1.0.0",
-      "value": 5,
+      "value": 18,
       "rating": "入门",
       "confidence": "完整覆盖",
       "coverage": 1,
       "range": [
-        4,
-        5
+        18,
+        19
       ],
       "components": [
         {
           "key": "pressure",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.43583333333333335,
+          "points": 13.075000000000001,
           "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
         },
         {
           "key": "risk",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.0189873417721519,
+          "points": 0.569620253164557,
           "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
         },
         {
@@ -221,15 +227,36 @@
     },
     "pressure": {
       "steps": 48,
-      "averageOccupancy": 0,
-      "peakOccupancy": 0,
-      "highPressureSteps": 0,
-      "highPressureRatio": 0,
-      "longestHighPressureRun": 0,
-      "highPressureIntervals": [],
+      "averageOccupancy": 0.3416666666666667,
+      "peakOccupancy": 0.8,
+      "highPressureSteps": 6,
+      "highPressureRatio": 0.125,
+      "longestHighPressureRun": 2,
+      "highPressureIntervals": [
+        {
+          "start": 19,
+          "end": 20,
+          "length": 2
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "length": 2
+        },
+        {
+          "start": 25,
+          "end": 25,
+          "length": 1
+        },
+        {
+          "start": 28,
+          "end": 28,
+          "length": 1
+        }
+      ],
       "doubleSlotChoices": 0,
       "doubleSlotLoad": 0,
-      "allocationPeak": 1,
+      "allocationPeak": 5,
       "instantaneousPeak": null
     },
     "verifiedSteps": 48,
@@ -245,20 +272,20 @@
     "status": "complete",
     "score": {
       "version": "1.0.0",
-      "value": 6,
+      "value": 19,
       "rating": "入门",
       "confidence": "完整覆盖",
       "coverage": 1,
       "range": [
-        6,
-        6
+        18,
+        19
       ],
       "components": [
         {
           "key": "pressure",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.42499999999999993,
+          "points": 12.749999999999998,
           "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
         },
         {
@@ -300,15 +327,21 @@
     },
     "pressure": {
       "steps": 60,
-      "averageOccupancy": 0,
-      "peakOccupancy": 0,
-      "highPressureSteps": 0,
-      "highPressureRatio": 0,
-      "longestHighPressureRun": 0,
-      "highPressureIntervals": [],
+      "averageOccupancy": 0.3433333333333333,
+      "peakOccupancy": 0.8,
+      "highPressureSteps": 4,
+      "highPressureRatio": 0.06666666666666667,
+      "longestHighPressureRun": 4,
+      "highPressureIntervals": [
+        {
+          "start": 40,
+          "end": 43,
+          "length": 4
+        }
+      ],
       "doubleSlotChoices": 0,
       "doubleSlotLoad": 0,
-      "allocationPeak": 1,
+      "allocationPeak": 5,
       "instantaneousPeak": null
     },
     "verifiedSteps": 60,
@@ -324,27 +357,27 @@
     "status": "complete",
     "score": {
       "version": "1.0.0",
-      "value": 7,
+      "value": 19,
       "rating": "入门",
       "confidence": "完整覆盖",
       "coverage": 1,
       "range": [
-        7,
-        7
+        18,
+        19
       ],
       "components": [
         {
           "key": "pressure",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.38571428571428573,
+          "points": 11.571428571428571,
           "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
         },
         {
           "key": "risk",
           "weight": 30,
-          "normalized": 0,
-          "points": 0,
+          "normalized": 0.007662835249042145,
+          "points": 0.22988505747126436,
           "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
         },
         {
@@ -379,15 +412,26 @@
     },
     "pressure": {
       "steps": 70,
-      "averageOccupancy": 0,
-      "peakOccupancy": 0,
-      "highPressureSteps": 0,
-      "highPressureRatio": 0,
-      "longestHighPressureRun": 0,
-      "highPressureIntervals": [],
+      "averageOccupancy": 0.28,
+      "peakOccupancy": 0.8,
+      "highPressureSteps": 2,
+      "highPressureRatio": 0.02857142857142857,
+      "longestHighPressureRun": 1,
+      "highPressureIntervals": [
+        {
+          "start": 27,
+          "end": 27,
+          "length": 1
+        },
+        {
+          "start": 67,
+          "end": 67,
+          "length": 1
+        }
+      ],
       "doubleSlotChoices": 0,
       "doubleSlotLoad": 0,
-      "allocationPeak": 1,
+      "allocationPeak": 5,
       "instantaneousPeak": null
     },
     "verifiedSteps": 70,

@@ -24,6 +24,16 @@ for(const sample of samples)test('rectangular board • native data, solver proo
   assertRuntime(initialRuntime(l));const broken=structuredClone(l);broken.board.cells.pop();
   assert(!validateLevel(broken).valid);
 });
+test('zoo review queues keep all four lanes supplied beyond the first visible rows',async()=>{
+  for(const {animalId} of samples){
+    const {level}=await json(prefix+'levels/'+animalId+'.json');
+    const queue=openStage(packStage({level})).level.queue;
+    const counts=queue.map(lane=>lane.length);
+    assert.equal(counts.length,4);
+    assert(Math.min(...counts)>level.rules.visibleRows,animalId);
+    assert(Math.max(...counts)-Math.min(...counts)<=1,animalId+' '+counts.join('/'));
+  }
+});
 test('rectangular capture • bottommost first, stable column locks and concurrent ownership',async()=>{
   const {level}=await json(prefix+'levels/animal-zoo-021.json');
   for(const [width,height] of [[22,22],[26,26],[28,28],[32,24],[36,24],[24,32]]){
