@@ -9,7 +9,7 @@ const {samples}=JSON.parse(await readFile('campaign/v0300/stage1/roster.json','u
 const browser=await chromium.launch({channel:'chrome',args:['--allow-file-access-from-files']});report.browser=browser.version();
 try{
   for(const s of samples){
-    const host=await openHost(browser,{output,report,directory:'wechat-minigame/dist-zoo',storagePrefix:'zoo-stage1:'});
+    const host=await openHost(browser,{output,report,directory:'wechat-minigame/dist-zoo',storagePrefix:'zoo-stage1-art2:'});
     try{
       const menu=(await host.labels()).find(l=>l.t.includes('关卡选择'));
       await host.tap(menu?.t??'关卡选择');

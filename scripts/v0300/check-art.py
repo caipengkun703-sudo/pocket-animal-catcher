@@ -40,5 +40,5 @@ for folder in sorted((root/'assets/zoo-stage1').iterdir()):
     minimum=min(delta_e2000(lab(a),lab(b)) for a,b in itertools.combinations(palette,2))
     assert min(counts)>0 and round(minimum,3)==m['minimumDeltaE00'] and minimum>=20
     rows.append(dict(animalId=m['animalId'],name=m['name'],dimensions=board.size,opaque=sum(counts),palette=palette,pixels=counts,shares=ratio,minimumDeltaE00=round(minimum,3),identicalToLegacy=False,silhouetteMatches=True,visiblePixelHashes=hashes))
-(root/'docs/v0300-stage1/art-quality.json').write_text(json.dumps(dict(legacyFilesCompared=500,samples=rows),ensure_ascii=False,indent=2),encoding='utf-8')
+(root/'docs/v0300-stage1/art-quality.json').write_text(json.dumps(dict(legacyFilesCompared=500,samples=rows),ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
 print('Decoded 15 sample PNGs and 500 legacy PNGs. Palette, alpha and duplicate checks passed.')

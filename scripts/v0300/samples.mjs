@@ -49,7 +49,7 @@ for(const s of samples){
     if(score===30)break;
   }
   arrange(chosen);path.splice(0,path.length,...chosen);
-  const proof=await createProof(level,path),entry={level,levelId:level.id,version:1,sortOrder:order,animalId,proof};
+  const proof=await createProof(level,path),entry={level,levelId:level.id,version:2,sortOrder:order,animalId,proof};
   const ctx=context(level),solution=ctx.rules.solveLevel(ctx.initial,{budget:9000});
   assert(solution.verified);assert(await verifyProof(entry));
   let random=rules.rng(level.generation.seed),wins=0;

@@ -42,7 +42,7 @@ function startGame(host:WxPlatform) {
   const measureNow=()=>typeof performance!=='undefined'&&typeof performance.now==='function'?performance.now():Date.now();
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
-  const storage=wxStorage(host,zooReview?'zoo-stage1:':development?'test-0262:':'');
+  const storage=wxStorage(host,zooReview?'zoo-stage1-art2:':development?'test-0262:':'');
   const analytics=videoAnalytics(storage,development,makeReceiptId,'0.29.0');
   analytics.event('game_launch');
   host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
