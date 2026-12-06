@@ -9,13 +9,14 @@ import {recolorResult,type ImageConversionOptions,type ImageConversionResult,typ
 import {boundedTarget,centerCrop,containRect,cropControls,dragCrop,fullCrop,imagePlan,imagePoint,targetRange,zoomCrop,type Crop,type Point} from './image-geometry';
 import {decodeSafely,MAX_DECODE_EDGE,MAX_UPLOAD_BYTES,parseImageHeader} from './safe-image';
 import type {ImageApplication} from './image-workflow';
-const props=defineProps<{size:number;targetMin:number;targetMax:number;disabled:boolean;palette:string[];canApplyCurrent:boolean;recommendedOrder:number}>();
+const props=defineProps<{size:number;rows?:number;targetMin:number;targetMax:number;disabled:boolean;palette:string[];canApplyCurrent:boolean;recommendedOrder:number}>();
 const emit=defineEmits<{create:[result:ImageApplication];apply:[result:ImageApplication];close:[]}>();
 const fileInput=ref<HTMLInputElement|null>(null),sourceCanvas=ref<HTMLCanvasElement|null>(null),previewCanvas=ref<HTMLCanvasElement|null>(null);
 const image=ref<ImageBitmap|null>(null),sourceName=ref(''),draftName=ref(''),error=ref(''),mode=ref<BackgroundMode>('corners'),tolerance=ref(44),crop=ref<Crop>(fullCrop());
 const loading=ref(false),converting=ref(false),busy=computed(()=>loading.value||converting.value);
 const size=ref(props.size),customSize=ref(props.size),fit=ref<'contain'|'cover'>('contain'),alphaThreshold=ref(80),removeBackground=ref(true),backgroundColor=ref('#ffffff'),pickingBackground=ref(false);
-const initialTarget=boundedTarget(props.targetMin,props.targetMax,props.size),targetMin=ref(initialTarget.min),targetMax=ref(initialTarget.max);
+const customRows=ref<number|null>(props.rows&&props.rows!==props.size?props.rows:null),rows=computed(()=>customRows.value??size.value);
+const initialTarget=boundedTarget(props.targetMin,props.targetMax,props.size,rows.value),targetMin=ref(initialTarget.min),targetMax=ref(initialTarget.max);
 const paletteMode=ref<'extract'|'existing'>('extract'),manualPalette=ref<string[]|null>(null),base=ref<ImageConversionResult|null>(null),preview=ref<ImageConversionResult|null>(null);
 const counts=computed(()=>preview.value?Array.from({length:6},(_,i)=>preview.value!.cells.filter(v=>v===i).length):Array(6).fill(0));
 const imageInfo=ref({width:0,height:0,sampled:false}),isDragging=ref(false),lastCrop=ref<Crop|null>(null),drawingCrop=ref(false);
@@ -23,8 +24,8 @@ const controls=computed(()=>cropControls(crop.value));
 const zoom=computed({get:()=>Number(controls.value.zoom.toFixed(2)),set:(v:number)=>crop.value=zoomCrop(crop.value,Number(v))});
 const centerX=computed({get:()=>Number(controls.value.centerX.toFixed(2)),set:(v:number)=>crop.value=centerCrop(crop.value,'x',Number(v))});
 const centerY=computed({get:()=>Number(controls.value.centerY.toFixed(2)),set:(v:number)=>crop.value=centerCrop(crop.value,'y',Number(v))});
-const rangeError=computed(()=>{try{targetRange(Number(targetMin.value),Number(targetMax.value),Number(size.value));return '';}catch(e){return (e as Error).message;}});
-const plan=computed(()=>image.value?imagePlan(crop.value,image.value.width,image.value.height,size.value,fit.value):null);
+const rangeError=computed(()=>{try{targetRange(Number(targetMin.value),Number(targetMax.value),Number(size.value),rows.value);return '';}catch(e){return (e as Error).message;}});
+const plan=computed(()=>image.value?imagePlan(crop.value,image.value.width,image.value.height,size.value,fit.value,rows.value):null);
 const cropLabel=computed(()=>{const r=plan.value?.source;return r?`X ${r.x.toFixed(2)} · Y ${r.y.toFixed(2)} · ${r.w.toFixed(2)} × ${r.h.toFixed(2)} 像素`:'';});
 const canApply=computed(()=>!!preview.value&&!props.disabled&&!busy.value&&!drawingCrop.value&&!error.value&&!rangeError.value);
 let dragStart:Point|null=null,dragBefore:Crop|null=null,pointerId:number|null=null,uploadSerial=0,frame:number|null=null;
@@ -102,28 +103,28 @@ function scheduleConvert(){if(!image.value)return;cancelFrame();converting.value
 function convertNow(){
  cancelFrame();const img=image.value;if(!img||!previewCanvas.value)return;converting.value=true;error.value='';
  try{
-  const n=Number(size.value);if(!Number.isInteger(n)||n<1||n>64)throw Error('画布尺寸必须为 1～64 的整数');
+  const n=Number(size.value);if(![n,rows.value].every(v=>Number.isInteger(v)&&v>=1&&v<=64))throw Error('画布尺寸必须为 1～64 的整数');
   const opts=options(),key=JSON.stringify([opts.background,opts.tolerance,opts.alphaThreshold,opts.backgroundColor]);let warnings:string[]=[];
   if(!processed||processedKey!==key){
    processed=document.createElement('canvas');processed.width=img.width;processed.height=img.height;
    const ctx=processed.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('浏览器不支持 Canvas');ctx.drawImage(img,0,0);
    warnings=ordinaryMask(ctx,img.width,img.height,opts);processedKey=key;processed.dataset.warnings=JSON.stringify(warnings);
   }else warnings=JSON.parse(processed.dataset.warnings??'[]');
-  const sample=document.createElement('canvas');sample.width=sample.height=n;const ctx=sample.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('浏览器不支持 Canvas');
-  const result=ordinarySample(ctx,processed,n,imagePlan(crop.value,img.width,img.height,n,fit.value),opts);base.value={...result,warnings};preview.value=recolorResult(base.value,manualPalette.value);drawPreview();
+  const sample=document.createElement('canvas');sample.width=n;sample.height=rows.value;const ctx=sample.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('浏览器不支持 Canvas');
+  const result=ordinarySample(ctx,processed,n,imagePlan(crop.value,img.width,img.height,n,fit.value,rows.value),opts,rows.value);base.value={...result,warnings};preview.value=recolorResult(base.value,manualPalette.value);drawPreview();
  }catch(e){error.value=(e as Error).message;preview.value=base.value=null;processed=null;processedKey='';}finally{converting.value=false;}
 }
-function drawPreview(){const c=previewCanvas.value,result=preview.value;if(!c||!result)return;c.width=c.height=Number(size.value);const ctx=c.getContext('2d');if(!ctx)return;const out=ctx.createImageData(c.width,c.height);for(let i=0;i<result.cells.length;i++){const k=result.cells[i];if(k<0)continue;const hex=result.palette[k];out.data.set([parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16),255],i*4);}ctx.putImageData(out,0,0);}
+function drawPreview(){const c=previewCanvas.value,result=preview.value;if(!c||!result)return;c.width=Number(size.value);c.height=rows.value;const ctx=c.getContext('2d');if(!ctx)return;const out=ctx.createImageData(c.width,c.height);for(let i=0;i<result.cells.length;i++){const k=result.cells[i];if(k<0)continue;const hex=result.palette[k];out.data.set([parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16),255],i*4);}ctx.putImageData(out,0,0);}
 function colorEdit(index:number,value:string){if(!base.value||!/^#[0-9a-f]{6}$/i.test(value))return;manualPalette.value=(manualPalette.value??base.value.palette).slice();manualPalette.value[index]=value.toLowerCase();preview.value=recolorResult(base.value,manualPalette.value);drawPreview();}
 function restorePalette(){manualPalette.value=null;paletteMode.value='extract';convertNow();}
 function apply(action:'create'|'apply'){
  convertNow();if(!canApply.value||!preview.value)return;if(action==='apply'&&!props.canApplyCurrent)return;
- const result:ImageApplication={...preview.value,cells:preview.value.cells.slice(),palette:preview.value.palette.slice(),size:Number(size.value),name:draftName.value.trim()||'图片关卡',sourceName:sourceName.value,targetPixels:targetRange(Number(targetMin.value),Number(targetMax.value),Number(size.value))};
+ const result:ImageApplication={...preview.value,cells:preview.value.cells.slice(),palette:preview.value.palette.slice(),size:Number(size.value),height:rows.value,name:draftName.value.trim()||'图片关卡',sourceName:sourceName.value,targetPixels:targetRange(Number(targetMin.value),Number(targetMax.value),Number(size.value),rows.value)};
  if(action==='create')emit('create',result);else emit('apply',result);
 }
 watch([crop,fit],()=>{manualPalette.value=null;drawSource();scheduleConvert();},{deep:true,flush:'sync'});
-watch([mode,tolerance,paletteMode,alphaThreshold,removeBackground,backgroundColor,size,()=>props.palette],()=>{manualPalette.value=null;scheduleConvert();},{deep:true,flush:'sync'});
-watch(size,n=>{if(Number.isInteger(n)&&n>=1&&n<=64){customSize.value=n;const t=boundedTarget(targetMin.value,targetMax.value,n);targetMin.value=t.min;targetMax.value=t.max;}},{flush:'sync'});
+watch([mode,tolerance,paletteMode,alphaThreshold,removeBackground,backgroundColor,size,rows,()=>props.palette],()=>{manualPalette.value=null;scheduleConvert();},{deep:true,flush:'sync'});
+watch(size,n=>{if(Number.isInteger(n)&&n>=1&&n<=64){customSize.value=n;const t=boundedTarget(targetMin.value,targetMax.value,n,rows.value);targetMin.value=t.min;targetMax.value=t.max;}},{flush:'sync'});
 onBeforeUnmount(()=>{uploadSerial++;cancelFrame();image.value?.close();});
 </script>
 <template>
@@ -146,12 +147,12 @@ onBeforeUnmount(()=>{uploadSerial++;cancelFrame();image.value?.close();});
   <template v-if="activeMode==='ordinary'">
   <div v-if="image" class="import-grid">
    <div class="import-image"><h3>原图与裁剪范围</h3><canvas ref="sourceCanvas" aria-label="原图与裁剪范围" role="img" tabindex="0" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="cancelCrop" @lostpointercapture="drawingCrop&&cancelCrop()" /><p>{{imageInfo.width}} × {{imageInfo.height}}{{imageInfo.sampled?` · 已降采样至长边 ${MAX_DECODE_EDGE}`:''}}</p><p>白框：选区。{{fit==='cover'?'金框：填充模式最终取样范围。':'完整保留选区比例，空余区域透明。'}}</p><p class="crop-readout">实际取样：{{cropLabel}}</p><div class="crop-actions"><button class="button" :disabled="!lastCrop&&!drawingCrop" @click="cancelCrop">取消上次裁剪</button><button class="button" @click="resetCrop">恢复原始范围</button></div></div>
-   <div class="import-image"><h3>{{size}} × {{size}} 六色像素预览</h3><canvas ref="previewCanvas" class="import-preview" aria-label="六色转换预览" role="img" /><p v-if="preview" class="image-count">{{preview.count}} 有效像素 / {{size*size}} 格</p><p v-if="preview"><strong :class="preview.count>=targetMin&&preview.count<=targetMax?'import-ok':'import-warn'">{{preview.count>=targetMin&&preview.count<=targetMax?'符合目标范围':'尚不符合目标，请调整取样范围或背景参数'}}</strong></p><p v-if="preview?.count===0" class="import-warn">空白结果可预览或存为草稿；无法导出为合法可玩关卡。</p></div>
+   <div class="import-image"><h3>{{size}} × {{rows}} 六色像素预览</h3><canvas ref="previewCanvas" class="import-preview" :style="{aspectRatio:size+'/'+rows,height:'auto'}" aria-label="六色转换预览" role="img" /><p v-if="preview" class="image-count">{{preview.count}} 有效像素 / {{size*rows}} 格</p><p v-if="preview"><strong :class="preview.count>=targetMin&&preview.count<=targetMax?'import-ok':'import-warn'">{{preview.count>=targetMin&&preview.count<=targetMax?'符合目标范围':'尚不符合目标，请调整取样范围或背景参数'}}</strong></p><p v-if="preview?.count===0" class="import-warn">空白结果可预览或存为草稿；无法导出为合法可玩关卡。</p></div>
   </div>
   <div v-if="image" class="import-settings">
-   <label>目标画布尺寸<select v-model.number="size" aria-label="图片目标画布尺寸"><option v-for="n in [22,26,28,32]" :key="n" :value="n">{{n}} × {{n}}</option><option v-if="![22,26,28,32].includes(customSize)" :value="customSize">自定义 {{customSize}} × {{customSize}}</option></select></label>
-   <label>自定义边长（1～64）<input v-model.number="customSize" aria-label="图片自定义边长" type="number" min="1" max="64" @change="size=customSize" /></label>
-   <label>目标最小像素<input v-model.number="targetMin" aria-label="图片目标最小像素" type="number" min="0" :max="size*size" /></label><label>目标最大像素<input v-model.number="targetMax" aria-label="图片目标最大像素" type="number" min="0" :max="size*size" /></label>
+   <label>目标画布尺寸<select v-model.number="size" @change="customRows=null" aria-label="图片目标画布尺寸"><option v-for="n in [22,26,28,32]" :key="n" :value="n">{{n}} × {{n}}</option><option v-if="![22,26,28,32].includes(customSize)" :value="customSize">自定义 {{customSize}} × {{customSize}}</option></select></label>
+   <label>输出高度<input type="number" min="1" max="64" :value="rows" @change="customRows=Number(($event.target as HTMLInputElement).value)" aria-label="图片输出高度"></label><label>自定义宽度（1～64）<input v-model.number="customSize" aria-label="图片自定义边长" type="number" min="1" max="64" @change="size=customSize" /></label>
+   <label>目标最小像素<input v-model.number="targetMin" aria-label="图片目标最小像素" type="number" min="0" :max="size*rows" /></label><label>目标最大像素<input v-model.number="targetMax" aria-label="图片目标最大像素" type="number" min="0" :max="size*rows" /></label>
    <label>图像适配<select v-model="fit" aria-label="图像适配"><option value="contain">等比例完整保留（透明留白）</option><option value="cover">等比例裁剪填充（显示实际金框）</option></select></label>
    <label>裁剪缩放 {{zoom}}%<input v-model.number="zoom" aria-label="裁剪缩放" type="range" min="100" :max="Math.max(500,zoom)" step="0.01" /></label>
    <label>水平中心 {{centerX}}%<input v-model.number="centerX" aria-label="水平中心" type="range" min="0" max="100" step="0.01" /></label><label>垂直中心 {{centerY}}%<input v-model.number="centerY" aria-label="垂直中心" type="range" min="0" max="100" step="0.01" /></label>

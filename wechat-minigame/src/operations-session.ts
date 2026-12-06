@@ -10,7 +10,7 @@ import {SaveJournal,type OperationsSave} from './operations-save';
 import type {EconomyPresentation} from './view-model';
 
 type Settled=OperationsSave['settlements'][string];
-interface Options {onRescueSettlement?:(s:Settled,ad:{id:string;provider?:string})=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+interface Options {reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:{id:string;provider?:string})=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -34,6 +34,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   private readonly now:()=>number;
   private readonly makeId:()=>string;
   private readonly library:Library;
+  private readonly review:boolean;
   private readonly journal:SaveJournal;
   private readonly onRescueSettlement:Options['onRescueSettlement'];
   private data:OperationsSave;
@@ -47,6 +48,11 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     this.now=options.now??Date.now;this.makeId=options.makeId??defaultId;
     this.journal=new SaveJournal(storage);this.onRescueSettlement=options.onRescueSettlement;
     this.library=emptyLibrary();
+    this.review=!!options.reviewAnimals;
+    if(options.reviewAnimals){
+      this.library.categories=[{categoryId:'zoo',name:'动物园动物',sortOrder:5}];
+      this.library.animals=options.reviewAnimals.map(a=>({animalId:a.animalId,categoryId:'zoo',name:a.name,displayNumber:a.displayNumber,sortOrder:a.displayNumber,description:a.caption,enabled:true,image:null,silhouette:{mode:'alpha',assetId:null}}));
+    }
     this.library.entries=entries.map((entry,i)=>({...entry,name:entry.level.name,sortOrder:i+1,enabled:true,archived:false,proof:null,analysisSummary:null}));
     this.data=initial(this.config,this.now());
     this.playerStats={completed:[],collected:[],inventory:this.economy.inventory};
@@ -94,7 +100,8 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     }
     if(legacy.recovered)this.notice='已从旧版备份恢复进度。';
   }
-  private context(player=this.data.player){return {library:this.library,config:this.config,player,now:this.now()};}
+  override isUnlocked(id:string){return this.review?this.entries.some(e=>e.levelId===id):super.isUnlocked(id);}
+  private context(player=this.data.player){return {playtest:this.review?{anyLevel:true}:undefined,library:this.library,config:this.config,player,now:this.now()};}
   private syncStats(){
     const next=this.data.player;
     const completed=[...Object.keys(next.completed),...this.data.legacyCompleted],collected=[...Object.keys(next.unlocked),...this.data.legacyCollected];

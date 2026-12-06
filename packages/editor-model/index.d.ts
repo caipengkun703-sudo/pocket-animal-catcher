@@ -15,9 +15,9 @@ export function parseDraftJson(draft:Draft,text:string,occupiedOrders?:number[])
 export function playableLevel(value:Draft|Level|null):Level;
 export function importAsDraft(value:unknown,orders:number[],options?:{id?:string;now?:string}):Draft;
 export function pixelStats(level:Level):{colors:number[];capacity:number[];total:number;balls:number;balanced:boolean};
-export function resizeBoard(board:Level['board'],size:number):Level['board'];
+export function resizeBoard(board:Level['board'],size:number,height?:number):Level['board'];
 export function paintLine(cells:number[],size:number,from:Point,to:Point,color:number,mirror?:boolean):number[];
 export function floodFill(cells:number[],size:number,point:Point,color:number,mirror?:boolean):number[];
-export function pointInCanvas(x:number,y:number,rect:{left:number;top:number;width:number;height:number},size:number):Point|null;
+export function pointInCanvas(x:number,y:number,rect:{left:number;top:number;width:number;height:number},size:number,height?:number):Point|null;
 export interface History<T> {push(before:T,after:T):void;undo(current:T):T|null;redo(current:T):T|null;readonly canUndo:boolean;readonly canRedo:boolean;clear():void;}
 export function createHistory<T>(limit?:number):History<T>;

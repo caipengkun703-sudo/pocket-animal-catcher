@@ -19,7 +19,7 @@ export class HomeVisit {
     this.cards=cards;this.arrived=true;
     const owned=cards.filter(a=>a.collected);
     this.collected=owned.length;
-    this.featured=owned.length?owned[Math.floor(this.random()*owned.length)]:cards.find(a=>a.animalId==='animal-domestic-001');
+    this.featured=owned.length?owned[Math.floor(this.random()*owned.length)]:(cards.find(a=>a.animalId==='animal-domestic-001')??(cards[0]?.categoryId==='zoo'?cards[0]:undefined));
   }
   leave(){this.arrived=false;this.started=-Infinity;this.message='';}
   tap(now:number){

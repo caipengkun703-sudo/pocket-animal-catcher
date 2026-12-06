@@ -56,7 +56,7 @@ export class GameView {
   private readonly spheres:BallAtlas;
   private queueInfo:ReturnType<typeof inspectQueue>|null=null;
   private originalBoard:{cells:number[];total:number}|null=null;
-  private geometry:{w:number;h:number;slots:number;rescue:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
+  private geometry:{w:number;h:number;slots:number;rescue:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
     this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
@@ -238,8 +238,9 @@ export class GameView {
     const immutable=m.immutableRuntime===true;
     const visual=this.motion.frame(r,now,immutable),rescued=visual.rescueSlots.some(Boolean)||(m.economy?.rescue.used??0)>0;
     const slots=visual.slots.length,rescue=rescued?visual.rescueSlots.length:0,geometry=this.geometry;
-    if(!geometry||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue){
-      this.geometry={w,h,slots,rescue,layout:webBattleLayout(w,h,slots,rescue)};
+    const {width:cols,height:rows}=a.level.board;
+    if(!geometry||geometry.cols!==cols||geometry.rows!==rows||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue){
+      this.geometry={w,h,slots,rescue,cols,rows,layout:webBattleLayout(w,h,slots,rescue,cols,rows)};
     }
     const g=this.geometry!.layout;
     const cells=a.level.board.cells;
@@ -260,7 +261,7 @@ export class GameView {
     headerIcon(front,rect(w-39,hy,32,32),'settings');
     }
     surface(c,g.field,13,'#fffef6','#ced9c7');
-    label(c,m.practice?'捕捉体验 · 小鸡':'第 '+a.level.order+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
+    label(c,m.practice?'捕捉体验 · 小鸡':a.categoryId==='zoo'&&m.cards.length===5?'画布试玩 · '+stageTitle(a):'第 '+a.level.order+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
     label(c,captured+' / '+total+' 像素',inner+innerWidth,g.field.y+panelPad+8,11,'#506457',400,'right');
     surface(c,rect(inner,g.field.y+panelPad+21,innerWidth,4),2,'#d8dfce');
     if(captured>0)surface(c,rect(inner,g.field.y+panelPad+21,innerWidth*captured/total,4),2,'#56856a');

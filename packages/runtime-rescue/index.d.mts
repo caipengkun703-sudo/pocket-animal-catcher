@@ -2,6 +2,8 @@ import type {Ball,Rules,BondResult} from '../core/index.js';
 import type {PolicyLevel as Level,QueueBall,rulesForLevel} from '../visible-bonds/index.mjs';
 
 export interface RuntimeState {
+  width?:number;
+  height?:number;
   grid:number[];
   queue:QueueBall[][];
   slots:(Ball|null)[];

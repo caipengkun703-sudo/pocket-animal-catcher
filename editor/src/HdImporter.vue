@@ -9,7 +9,7 @@ import HdBoard from './HdBoard.vue';
 const props=defineProps<{file:File;disabled:boolean;current:boolean}>();
 const emit=defineEmits<{create:[ImageApplication];apply:[ImageApplication]}>();
 const info=shallowRef<Ready|null>(null),result=shallowRef<Result|null>(null),error=ref(''),hint=ref('');
-const size=ref(22),method=ref<Method>('vote'),palette=ref<string[]>([]),locks=ref<boolean[]>([]),picking=ref(-1);
+const rows=ref<number|null>(null),size=ref(22),method=ref<Method>('vote'),palette=ref<string[]>([]),locks=ref<boolean[]>([]),picking=ref(-1);
 const grid=ref<Grid>({stepX:1,stepY:1,offsetX:0,offsetY:0}),trim=ref(false),features=ref(true),compare=ref(false),showGrid=ref(false);
 const name=ref(''),sourceCanvas=ref<HTMLCanvasElement>();
 let worker:Worker|undefined,id=0,timer:ReturnType<typeof setTimeout>|undefined,paletteToken=0;
@@ -28,8 +28,8 @@ watch(()=>props.file,file=>{
   if(worker!==w)return;
   if(data.kind==='ready'){
    const h:Ready=data.info;grid.value={...h.grid};palette.value=h.palette.slice();locks.value=Array(6).fill(false);
-   const legal=h.exact&&h.natural.w===h.natural.h&&h.natural.w<=64;
-   method.value=legal?'grid':'vote';trim.value=!legal;size.value=legal?h.natural.w:22;info.value=h;
+   const legal=h.exact&&[h.natural.w,h.natural.h].every(n=>n>=1&&n<=64);
+   method.value=legal?'grid':'vote';trim.value=!legal;size.value=legal?h.natural.w:22;rows.value=legal&&h.natural.h!==h.natural.w?h.natural.h:null;info.value=h;
   }else if(data.kind==='palette'){
    if(data.id===paletteToken)palette.value=data.palette;
   }else if(data.kind==='result'&&data.id===id){error.value='';result.value=data.result;}
@@ -37,11 +37,11 @@ watch(()=>props.file,file=>{
  };
  w.postMessage({kind:'open',file});
 },{immediate:true});
-watch([info,size,method,grid,trim,features,palette,compare],()=>{
+watch([info,size,rows,method,grid,trim,features,palette,compare],()=>{
  const ticket=++id;clearTimeout(timer);result.value=null;error.value='';if(!info.value)return;
- if(!Number.isInteger(size.value)||size.value<1||size.value>64){error.value='画布边长须为 1～64 的整数';return;}
+ if(![size.value,rows.value??size.value].every(n=>Number.isInteger(n)&&n>=1&&n<=64)){error.value='画布边长须为 1～64 的整数';return;}
  if(!validGrid.value){error.value='色块宽高须为 1～8192 的整数，偏移须为 ±8192 以内的整数';return;}
- const settings:Settings={size:size.value,method:method.value,grid:{...grid.value},trim:trim.value,features:features.value,palette:palette.value.slice(),compare:compare.value};
+ const settings:Settings={size:size.value,height:rows.value??size.value,method:method.value,grid:{...grid.value},trim:trim.value,features:features.value,palette:palette.value.slice(),compare:compare.value};
  timer=setTimeout(()=>worker?.postMessage({kind:'render',id:ticket,settings}),35);
 },{deep:true,flush:'sync'});
 function extract(){worker?.postMessage({kind:'extract',id:++paletteToken,locks:palette.value.map((c,i)=>locks.value[i]?c:null)});}
@@ -64,7 +64,7 @@ watchEffect(()=>{const h=info.value,c=sourceCanvas.value;if(!h||!c)return;
 },{flush:'post'});
 function apply(action:'create'|'apply'){
  const b=result.value?.board;if(!b||!canApply.value||(action==='apply'&&!props.current))return;
- const payload={name:name.value.trim()||'高清像素关卡',sourceName:props.file.name,size:b.size,count:b.count,cells:b.cells.slice(),palette:b.palette.slice(),targetPixels:{min:b.count,max:b.count}};
+ const payload={name:name.value.trim()||'高清像素关卡',sourceName:props.file.name,size:b.size,height:b.height??b.size,count:b.count,cells:b.cells.slice(),palette:b.palette.slice(),targetPixels:{min:b.count,max:b.count}};
  if(action==='create')emit('create',payload);else emit('apply',payload);
 }
 onBeforeUnmount(close);
@@ -79,7 +79,7 @@ onBeforeUnmount(close);
    <figure><figcaption>草稿预览 · {{size}} × {{size}}</figcaption><div class="hd-stage"><HdBoard v-if="result" :board="result.board" label="高清还原结果" :zoom="9"/><span v-else>计算中…</span></div></figure>
   </div>
   <div class="hd-controls"><label>采样方式<select v-model="method" aria-label="高清采样方式"><option value="vote">色块多数投票</option><option value="nearest">最近邻采样</option><option value="grid">原始像素网格还原</option></select></label>
-   <label>目标边长<input v-model.number="size" type="number" min="1" max="64" aria-label="高清目标边长"></label><div class="hd-presets"><button v-for="n in [22,26,28,32]" :key="n" class="button" :aria-pressed="size===n" @click="size=n">{{n}}×{{n}}</button></div>
+   <label>输出高度<input type="number" min="1" max="64" :value="rows??size" aria-label="高清输出高度" @change="rows=Number(($event.target as HTMLInputElement).value)"></label><label>目标宽度<input v-model.number="size" type="number" min="1" max="64" aria-label="高清目标边长"></label><div class="hd-presets"><button v-for="n in [22,26,28,32]" :key="n" class="button" :aria-pressed="size===n" @click="rows=null;size=n">{{n}}×{{n}}</button></div>
    <label><input v-model="trim" type="checkbox">裁剪透明边距（α &lt; 8）</label><label><input v-model="features" type="checkbox">投票时优先保留小色块</label><label><input v-model="compare" type="checkbox">对比算法与尺寸</label>
   </div>
   <details class="hd-grid"><summary>网格定位 · {{extent?.w??'—'}} × {{extent?.h??'—'}} 个候选格</summary>
@@ -96,7 +96,7 @@ onBeforeUnmount(close);
    <p v-if="picking>=0||hint" role="status">{{picking>=0?'请点击原图，为色槽 '+(picking+1)+' 取色。':''}} {{hint}}</p>
    <button class="button" @click="extract">重新提取未锁定颜色</button><small> 改色或吸色会锁定该槽，并按当前六色重新归类。</small></div>
   <template v-if="compare&&result"><h4>同尺寸算法对照</h4><div class="hd-comparisons"><figure v-for="tile in result.methods" :key="tile.name"><HdBoard :board="tile.board" :label="tile.name+'对照'" :zoom="4"/><figcaption>{{tile.name}} · {{tile.board.count}} 格</figcaption></figure></div>
-  <h4>当前采样方式的尺寸对照</h4><div class="hd-comparisons"><figure v-for="b in result.sizes" :key="b.size"><HdBoard :board="b" :label="b.size+'尺寸对照'" :zoom="4"/><figcaption>{{b.size}} × {{b.size}} · {{b.count}} 格</figcaption></figure></div></template>
+  <h4>当前采样方式的尺寸对照</h4><div class="hd-comparisons"><figure v-for="b in result.sizes" :key="b.size"><HdBoard :board="b" :label="b.size+'尺寸对照'" :zoom="4"/><figcaption>{{b.size}} × {{b.height??b.size}} · {{b.count}} 格</figcaption></figure></div></template>
   <label>新草稿名称 <input v-model="name" maxlength="80" aria-label="高清草稿名称"></label>
   <div class="image-apply-buttons"><button class="button primary" :disabled="!canApply" @click="apply('create')">创建新关卡草稿</button><button class="button" :disabled="!canApply||!current" @click="apply('apply')">应用至当前草稿</button></div>
  </template>

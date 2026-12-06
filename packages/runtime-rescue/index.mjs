@@ -20,11 +20,11 @@ export function runtimeFor(level) {
 
 export function initialRuntime(level) {
   assertLevel(level);
-  return {grid:level.board.cells.slice(), queue:initialQueue(level), slots:Array(5).fill(null), rescueSlots:[null,null], completed:[], extraMode:0, bondsActivated:0, bondTrySignature:'', serial:0};
+  return {...(level.board.width===level.board.height?{}:{width:level.board.width,height:level.board.height}),grid:level.board.cells.slice(), queue:initialQueue(level), slots:Array(5).fill(null), rescueSlots:[null,null], completed:[], extraMode:0, bondsActivated:0, bondTrySignature:'', serial:0};
 }
 
-function assertBoard(grid) {
-  check(dense(grid) && integer(Math.sqrt(grid.length), 1, 64) && grid.every(value => integer(value, -1, 5)), '运行像素必须为1至64的正方形及有效颜色索引');
+function assertBoard(grid,width=Math.sqrt(grid?.length),height=width) {
+  check(dense(grid) && integer(width,1,64) && integer(height,1,64) && grid.length===width*height && grid.every(value => integer(value, -1, 5)), '运行像素必须为宽高均在1至64以内及有效颜色索引');
 }
 
 function assertAreas(state) {
@@ -48,7 +48,7 @@ function assertBall(ball, {allowZero = false} = {}) {
  */
 export function assertRuntime(state, {allowCompletedSlots = false} = {}) {
   check(object(state), '救援运行状态无效');
-  assertBoard(state.grid);
+  assertBoard(state.grid,state.width,state.height);
   assertAreas(state);
   check(dense(state.queue) && state.queue.length === 4 && state.queue.every(column => dense(column) && column.length <= 1000), '运行队列必须包含四个有效列');
   check(dense(state.completed) && state.completed.length <= 4000 && state.completed.every(ballId) && new Set(state.completed).size === state.completed.length, '已完成球记录无效');
@@ -77,9 +77,9 @@ export function assertRuntime(state, {allowCompletedSlots = false} = {}) {
 
 /** Record only original-engine confirmed ownership; both zones share ordering. */
 export function confirmRuntime(rules, state) {
-  assertBoard(state.grid);
+  check(state.grid?.length === rules.size * (rules.height??rules.size), '运行棋盘与共享引擎尺寸不一致');
+  assertBoard(state.grid,rules.size,rules.height??rules.size);
   assertAreas(state);
-  check(state.grid.length === rules.size * rules.size, '运行棋盘与共享引擎尺寸不一致');
   const all = [...state.slots, ...state.rescueSlots], ids = new Set();
   for (const ball of all) {
     check(ball === null || object(ball), '捕捉槽必须为球或null');

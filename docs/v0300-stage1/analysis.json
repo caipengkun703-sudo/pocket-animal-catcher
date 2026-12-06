@@ -1,0 +1,397 @@
+[
+  {
+    "id": "zoo-001",
+    "board": [
+      28,
+      28
+    ],
+    "status": "complete",
+    "score": {
+      "version": "1.0.0",
+      "value": 5,
+      "rating": "入门",
+      "confidence": "完整覆盖",
+      "coverage": 1,
+      "range": [
+        5,
+        6
+      ],
+      "components": [
+        {
+          "key": "pressure",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+        },
+        {
+          "key": "risk",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+        },
+        {
+          "key": "decisions",
+          "weight": 20,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+        },
+        {
+          "key": "binding",
+          "weight": 10,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+        },
+        {
+          "key": "length",
+          "weight": 10,
+          "normalized": 0.54,
+          "points": 5.4,
+          "explanation": "min(通关步数/100, 1)"
+        }
+      ],
+      "weights": {
+        "pressure": 30,
+        "risk": 30,
+        "decisions": 20,
+        "binding": 10,
+        "length": 10
+      }
+    },
+    "pressure": {
+      "steps": 54,
+      "averageOccupancy": 0,
+      "peakOccupancy": 0,
+      "highPressureSteps": 0,
+      "highPressureRatio": 0,
+      "longestHighPressureRun": 0,
+      "highPressureIntervals": [],
+      "doubleSlotChoices": 0,
+      "doubleSlotLoad": 0,
+      "allocationPeak": 1,
+      "instantaneousPeak": null
+    },
+    "verifiedSteps": 54,
+    "replayFrames": 55,
+    "coverage": 1
+  },
+  {
+    "id": "zoo-011",
+    "board": [
+      32,
+      24
+    ],
+    "status": "complete",
+    "score": {
+      "version": "1.0.0",
+      "value": 5,
+      "rating": "入门",
+      "confidence": "完整覆盖",
+      "coverage": 1,
+      "range": [
+        5,
+        5
+      ],
+      "components": [
+        {
+          "key": "pressure",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+        },
+        {
+          "key": "risk",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+        },
+        {
+          "key": "decisions",
+          "weight": 20,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+        },
+        {
+          "key": "binding",
+          "weight": 10,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+        },
+        {
+          "key": "length",
+          "weight": 10,
+          "normalized": 0.5,
+          "points": 5,
+          "explanation": "min(通关步数/100, 1)"
+        }
+      ],
+      "weights": {
+        "pressure": 30,
+        "risk": 30,
+        "decisions": 20,
+        "binding": 10,
+        "length": 10
+      }
+    },
+    "pressure": {
+      "steps": 50,
+      "averageOccupancy": 0,
+      "peakOccupancy": 0,
+      "highPressureSteps": 0,
+      "highPressureRatio": 0,
+      "longestHighPressureRun": 0,
+      "highPressureIntervals": [],
+      "doubleSlotChoices": 0,
+      "doubleSlotLoad": 0,
+      "allocationPeak": 1,
+      "instantaneousPeak": null
+    },
+    "verifiedSteps": 50,
+    "replayFrames": 51,
+    "coverage": 1
+  },
+  {
+    "id": "zoo-021",
+    "board": [
+      24,
+      32
+    ],
+    "status": "complete",
+    "score": {
+      "version": "1.0.0",
+      "value": 3,
+      "rating": "入门",
+      "confidence": "完整覆盖",
+      "coverage": 1,
+      "range": [
+        3,
+        4
+      ],
+      "components": [
+        {
+          "key": "pressure",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+        },
+        {
+          "key": "risk",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+        },
+        {
+          "key": "decisions",
+          "weight": 20,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+        },
+        {
+          "key": "binding",
+          "weight": 10,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+        },
+        {
+          "key": "length",
+          "weight": 10,
+          "normalized": 0.33,
+          "points": 3.3000000000000003,
+          "explanation": "min(通关步数/100, 1)"
+        }
+      ],
+      "weights": {
+        "pressure": 30,
+        "risk": 30,
+        "decisions": 20,
+        "binding": 10,
+        "length": 10
+      }
+    },
+    "pressure": {
+      "steps": 33,
+      "averageOccupancy": 0,
+      "peakOccupancy": 0,
+      "highPressureSteps": 0,
+      "highPressureRatio": 0,
+      "longestHighPressureRun": 0,
+      "highPressureIntervals": [],
+      "doubleSlotChoices": 0,
+      "doubleSlotLoad": 0,
+      "allocationPeak": 1,
+      "instantaneousPeak": null
+    },
+    "verifiedSteps": 33,
+    "replayFrames": 34,
+    "coverage": 1
+  },
+  {
+    "id": "zoo-023",
+    "board": [
+      36,
+      24
+    ],
+    "status": "complete",
+    "score": {
+      "version": "1.0.0",
+      "value": 3,
+      "rating": "入门",
+      "confidence": "完整覆盖",
+      "coverage": 1,
+      "range": [
+        3,
+        4
+      ],
+      "components": [
+        {
+          "key": "pressure",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+        },
+        {
+          "key": "risk",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+        },
+        {
+          "key": "decisions",
+          "weight": 20,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+        },
+        {
+          "key": "binding",
+          "weight": 10,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+        },
+        {
+          "key": "length",
+          "weight": 10,
+          "normalized": 0.34,
+          "points": 3.4000000000000004,
+          "explanation": "min(通关步数/100, 1)"
+        }
+      ],
+      "weights": {
+        "pressure": 30,
+        "risk": 30,
+        "decisions": 20,
+        "binding": 10,
+        "length": 10
+      }
+    },
+    "pressure": {
+      "steps": 34,
+      "averageOccupancy": 0,
+      "peakOccupancy": 0,
+      "highPressureSteps": 0,
+      "highPressureRatio": 0,
+      "longestHighPressureRun": 0,
+      "highPressureIntervals": [],
+      "doubleSlotChoices": 0,
+      "doubleSlotLoad": 0,
+      "allocationPeak": 1,
+      "instantaneousPeak": null
+    },
+    "verifiedSteps": 34,
+    "replayFrames": 35,
+    "coverage": 1
+  },
+  {
+    "id": "zoo-025",
+    "board": [
+      32,
+      24
+    ],
+    "status": "complete",
+    "score": {
+      "version": "1.0.0",
+      "value": 5,
+      "rating": "入门",
+      "confidence": "完整覆盖",
+      "coverage": 1,
+      "range": [
+        4,
+        5
+      ],
+      "components": [
+        {
+          "key": "pressure",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+        },
+        {
+          "key": "risk",
+          "weight": 30,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+        },
+        {
+          "key": "decisions",
+          "weight": 20,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+        },
+        {
+          "key": "binding",
+          "weight": 10,
+          "normalized": 0,
+          "points": 0,
+          "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+        },
+        {
+          "key": "length",
+          "weight": 10,
+          "normalized": 0.47,
+          "points": 4.699999999999999,
+          "explanation": "min(通关步数/100, 1)"
+        }
+      ],
+      "weights": {
+        "pressure": 30,
+        "risk": 30,
+        "decisions": 20,
+        "binding": 10,
+        "length": 10
+      }
+    },
+    "pressure": {
+      "steps": 47,
+      "averageOccupancy": 0,
+      "peakOccupancy": 0,
+      "highPressureSteps": 0,
+      "highPressureRatio": 0,
+      "longestHighPressureRun": 0,
+      "highPressureIntervals": [],
+      "doubleSlotChoices": 0,
+      "doubleSlotLoad": 0,
+      "allocationPeak": 1,
+      "instantaneousPeak": null
+    },
+    "verifiedSteps": 47,
+    "replayFrames": 48,
+    "coverage": 1
+  }
+]

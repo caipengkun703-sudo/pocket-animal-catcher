@@ -13,11 +13,11 @@ watch(()=>[props.source,props.filename],()=>{
 const stats=computed(()=>inspectRaster(props.source));
 const chosenSize=computed(()=>resize.value?size.value:props.source.width);
 const invalidSize=computed(()=>!Number.isInteger(chosenSize.value)||chosenSize.value<1||chosenSize.value>64);
-const board=computed(()=>stats.value.problems.length||invalidSize.value?null:nativeBoard(props.source,props.fallback,chosenSize.value));
+const board=computed(()=>stats.value.problems.length||invalidSize.value?null:nativeBoard(props.source,props.fallback,chosenSize.value,resize.value?chosenSize.value:props.source.height));
 const restored=computed(()=>board.value?restorePixels(board.value):null);
 const diff=computed(()=>restored.value?comparePixels(props.source,restored.value):null);
 const distance=computed(()=>board.value?minimumDistance(board.value.palette):null);
-const changedSize=computed(()=>chosenSize.value!==props.source.width);
+const changedSize=computed(()=>chosenSize.value!==props.source.width||(resize.value&&chosenSize.value!==props.source.height));
 const canApply=computed(()=>!!board.value&&!!diff.value&&(changedSize.value||diff.value.difference===0)&&!props.disabled);
 const left=ref<HTMLCanvasElement|null>(null),right=ref<HTMLCanvasElement|null>(null);
 function paint(canvas:HTMLCanvasElement|null,raster:NativeRaster|null) {
@@ -32,7 +32,7 @@ const pct=(v:number)=>(100*v).toFixed(v===0||v===1?0:2)+'%';
 function apply(action:'create'|'apply'){
   const b=board.value;
   if(!b||!canApply.value||(action==='apply'&&!props.canApplyCurrent))return;
-  const result={size:b.size,cells:b.cells.slice(),palette:b.palette.slice(),count:b.count,
+  const result={size:b.size,height:b.height,cells:b.cells.slice(),palette:b.palette.slice(),count:b.count,
     name:name.value.trim()||'原生像素关卡',sourceName:props.filename,targetPixels:{min:b.count,max:b.count}};
   if(action==='create')emit('create',result);else emit('apply',result);
 }
@@ -55,8 +55,8 @@ function apply(action:'create'|'apply'){
       <p v-else>原图边长超过预览范围，可切换普通图片转换。</p>
       <div class="swatches"><span v-for="c in stats.palette" :key="c"><i :style="{background:c}"/>{{c}}</span><span v-if="stats.colors>6">… 共 {{stats.colors}} 色</span></div>
     </figure>
-    <figure v-if="board"><figcaption>草稿还原 · {{board.size}} × {{board.size}} · {{board.count}} 有效像素</figcaption>
-      <div class="pixel-window"><canvas ref="right" aria-label="草稿还原像素" :style="{width:board.size*zoom+'px',height:board.size*zoom+'px'}"/></div>
+    <figure v-if="board"><figcaption>草稿还原 · {{board.size}} × {{board.height}} · {{board.count}} 有效像素</figcaption>
+      <div class="pixel-window"><canvas ref="right" aria-label="草稿还原像素" :style="{width:board.size*zoom+'px',height:board.height*zoom+'px'}"/></div>
       <div class="swatches"><span v-for="(c,i) in board.palette" :key="c"><i :style="{background:c}"/>{{c}} · {{board.counts[i]}}</span></div>
     </figure>
   </div>

@@ -31,7 +31,7 @@ const emptySave = ():Save => ({
 export function checkSnapshot(snapshot:RuntimeState,level:Level) {
   assertRuntime(snapshot);
   assertQueueLineage(snapshot,level);
-  if (snapshot.grid.length!==level.board.cells.length ||
+  if ((snapshot.width??level.board.width)!==level.board.width || (snapshot.height??level.board.height)!==level.board.height || snapshot.grid.length!==level.board.cells.length ||
       snapshot.grid.some((color,i)=>color!==-1 && color!==level.board.cells[i])) throw Error('棋盘与关卡不匹配');
   const original = new Map(level.queue.flat().map(ball=>[ball.id,ball]));
   const live = [...snapshot.queue.flat(),...snapshot.slots,...snapshot.rescueSlots];

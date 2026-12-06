@@ -4,6 +4,11 @@ export function paintBoard(board, grid, size, palette, exposed) {
     const cells = grid.map(() => board.ownerDocument.createElement('div'));
     board.replaceChildren(...cells);
   }
+  const rows=grid.length/size;
+  board.classList?.toggle('rectangular',rows!==size);
+  board.style.aspectRatio=size+' / '+rows;
+  board.style.gridTemplateRows='repeat('+rows+',1fr)';
+  board.style.setProperty?.('--board-ratio',String(size/rows));
   board.style.gridTemplateColumns = 'repeat(' + size + ',1fr)';
   grid.forEach((value, index) => {
     const cell = board.children[index];

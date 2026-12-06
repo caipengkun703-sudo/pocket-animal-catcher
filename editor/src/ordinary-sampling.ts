@@ -6,8 +6,8 @@ export function ordinaryMask(ctx:Context,w:number,h:number,opts:ImageConversionO
  for(let i=0;i<masked.mask.length;i++)if(masked.mask[i])source.data[4*i+3]=0;
  ctx.putImageData(source,0,0);return masked.warnings;
 }
-export function ordinarySample(ctx:Context,image:CanvasImageSource,n:number,plan:{source:Rect;destination:Rect},opts:ImageConversionOptions){
+export function ordinarySample(ctx:Context,image:CanvasImageSource,n:number,plan:{source:Rect;destination:Rect},opts:ImageConversionOptions,rows=n){
  const {source:s,destination:d}=plan;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  ctx.drawImage(image,s.x,s.y,s.w,s.h,d.x,d.y,d.w,d.h);
- return convertImageData(ctx.getImageData(0,0,n,n),{...opts,background:'alpha'});
+ return convertImageData(ctx.getImageData(0,0,n,rows),{...opts,background:'alpha'});
 }

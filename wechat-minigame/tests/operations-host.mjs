@@ -71,7 +71,7 @@ export async function openHost(browser,{dev=false,seed,output,report,directory,s
     const active=await session();assert.ok(active,'Active game');
     const runtime=active.runtime;
     const rescueCount=active.revives||runtime.rescueSlots.some(Boolean)?2:0;
-    const r=webBattleLayout(area.width,area.height,runtime.slots.length,rescueCount).queue[column][row];
+    const r=webBattleLayout(area.width,area.height,runtime.slots.length,rescueCount,active.level.board.width,active.level.board.height).queue[column][row];
     const x=Math.round(area.x+r.x+r.w/2),y=Math.round(area.y+r.y+r.h/2);
     await page.touchscreen.tap(x,y);report.touches.push({column,row,x,y});await page.waitForTimeout(delay);
   }

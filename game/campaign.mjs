@@ -105,7 +105,7 @@ export async function loadCampaign(){
       firstPanel.hidden=false;
       return true;
     }
-    const canvas=element('canvas'),board=entry.level.board,ctx=canvas.getContext('2d');canvas.width=canvas.height=280;canvas.setAttribute('aria-label','首次捕捉完整动物像素图');
+    const canvas=element('canvas'),board=entry.level.board,ctx=canvas.getContext('2d');canvas.width=280;canvas.height=Math.round(280*board.height/board.width);canvas.setAttribute('aria-label','首次捕捉完整动物像素图');
     board.cells.forEach((color,i)=>{if(color<0)return;ctx.fillStyle=entry.level.palette[color];const unit=280/board.width;ctx.fillRect(i%board.width*unit,Math.floor(i/board.width)*unit,unit+.1,unit+.1);});
     firstPanel.replaceChildren(canvas,element('h3',`${String(animal.displayNumber).padStart(3,'0')} · ${animal.name}`),element('p',`${c.name} · 收集 ${c.collected} / ${c.planned}`),element('p',animal.description));firstPanel.hidden=false;
   }

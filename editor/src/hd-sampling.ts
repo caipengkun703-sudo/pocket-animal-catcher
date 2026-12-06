@@ -2,7 +2,7 @@ import type {NativeRaster} from './native-png';
 import {binOf,gridExtent,hex,rgbAt,type Analysis,type Grid,type Rect} from './hd-analysis';
 import {lab,deltaE00} from './palette-distance';
 export type Method='nearest'|'vote'|'grid';
-export type Board={size:number;cells:number[];palette:string[];count:number;counts:number[]};
+export type Board={size:number;height?:number;cells:number[];palette:string[];count:number;counts:number[]};
 type Accent={x:number;y:number;label:number;area:number;rim:number};
 // Small, enclosed, high-contrast islands can disappear even when their source colour is common (eye highlights).
 function enclosedAccents(r:NativeRaster,labels:Uint8Array,light:number[]){
@@ -62,10 +62,10 @@ function vote(field:Field,x0:number,y0:number,x1:number,y1:number,boost:Float64A
  let best=1;for(let k=2;k<=6;k++)if(counts[k]*boost[k-1]>counts[best]*boost[best-1])best=k;
  return best;
 }
-function sample(field:Field,rect:Rect,size:number,method:Method,boost:Float64Array,ink=0,accents:Accent[]=[]){
- const unit=Math.max(rect.w,rect.h)/size,left=rect.x+(rect.w-size*unit)/2,top=rect.y+(rect.h-size*unit)/2;
- const cells:number[]=[],counts=Array<number>(6).fill(0),outline=new Uint8Array(size*size);
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+function sample(field:Field,rect:Rect,size:number,method:Method,boost:Float64Array,ink=0,accents:Accent[]=[],rows=size){
+ const unit=Math.max(rect.w/size,rect.h/rows),left=rect.x+(rect.w-size*unit)/2,top=rect.y+(rect.h-rows*unit)/2;
+ const cells:number[]=[],counts=Array<number>(6).fill(0),outline=new Uint8Array(size*rows);
+ for(let y=0;y<rows;y++)for(let x=0;x<size;x++){
   const sx=left+unit*x,sy=top+unit*y;
   const label=method==='nearest'?centre(field,sx+unit/2,sy+unit/2):vote(field,sx,sy,sx+unit,sy+unit,boost,ink,outline,y*size+x);
   cells.push(label-1);
@@ -73,14 +73,14 @@ function sample(field:Field,rect:Rect,size:number,method:Method,boost:Float64Arr
  if(method==='vote'){
   for(let i=0;i<cells.length;i++)if(outline[i]&&cells[i]>=0){
    const x=i%size,y=Math.floor(i/size);
-   if(!x||!y||x===size-1||y===size-1||cells[i-1]<0||cells[i+1]<0||cells[i-size]<0||cells[i+size]<0)cells[i]=ink-1;
+   if(!x||!y||x===size-1||y===rows-1||cells[i-1]<0||cells[i+1]<0||cells[i-size]<0||cells[i+size]<0)cells[i]=ink-1;
   }
   for(const a of accents){
    const x=Math.floor((a.x-left)/unit),y=Math.floor((a.y-top)/unit);
-   if(x<0||y<0||x>=size||y>=size||a.area<unit*unit*.10)continue;
+   if(x<0||y<0||x>=size||y>=rows||a.area<unit*unit*.10)continue;
    if(ink&&a.rim===ink&&a.area<4*unit*unit){
     // Preserve the surrounding ink only in neighbours with measured ink support.
-    for(let yy=Math.max(0,y-1);yy<=Math.min(size-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(size-1,x+1);xx++){
+    for(let yy=Math.max(0,y-1);yy<=Math.min(rows-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(size-1,x+1);xx++){
      const j=yy*size+xx;if(outline[j]===ink&&cells[j]===a.label-1)cells[j]=ink-1;
     }
    }
@@ -88,7 +88,7 @@ function sample(field:Field,rect:Rect,size:number,method:Method,boost:Float64Arr
   }
  }
  for(const k of cells)if(k>=0)counts[k]++;
- return {size,cells,counts,count:counts.reduce((a,b)=>a+b,0)};
+ return {size,height:rows,cells,counts,count:counts.reduce((a,b)=>a+b,0)};
 }
 export function makeSampler(r:NativeRaster,mapped:ReturnType<typeof classify>,rect:Rect,g:Grid,palette:string[],features:boolean){
  if(![g.stepX,g.stepY].every(n=>Number.isInteger(n)&&n>=1)||![g.offsetX,g.offsetY].every(Number.isInteger))throw Error('网格尺寸及偏移必须是有效整数');
@@ -97,9 +97,9 @@ export function makeSampler(r:NativeRaster,mapped:ReturnType<typeof classify>,re
  const light=palette.map(c=>lab(c)[0]),ordered=[...light].sort((a,b)=>a-b);
  const ink=features&&ordered[0]<35&&ordered[1]-ordered[0]>14?light.indexOf(ordered[0])+1:0;
  const plain=new Float64Array(6).fill(1),ext=gridExtent(rect,g);let gridField:Field|undefined;
- function render(size:number,method:Method):Board{
-  if(!Number.isInteger(size)||size<1||size>64)throw Error('目标边长须为 1～64 的整数');
-  if(method!=='grid')return {...sample(field,rect,size,method,boost,ink,features?mapped.accents:[]),palette};
+ function render(size:number,method:Method,rows=size):Board{
+  if(![size,rows].every(n=>Number.isInteger(n)&&n>=1&&n<=64))throw Error('目标边长须为 1～64 的整数');
+  if(method!=='grid')return {...sample(field,rect,size,method,boost,ink,features?mapped.accents:[],rows),palette};
   if(ext.w*ext.h>65536)throw Error('网格过密，请增加色块宽高或改用多数投票');
   if(!gridField){
    const labels=new Uint8Array(ext.w*ext.h);
@@ -109,12 +109,12 @@ export function makeSampler(r:NativeRaster,mapped:ReturnType<typeof classify>,re
    }
    gridField={width:ext.w,height:ext.h,labels};
   }
-  return {...sample(gridField,{x:0,y:0,w:ext.w,h:ext.h},size,'vote',boost),palette};
+  return {...sample(gridField,{x:0,y:0,w:ext.w,h:ext.h},size,'vote',boost,0,[],rows),palette};
  }
  return {render,ext};
 }
 export function exactReconstruction(r:NativeRaster,board:Board,rect:Rect,g:Grid){
- const ext=gridExtent(rect,g);if(ext.w!==board.size||ext.h!==board.size)return false;
+ const ext=gridExtent(rect,g);if(ext.w!==board.size||ext.h!==(board.height??board.size))return false;
  const palette=board.palette.map(s=>parseInt(s.slice(1),16));
  for(let y=0,i=0;y<r.height;y++)for(let x=0;x<r.width;x++,i+=4){
   const inside=x>=rect.x&&y>=rect.y&&x<rect.x+rect.w&&y<rect.y+rect.h;

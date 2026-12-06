@@ -1,0 +1,676 @@
+{
+  "samples": [
+    {
+      "id": "zoo-001",
+      "animalId": "animal-zoo-001",
+      "width": 28,
+      "height": 28,
+      "pixels": 436,
+      "balls": 54,
+      "verified": true,
+      "solverVisits": 54,
+      "randomWins": 198,
+      "randomRuns": 200,
+      "seed": 30101,
+      "fingerprint": "bc36a1556edd5210ef6dafa0367757d1ef583ebb19dba0291045934677cdd688"
+    },
+    {
+      "id": "zoo-011",
+      "animalId": "animal-zoo-011",
+      "width": 32,
+      "height": 24,
+      "pixels": 406,
+      "balls": 50,
+      "verified": true,
+      "solverVisits": 50,
+      "randomWins": 173,
+      "randomRuns": 200,
+      "seed": 30111,
+      "fingerprint": "57fb00ee3b6d3624ac97bff96ef0c82c5f17475621933e762dbbd3b5baff7ed6"
+    },
+    {
+      "id": "zoo-021",
+      "animalId": "animal-zoo-021",
+      "width": 24,
+      "height": 32,
+      "pixels": 192,
+      "balls": 33,
+      "verified": true,
+      "solverVisits": 41,
+      "randomWins": 164,
+      "randomRuns": 200,
+      "seed": 30121,
+      "fingerprint": "332dc5b1bcae8e7812c68b09834f2ebdac05ececaf4cef45fd59416e69a785b6"
+    },
+    {
+      "id": "zoo-023",
+      "animalId": "animal-zoo-023",
+      "width": 36,
+      "height": 24,
+      "pixels": 218,
+      "balls": 34,
+      "verified": true,
+      "solverVisits": 37,
+      "randomWins": 196,
+      "randomRuns": 200,
+      "seed": 30123,
+      "fingerprint": "7150d36aa8ff9fde0bcc1f18abe5f60ebd282fe45a2ce45060859ebfa30de9f5"
+    },
+    {
+      "id": "zoo-025",
+      "animalId": "animal-zoo-025",
+      "width": 32,
+      "height": 24,
+      "pixels": 421,
+      "balls": 47,
+      "verified": true,
+      "solverVisits": 47,
+      "randomWins": 198,
+      "randomRuns": 200,
+      "seed": 30125,
+      "fingerprint": "d6520a5b7e1cdb9408d211c68e7c87b0b42a074c3145e499c1d9cbaa104825b7"
+    }
+  ],
+  "baseline": [
+    {
+      "levelId": "expert-animal-domestic-001",
+      "animalId": "animal-domestic-001",
+      "fingerprint": "46ff662ce73a386cd548883e8b2da35668ba3a25f3cca7de37be76f9f3cac476",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-001",
+      "animalId": "animal-forest-001",
+      "fingerprint": "4d858ca9bbfed49ae2304860987b536cbe249c69815018d8e920d07c37a775ee",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-001",
+      "animalId": "animal-grassland-001",
+      "fingerprint": "2da5e27bcc3dec380b23ca77d0539044a23ea566ea1efd5ea281c866ddda3fb0",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-004",
+      "animalId": "animal-ocean-004",
+      "fingerprint": "cc41a044becd8cc73be20638803077ba7c5255a8bfcf48a8811eb1832511a527",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-003",
+      "animalId": "animal-forest-003",
+      "fingerprint": "d371b3f7e4bfa36880a6123635890aba06055585c2edc293702fd6fcd467d4ac",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-012",
+      "animalId": "animal-forest-012",
+      "fingerprint": "052575f029f8bdace8630baf691f0d7901497c06875aa6e1229833c1f86ce7cd",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-002",
+      "animalId": "animal-forest-002",
+      "fingerprint": "2162f168c89cfdc8594bf9ecdb9ac28f64edd90387a2daeb9ec10bdb656d297d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-013",
+      "animalId": "animal-forest-013",
+      "fingerprint": "5ff309add5b9377150c6daf1480dfaad9e691e7370d38d79860cba757926bd79",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-005",
+      "animalId": "animal-ocean-005",
+      "fingerprint": "1fffe3fc024240d6478902d63c3c717e77e67912cb3eeade0cf1b56118bc31f2",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-013",
+      "animalId": "animal-grassland-013",
+      "fingerprint": "240511454635f35f550e4eb40643e064aa475b09ec8e8fb342ce1d1416ba224d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-018",
+      "animalId": "animal-grassland-018",
+      "fingerprint": "69f1aeca298bff58c26506361ef798d91770c3798b57ed6eba2873ff6dfa4a91",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-020",
+      "animalId": "animal-grassland-020",
+      "fingerprint": "3c5d55003a59f501b8c22282c38c23596b331b9b3d4b98bb191a5f9fe601f361",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-020",
+      "animalId": "animal-forest-020",
+      "fingerprint": "3a8003da49130a16851cc004f362d914a00f057281a57cb0e056a1d7404ba3dd",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-017",
+      "animalId": "animal-domestic-017",
+      "fingerprint": "fe385b89cae1759a4b365b9b0cef1d45ac6ccf1b922a43f3bd31c242b0c016cf",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-021",
+      "animalId": "animal-grassland-021",
+      "fingerprint": "ccada537dc7ac19dbc2a3c0da56b1557b590af16e624735d050e6cf3984119f1",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-017",
+      "animalId": "animal-grassland-017",
+      "fingerprint": "a67e38aac6f66cbf79d8e3ef58ceeb721903c20f192c473c01b21ca752efc76c",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-020",
+      "animalId": "animal-domestic-020",
+      "fingerprint": "72eaf150594c3490179f0d7fa964e68a5d6ce35174b8f79bdc25a0b84905cffb",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-017",
+      "animalId": "animal-forest-017",
+      "fingerprint": "3972f3f5f99c81fe47a67364515140022572773b0155cbe50ce32f7df2a1e6a2",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-023",
+      "animalId": "animal-domestic-023",
+      "fingerprint": "d6fc5c05c0a5609efff760cf38a4d74580c8f5789fe4c6de69058a4abb63e48e",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-025",
+      "animalId": "animal-grassland-025",
+      "fingerprint": "e504256533095ec7511f8c5b5f9ad7e5d8a14e6dbf3e52e0f78b55a2853417d1",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-025",
+      "animalId": "animal-forest-025",
+      "fingerprint": "e955ee9eb7a31112778f44055d01617d5e02dea801e7e1b00b0ac4942e9e9b1b",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-021",
+      "animalId": "animal-ocean-021",
+      "fingerprint": "be0d7e329da6c182a5d11f0f36c2884aebcf4c9279549436c0e9a50c13444c9d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-018",
+      "animalId": "animal-domestic-018",
+      "fingerprint": "b569a41abbc8bbbe76cbf6c7f219a8582d74f9a1e42003aee966c0412dedbccd",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-021",
+      "animalId": "animal-forest-021",
+      "fingerprint": "35d784cc567f276e979b6f03db0eaa44016ad7a61cd81e8c7e98b8aa09df82bf",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-019",
+      "animalId": "animal-domestic-019",
+      "fingerprint": "73b2489b8b94183976fc645cf8b5d97c7d9ee91b57ecf118955507e05cde6e4d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-022",
+      "animalId": "animal-ocean-022",
+      "fingerprint": "d96dc1727ce780db9412343b8be7366ee0d10fd2d8169acc20bb4f1fd5f2a8c9",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-002",
+      "animalId": "animal-ocean-002",
+      "fingerprint": "d5d6274526f0f418ffc5e129638cf072157f7653067a55b3cd0564cc6f337cca",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-014",
+      "animalId": "animal-forest-014",
+      "fingerprint": "17df0fadf4f06817979e091164a8b209bdebe0d637c234981248aede55d64b0d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-016",
+      "animalId": "animal-grassland-016",
+      "fingerprint": "7296c5628e4794d030142cde65782affcbdd5b7043cd5d6a97ecaa6c77e43d25",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-009",
+      "animalId": "animal-domestic-009",
+      "fingerprint": "9430865ebbeaa8835d4ad56b9fffcd47f15e3d692f5501bc142ce67fa6f67a2b",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-006",
+      "animalId": "animal-domestic-006",
+      "fingerprint": "fbc4e076d166e830ec63e98079bd6d0c86e84b2205184fa9403fba6dabb2b2bc",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-001",
+      "animalId": "animal-ocean-001",
+      "fingerprint": "87d94bf0ed77a087a77c18a02e0dfc79623171200334f163af19beeeea3b171e",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-005",
+      "animalId": "animal-grassland-005",
+      "fingerprint": "26ae89463c017f1c99a1c11bed8db49e94aa140f6bda0a4a6fca667ac09c92c1",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-015",
+      "animalId": "animal-ocean-015",
+      "fingerprint": "39b2f2d867bb9e5d9e218d7521848119250623b42e30d629534596446d7b6d36",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-010",
+      "animalId": "animal-domestic-010",
+      "fingerprint": "0b9e160a7c632bebe706fb527e7cb448f10330ee0a82e39f6e94feb3958436eb",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-023",
+      "animalId": "animal-forest-023",
+      "fingerprint": "46379bdb10166b36c78c574cc87c7d40774346e407925334cbc8aebf6ec681db",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-023",
+      "animalId": "animal-ocean-023",
+      "fingerprint": "f13fd19b64c586618095a5f07d090b45b8a591b740372e16779e81dccf68a68f",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-016",
+      "animalId": "animal-ocean-016",
+      "fingerprint": "049fda70fe42b2ea67660eb2a7d6619329db87ba92d043e271578029c4432918",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-011",
+      "animalId": "animal-forest-011",
+      "fingerprint": "9ff8d8f00050a37c4e9f63d8f0d2066f525960c94fc122d3f77f6aa2bc706722",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-019",
+      "animalId": "animal-forest-019",
+      "fingerprint": "d508a4f24ebdbf24e4cd41720d47532102c98b400485830bda3d8625b133ca23",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-010",
+      "animalId": "animal-forest-010",
+      "fingerprint": "95432a7437606b8589bee5191da22f025a6dd179f2e95b80655d33c6cbfb794e",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-008",
+      "animalId": "animal-forest-008",
+      "fingerprint": "acca895ae470927871b5dee7a82d78463694474aad956767d1bbb9be427f9dfc",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-011",
+      "animalId": "animal-domestic-011",
+      "fingerprint": "a6e6d5914ac815999ea0214dd7d202abea54b183aacf47442be824ff1ded4b32",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-003",
+      "animalId": "animal-ocean-003",
+      "fingerprint": "6454d529ccb5780e72dc4af9e75c1b72e5e039bb49adbec7d6857ed5abe9f6df",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-002",
+      "animalId": "animal-domestic-002",
+      "fingerprint": "5970eb44430451024f12aca145f41f6b7c8917f766a39a351cd28a62c495b81a",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-024",
+      "animalId": "animal-forest-024",
+      "fingerprint": "2d12a21556e81f96bfd4a036c537c1760558d22bf3651cf0c213382b1063b5f1",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-008",
+      "animalId": "animal-domestic-008",
+      "fingerprint": "4e8c3f9af178dde979873c9e49cb8b4265f45306081054e5937f80d6161a2898",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-020",
+      "animalId": "animal-ocean-020",
+      "fingerprint": "99e9cd34890e5f30099be54ee98029613c11b3095c9f117f13505dff6faba7c0",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-014",
+      "animalId": "animal-domestic-014",
+      "fingerprint": "aeb2043a172d4c393ccff5579a2a886c636f040e4beb6e703fc2ee62c1198a0d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-015",
+      "animalId": "animal-forest-015",
+      "fingerprint": "9e253289904a5cc0a30897345fdbbb25215b412f139ea401d4081bf6aa779af6",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-002",
+      "animalId": "animal-grassland-002",
+      "fingerprint": "d534e89d17b651a3328b3fb021d0612e66d057927d83028bd0201fc283c971d2",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-006",
+      "animalId": "animal-ocean-006",
+      "fingerprint": "0cccaa2a4a785d07155e7f9dd5dd7725d426e0d14dd5b0ca88e82cb46656d484",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-014",
+      "animalId": "animal-grassland-014",
+      "fingerprint": "3696fc506ca3947503650dc4ca5c215d05b8e79d053a2c8c7d8c0937c1100954",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-013",
+      "animalId": "animal-domestic-013",
+      "fingerprint": "466cbf222a4efd6bd5ab5d72f54dabe6e4a4fc3edec8c17cf22d1223e3a7b950",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-012",
+      "animalId": "animal-grassland-012",
+      "fingerprint": "5cce81e70ab1b60c504de8049029168b3eca34a0223bd4bc73fe1152a2f4c602",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-011",
+      "animalId": "animal-ocean-011",
+      "fingerprint": "c0a3fc587a6e5472d06a3839829d590cd9cd8db3a1f4d86b8b4e81436cea1986",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-004",
+      "animalId": "animal-domestic-004",
+      "fingerprint": "c87d7632d41a55d8196007977a7b1e19dbbb78babf57b0d52265c598a244faa9",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-007",
+      "animalId": "animal-domestic-007",
+      "fingerprint": "5c9919465f99d3a74b9b23dd780617d51269e06ee2130b569f2f461cd4bd941e",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-008",
+      "animalId": "animal-grassland-008",
+      "fingerprint": "2f3ac5d3ed0fff127ffd04eb5e52594b35d1c1f772ebfce309fc19aa5581dc5f",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-012",
+      "animalId": "animal-ocean-012",
+      "fingerprint": "992b5217eb79909413dac768e1ce48f7a6f34b31463f1f402f47a9ee20208223",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-017",
+      "animalId": "animal-ocean-017",
+      "fingerprint": "979bf0a4f36f5bfc2d104212132850a08fcd2696f2fd171b90879a4f4013f645",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-022",
+      "animalId": "animal-grassland-022",
+      "fingerprint": "939fc1d43053486c2eb124b5d122b9dbbbd14e084d714d5191c0192a125f3dc5",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-022",
+      "animalId": "animal-domestic-022",
+      "fingerprint": "392cdf25a0551c13a343d7d05e85379d116a2092890a052a7b14b9e433d06803",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-016",
+      "animalId": "animal-forest-016",
+      "fingerprint": "94d87a408e6827e88795379b20ef475df98254e6ba142346a1835451edd6be01",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-018",
+      "animalId": "animal-forest-018",
+      "fingerprint": "68be11874787f69ff81f6f8d9352336816537439a4c15f1279f3da226cb745e6",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-019",
+      "animalId": "animal-grassland-019",
+      "fingerprint": "832c23d185af9e533945a2658833ece3078ceb50dfb04d3b4ee80048bda0590e",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-016",
+      "animalId": "animal-domestic-016",
+      "fingerprint": "89136b1d5e7d7015c50871159966118742ac84ea72a354c738cc5ed7495a2c00",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-021",
+      "animalId": "animal-domestic-021",
+      "fingerprint": "460a190618d28e314442fb07c44852faa66ecb0fc93b3b7f72f0cd990c1bca90",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-024",
+      "animalId": "animal-ocean-024",
+      "fingerprint": "ff7adf09a38a067aa5d25c0d3539b466891646ad88fd6b08052d2f3537dbd4b9",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-025",
+      "animalId": "animal-domestic-025",
+      "fingerprint": "3e309638a31ba58b51ee95295ee469d2d6b31707881e1b1cb35d97aa79144c9f",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-004",
+      "animalId": "animal-grassland-004",
+      "fingerprint": "ea55f940a88486bceecd455aed25b1e93ce225f83816d8c0091302678c6071ec",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-010",
+      "animalId": "animal-ocean-010",
+      "fingerprint": "824020e0a6218ada8ec88673347cd0eacc5a6e9833fe2c412cfcfbe736bf61d2",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-010",
+      "animalId": "animal-grassland-010",
+      "fingerprint": "371bba50da8d38ea24e19f02c6d7c5cf40dd41eab9a41746b3c8282244388cdf",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-004",
+      "animalId": "animal-forest-004",
+      "fingerprint": "515839ac439a0551b6487d1cb83b27feb05db6df7975696c65dfafd3ff21e25e",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-011",
+      "animalId": "animal-grassland-011",
+      "fingerprint": "042e3b24de161809798519480257cbc5f70942a3df98c5d605745898f81d132d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-009",
+      "animalId": "animal-forest-009",
+      "fingerprint": "e8d3fa0546f1f9e47eade0181bac31052be08a8dae6e9c0e4074a8e8d764d1fa",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-008",
+      "animalId": "animal-ocean-008",
+      "fingerprint": "02c655bcd2cd34b35470da3b5734539cce32122d097409d3460ab52030ce639b",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-003",
+      "animalId": "animal-domestic-003",
+      "fingerprint": "c9eb3beeee407c0bfc59e5b1b84ff3e89d3792ecc16c3b69ebc0d5092f549569",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-012",
+      "animalId": "animal-domestic-012",
+      "fingerprint": "5f6e2197500dc2863483e8ff37f56f7c9928f949758a35833b8efb524ffafe98",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-007",
+      "animalId": "animal-grassland-007",
+      "fingerprint": "fa4e1745ee81a82d153fdf8fb0771099af3bf07b22bc4877b9ca992d3150b363",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-003",
+      "animalId": "animal-grassland-003",
+      "fingerprint": "9ea576763e50f7b682bb563e7fee176edd40894707f714b6fc154ae9483f4301",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-015",
+      "animalId": "animal-grassland-015",
+      "fingerprint": "1dbcf17f6b6264223b4de2e93bd4c5b399f05659d088ccb4c36b67648265f017",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-024",
+      "animalId": "animal-grassland-024",
+      "fingerprint": "81e503ff6ae3f0c3f0d6affc6670d98fc6b1e7dba792abe9b9a29bebdced2618",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-023",
+      "animalId": "animal-grassland-023",
+      "fingerprint": "2c94ef1e45cd658bf8af43b71693ed5d7f6c3daba3f15580163a3b625f8f3960",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-015",
+      "animalId": "animal-domestic-015",
+      "fingerprint": "dc0221159ffedce861b8656ca90119c2d0aceab5869a29a864fc51ae991c8a92",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-009",
+      "animalId": "animal-ocean-009",
+      "fingerprint": "656785be04a3f3c86538c91a2cbc6c0888b45ebc63baf7526c0af6c89ea93c05",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-005",
+      "animalId": "animal-forest-005",
+      "fingerprint": "c44f75f945c31c728d8283b5889938ef875418f3636df62b4ecbaa07ad909c67",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-007",
+      "animalId": "animal-ocean-007",
+      "fingerprint": "9e15ca1bb3c384065b77b5cbb65b16599954468b601a5efd48f47644fd94410d",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-022",
+      "animalId": "animal-forest-022",
+      "fingerprint": "7f850340d267527423868baa1545e37f9c6c779d750239bd7dd82b33fcac1256",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-009",
+      "animalId": "animal-grassland-009",
+      "fingerprint": "86c1db993ef03b924832155181d0b5a6209f665b4c67e5afd5f2147f852a4605",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-018",
+      "animalId": "animal-ocean-018",
+      "fingerprint": "39979940f37d986dfd670b5af4e11c6e688668cf55c12d3add85fd9e7cb16d84",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-014",
+      "animalId": "animal-ocean-014",
+      "fingerprint": "8f1f4f902340a30f7d2ed1a8edd7e119dae4777cf728e5a571330a6cc8f9d11a",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-007",
+      "animalId": "animal-forest-007",
+      "fingerprint": "dec15f9e9e1a750007f158c794663d74ccb493c6398d424e5b901cf34c2e6426",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-013",
+      "animalId": "animal-ocean-013",
+      "fingerprint": "fd3c459d07b1da3edfa085370e229a2c8a16a0b4d772da1ec7fb642e2a578415",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-024",
+      "animalId": "animal-domestic-024",
+      "fingerprint": "702fcd9921321f35630c23c0785888d532f7696dbba7c0d8111649fdba31c5e7",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-019",
+      "animalId": "animal-ocean-019",
+      "fingerprint": "06232f74d88a56f489b401439ea54f9d783b8de94bbf9bc188383f1969848a84",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-grassland-006",
+      "animalId": "animal-grassland-006",
+      "fingerprint": "b82fefddcc81f5ec7ea1ca9e7ccda9a6d60a00a021e30e58d7a613135e9341a5",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-domestic-005",
+      "animalId": "animal-domestic-005",
+      "fingerprint": "404236be156079771d805d86085a9f9bd490b184ea13f69905c45d6b9d5b57c6",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-forest-006",
+      "animalId": "animal-forest-006",
+      "fingerprint": "36342e932df00cbab735126cac6beab0952fdbf06763d31cc5188b3497fb44b9",
+      "verified": true
+    },
+    {
+      "levelId": "expert-animal-ocean-025",
+      "animalId": "animal-ocean-025",
+      "fingerprint": "f0dc370c41efc89a2a79828713addff5a22e9c76f15356a2c71355d72e01d987",
+      "verified": true
+    }
+  ]
+}

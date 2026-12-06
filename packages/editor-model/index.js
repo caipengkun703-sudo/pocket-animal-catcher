@@ -17,7 +17,7 @@ export function validateDraftLevel(d) {
  check(typeof d.name==='string'&&d.name.trim().length>0&&d.name.length<=80,'名称必须为 1–80 个字符');
  check(typeof d.emoji==='string'&&d.emoji.length>0&&d.emoji.length<=20,'图标不能为空或超过 20 字符');
  check(Array.isArray(d.palette)&&d.palette.length===6&&d.palette.every(c=>/^#[\da-f]{6}$/i.test(c)),'调色板必须是六种 #RRGGBB 颜色');
- check(obj(d.board)&&int(d.board.width,1,64)&&d.board.height===d.board.width&&Array.isArray(d.board.cells)&&d.board.cells.length===d.board.width**2&&d.board.cells.every(v=>int(v,-1,5)),'画布必须为 1–64 的正方形，像素数与尺寸一致，颜色索引为 -1 至 5');
+ check(obj(d.board)&&int(d.board.width,1,64)&&int(d.board.height,1,64)&&Array.isArray(d.board.cells)&&d.board.cells.length===d.board.width*d.board.height&&d.board.cells.every(v=>int(v,-1,5)),'画布必须为 宽高各 1–64，像素数与尺寸一致，颜色索引为 -1 至 5');
  const r=d.rules;
  check(obj(r)&&r.ruleset==='animal-catcher-v0229'&&r.slotCapacity===5&&r.queueColumns===4&&r.visibleRows===3&&int(r.legacyLevelIndex,0,9999),'规则必须保留 V0.22.9、五槽、四列、三排及有效 legacyLevelIndex');
  check(obj(r)&&Array.isArray(r.bondMilestones)&&r.bondMilestones.length<=3&&r.bondMilestones.every((v,i,a)=>typeof v==='number'&&v>0&&v<1&&(!i||v>a[i-1])),'绑定阈值须为最多 3 个递增的 (0,1) 数值');
@@ -85,21 +85,21 @@ export function playableLevel(value) {
  return clone(assertLevel(draft?draft.level:value));
 }
 export function pixelStats(level){const colors=Array(6).fill(0),capacity=Array(6).fill(0);for(const c of level.board.cells)if(c>=0)colors[c]++;for(const b of level.queue.flat())capacity[b.c]+=b.n;return {colors,capacity,total:colors.reduce((a,b)=>a+b,0),balls:level.queue.flat().length,balanced:colors.every((n,c)=>n===capacity[c])};}
-export function resizeBoard(board,size){if(!int(size,1,64))throw Error('尺寸必须为 1–64');const cells=Array(size*size).fill(-1);for(let y=0;y<Math.min(size,board.height);y++)for(let x=0;x<Math.min(size,board.width);x++)cells[y*size+x]=board.cells[y*board.width+x];return {width:size,height:size,cells};}
+export function resizeBoard(board,size,height=size){if(!int(size,1,64)||!int(height,1,64))throw Error('尺寸必须为 1–64');const cells=Array(size*height).fill(-1);for(let y=0;y<Math.min(height,board.height);y++)for(let x=0;x<Math.min(size,board.width);x++)cells[y*size+x]=board.cells[y*board.width+x];return {width:size,height,cells};}
 /** Bresenham interpolation prevents gaps during a fast drag. Never mutates input. */
 export function paintLine(cells,size,from,to,color,mirror=false) {
  const out=cells.slice();if(!int(color,-1,5))throw Error('无效的画笔颜色');
- if(![from,to].every(p=>p&&int(p.x,0,size-1)&&int(p.y,0,size-1)))return out;
+ if(![from,to].every(p=>p&&int(p.x,0,size-1)&&int(p.y,0,cells.length/size-1)))return out;
  let {x,y}=from;const dx=Math.abs(to.x-x),sx=x<to.x?1:-1,dy=-Math.abs(to.y-y),sy=y<to.y?1:-1;let error=dx+dy;
  for(;;){out[y*size+x]=color;if(mirror)out[y*size+size-1-x]=color;if(x===to.x&&y===to.y)break;const e=2*error;if(e>=dy){error+=dy;x+=sx;}if(e<=dx){error+=dx;y+=sy;}}
  return out;
 }
 export function floodFill(cells,size,point,color,mirror=false){
- const out=cells.slice();if(!point||!int(point.x,0,size-1)||!int(point.y,0,size-1))return out;if(!int(color,-1,5))throw Error('无效的填充颜色');
- const fill=(x,y)=>{const start=y*size+x,target=out[start];if(target===color)return;const pending=[start];out[start]=color;while(pending.length){const i=pending.pop(),px=i%size,py=Math.floor(i/size);for(const j of [px>0?i-1:-1,px<size-1?i+1:-1,py>0?i-size:-1,py<size-1?i+size:-1])if(j>=0&&out[j]===target){out[j]=color;pending.push(j);}}};
+ const out=cells.slice();if(!point||!int(point.x,0,size-1)||!int(point.y,0,cells.length/size-1))return out;if(!int(color,-1,5))throw Error('无效的填充颜色');
+ const fill=(x,y)=>{const start=y*size+x,target=out[start];if(target===color)return;const pending=[start];out[start]=color;while(pending.length){const i=pending.pop(),px=i%size,py=Math.floor(i/size);for(const j of [px>0?i-1:-1,px<size-1?i+1:-1,py>0?i-size:-1,py<cells.length/size-1?i+size:-1])if(j>=0&&out[j]===target){out[j]=color;pending.push(j);}}};
  fill(point.x,point.y);if(mirror)fill(size-1-point.x,point.y);return out;
 }
-export function pointInCanvas(clientX,clientY,rect,size){const x=Math.floor((clientX-rect.left)/rect.width*size),y=Math.floor((clientY-rect.top)/rect.height*size);return x>=0&&y>=0&&x<size&&y<size?{x,y}:null;}
+export function pointInCanvas(clientX,clientY,rect,size,height=size){const x=Math.floor((clientX-rect.left)/rect.width*size),y=Math.floor((clientY-rect.top)/rect.height*height);return x>=0&&y>=0&&x<size&&y<height?{x,y}:null;}
 export function createHistory(limit=100){const undo=[],redo=[];return {
  push(before,after){if(JSON.stringify(before)===JSON.stringify(after))return;undo.push(clone(before));if(undo.length>limit)undo.shift();redo.length=0;},
  undo(current){if(!undo.length)return null;redo.push(clone(current));return undo.pop();},

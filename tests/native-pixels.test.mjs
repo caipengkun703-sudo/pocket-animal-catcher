@@ -78,11 +78,11 @@ test('native PNG: Sub, Up, Average, Paeth defilter persist exact RGB',async()=>{
  const r=await image({width:3,height:4,type:0,raw:[1,10,10,10,2,5,5,5,3,13,8,8,4,0,0,0]});
  assert.deepEqual([...r.rgba].filter((_,i)=>i%4===0),[10,20,30,15,25,35,20,30,40,20,30,40]);
 });
-test('native PNG: malformed CRC, unexpected inflate length, animation, nonsquare, invalid size',async()=>{
+test('native PNG: malformed CRC, unexpected inflate length, animation, rectangular image, invalid size',async()=>{
  const damaged=png();damaged[damaged.length-1]^=1;await assert.rejects(decodeNativePng(damaged),/校验/);
  await assert.rejects(image({raw:Array(40).fill(0)}),/长度/);
  await assert.rejects(image({extra:[['acTL',[0,0,0,1,0,0,0,0]]]}),/静态/);
- const r=await image({width:2,height:1,type:0,raw:[0,3,4]});assert.throws(()=>board(r),/正方形/);
+ const r=await image({width:2,height:1,type:0,raw:[0,3,4]});assert.deepEqual(restorePixels(board(r)).rgba,r.rgba);
  assert.throws(()=>board({width:1,height:1,rgba:new Uint8Array(4)},65),/边长/);
 });
 test('native PNG: explicit nearest-neighbour resize preserves source, changes coordinates only on request',async()=>{

@@ -8,7 +8,7 @@ export function canActivateDiagonal(a:{row:number,column:number},b:{row:number,c
 export function validateDiagonalPresets(queue:Ball[][]):string[];
 export type PolicyLevel=Omit<Level,'rules'>&{rules:Level['rules']&{bondPolicy?:BondPolicy}};
 export type QueueBall=Ball&{pendingBond?:number};
-export function rulesForLevel(level:PolicyLevel):Rules & {bondPolicy?:string,syncBonds?:(queue:QueueBall[][], slots?:(QueueBall|null)[])=>void};
+export function rulesForLevel(level:PolicyLevel):Rules & {height?:number,bondPolicy?:string,syncBonds?:(queue:QueueBall[][], slots?:(QueueBall|null)[])=>void};
 export function initialQueue(level:PolicyLevel):QueueBall[][];
 export function syncVisibleBonds(queue:QueueBall[][],slots?:(QueueBall|null)[]):void;
 export function validatePresetDistances(queue:Ball[][]):string[];

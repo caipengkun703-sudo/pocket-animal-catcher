@@ -109,7 +109,7 @@ function layersByColor(board, size) {
   for (let x = 0; x < size; x++) {
     let last = -1, runs = 0, bottom = -1;
     const ownRuns = Array(6).fill(0);
-    for (let y = size-1; y >= 0; y--) {
+    for (let y = board.length/size-1; y >= 0; y--) {
       const c = board[y * size + x];
       if (c === -1) continue;
       if (bottom === -1) bottom = c;

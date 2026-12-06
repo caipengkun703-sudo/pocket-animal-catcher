@@ -27,20 +27,20 @@ export function centerCrop(c:Crop,axis:'x'|'y',percent:number):Crop{
  if(!Number.isFinite(percent)||percent<0||percent>100)throw Error('裁剪中心须为 0%～100%');
  return normalizeCrop({...c,[axis]:percent/100-(axis==='x'?c.w:c.h)/2});
 }
-export function containRect(width:number,height:number,size:number):Rect{
- if(![width,height,size].every(v=>Number.isFinite(v)&&v>0))throw Error('图像尺寸无效');
- const ratio=Math.min(size/width,size/height),w=width*ratio,h=height*ratio;
- return {x:(size-w)/2,y:(size-h)/2,w,h};
+export function containRect(width:number,height:number,size:number,rows=size):Rect{
+ if(![width,height,size,rows].every(v=>Number.isFinite(v)&&v>0))throw Error('图像尺寸无效');
+ const ratio=Math.min(size/width,rows/height),w=width*ratio,h=height*ratio;
+ return {x:(size-w)/2,y:(rows-h)/2,w,h};
 }
 /** Canvas overlay and conversion both use this exact source/destination plan. */
-export function imagePlan(c:Crop,width:number,height:number,size:number,fit:'contain'|'cover'){
+export function imagePlan(c:Crop,width:number,height:number,size:number,fit:'contain'|'cover',rows=size){
  const normalized=normalizeCrop(c);let source={x:normalized.x*width,y:normalized.y*height,w:normalized.w*width,h:normalized.h*height};
  if(fit==='cover'){
-  const side=Math.min(source.w,source.h);source={x:source.x+(source.w-side)/2,y:source.y+(source.h-side)/2,w:side,h:side};
-  return {source,destination:{x:0,y:0,w:size,h:size}};
+  const scale=Math.min(source.w/size,source.h/rows),w=scale*size,h=scale*rows;source={x:source.x+(source.w-w)/2,y:source.y+(source.h-h)/2,w,h};
+  return {source,destination:{x:0,y:0,w:size,h:rows}};
  }
  if(fit!=='contain')throw Error('无效的图像适配模式');
- return {source,destination:containRect(source.w,source.h,size)};
+ return {source,destination:containRect(source.w,source.h,size,rows)};
 }
 export function imagePoint(clientX:number,clientY:number,rect:{left:number;top:number;width:number;height:number},width:number,height:number,allowOutside=false):Point|null{
  const displayed=containRect(width,height,400),x=(clientX-rect.left)/rect.width*400,y=(clientY-rect.top)/rect.height*400;
@@ -48,9 +48,9 @@ export function imagePoint(clientX:number,clientY:number,rect:{left:number;top:n
  if(!allowOutside&&(px<0||py<0||px>1||py>1))return null;
  return {x:clamp(px,0,1),y:clamp(py,0,1)};
 }
-export function targetRange(min:number,max:number,size:number){
- if(!Number.isInteger(size)||size<1||size>64)throw Error('画布边长必须为 1～64 的整数');
- if(!Number.isInteger(min)||!Number.isInteger(max)||min<0||min>max||max>size*size)throw Error(`目标数量须满足 0 ≤ 最小值 ≤ 最大值 ≤ ${size*size}（画布容量）`);
+export function targetRange(min:number,max:number,size:number,height=size){
+ if(![size,height].every(n=>Number.isInteger(n)&&n>=1&&n<=64))throw Error('画布边长必须为 1～64 的整数');
+ if(!Number.isInteger(min)||!Number.isInteger(max)||min<0||min>max||max>size*height)throw Error(`目标数量须满足 0 ≤ 最小值 ≤ 最大值 ≤ ${size*height}（画布容量）`);
  return {min,max};
 }
-export function boundedTarget(min:number,max:number,size:number){const capacity=size*size;return {min:clamp(min,0,capacity),max:clamp(max,clamp(min,0,capacity),capacity)};}
+export function boundedTarget(min:number,max:number,size:number,height=size){const capacity=size*height;return {min:clamp(min,0,capacity),max:clamp(max,clamp(min,0,capacity),capacity)};}
