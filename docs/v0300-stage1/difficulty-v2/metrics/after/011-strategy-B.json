@@ -1,0 +1,30 @@
+{
+  "fingerprint": "e36a6894bf93654f7dab06588dd0f8b6cd221545a49cb8ee34ca9847991c7ead",
+  "group": "B",
+  "baseSeed": 817582592,
+  "seed": 824857199,
+  "policies": [
+    {
+      "strategy": "random",
+      "runs": 1000,
+      "wins": 0,
+      "winRate": 0,
+      "meanSteps": 7.658
+    },
+    {
+      "strategy": "release-slots",
+      "runs": 1000,
+      "wins": 102,
+      "winRate": 0.102,
+      "meanSteps": 16.327
+    },
+    {
+      "strategy": "remove-pixels",
+      "runs": 1000,
+      "wins": 16,
+      "winRate": 0.016,
+      "meanSteps": 12.523
+    }
+  ],
+  "seconds": 1.650041
+}

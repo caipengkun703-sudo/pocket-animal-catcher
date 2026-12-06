@@ -1,11 +1,15 @@
 import {chromium} from 'playwright-core';
 import {createServer} from 'vite';
-import {readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const server=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'});
 await server.listen();const address='http://127.0.0.1:'+server.httpServer.address().port;
-const browser=await chromium.launch({channel:'chrome'}),report={browser:browser.version(),native:[],game:[]},out='docs/v0300-stage1/';
+const difficulty=process.argv.includes('--difficulty-v2');
+const out=difficulty?'docs/v0300-stage1/difficulty-v2/web/':'docs/v0300-stage1/';
+const levels=difficulty?'campaign/v0300/difficulty-v2/selected/':'campaign/v0300/stage1/levels/';
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({channel:'chrome'}),report={browser:browser.version(),native:[],game:[]};
 try{
   const editor=await browser.newPage({viewport:{width:1440,height:1000}});
   await editor.goto(address+'/editor/');
@@ -13,7 +17,7 @@ try{
   const tab=name=>editor.getByRole('tab',{name}).click();
   await click('新建');await click('创建草稿');
   for(const {animalId,width,height,name} of JSON.parse(await readFile('campaign/v0300/stage1/roster.json','utf8')).samples){
-    const level=JSON.parse(await readFile('campaign/v0300/stage1/levels/'+animalId+'.json','utf8')).level;
+    const level=JSON.parse(await readFile(levels+animalId+'.json','utf8')).level;
     await tab('图片生成');
     await editor.getByLabel('选择动物图片').setInputFiles(resolve('assets/zoo-stage1/'+animalId+'/level.png'));
     await editor.getByText('无损校验通过',{exact:true}).waitFor();

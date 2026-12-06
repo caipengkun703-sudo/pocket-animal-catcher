@@ -134,19 +134,21 @@ async function emit(file,bytes) {
   }finally{await rm(tmp,{force:true});}
 }
 
-export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck=false,homePerf=false,zooReview=false}={}) {
+export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck=false,homePerf=false,zooReview=false,zooDifficulty=false}={}) {
+  if(zooDifficulty)zooReview=true;
+  const sampleCatalog=zooDifficulty?'runtime-zoo-hard.json':'runtime-zoo.json';
   const legacy=await prepareContent();
   await emit(join(project,'generated/catalog.json'),JSON.stringify(legacy.entries)+'\n');
   const release=await prepareReleaseContent();
   await emit(join(project,'generated/campaign.json'),JSON.stringify(release.entries)+'\n');
   if(zooReview)await emit(join(project,'generated/runtime-campaign.json'),JSON.stringify(release.entries.map(packStage))+'\n');
-  const {entries,images}=zooReview?await prepareZooContent():release;
+  const {entries,images}=zooReview?await prepareZooContent({difficulty:zooDifficulty}):release;
   const packed=entries.map(packStage);
   for(const [index,stage] of packed.entries())assert.deepEqual(openStage(stage),entries[index]);
-  await emit(join(project,zooReview?'generated/runtime-zoo.json':'generated/runtime-campaign.json'),JSON.stringify(packed)+'\n');
+  await emit(join(project,zooReview?'generated/'+sampleCatalog:'generated/runtime-campaign.json'),JSON.stringify(packed)+'\n');
   if(prepareOnly)return;
   if([devAds,clubAudioCheck,homePerf,zooReview].filter(Boolean).length>1)throw Error('请选择一种测试构建');
-  const out = join(project,zooReview?'dist-zoo':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
+  const out = join(project,zooDifficulty?'dist-zoo-difficulty-v2':zooReview?'dist-zoo':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
   const template = await readJson(join(project,'templates/project.config.json'));
   const configured = await textIfPresent(join(project,'appid.local.txt'));
   let appid = configured;
@@ -162,7 +164,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   if(check.status!==0)throw Error('小游戏 TypeScript 检查未通过');
   const units=devAds?{}:parseAdUnits(await textIfPresent(join(project,'ad-units.local.json')));
   const compiled = await build({
-    resolve:{alias:zooReview?[{find:'../generated/runtime-campaign.json',replacement:join(project,'generated/runtime-zoo.json')}]:[]},
+    resolve:{alias:zooReview?[{find:'../generated/runtime-campaign.json',replacement:join(project,'generated',sampleCatalog)}]:[]},
     define:{__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
     build:{target:'es2018',write:false,sourcemap:false,minify:'esbuild',
       lib:{entry:join(project,'src/main.ts'),formats:['iife'],name:'AnimalCatcher'},
@@ -215,5 +217,5 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
 }
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  await buildWechat({zooReview:process.argv.includes('--zoo-stage1'),prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
+  await buildWechat({zooReview:process.argv.includes('--zoo-stage1'),zooDifficulty:process.argv.includes('--zoo-difficulty-v2'),prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
 }

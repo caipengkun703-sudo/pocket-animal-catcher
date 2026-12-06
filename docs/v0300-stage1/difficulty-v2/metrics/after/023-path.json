@@ -1,0 +1,1365 @@
+{
+  "fingerprint": "b2d4b0a721b0e75c7946660255559f2d3a72cd101cbefab65eb83d4b30dc6a62",
+  "phase": "after",
+  "levelId": "zoo-023",
+  "name": "科莫多巨蜥",
+  "levelVersion": 4,
+  "proof": {
+    "fingerprint": "b2d4b0a721b0e75c7946660255559f2d3a72cd101cbefab65eb83d4b30dc6a62",
+    "path": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      1,
+      3,
+      3,
+      3,
+      2,
+      3,
+      0,
+      3,
+      3,
+      2,
+      2
+    ],
+    "capacity": 5,
+    "usesTools": false
+  },
+  "scoreV1": {
+    "version": "1.0.0",
+    "value": 47,
+    "rating": "普通",
+    "confidence": "完整覆盖",
+    "coverage": 1,
+    "range": [
+      46,
+      47
+    ],
+    "components": [
+      {
+        "key": "pressure",
+        "weight": 30,
+        "normalized": 0.5779310344827586,
+        "points": 17.337931034482757,
+        "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+      },
+      {
+        "key": "risk",
+        "weight": 30,
+        "normalized": 0.46464646464646464,
+        "points": 13.93939393939394,
+        "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+      },
+      {
+        "key": "decisions",
+        "weight": 20,
+        "normalized": 0.46551724137931033,
+        "points": 9.310344827586206,
+        "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+      },
+      {
+        "key": "binding",
+        "weight": 10,
+        "normalized": 0.034482758620689655,
+        "points": 0.3448275862068966,
+        "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+      },
+      {
+        "key": "length",
+        "weight": 10,
+        "normalized": 0.58,
+        "points": 5.8,
+        "explanation": "min(通关步数/100, 1)"
+      }
+    ],
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "analysisConfig": {
+    "mode": "quick",
+    "branchBudget": 50000,
+    "totalBudget": 2000000,
+    "runs": 10,
+    "seed": 3001,
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "branches": {
+    "legalOperations": 198,
+    "knownOperations": 198,
+    "solvableOperations": 106,
+    "wrongOperations": 92,
+    "unknownOperations": 0,
+    "coverage": 1,
+    "provenWrongRatio": 0.46464646464646464,
+    "wrongRatioLower": 0.46464646464646464,
+    "wrongRatioUpper": 0.46464646464646464,
+    "uniqueCorrectNodes": 27,
+    "decisionStates": 58,
+    "uncertainStates": 0
+  },
+  "pressure": {
+    "steps": 58,
+    "averageOccupancy": 0.5724137931034483,
+    "peakOccupancy": 0.8,
+    "highPressureSteps": 15,
+    "highPressureRatio": 0.25862068965517243,
+    "longestHighPressureRun": 3,
+    "highPressureIntervals": [
+      {
+        "start": 16,
+        "end": 17,
+        "length": 2
+      },
+      {
+        "start": 19,
+        "end": 20,
+        "length": 2
+      },
+      {
+        "start": 24,
+        "end": 24,
+        "length": 1
+      },
+      {
+        "start": 27,
+        "end": 29,
+        "length": 3
+      },
+      {
+        "start": 33,
+        "end": 34,
+        "length": 2
+      },
+      {
+        "start": 42,
+        "end": 42,
+        "length": 1
+      },
+      {
+        "start": 46,
+        "end": 47,
+        "length": 2
+      },
+      {
+        "start": 50,
+        "end": 50,
+        "length": 1
+      },
+      {
+        "start": 55,
+        "end": 55,
+        "length": 1
+      }
+    ],
+    "doubleSlotChoices": 2,
+    "doubleSlotLoad": 0.034482758620689655,
+    "allocationPeak": 5,
+    "instantaneousPeak": null
+  },
+  "decisionCount": 58,
+  "meanProven": 1.8275862068965518,
+  "meanUpperBound": 1.8275862068965518,
+  "stableSlotHistogram": [
+    2,
+    1,
+    15,
+    25,
+    15,
+    0
+  ],
+  "longestUniqueRun": 8,
+  "operationsByStep": [
+    {
+      "step": 0,
+      "operations": [
+        {
+          "key": "5",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "operations": [
+        {
+          "key": "13",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "operations": [
+        {
+          "key": "22",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "operations": [
+        {
+          "key": "43",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "operations": [
+        {
+          "key": "3",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "operations": [
+        {
+          "key": "10",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "operations": [
+        {
+          "key": "39",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "20",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "operations": [
+        {
+          "key": "39",
+          "status": "solvable"
+        },
+        {
+          "key": "35",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "operations": [
+        {
+          "key": "39",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "operations": [
+        {
+          "key": "25",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "operations": [
+        {
+          "key": "29",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "operations": [
+        {
+          "key": "11",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "operations": [
+        {
+          "key": "2",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "operations": [
+        {
+          "key": "37",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "operations": [
+        {
+          "key": "38",
+          "status": "solvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "operations": [
+        {
+          "key": "44",
+          "status": "unsolvable"
+        },
+        {
+          "key": "1+28",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "operations": [
+        {
+          "key": "44",
+          "status": "failure"
+        },
+        {
+          "key": "55",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "failure"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "operations": [
+        {
+          "key": "44",
+          "status": "failure"
+        },
+        {
+          "key": "51",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "failure"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "operations": [
+        {
+          "key": "44",
+          "status": "unsolvable"
+        },
+        {
+          "key": "50",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "operations": [
+        {
+          "key": "44",
+          "status": "failure"
+        },
+        {
+          "key": "4",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "failure"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 20,
+      "operations": [
+        {
+          "key": "44",
+          "status": "failure"
+        },
+        {
+          "key": "32",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "failure"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 21,
+      "operations": [
+        {
+          "key": "44",
+          "status": "unsolvable"
+        },
+        {
+          "key": "21",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "operations": [
+        {
+          "key": "44",
+          "status": "unsolvable"
+        },
+        {
+          "key": "26",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 23,
+      "operations": [
+        {
+          "key": "44",
+          "status": "unsolvable"
+        },
+        {
+          "key": "23",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 24,
+      "operations": [
+        {
+          "key": "44",
+          "status": "failure"
+        },
+        {
+          "key": "15",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "failure"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 25,
+      "operations": [
+        {
+          "key": "44",
+          "status": "solvable"
+        },
+        {
+          "key": "54",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 26,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "54",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 27,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "24",
+          "status": "solvable"
+        },
+        {
+          "key": "56",
+          "status": "failure"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 28,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "34",
+          "status": "failure"
+        },
+        {
+          "key": "56",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 29,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "34",
+          "status": "failure"
+        },
+        {
+          "key": "17",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 30,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "9",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 31,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "40",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 32,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "30",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "unsolvable"
+        }
+      ]
+    },
+    {
+      "step": 33,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "34",
+          "status": "failure"
+        },
+        {
+          "key": "53",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 34,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "34",
+          "status": "failure"
+        },
+        {
+          "key": "7",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 35,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "14",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 36,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "57",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 37,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "31",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 38,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "8",
+          "status": "solvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 39,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "16",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 40,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "52",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 41,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "unsolvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "27",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 42,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "34",
+          "status": "failure"
+        },
+        {
+          "key": "58",
+          "status": "failure"
+        },
+        {
+          "key": "33",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 43,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "solvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "48",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 44,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "34",
+          "status": "solvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "59",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 45,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "36",
+          "status": "unsolvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "59",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 46,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "36",
+          "status": "failure"
+        },
+        {
+          "key": "58",
+          "status": "failure"
+        },
+        {
+          "key": "6",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 47,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "36",
+          "status": "solvable"
+        },
+        {
+          "key": "58",
+          "status": "failure"
+        },
+        {
+          "key": "49",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "step": 48,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "49",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 49,
+      "operations": [
+        {
+          "key": "47",
+          "status": "unsolvable"
+        },
+        {
+          "key": "58",
+          "status": "unsolvable"
+        },
+        {
+          "key": "12",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 50,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "41",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 51,
+      "operations": [
+        {
+          "key": "47",
+          "status": "failure"
+        },
+        {
+          "key": "19+58",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 52,
+      "operations": [
+        {
+          "key": "47",
+          "status": "solvable"
+        },
+        {
+          "key": "46",
+          "status": "solvable"
+        },
+        {
+          "key": "45",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 53,
+      "operations": [
+        {
+          "key": "47",
+          "status": "solvable"
+        },
+        {
+          "key": "46",
+          "status": "solvable"
+        },
+        {
+          "key": "60",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 54,
+      "operations": [
+        {
+          "key": "46",
+          "status": "unsolvable"
+        },
+        {
+          "key": "60",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 55,
+      "operations": [
+        {
+          "key": "46",
+          "status": "failure"
+        },
+        {
+          "key": "18",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 56,
+      "operations": [
+        {
+          "key": "46",
+          "status": "solvable"
+        }
+      ]
+    },
+    {
+      "step": 57,
+      "operations": [
+        {
+          "key": "42",
+          "status": "solvable"
+        }
+      ]
+    }
+  ],
+  "bondActivations": [
+    {
+      "balls": [
+        1,
+        28
+      ],
+      "kind": "static",
+      "firstVisibleStep": 0,
+      "positions": [
+        {
+          "column": 1,
+          "row": 1
+        },
+        {
+          "column": 2,
+          "row": 0
+        }
+      ]
+    },
+    {
+      "balls": [
+        19,
+        58
+      ],
+      "kind": "static",
+      "firstVisibleStep": 50,
+      "positions": [
+        {
+          "column": 3,
+          "row": 1
+        },
+        {
+          "column": 2,
+          "row": 0
+        }
+      ]
+    }
+  ],
+  "dynamicEngineActivations": 0,
+  "boundSelections": [
+    {
+      "step": 16,
+      "ids": [
+        1,
+        28
+      ]
+    },
+    {
+      "step": 52,
+      "ids": [
+        58,
+        19
+      ]
+    }
+  ]
+}

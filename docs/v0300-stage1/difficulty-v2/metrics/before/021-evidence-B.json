@@ -1,0 +1,250 @@
+{
+  "fingerprint": "6f553e6fd1d4b40e6225320facf05b736ef190a22f4d131eac601174a5c958af",
+  "group": "B",
+  "seed": 825512569,
+  "evidence": {
+    "decisions": {
+      "choiceNodes": 44,
+      "uniqueCorrect": 0,
+      "possibleUnique": 0,
+      "wrong": 3,
+      "unknown": 0,
+      "operations": 158,
+      "wrongExposure": [
+        0.022727272727272728,
+        0.022727272727272728
+      ],
+      "coverage": 1,
+      "proofResolved": 0
+    },
+    "pressure": {
+      "steps": 48,
+      "highSteps": 6,
+      "adjacentHighPairs": 2,
+      "longestHighRun": 2
+    },
+    "simulations": [
+      {
+        "strategy": "random",
+        "runs": 1000,
+        "wins": 544,
+        "winRate": 0.544,
+        "meanSteps": 37.52
+      },
+      {
+        "strategy": "release-slots",
+        "runs": 1000,
+        "wins": 961,
+        "winRate": 0.961,
+        "meanSteps": 47.548
+      },
+      {
+        "strategy": "remove-pixels",
+        "runs": 1000,
+        "wins": 986,
+        "winRate": 0.986,
+        "meanSteps": 47.93
+      }
+    ],
+    "lookahead": {
+      "strategy": "lookahead",
+      "seed": 825512569,
+      "runs": 1000,
+      "wins": 1000,
+      "winRate": 1,
+      "depth": 3,
+      "meanSteps": 48,
+      "meanProgress": 1,
+      "distinctPlayedColumnSequences": 1000,
+      "distinctWinningColumnSequences": 1000,
+      "simulatedEdges": 2142020,
+      "dynamicProbeVisits": 0,
+      "cacheHits": 105095,
+      "witnesses": {
+        "win": {
+          "trial": 0,
+          "seed": 3479948330,
+          "path": [
+            2,
+            0,
+            3,
+            2,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            3,
+            0,
+            0,
+            1,
+            0,
+            3,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            2,
+            3,
+            0,
+            2,
+            3,
+            2,
+            2,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "irreversibility": {
+      "wrong": 3,
+      "delayed": 0,
+      "unknown": 0,
+      "tailDepthSum": 0,
+      "maxDepth": 3
+    },
+    "color": {
+      "selections": 48,
+      "depthSum": 21,
+      "blocked": 16,
+      "layered": 2,
+      "peakDepth": 4
+    },
+    "queue": {
+      "steps": 48,
+      "depthSum": 1,
+      "blockedSteps": 1,
+      "bondSkewSteps": 0,
+      "peakDepth": 1
+    },
+    "diversity": {
+      "pathLength": 48,
+      "choiceNodes": 44,
+      "provenAlternativeOperations": 107,
+      "unknownAlternativeOperations": 0,
+      "logChoiceSum": 76.43458750793273,
+      "logChoiceUpperSum": 76.43458750793273,
+      "logLegalSum": 77.84962500721157,
+      "provedPathLowerBound": 108
+    }
+  },
+  "scoreV2": {
+    "version": "2.0.0",
+    "value": 5,
+    "unrounded": 4.5416560991258415,
+    "rating": "入门",
+    "provisionalRating": "入门",
+    "coverage": 1,
+    "range": [
+      4.3882989802861605,
+      4.766559544368339
+    ],
+    "confidence": "路径分支全覆盖，策略表现为有限样本",
+    "components": {
+      "error": {
+        "estimate": 0.022727272727272728,
+        "low": 0.022727272727272728,
+        "high": 0.022727272727272728,
+        "weight": 14,
+        "points": 0.3181818181818182
+      },
+      "unique": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "weight": 12,
+        "points": 0
+      },
+      "pressure": {
+        "estimate": 0.09202127659574467,
+        "low": 0.09202127659574467,
+        "high": 0.09202127659574467,
+        "weight": 14,
+        "points": 1.2882978723404255
+      },
+      "random": {
+        "estimate": 0.262436443416569,
+        "low": 0.23649165181875664,
+        "high": 0.2897117380604496,
+        "weight": 5,
+        "points": 1.312182217082845
+      },
+      "greedy": {
+        "estimate": 0.007024673015487259,
+        "low": 0.003648507179684568,
+        "high": 0.013461889208884914,
+        "weight": 7,
+        "points": 0.049172711108410816
+      },
+      "lookahead": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0.003104747047807943,
+        "weight": 14,
+        "points": 0
+      },
+      "irreversibility": {
+        "estimate": 0.009090909090909092,
+        "low": 0.009090909090909092,
+        "high": 0.009090909090909092,
+        "weight": 10,
+        "points": 0.09090909090909093
+      },
+      "color": {
+        "estimate": 0.15677083333333333,
+        "low": 0.15677083333333333,
+        "high": 0.15677083333333333,
+        "weight": 8,
+        "points": 1.2541666666666667
+      },
+      "queue": {
+        "estimate": 0.010416666666666666,
+        "low": 0.010416666666666666,
+        "high": 0.010416666666666666,
+        "weight": 8,
+        "points": 0.08333333333333333
+      },
+      "diversity": {
+        "estimate": 0.018176548687906413,
+        "low": 0.018176548687906413,
+        "high": 0.018176548687906413,
+        "weight": 8,
+        "points": 0.1454123895032513
+      }
+    },
+    "weights": {
+      "error": 14,
+      "unique": 12,
+      "pressure": 14,
+      "random": 5,
+      "greedy": 7,
+      "lookahead": 14,
+      "irreversibility": 10,
+      "color": 8,
+      "queue": 8,
+      "diversity": 8
+    }
+  },
+  "seconds": 110.70374720000001
+}

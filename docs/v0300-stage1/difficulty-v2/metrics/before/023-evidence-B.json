@@ -1,0 +1,322 @@
+{
+  "fingerprint": "f9cabb40e89922df653c658a150a5027072f18e9fb97a1004ab492f846dd44bc",
+  "group": "B",
+  "seed": 825643643,
+  "evidence": {
+    "decisions": {
+      "choiceNodes": 54,
+      "uniqueCorrect": 0,
+      "possibleUnique": 0,
+      "wrong": 0,
+      "unknown": 0,
+      "operations": 200,
+      "wrongExposure": [
+        0,
+        0
+      ],
+      "coverage": 1,
+      "proofResolved": 0
+    },
+    "pressure": {
+      "steps": 60,
+      "highSteps": 4,
+      "adjacentHighPairs": 3,
+      "longestHighRun": 4
+    },
+    "simulations": [
+      {
+        "strategy": "random",
+        "runs": 1000,
+        "wins": 811,
+        "winRate": 0.811,
+        "meanSteps": 56.31
+      },
+      {
+        "strategy": "release-slots",
+        "runs": 1000,
+        "wins": 991,
+        "winRate": 0.991,
+        "meanSteps": 59.921
+      },
+      {
+        "strategy": "remove-pixels",
+        "runs": 1000,
+        "wins": 482,
+        "winRate": 0.482,
+        "meanSteps": 58.446
+      }
+    ],
+    "lookahead": {
+      "strategy": "lookahead",
+      "seed": 825643643,
+      "runs": 1000,
+      "wins": 991,
+      "winRate": 0.991,
+      "depth": 3,
+      "meanSteps": 59.951,
+      "meanProgress": 0.9992652705061082,
+      "distinctPlayedColumnSequences": 1000,
+      "distinctWinningColumnSequences": 991,
+      "simulatedEdges": 2570415,
+      "dynamicProbeVisits": 0,
+      "cacheHits": 113285,
+      "witnesses": {
+        "win": {
+          "trial": 0,
+          "seed": 3480079404,
+          "path": [
+            2,
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1,
+            0,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "lose": {
+          "trial": 33,
+          "seed": 882146301,
+          "path": [
+            1,
+            0,
+            2,
+            2,
+            3,
+            2,
+            3,
+            2,
+            2,
+            3,
+            2,
+            3,
+            2,
+            1,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            1,
+            1,
+            3,
+            2,
+            2,
+            3,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "irreversibility": {
+      "wrong": 0,
+      "delayed": 0,
+      "unknown": 0,
+      "tailDepthSum": 0,
+      "maxDepth": 3
+    },
+    "color": {
+      "selections": 60,
+      "depthSum": 27,
+      "blocked": 16,
+      "layered": 7,
+      "peakDepth": 3
+    },
+    "queue": {
+      "steps": 60,
+      "depthSum": 11,
+      "blockedSteps": 10,
+      "bondSkewSteps": 0,
+      "peakDepth": 2
+    },
+    "diversity": {
+      "pathLength": 60,
+      "choiceNodes": 54,
+      "provenAlternativeOperations": 140,
+      "unknownAlternativeOperations": 0,
+      "logChoiceSum": 98.35940001153858,
+      "logChoiceUpperSum": 98.35940001153858,
+      "logLegalSum": 98.35940001153858,
+      "provedPathLowerBound": 141
+    }
+  },
+  "scoreV2": {
+    "version": "2.0.0",
+    "value": 4,
+    "unrounded": 3.6333490956394696,
+    "rating": "入门",
+    "provisionalRating": "入门",
+    "coverage": 1,
+    "range": [
+      3.501084995845914,
+      3.8425752388011194
+    ],
+    "confidence": "路径分支全覆盖，策略表现为有限样本",
+    "components": {
+      "error": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "weight": 14,
+        "points": 0
+      },
+      "unique": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "weight": 12,
+        "points": 0
+      },
+      "pressure": {
+        "estimate": 0.060338983050847464,
+        "low": 0.060338983050847464,
+        "high": 0.060338983050847464,
+        "weight": 14,
+        "points": 0.8447457627118645
+      },
+      "random": {
+        "estimate": 0.09944461580644581,
+        "low": 0.08350714940405057,
+        "high": 0.1178523109934656,
+        "weight": 5,
+        "points": 0.49722307903222906
+      },
+      "greedy": {
+        "estimate": 0.004510170820414716,
+        "low": 0.0020065152117680896,
+        "high": 0.010090535926440936,
+        "weight": 7,
+        "points": 0.03157119574290301
+      },
+      "lookahead": {
+        "estimate": 0.004510170820414716,
+        "low": 0.0020065152117680896,
+        "high": 0.010090535926440936,
+        "weight": 14,
+        "points": 0.06314239148580603
+      },
+      "irreversibility": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "weight": 10,
+        "points": 0
+      },
+      "color": {
+        "estimate": 0.18708333333333335,
+        "low": 0.18708333333333335,
+        "high": 0.18708333333333335,
+        "weight": 8,
+        "points": 1.4966666666666668
+      },
+      "queue": {
+        "estimate": 0.0875,
+        "low": 0.0875,
+        "high": 0.0875,
+        "weight": 8,
+        "points": 0.7
+      },
+      "diversity": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "weight": 8,
+        "points": 0
+      }
+    },
+    "weights": {
+      "error": 14,
+      "unique": 12,
+      "pressure": 14,
+      "random": 5,
+      "greedy": 7,
+      "lookahead": 14,
+      "irreversibility": 10,
+      "color": 8,
+      "queue": 8,
+      "diversity": 8
+    }
+  },
+  "seconds": 65.536983
+}

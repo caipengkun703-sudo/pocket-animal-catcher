@@ -1,0 +1,86 @@
+{
+  "fixture": "actual v3 zoo entries; increased catalog version only",
+  "result": "passed",
+  "cases": [
+    {
+      "animalId": "animal-zoo-001",
+      "oldVersion": 3,
+      "newVersion": 4,
+      "savedAtStep": 30,
+      "resumedOriginalChallenge": true,
+      "oldWinCommittedAndPersisted": true,
+      "earnedCollections": [
+        "animal-zoo-011",
+        "animal-zoo-001"
+      ],
+      "energyBefore": 5,
+      "energyAfter": 5,
+      "inventoryUnchanged": true,
+      "newChallengeUsesNewQueue": true
+    },
+    {
+      "animalId": "animal-zoo-011",
+      "oldVersion": 3,
+      "newVersion": 4,
+      "savedAtStep": 23,
+      "resumedOriginalChallenge": true,
+      "oldWinCommittedAndPersisted": true,
+      "earnedCollections": [
+        "animal-zoo-021",
+        "animal-zoo-011"
+      ],
+      "energyBefore": 5,
+      "energyAfter": 5,
+      "inventoryUnchanged": true,
+      "newChallengeUsesNewQueue": true
+    },
+    {
+      "animalId": "animal-zoo-021",
+      "oldVersion": 3,
+      "newVersion": 4,
+      "savedAtStep": 24,
+      "resumedOriginalChallenge": true,
+      "oldWinCommittedAndPersisted": true,
+      "earnedCollections": [
+        "animal-zoo-023",
+        "animal-zoo-021"
+      ],
+      "energyBefore": 5,
+      "energyAfter": 5,
+      "inventoryUnchanged": true,
+      "newChallengeUsesNewQueue": true
+    },
+    {
+      "animalId": "animal-zoo-023",
+      "oldVersion": 3,
+      "newVersion": 4,
+      "savedAtStep": 30,
+      "resumedOriginalChallenge": true,
+      "oldWinCommittedAndPersisted": true,
+      "earnedCollections": [
+        "animal-zoo-025",
+        "animal-zoo-023"
+      ],
+      "energyBefore": 5,
+      "energyAfter": 5,
+      "inventoryUnchanged": true,
+      "newChallengeUsesNewQueue": true
+    },
+    {
+      "animalId": "animal-zoo-025",
+      "oldVersion": 3,
+      "newVersion": 4,
+      "savedAtStep": 35,
+      "resumedOriginalChallenge": true,
+      "oldWinCommittedAndPersisted": true,
+      "earnedCollections": [
+        "animal-zoo-001",
+        "animal-zoo-025"
+      ],
+      "energyBefore": 5,
+      "energyAfter": 5,
+      "inventoryUnchanged": true,
+      "newChallengeUsesNewQueue": true
+    }
+  ]
+}

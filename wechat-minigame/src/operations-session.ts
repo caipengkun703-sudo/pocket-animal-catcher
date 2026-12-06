@@ -101,7 +101,19 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(legacy.recovered)this.notice='已从旧版备份恢复进度。';
   }
   override isUnlocked(id:string){return this.review?this.entries.some(e=>e.levelId===id):super.isUnlocked(id);}
-  private context(player=this.data.player){return {playtest:this.review?{anyLevel:true}:undefined,library:this.library,config:this.config,player,now:this.now()};}
+  private context(player=this.data.player,challenge?:ChallengeRecord){
+    let library=this.library;
+    // A review update may land mid-game. Settle that run against the board it began on.
+    if(this.review && challenge){
+      const current=library.entries.find(e=>e.levelId===challenge.levelId);
+      if(current && current.enabled && !current.archived && current.animalId===challenge.animalId &&
+          challenge.level.id===current.levelId && challenge.version<current.version){
+        const pinned={...current,version:challenge.version,level:challenge.level};
+        library={...library,entries:library.entries.map(e=>e===current?pinned:e)};
+      }
+    }
+    return {playtest:this.review?{anyLevel:true}:undefined,library,config:this.config,player,now:this.now()};
+  }
   private syncStats(){
     const next=this.data.player;
     const completed=[...Object.keys(next.completed),...this.data.legacyCompleted],collected=[...Object.keys(next.unlocked),...this.data.legacyCollected];
@@ -140,7 +152,9 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(this.blocked)throw Error(this.notice);
     let next={...this.data},result:EconomyResult={};
     for(const action of actions){
-      const update=reduceEconomy(next.economy,action,this.context(next.player));
+      const id=next.economy.activeSessionId;
+      const pinned=id && id===action.sessionId?next.economy.sessions[id]:undefined;
+      const update=reduceEconomy(next.economy,action,this.context(next.player,pinned));
       next={...next,economy:update.state,player:update.player};result=update.result;
       if(result.warning)throw Error(result.warning);
       if(action.sessionId && ['won','lost','exited'].includes(result.status??'')){

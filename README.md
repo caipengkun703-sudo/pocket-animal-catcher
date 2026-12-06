@@ -1,5 +1,7 @@
 # 口袋动物捕捉 V0.30.0 第一阶段
 
+[五关困难梯度试玩、微信预览码与验收报告](docs/v0300-stage1/difficulty-v2/README.md)
+
 [手测试玩码、五种动物画布对照、导入目录和完整验收记录](docs/v0300-stage1/README.md)
 
 ## V0.28.1
