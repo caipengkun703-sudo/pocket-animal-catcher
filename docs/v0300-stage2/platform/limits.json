@@ -1,0 +1,7 @@
+{
+  "source": "https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html",
+  "checked": "2026-12-07T12:01:16.175064+08:00",
+  "http": 200,
+  "sha256": "242993055c99ecaf7ac3bf7871fe3cc96e6722cb339c5e0d2c391606941f1939",
+  "documentContext": "能力，也可以在不使用框架的情况下直接使用game.json配置分包。详情在下面内容介绍。 分包加载包大小的限制 目前小游戏分包大小有以下限制： 整个小游戏所有主包+分包大小不超过 30M 主包不超过 4M 单个普通分包不限制大小 单个独立分包不超过 4M 使用方法 1. 分包配置 假设游戏的目录结构如下： ├── game.js ├── game.json ├── images │ ├── a.png │ ├── b.png ├── stage1 │ └── game.js │ └── images │ ├── 1"
+}

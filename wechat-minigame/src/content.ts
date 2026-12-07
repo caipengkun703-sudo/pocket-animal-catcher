@@ -13,6 +13,7 @@ export interface Stage {
   categoryId: string;
   caption: string;
   displayNumber: number;
+  sortOrder?: number;
   collection: string;
   silhouette: string;
   level: Level;

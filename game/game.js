@@ -39,7 +39,7 @@ const browserStorage=campaignStorage(legacyStorage,fallbackStorage,isOfficial,in
 const gameStorage=isPreview?fallbackStorage:browserStorage;
 if(isOfficial && !internalTest) {
  const edition=new URLSearchParams(location.search).get('campaign');
- const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2' || edition==='visible-bonds' || edition==='diagonal-bonds';
+ const bundled=publicPlayer || usesOnlineContent(location.search) || edition==='expert100' || edition==='expert100-v2' || edition==='visible-bonds' || edition==='diagonal-bonds'||edition==='zoo-release';
  const ready=await mountPlayerSave({databaseName:bundled?EXPERT_DATABASE:DATABASE,storage:legacyStorage});
  if(!ready)await new Promise(()=>{}); // Recovery controls own the page until the player restores and reloads.
 }
@@ -189,8 +189,8 @@ async function useNet(){
  render();pump();
  if(!done)$('status').textContent=`🥅 捕捉网收集了 ${count} 个像素，捕捉球容量已同步调整`;
 }
-function updateFront(){
- if(campaign){syncCampaignProgress();campaign.front(enterGame);economy?.updateStartButton();return;}
+function updateFront(homeVisit=false){
+ if(campaign){syncCampaignProgress();campaign.front(enterGame,homeVisit);economy?.updateStartButton();return;}
  $('frontStart').disabled=false;$('frontStart').textContent='▶ 开始捕捉';
  const last=progress.captured.at(-1);$('homeAnimal').textContent=last===undefined?(isPreview?animalEmoji[0]:'🦊'):animalEmoji[last];
  $('homeAnimalName').textContent=last===undefined?(isPreview?'试玩：'+levels[0]:'森林里的小狐狸在等你！'):'最近捕捉：'+levels[last];
@@ -200,7 +200,7 @@ function updateFront(){
  $('levelCards').replaceChildren(...levels.map((name,i)=>{let b=document.createElement('button'),locked=i>=progress.unlocked;b.className='level-card'+(locked?' locked':'');b.innerHTML=`<span class="animal-icon">${locked?'🔒':escapeHTML(animalEmoji[i])}</span><span>第 ${i+1} 关</span><small>${locked?'尚未解锁':escapeHTML(name)+(progress.captured.includes(i)?' ✓':'')}</small>`;b.disabled=locked;b.onclick=()=>enterGame(i);return b;}));
  economy?.updateStartButton();
 }
-function showPage(which='home'){if(which==='collection')analytics.record('album_visit');document.body.classList.remove('screen-game');$('endOverlay').hidden=true;document.querySelectorAll('.front-page').forEach(e=>e.classList.toggle('active',e.id===which+'Page'));updateFront();playHomeMusic();}
+function showPage(which='home'){if(which==='collection')analytics.record('album_visit');document.body.classList.remove('screen-game');$('endOverlay').hidden=true;document.querySelectorAll('.front-page').forEach(e=>e.classList.toggle('active',e.id===which+'Page'));updateFront(which==='home');playHomeMusic();}
 function enterGame(n){void start(n);}
 let N=22;
 let level=0,grid,slots,queue,total,done=false,highlight=false;
@@ -421,6 +421,9 @@ async function showEnd(result,alreadySettled=false){
  $('endSecondary').textContent='再玩一局';
  $('endSecondary').onclick=win?()=>{if(!isOfficial)seed=(seed+1)>>>0;start(level)}:null;
  if(first){sfx('unlock');$('endTitle').textContent='新动物解锁！';if(campaign.firstCapture(level)&&!saveError)$('endMessage').textContent='已加入动物图鉴';$('endRetry').textContent=level<levels.length-1?'继续挑战':'再次挑战';$('endSecondary').textContent='查看图鉴';$('endSecondary').onclick=()=>{clearMotion();showPage('collection');campaign.focusCapturedAnimal(level);};}
+ if(win&&campaign&&!saveError&&level===levels.length-1&&campaign.entries.every(e=>campaign.player.completed[e.levelId])){
+  $('endMessage').textContent='已完成全部 '+levels.length+' 关'+(first?'，已加入动物图鉴。':'！');
+ }
  $('endOverlay').hidden=false;$('endRescue').hidden=true;updateTools();
 }
 function refresh(){inspectRuntime();updatePressure();let left=grid.filter(v=>v>=0).length;$('hint').disabled=done||active>0||arrivals>0;for(let i=0;i<12;i++){let d=$('queue').children[i],col=i%4,row=Math.floor(i/4);if(d?.tagName==='BUTTON')d.disabled=done||!rules.selection(queue,slots,col,row,grabMode)?.length;}if(active||arrivals||pickWriting){$('status').textContent=slots.every(Boolean)?'捕捉中':'捕捉中 · 可继续选择';return;}let result=outcome({a:grid,q:queue,ss:slots.filter(Boolean).sort((a,b)=>(a.serial??0)-(b.serial??0))},slots.length);const justFinished=result!=='play'&&!done;done=result!=='play';if(justFinished){sfx(result==='win'?'win':'fail');showEnd(result);}$('status').textContent=done?(left?'槽位无法继续捕捉，重开试试！':'捕捉完成！'):'选择合适颜色的捕捉球';$('next').hidden=!(done&&!left&&level<levels.length-1);updateQueue();updateTools();$('hint').disabled=done||active>0||arrivals>0;inspectRuntime();}

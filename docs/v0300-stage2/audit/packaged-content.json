@@ -1,0 +1,2779 @@
+{
+  "stages": 125,
+  "webGalleryImagesCompared": 250,
+  "wechatPathsAndFingerprintsChecked": 250,
+  "webRelease": {
+    "releaseId": 3000000,
+    "sha256": "98dfe2668ffb948a4ceb51928c46f246633f57ad8ae47c2968d3d8267397c4a4"
+  },
+  "wechatGroupsBytes": {
+    "main": 1880796,
+    "gallery01": 2408118,
+    "gallery02": 2797919,
+    "gallery03": 2654808,
+    "gallery04": 3207175,
+    "gallery05": 2140952,
+    "gallery06": 2516025,
+    "gallery07": 2222036,
+    "gallery08": 2528694,
+    "gallery09": 3901098,
+    "gallery10": 3911662
+  },
+  "historicalAppIdMatches": true,
+  "wechatTotalBytesWithoutPrivateProjectConfig": 30169283,
+  "baselineWechatBytes": 24672004,
+  "baselineMainBytes": 1918931,
+  "source": "Static web images: decoded visible RGBA and exact alpha. Stage hashes on both clients compared against replayed proof registry. WeChat image pixel-by-pixel results are in integration/packed-pixels.json.",
+  "levels": [
+    {
+      "order": 1,
+      "levelId": "expert-animal-domestic-001",
+      "animalId": "animal-domestic-001",
+      "fingerprint": "46ff662ce73a386cd548883e8b2da35668ba3a25f3cca7de37be76f9f3cac476",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "assets/animal-domestic-001-collection.png",
+          "wechatBytes": 149895,
+          "webFile": "616c53c23b2baf2663082b791d679c7d37bb5a20b7c7fbe07779529d719de441.webp",
+          "webBytes": 111804,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "assets/animal-domestic-001-silhouette.png",
+          "wechatBytes": 12405,
+          "webFile": "22c5ad928cc6be42e8650786752327d222323fd3dd4960001f75a321c21c47ab.webp",
+          "webBytes": 10154,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 2,
+      "levelId": "expert-animal-forest-001",
+      "animalId": "animal-forest-001",
+      "fingerprint": "4d858ca9bbfed49ae2304860987b536cbe249c69815018d8e920d07c37a775ee",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "assets/animal-forest-001-collection.png",
+          "wechatBytes": 178499,
+          "webFile": "f90768b8fdf934a29c7464ccc3000fd04903478a01a1114ad45748b07fc4712a.webp",
+          "webBytes": 129296,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "assets/animal-forest-001-silhouette.png",
+          "wechatBytes": 15362,
+          "webFile": "4ca3747911a15073c3f7e2fe56d6533ad34ac0f78d1023f00e78750454669251.webp",
+          "webBytes": 12406,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 3,
+      "levelId": "expert-animal-grassland-001",
+      "animalId": "animal-grassland-001",
+      "fingerprint": "2da5e27bcc3dec380b23ca77d0539044a23ea566ea1efd5ea281c866ddda3fb0",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "assets/animal-grassland-001-collection.png",
+          "wechatBytes": 232243,
+          "webFile": "7c931f5c22f3147bb2021f4c5dafa83893d783a649daaaafd18133853521576d.webp",
+          "webBytes": 167348,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "assets/animal-grassland-001-silhouette.png",
+          "wechatBytes": 18759,
+          "webFile": "9dfbffea7a90e242dfd686625a68d177e3aaa78bce8582d593d7f3122e970fae.webp",
+          "webBytes": 15456,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 4,
+      "levelId": "expert-animal-ocean-004",
+      "animalId": "animal-ocean-004",
+      "fingerprint": "cc41a044becd8cc73be20638803077ba7c5255a8bfcf48a8811eb1832511a527",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-004-collection.png",
+          "wechatBytes": 174109,
+          "webFile": "208aff0002ce870c6975efe7b3c7443499690ef7a766ea69765fd5ead167041c.webp",
+          "webBytes": 123154,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-004-silhouette.png",
+          "wechatBytes": 14699,
+          "webFile": "14151927205f3781c0227d901a03da2f78715f1fcaf86e695c7666a9c5d15cf2.webp",
+          "webBytes": 12074,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 5,
+      "levelId": "expert-animal-forest-003",
+      "animalId": "animal-forest-003",
+      "fingerprint": "d371b3f7e4bfa36880a6123635890aba06055585c2edc293702fd6fcd467d4ac",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-003-collection.png",
+          "wechatBytes": 198600,
+          "webFile": "38efa82fb16bb8c0b0dde7bce0a707401cc91b5271f273bbc6168bb326b5cf0b.webp",
+          "webBytes": 140488,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-003-silhouette.png",
+          "wechatBytes": 17994,
+          "webFile": "d2b4d63509c6b8b2d6b695e53158867dc6c31ece7340c292ff75d613198fa4be.webp",
+          "webBytes": 15358,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 6,
+      "levelId": "expert-animal-forest-012",
+      "animalId": "animal-forest-012",
+      "fingerprint": "052575f029f8bdace8630baf691f0d7901497c06875aa6e1229833c1f86ce7cd",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-012-collection.png",
+          "wechatBytes": 263906,
+          "webFile": "03fcef058aa7c60c1fae84834e78780bbafbd42e92b9657985ffce4b5bff9276.webp",
+          "webBytes": 188684,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-012-silhouette.png",
+          "wechatBytes": 31539,
+          "webFile": "61fdbe706bfd7a3b83f7659e8d451d4882ea416c2a3a67f38422df1561cf2e60.webp",
+          "webBytes": 31646,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 7,
+      "levelId": "expert-animal-forest-002",
+      "animalId": "animal-forest-002",
+      "fingerprint": "2162f168c89cfdc8594bf9ecdb9ac28f64edd90387a2daeb9ec10bdb656d297d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-002-collection.png",
+          "wechatBytes": 226857,
+          "webFile": "d246b988a4b036b737ba2fcda66f3c4acf39faa9fb70dcbd9eb4cbf82f1a5048.webp",
+          "webBytes": 165116,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-002-silhouette.png",
+          "wechatBytes": 15360,
+          "webFile": "2c3bb10d8fc8932050e5bc83fa259074e0bab1ab37548641918387cb9707fc45.webp",
+          "webBytes": 12510,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 8,
+      "levelId": "expert-animal-forest-013",
+      "animalId": "animal-forest-013",
+      "fingerprint": "5ff309add5b9377150c6daf1480dfaad9e691e7370d38d79860cba757926bd79",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-013-collection.png",
+          "wechatBytes": 226424,
+          "webFile": "6ec8d29b172242f17a607455d48713caa9e34f261f88ef737e66927e92c7f221.webp",
+          "webBytes": 160932,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-013-silhouette.png",
+          "wechatBytes": 16418,
+          "webFile": "4586daadc5e6f614054a3d1d696e3e9412dd0d0cb2d2935329866c74a4c88baa.webp",
+          "webBytes": 14090,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 9,
+      "levelId": "expert-animal-ocean-005",
+      "animalId": "animal-ocean-005",
+      "fingerprint": "1fffe3fc024240d6478902d63c3c717e77e67912cb3eeade0cf1b56118bc31f2",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-005-collection.png",
+          "wechatBytes": 180766,
+          "webFile": "73ddfcdb0ef02eb5f4c66d79bb8c1e16df37aa750b94a8fa668d623e0eab45da.webp",
+          "webBytes": 126508,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-005-silhouette.png",
+          "wechatBytes": 11345,
+          "webFile": "9c2a00cdf184378b3f2bf042b17144842d777880af0cfad985d156494706d7f5.webp",
+          "webBytes": 9138,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 10,
+      "levelId": "expert-animal-grassland-013",
+      "animalId": "animal-grassland-013",
+      "fingerprint": "240511454635f35f550e4eb40643e064aa475b09ec8e8fb342ce1d1416ba224d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-013-collection.png",
+          "wechatBytes": 229205,
+          "webFile": "bb00db3ad05a28c370e0e1066dec7a964cb6dab81bc19e7fc2b7f19f4e028518.webp",
+          "webBytes": 161434,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-013-silhouette.png",
+          "wechatBytes": 18946,
+          "webFile": "76e9917c3490815c68f0e61b6c90484a51134cd3a34c361379b0f39186d821e6.webp",
+          "webBytes": 16140,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 11,
+      "levelId": "expert-animal-grassland-018",
+      "animalId": "animal-grassland-018",
+      "fingerprint": "69f1aeca298bff58c26506361ef798d91770c3798b57ed6eba2873ff6dfa4a91",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-018-collection.png",
+          "wechatBytes": 129549,
+          "webFile": "9d1fd6fcac2993a2e34f1a6dab412f76428eaa0d612d4f3c59a94afae6aaf0d3.webp",
+          "webBytes": 91976,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-018-silhouette.png",
+          "wechatBytes": 18845,
+          "webFile": "3a81eeed58a3dc7c9f413cdf569015cf967d9a529401184c34ff626ff7b6302e.webp",
+          "webBytes": 16580,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 12,
+      "levelId": "expert-animal-grassland-020",
+      "animalId": "animal-grassland-020",
+      "fingerprint": "3c5d55003a59f501b8c22282c38c23596b331b9b3d4b98bb191a5f9fe601f361",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-020-collection.png",
+          "wechatBytes": 100718,
+          "webFile": "a59781d52b63e847f4d754a8aba55f16ac9feae95d5010d207ce8962c10a3384.webp",
+          "webBytes": 71740,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-020-silhouette.png",
+          "wechatBytes": 13007,
+          "webFile": "7066630db7a0a89ab21f656602cc53c6ada259f0ca7ca3c376c65cf3a05e5a63.webp",
+          "webBytes": 10530,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 13,
+      "levelId": "expert-animal-forest-020",
+      "animalId": "animal-forest-020",
+      "fingerprint": "3a8003da49130a16851cc004f362d914a00f057281a57cb0e056a1d7404ba3dd",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-020-collection.png",
+          "wechatBytes": 257879,
+          "webFile": "fbbe6eb3d6a7baf9b978b9eadb9542df4cbf3d4ae84e5a2b316e85423b0c199c.webp",
+          "webBytes": 181812,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-020-silhouette.png",
+          "wechatBytes": 15748,
+          "webFile": "20a6161461eaa5567ca9a88ab9235b36d882def0b89b0271777c7296925f59b0.webp",
+          "webBytes": 12586,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 14,
+      "levelId": "expert-animal-domestic-017",
+      "animalId": "animal-domestic-017",
+      "fingerprint": "fe385b89cae1759a4b365b9b0cef1d45ac6ccf1b922a43f3bd31c242b0c016cf",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-017-collection.png",
+          "wechatBytes": 175099,
+          "webFile": "09383e57cff648f9b6d352ee50aac3f6cdee365c5e457847365f8bea1d15f8b5.webp",
+          "webBytes": 125486,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-017-silhouette.png",
+          "wechatBytes": 13430,
+          "webFile": "196a368eb6f7ace063da30e0113ec8865b0d8970681d4e5a75c264b38d84b55a.webp",
+          "webBytes": 10800,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 15,
+      "levelId": "expert-animal-grassland-021",
+      "animalId": "animal-grassland-021",
+      "fingerprint": "ccada537dc7ac19dbc2a3c0da56b1557b590af16e624735d050e6cf3984119f1",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-021-collection.png",
+          "wechatBytes": 145458,
+          "webFile": "8c22c35d9e5c357b2480330ea3f706d1c1357f791bc34e99c0165eb71c32d6ed.webp",
+          "webBytes": 103306,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-021-silhouette.png",
+          "wechatBytes": 13674,
+          "webFile": "07d1f992ec9726772260eb21b33ae71ba8919c01d024f27561eba41efaec9db4.webp",
+          "webBytes": 11324,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 16,
+      "levelId": "expert-animal-grassland-017",
+      "animalId": "animal-grassland-017",
+      "fingerprint": "a67e38aac6f66cbf79d8e3ef58ceeb721903c20f192c473c01b21ca752efc76c",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-017-collection.png",
+          "wechatBytes": 131087,
+          "webFile": "343ed8e2eeb1785b04c4c47777927db1f658545415fc04c4bf4c8241e4e0d7d8.webp",
+          "webBytes": 93092,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-017-silhouette.png",
+          "wechatBytes": 14853,
+          "webFile": "db82673825dc0ef7f1e154ac10b4e857effae999c51f32ad20e3b2a63401778a.webp",
+          "webBytes": 12224,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 17,
+      "levelId": "expert-animal-domestic-020",
+      "animalId": "animal-domestic-020",
+      "fingerprint": "72eaf150594c3490179f0d7fa964e68a5d6ce35174b8f79bdc25a0b84905cffb",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-020-collection.png",
+          "wechatBytes": 185467,
+          "webFile": "eacd6942381899bf46b5205f8a177bedac123c358fe651c0d8c8669e6e2afca8.webp",
+          "webBytes": 128050,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-020-silhouette.png",
+          "wechatBytes": 12194,
+          "webFile": "40b88fd2d999d17a64da2ea976365ea6ae4f192b10d3ded84f228779ff681e9e.webp",
+          "webBytes": 9842,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 18,
+      "levelId": "expert-animal-forest-017",
+      "animalId": "animal-forest-017",
+      "fingerprint": "3972f3f5f99c81fe47a67364515140022572773b0155cbe50ce32f7df2a1e6a2",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-017-collection.png",
+          "wechatBytes": 226028,
+          "webFile": "0ed70bea225f95b5a1e2e8ce2fb991d200507b71f0f8047adb03d6a236c06eec.webp",
+          "webBytes": 152622,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-017-silhouette.png",
+          "wechatBytes": 13545,
+          "webFile": "574c821d7fd21e585a9b8369d576a041458796fe854fa81a1bef24924b9d1e38.webp",
+          "webBytes": 10818,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 19,
+      "levelId": "expert-animal-domestic-023",
+      "animalId": "animal-domestic-023",
+      "fingerprint": "d6fc5c05c0a5609efff760cf38a4d74580c8f5789fe4c6de69058a4abb63e48e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-023-collection.png",
+          "wechatBytes": 217204,
+          "webFile": "a4cd1017bd884fae1c60920fd35083b403fa93e6de4cc8d3916c53a119cb4f42.webp",
+          "webBytes": 158044,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-023-silhouette.png",
+          "wechatBytes": 11971,
+          "webFile": "3243459ea7d967900e6900dd054bf1097255d67e0e9d8eb62da92b4551e5b362.webp",
+          "webBytes": 9444,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 20,
+      "levelId": "expert-animal-grassland-025",
+      "animalId": "animal-grassland-025",
+      "fingerprint": "e504256533095ec7511f8c5b5f9ad7e5d8a14e6dbf3e52e0f78b55a2853417d1",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-025-collection.png",
+          "wechatBytes": 150628,
+          "webFile": "7c6bf88b8a7a5c62932da99ecbfe16d6398611b15853e7834ad3852d2ca6c9ca.webp",
+          "webBytes": 105940,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-025-silhouette.png",
+          "wechatBytes": 18159,
+          "webFile": "ede17431ca2dedf2628251c5be1f75d6869391558e5908e3eeb81caa69f80bdd.webp",
+          "webBytes": 15046,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 21,
+      "levelId": "expert-animal-forest-025",
+      "animalId": "animal-forest-025",
+      "fingerprint": "e955ee9eb7a31112778f44055d01617d5e02dea801e7e1b00b0ac4942e9e9b1b",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-025-collection.png",
+          "wechatBytes": 176697,
+          "webFile": "12a5ce093dee8b157cec3faa233e636f7a35147ef61c88a3accf4d01e2a79811.webp",
+          "webBytes": 124222,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-025-silhouette.png",
+          "wechatBytes": 12477,
+          "webFile": "4efa11b5b4325b1aa781f26f8753445bbbb40872747230e5dfd8be7cccedb110.webp",
+          "webBytes": 9886,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 22,
+      "levelId": "expert-animal-ocean-021",
+      "animalId": "animal-ocean-021",
+      "fingerprint": "be0d7e329da6c182a5d11f0f36c2884aebcf4c9279549436c0e9a50c13444c9d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-021-collection.png",
+          "wechatBytes": 212149,
+          "webFile": "f5b52895c1e5ffdd003846a128dc40a8328f268fb7d4c3af23437b2c0375dd1f.webp",
+          "webBytes": 165830,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-021-silhouette.png",
+          "wechatBytes": 25905,
+          "webFile": "c9d65142bd7bad3292bcd3c37c850d371172f3b721583ec9e2459b06aa22bb5d.webp",
+          "webBytes": 23516,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 23,
+      "levelId": "expert-animal-domestic-018",
+      "animalId": "animal-domestic-018",
+      "fingerprint": "b569a41abbc8bbbe76cbf6c7f219a8582d74f9a1e42003aee966c0412dedbccd",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-018-collection.png",
+          "wechatBytes": 119830,
+          "webFile": "630fb7fc79364b360d8091106128e932f1cca95bb09ef2fc809f565018ea5370.webp",
+          "webBytes": 84242,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-018-silhouette.png",
+          "wechatBytes": 10819,
+          "webFile": "1f16a7d3f04b64ad46a0e39447e480fe2e7f501b04aa479825504a9f154d45cd.webp",
+          "webBytes": 8580,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 24,
+      "levelId": "expert-animal-forest-021",
+      "animalId": "animal-forest-021",
+      "fingerprint": "35d784cc567f276e979b6f03db0eaa44016ad7a61cd81e8c7e98b8aa09df82bf",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-021-collection.png",
+          "wechatBytes": 189199,
+          "webFile": "e7098c6a4b23d60ff3d2762c0b101d0b538d6f63f7b3c50ce8904e2487f41c4a.webp",
+          "webBytes": 127922,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-021-silhouette.png",
+          "wechatBytes": 17307,
+          "webFile": "e5de8b2b8d80491474d793531da83b70b7929c61a97550e9c52fbc4585d75a28.webp",
+          "webBytes": 14822,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 25,
+      "levelId": "expert-animal-domestic-019",
+      "animalId": "animal-domestic-019",
+      "fingerprint": "73b2489b8b94183976fc645cf8b5d97c7d9ee91b57ecf118955507e05cde6e4d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-019-collection.png",
+          "wechatBytes": 302188,
+          "webFile": "f356b65abcc2224e0c94223aaf41fb02e1340501337c9a19e7f9181364345118.webp",
+          "webBytes": 217450,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-019-silhouette.png",
+          "wechatBytes": 20966,
+          "webFile": "fc392bf0e2c45792c593ca9f349eb41b0798087a8c8909105a3ef3125f89c45b.webp",
+          "webBytes": 18370,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 26,
+      "levelId": "expert-animal-ocean-022",
+      "animalId": "animal-ocean-022",
+      "fingerprint": "d96dc1727ce780db9412343b8be7366ee0d10fd2d8169acc20bb4f1fd5f2a8c9",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-022-collection.png",
+          "wechatBytes": 228311,
+          "webFile": "21992007a40cf6dc6db223fdc1cbbe89f8321515b5d35557206c5e2a40d961ba.webp",
+          "webBytes": 158494,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-022-silhouette.png",
+          "wechatBytes": 14399,
+          "webFile": "0f29e95e156b65f23172159f7574d50ee54a4917ebcb7649cbcb092040bbc08d.webp",
+          "webBytes": 11564,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 27,
+      "levelId": "expert-animal-ocean-002",
+      "animalId": "animal-ocean-002",
+      "fingerprint": "d5d6274526f0f418ffc5e129638cf072157f7653067a55b3cd0564cc6f337cca",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-002-collection.png",
+          "wechatBytes": 152729,
+          "webFile": "54484c0f5f82b1b26d9d75b4d5befcfd9f54bb820dfe7225e7e8d36d2bbe312c.webp",
+          "webBytes": 106042,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-002-silhouette.png",
+          "wechatBytes": 12384,
+          "webFile": "14f72764a46aea6ff6b4245f917b87db6b255ef7fc38fd12134f1578e20c2f94.webp",
+          "webBytes": 10280,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 28,
+      "levelId": "expert-animal-forest-014",
+      "animalId": "animal-forest-014",
+      "fingerprint": "17df0fadf4f06817979e091164a8b209bdebe0d637c234981248aede55d64b0d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-014-collection.png",
+          "wechatBytes": 203903,
+          "webFile": "50fe3288b6596c6326282ba9e4839e2cc9633b43bb323544025408435da85904.webp",
+          "webBytes": 143746,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-014-silhouette.png",
+          "wechatBytes": 17245,
+          "webFile": "ca7ba0d398e16e65935aa2cc8635087595d07210ff15a544a257e657db29a11b.webp",
+          "webBytes": 14270,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 29,
+      "levelId": "expert-animal-grassland-016",
+      "animalId": "animal-grassland-016",
+      "fingerprint": "7296c5628e4794d030142cde65782affcbdd5b7043cd5d6a97ecaa6c77e43d25",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-016-collection.png",
+          "wechatBytes": 229191,
+          "webFile": "7c1da2570608762facd2ac0b43484cad9e6a1bbdb0cb47afeefb25fb5da37f78.webp",
+          "webBytes": 158140,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-016-silhouette.png",
+          "wechatBytes": 23858,
+          "webFile": "306ab4391a24c2f16ff551e2e5cabee8ba614056e3fdd6cb7497422a845faa86.webp",
+          "webBytes": 21206,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 30,
+      "levelId": "expert-animal-domestic-009",
+      "animalId": "animal-domestic-009",
+      "fingerprint": "9430865ebbeaa8835d4ad56b9fffcd47f15e3d692f5501bc142ce67fa6f67a2b",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-009-collection.png",
+          "wechatBytes": 175838,
+          "webFile": "20975986c026f848f6848ff8c61d046e33db0c020577d69ac59bcfb08421b554.webp",
+          "webBytes": 123110,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-009-silhouette.png",
+          "wechatBytes": 18907,
+          "webFile": "7cd663f4e0de7fd81d35dacb1851e42c29a74843fa73dd2d614b90b22dca3163.webp",
+          "webBytes": 16382,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 31,
+      "levelId": "expert-animal-domestic-006",
+      "animalId": "animal-domestic-006",
+      "fingerprint": "fbc4e076d166e830ec63e98079bd6d0c86e84b2205184fa9403fba6dabb2b2bc",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-006-collection.png",
+          "wechatBytes": 212830,
+          "webFile": "e65a9611d137361889f93b566a9d105b21628085ce16c10fdd53979ddabafdec.webp",
+          "webBytes": 152642,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-006-silhouette.png",
+          "wechatBytes": 16160,
+          "webFile": "7f0db6700eb1e6d500cb4100fe372aa6ab0a8bc3c5436ec3c0b5b22f83722f0e.webp",
+          "webBytes": 13454,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 32,
+      "levelId": "expert-animal-ocean-001",
+      "animalId": "animal-ocean-001",
+      "fingerprint": "87d94bf0ed77a087a77c18a02e0dfc79623171200334f163af19beeeea3b171e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-001-collection.png",
+          "wechatBytes": 117103,
+          "webFile": "5df5252dcf6a35884b04ff5f5510f908de8e4e3993fb2264c1e8454a57a30e52.webp",
+          "webBytes": 79668,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-001-silhouette.png",
+          "wechatBytes": 10054,
+          "webFile": "6316de93b62c8a57547ef39c6648b7af0c9b7b5860b49d5324e1745de24f3e19.webp",
+          "webBytes": 7772,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 33,
+      "levelId": "expert-animal-grassland-005",
+      "animalId": "animal-grassland-005",
+      "fingerprint": "26ae89463c017f1c99a1c11bed8db49e94aa140f6bda0a4a6fca667ac09c92c1",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-005-collection.png",
+          "wechatBytes": 229121,
+          "webFile": "4e97f86981651060f5c231731ca3a31f5f9aaa5497f45efafb61bff06de76c10.webp",
+          "webBytes": 159344,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-005-silhouette.png",
+          "wechatBytes": 15788,
+          "webFile": "552a936519016ea5345f0391d560f34a93e9ec65efb543f3432d7fc4231ac0db.webp",
+          "webBytes": 12912,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 34,
+      "levelId": "expert-animal-ocean-015",
+      "animalId": "animal-ocean-015",
+      "fingerprint": "39b2f2d867bb9e5d9e218d7521848119250623b42e30d629534596446d7b6d36",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-015-collection.png",
+          "wechatBytes": 145224,
+          "webFile": "e8ed39294b68d42149eaa4ac56c1c84af7591070249e881a5bff5352f6e550d8.webp",
+          "webBytes": 111326,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-015-silhouette.png",
+          "wechatBytes": 10321,
+          "webFile": "111ead612519e556a4c37b25f9553d0a8fed761ca89f2ce09ed10dc29a209c7b.webp",
+          "webBytes": 8066,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 35,
+      "levelId": "expert-animal-domestic-010",
+      "animalId": "animal-domestic-010",
+      "fingerprint": "0b9e160a7c632bebe706fb527e7cb448f10330ee0a82e39f6e94feb3958436eb",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-010-collection.png",
+          "wechatBytes": 184058,
+          "webFile": "935e6e92b9ec59429934e373676cf4650c32cb94eb473907a3c718a7367021be.webp",
+          "webBytes": 129988,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-010-silhouette.png",
+          "wechatBytes": 19171,
+          "webFile": "019aaf86af57a567c3d2428757c343ae366f878147df81ed5713da6281ad7d65.webp",
+          "webBytes": 16394,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 36,
+      "levelId": "expert-animal-forest-023",
+      "animalId": "animal-forest-023",
+      "fingerprint": "46379bdb10166b36c78c574cc87c7d40774346e407925334cbc8aebf6ec681db",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-023-collection.png",
+          "wechatBytes": 223901,
+          "webFile": "0e0977850ffebf98309a364b768f25e5adcfbe1ed03f376ed10d6f4434b585c9.webp",
+          "webBytes": 172944,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-023-silhouette.png",
+          "wechatBytes": 17037,
+          "webFile": "6bf3035dc4ba5755db27ca49c76e73a7dabec4a20ae542c54fbad3f2d70e9b44.webp",
+          "webBytes": 14138,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 37,
+      "levelId": "expert-animal-ocean-023",
+      "animalId": "animal-ocean-023",
+      "fingerprint": "f13fd19b64c586618095a5f07d090b45b8a591b740372e16779e81dccf68a68f",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-023-collection.png",
+          "wechatBytes": 164481,
+          "webFile": "a9fbafdc72a69b41c8a7831cba29a9f504a4a27bbc8bf1869cc69b97be31f45d.webp",
+          "webBytes": 117216,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-023-silhouette.png",
+          "wechatBytes": 12331,
+          "webFile": "6a0d4aaf3edc3c7fb0aabd04b66c6f33bf9deae0f8ffc2263ca0b33f754dbf15.webp",
+          "webBytes": 9878,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 38,
+      "levelId": "expert-animal-ocean-016",
+      "animalId": "animal-ocean-016",
+      "fingerprint": "049fda70fe42b2ea67660eb2a7d6619329db87ba92d043e271578029c4432918",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-016-collection.png",
+          "wechatBytes": 156412,
+          "webFile": "02e4250809a9f7578a698a1484efe3b4a2a80360571f327c04514142438d601f.webp",
+          "webBytes": 114732,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-016-silhouette.png",
+          "wechatBytes": 12008,
+          "webFile": "0257e37e71c5775ced62d3ef56c1e63898dd1e2432b60f41ef611e69889a3b3d.webp",
+          "webBytes": 9648,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 39,
+      "levelId": "expert-animal-forest-011",
+      "animalId": "animal-forest-011",
+      "fingerprint": "9ff8d8f00050a37c4e9f63d8f0d2066f525960c94fc122d3f77f6aa2bc706722",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-011-collection.png",
+          "wechatBytes": 231992,
+          "webFile": "2acc923981d1e8a44787cd8277b33f27b0fc9749e36f9b51b9adc10cb4858c00.webp",
+          "webBytes": 169630,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-011-silhouette.png",
+          "wechatBytes": 21743,
+          "webFile": "98ca3891d093fafe17ce6d2b5e48d675cd166237977e428c1f4396a874f09e11.webp",
+          "webBytes": 18988,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 40,
+      "levelId": "expert-animal-forest-019",
+      "animalId": "animal-forest-019",
+      "fingerprint": "d508a4f24ebdbf24e4cd41720d47532102c98b400485830bda3d8625b133ca23",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-019-collection.png",
+          "wechatBytes": 245896,
+          "webFile": "83394fce5cd1647435a183af13e182bd866d5fd9f1ab238e05b1757e26a262d6.webp",
+          "webBytes": 176996,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-019-silhouette.png",
+          "wechatBytes": 25762,
+          "webFile": "2e378c09689d593191fb57b7431ddbce25675c24893a7e5f4d8b55c17588f799.webp",
+          "webBytes": 22596,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 41,
+      "levelId": "expert-animal-forest-010",
+      "animalId": "animal-forest-010",
+      "fingerprint": "95432a7437606b8589bee5191da22f025a6dd179f2e95b80655d33c6cbfb794e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-010-collection.png",
+          "wechatBytes": 207679,
+          "webFile": "b9107abc1007ca00ea539aa7f1f189fe8eb92601703f655ed66968ddab7be13f.webp",
+          "webBytes": 147646,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-010-silhouette.png",
+          "wechatBytes": 16022,
+          "webFile": "13cd36efe4b5b4c3294741cd0003c408d6296af96025c17be04ecbe036bbd1a9.webp",
+          "webBytes": 13590,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 42,
+      "levelId": "expert-animal-forest-008",
+      "animalId": "animal-forest-008",
+      "fingerprint": "acca895ae470927871b5dee7a82d78463694474aad956767d1bbb9be427f9dfc",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-008-collection.png",
+          "wechatBytes": 246919,
+          "webFile": "ac377437487f70334fde6ca0ca6d2d2b5068a8e49596bd88b0b722a2cfa823ce.webp",
+          "webBytes": 176952,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-008-silhouette.png",
+          "wechatBytes": 18864,
+          "webFile": "25d8ab7c27dfdaf61b041cc4516c539d6c94e97396cfb46bcd0066ef47b7aa94.webp",
+          "webBytes": 16400,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 43,
+      "levelId": "expert-animal-domestic-011",
+      "animalId": "animal-domestic-011",
+      "fingerprint": "a6e6d5914ac815999ea0214dd7d202abea54b183aacf47442be824ff1ded4b32",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-011-collection.png",
+          "wechatBytes": 152402,
+          "webFile": "ff0e0d6fcee15c95a228b2a6bf234b88404fc68259fe0144783eae0ab4bd9e47.webp",
+          "webBytes": 105918,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-011-silhouette.png",
+          "wechatBytes": 15177,
+          "webFile": "8e9fe18add986de34a0312dcecedbfb9ffc05f7bb57a1d0bc0c1d657ade8f80e.webp",
+          "webBytes": 12466,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 44,
+      "levelId": "expert-animal-ocean-003",
+      "animalId": "animal-ocean-003",
+      "fingerprint": "6454d529ccb5780e72dc4af9e75c1b72e5e039bb49adbec7d6857ed5abe9f6df",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-003-collection.png",
+          "wechatBytes": 150526,
+          "webFile": "29bc2241d840f62795d422a69c84131ef52a5125a60857e043f3a3be39078ffd.webp",
+          "webBytes": 102322,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-003-silhouette.png",
+          "wechatBytes": 11502,
+          "webFile": "e77366b35f2953e17a9ecdaa9739adc219878ffc2e9ded048b31d28c415d7e81.webp",
+          "webBytes": 9220,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 45,
+      "levelId": "expert-animal-domestic-002",
+      "animalId": "animal-domestic-002",
+      "fingerprint": "5970eb44430451024f12aca145f41f6b7c8917f766a39a351cd28a62c495b81a",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-002-collection.png",
+          "wechatBytes": 231879,
+          "webFile": "5adace3586741bb0d8159946a45a3fda879fcc229550c7d8a15817c4fca815c4.webp",
+          "webBytes": 159356,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-002-silhouette.png",
+          "wechatBytes": 19650,
+          "webFile": "b44cf807ed7b8e654a8f6a23e44469650f2fef840e925221b43506512f091353.webp",
+          "webBytes": 17088,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 46,
+      "levelId": "expert-animal-forest-024",
+      "animalId": "animal-forest-024",
+      "fingerprint": "2d12a21556e81f96bfd4a036c537c1760558d22bf3651cf0c213382b1063b5f1",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-024-collection.png",
+          "wechatBytes": 229924,
+          "webFile": "9e6c059460a7043d0ca99f2edbd1e3978e839a54b77fe394abb3d337d59de90b.webp",
+          "webBytes": 162426,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-024-silhouette.png",
+          "wechatBytes": 14807,
+          "webFile": "e039446c577e26c7e65264f5759e0f5ff3aacbd2f2f57be4b9206fa47e13c328.webp",
+          "webBytes": 11936,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 47,
+      "levelId": "expert-animal-domestic-008",
+      "animalId": "animal-domestic-008",
+      "fingerprint": "4e8c3f9af178dde979873c9e49cb8b4265f45306081054e5937f80d6161a2898",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-008-collection.png",
+          "wechatBytes": 217682,
+          "webFile": "2246a8e341adb403bee2d9aaf9f48986e42974989977a9d02bfe45e9d958ea79.webp",
+          "webBytes": 151268,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-008-silhouette.png",
+          "wechatBytes": 13237,
+          "webFile": "7ea9dbf6bad345e480e8a8ac3c5d467b380af333b44b2f3df8d4d8c41a64380f.webp",
+          "webBytes": 10462,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 48,
+      "levelId": "expert-animal-ocean-020",
+      "animalId": "animal-ocean-020",
+      "fingerprint": "99e9cd34890e5f30099be54ee98029613c11b3095c9f117f13505dff6faba7c0",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-020-collection.png",
+          "wechatBytes": 175032,
+          "webFile": "7d6ded87bc632ee7732b0267e89d2c3b412be5992b0624b1aa942b2761a00759.webp",
+          "webBytes": 131238,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-020-silhouette.png",
+          "wechatBytes": 16146,
+          "webFile": "93f149caac32dd2e23c654c0789b80a0936f377597751bdd6c56fb10473daf4f.webp",
+          "webBytes": 13902,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 49,
+      "levelId": "expert-animal-domestic-014",
+      "animalId": "animal-domestic-014",
+      "fingerprint": "aeb2043a172d4c393ccff5579a2a886c636f040e4beb6e703fc2ee62c1198a0d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-014-collection.png",
+          "wechatBytes": 168196,
+          "webFile": "c66f6644d2faf6ba323f362357a0fe1da7bd5f7717b7b5e40c54e5dcce42c71f.webp",
+          "webBytes": 118968,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-014-silhouette.png",
+          "wechatBytes": 12871,
+          "webFile": "a7b7505ce8da5dd37032b20133fe9222c6d9aec16b5ba230259b8cfb2af9c94c.webp",
+          "webBytes": 10332,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 50,
+      "levelId": "expert-animal-forest-015",
+      "animalId": "animal-forest-015",
+      "fingerprint": "9e253289904a5cc0a30897345fdbbb25215b412f139ea401d4081bf6aa779af6",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-015-collection.png",
+          "wechatBytes": 293012,
+          "webFile": "5991f195d61585e75956afbc9cf96f54272f3930d53be9d160f5507d04154ba1.webp",
+          "webBytes": 209562,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-015-silhouette.png",
+          "wechatBytes": 22116,
+          "webFile": "dc268651c43f174787e5be3ae3c8b850d319e801dfca3e691f933d5d2b49c173.webp",
+          "webBytes": 18600,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 51,
+      "levelId": "expert-animal-grassland-002",
+      "animalId": "animal-grassland-002",
+      "fingerprint": "d534e89d17b651a3328b3fb021d0612e66d057927d83028bd0201fc283c971d2",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-002-collection.png",
+          "wechatBytes": 237946,
+          "webFile": "28506ff279a6482c87363d07b1579594ce527692021c0e14394e37750078c683.webp",
+          "webBytes": 163322,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-002-silhouette.png",
+          "wechatBytes": 14889,
+          "webFile": "d13ff3dae60efaf70e1fb360de750de5dd3a542b14e08fba8786515dafe3019a.webp",
+          "webBytes": 12036,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 52,
+      "levelId": "expert-animal-ocean-006",
+      "animalId": "animal-ocean-006",
+      "fingerprint": "0cccaa2a4a785d07155e7f9dd5dd7725d426e0d14dd5b0ca88e82cb46656d484",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-006-collection.png",
+          "wechatBytes": 138970,
+          "webFile": "cb5e802ef65c9e1f1af991be38ed937ca94c57fdc38fe26f34a7833a9981fad7.webp",
+          "webBytes": 99950,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-006-silhouette.png",
+          "wechatBytes": 11892,
+          "webFile": "0b37186345e1bc2b2bbae6b77db6e0509fc821913820f16ee6f1f4468c9a3368.webp",
+          "webBytes": 9668,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 53,
+      "levelId": "expert-animal-grassland-014",
+      "animalId": "animal-grassland-014",
+      "fingerprint": "3696fc506ca3947503650dc4ca5c215d05b8e79d053a2c8c7d8c0937c1100954",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-014-collection.png",
+          "wechatBytes": 205587,
+          "webFile": "880f9651d1f628427412522aec18a1588f6458bf84a5433771d825e2c327365a.webp",
+          "webBytes": 148046,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-014-silhouette.png",
+          "wechatBytes": 20176,
+          "webFile": "f53acf4593923b8b1ba41a2dc56a3e62194edb05bb73ef028d44590e1f4295a5.webp",
+          "webBytes": 17120,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 54,
+      "levelId": "expert-animal-domestic-013",
+      "animalId": "animal-domestic-013",
+      "fingerprint": "466cbf222a4efd6bd5ab5d72f54dabe6e4a4fc3edec8c17cf22d1223e3a7b950",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-013-collection.png",
+          "wechatBytes": 159936,
+          "webFile": "9218835d21e888ce53170234344b52e4001e29f65ea2c323788deec6705604ef.webp",
+          "webBytes": 111496,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-013-silhouette.png",
+          "wechatBytes": 11695,
+          "webFile": "3b6ba2178e124415c18affa848f33d57cdc26935380ee0ba74c0c240ba80d3a6.webp",
+          "webBytes": 9198,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 55,
+      "levelId": "expert-animal-grassland-012",
+      "animalId": "animal-grassland-012",
+      "fingerprint": "5cce81e70ab1b60c504de8049029168b3eca34a0223bd4bc73fe1152a2f4c602",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-012-collection.png",
+          "wechatBytes": 126021,
+          "webFile": "fbdd79bfc76744cc2913f0cb67e1b88f54e3ec3b7d5f0db20c51a135f04ab049.webp",
+          "webBytes": 90584,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-012-silhouette.png",
+          "wechatBytes": 15787,
+          "webFile": "d734c2e3a7b987d6371bb0f9312198673b8c2d45114bbd50355697054687d8a1.webp",
+          "webBytes": 13608,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 56,
+      "levelId": "expert-animal-ocean-011",
+      "animalId": "animal-ocean-011",
+      "fingerprint": "c0a3fc587a6e5472d06a3839829d590cd9cd8db3a1f4d86b8b4e81436cea1986",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-011-collection.png",
+          "wechatBytes": 193116,
+          "webFile": "d682d9b5e35e96558e31fa7aaa965c37a35141a79b9401bb33e3f3f95e2efb42.webp",
+          "webBytes": 142582,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-011-silhouette.png",
+          "wechatBytes": 13242,
+          "webFile": "63f92fe3f52b103a4c6f7e7d89ceb87d4cfeeec24a1479787ab81027dc12036f.webp",
+          "webBytes": 11100,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 57,
+      "levelId": "expert-animal-domestic-004",
+      "animalId": "animal-domestic-004",
+      "fingerprint": "c87d7632d41a55d8196007977a7b1e19dbbb78babf57b0d52265c598a244faa9",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-004-collection.png",
+          "wechatBytes": 195515,
+          "webFile": "db442187826259476f93261432afc97a66bc10a1d3ceccc4fa94b947435947d1.webp",
+          "webBytes": 140672,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-004-silhouette.png",
+          "wechatBytes": 16750,
+          "webFile": "09abb940b57b6d5c27385f3a9a76f6a8323faae1a3c372d971f71174f93a5d42.webp",
+          "webBytes": 13982,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 58,
+      "levelId": "expert-animal-domestic-007",
+      "animalId": "animal-domestic-007",
+      "fingerprint": "5c9919465f99d3a74b9b23dd780617d51269e06ee2130b569f2f461cd4bd941e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-007-collection.png",
+          "wechatBytes": 189549,
+          "webFile": "6f1cf1e364d18fa1edb63f4d062eb8556b6d97e1107fa1eb906b2c0ba126bad1.webp",
+          "webBytes": 134198,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-007-silhouette.png",
+          "wechatBytes": 12615,
+          "webFile": "61d95e7b886a9ddb4c9cf2dbf57ac21f04e5641c7159a3d7e27be97ab305023a.webp",
+          "webBytes": 10100,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 59,
+      "levelId": "expert-animal-grassland-008",
+      "animalId": "animal-grassland-008",
+      "fingerprint": "2f3ac5d3ed0fff127ffd04eb5e52594b35d1c1f772ebfce309fc19aa5581dc5f",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-008-collection.png",
+          "wechatBytes": 202670,
+          "webFile": "fcb645567c827728b341b75022bceb8be3145bee3615070e3b590d5732f76831.webp",
+          "webBytes": 145418,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-008-silhouette.png",
+          "wechatBytes": 18434,
+          "webFile": "6dd85090ece143e3e30c38bed0324bdbf5b17b7e12100f76f9ea7b7f4114b560.webp",
+          "webBytes": 15506,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 60,
+      "levelId": "expert-animal-ocean-012",
+      "animalId": "animal-ocean-012",
+      "fingerprint": "992b5217eb79909413dac768e1ce48f7a6f34b31463f1f402f47a9ee20208223",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-012-collection.png",
+          "wechatBytes": 204253,
+          "webFile": "a7eb5ee5032135113e3d3edf340a068fa52ad31f7b3c2472f849f64142cdc046.webp",
+          "webBytes": 149840,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-012-silhouette.png",
+          "wechatBytes": 20753,
+          "webFile": "382f75302410cc662ea50b8d2506f12be0d26b501e943b3c40c34a78efcf7ab1.webp",
+          "webBytes": 17986,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 61,
+      "levelId": "expert-animal-ocean-017",
+      "animalId": "animal-ocean-017",
+      "fingerprint": "979bf0a4f36f5bfc2d104212132850a08fcd2696f2fd171b90879a4f4013f645",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-017-collection.png",
+          "wechatBytes": 185108,
+          "webFile": "fa4660f80008f0aab8996efc629138dfad86885826af4db6da9e4e77eb99126a.webp",
+          "webBytes": 135618,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-017-silhouette.png",
+          "wechatBytes": 14499,
+          "webFile": "95a0cd44b7c7c7ea4aba9030fd396cdbb1630eb94cc648665c080961d7c7d850.webp",
+          "webBytes": 12174,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 62,
+      "levelId": "expert-animal-grassland-022",
+      "animalId": "animal-grassland-022",
+      "fingerprint": "939fc1d43053486c2eb124b5d122b9dbbbd14e084d714d5191c0192a125f3dc5",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-022-collection.png",
+          "wechatBytes": 171240,
+          "webFile": "db7c7c7309eb1cbe6489476822e9b8f27508c9becaede9ef437806fb4d1c17b3.webp",
+          "webBytes": 120368,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-022-silhouette.png",
+          "wechatBytes": 13713,
+          "webFile": "03605a103e2804a9b2ab0b2fc2fe3011f34c30a983eb71985be4490407f1d9e1.webp",
+          "webBytes": 10678,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 63,
+      "levelId": "expert-animal-domestic-022",
+      "animalId": "animal-domestic-022",
+      "fingerprint": "392cdf25a0551c13a343d7d05e85379d116a2092890a052a7b14b9e433d06803",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-022-collection.png",
+          "wechatBytes": 207306,
+          "webFile": "ae64fd1442dd1e44e8bf7a73499a370d5f07cff19ec95addd7cccbf390aa21a4.webp",
+          "webBytes": 150242,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-022-silhouette.png",
+          "wechatBytes": 13789,
+          "webFile": "fe78165eb156a2572e09a294bb3d858899bd3ea40a9f5ea813bee5c754b5b236.webp",
+          "webBytes": 10880,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 64,
+      "levelId": "expert-animal-forest-016",
+      "animalId": "animal-forest-016",
+      "fingerprint": "94d87a408e6827e88795379b20ef475df98254e6ba142346a1835451edd6be01",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-016-collection.png",
+          "wechatBytes": 273472,
+          "webFile": "4211961e34b6bdd3acaa4676f50022cf694dd343de30293ad023dbd2df7af0da.webp",
+          "webBytes": 198156,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-016-silhouette.png",
+          "wechatBytes": 22838,
+          "webFile": "988cafe06a937dbe3cefa8d632abf54baea54e87660bb594c88aecab2007cc43.webp",
+          "webBytes": 19840,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 65,
+      "levelId": "expert-animal-forest-018",
+      "animalId": "animal-forest-018",
+      "fingerprint": "68be11874787f69ff81f6f8d9352336816537439a4c15f1279f3da226cb745e6",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-018-collection.png",
+          "wechatBytes": 247477,
+          "webFile": "4de96bb7897a799e155a401b68d78be78a6d51a9fe550af71ae60c9e4ed24ea3.webp",
+          "webBytes": 169554,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-018-silhouette.png",
+          "wechatBytes": 17898,
+          "webFile": "3322a0dd796702493e959d4f8d826bead88eee97dd6342de261ea48c2cf26748.webp",
+          "webBytes": 15260,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 66,
+      "levelId": "expert-animal-grassland-019",
+      "animalId": "animal-grassland-019",
+      "fingerprint": "832c23d185af9e533945a2658833ece3078ceb50dfb04d3b4ee80048bda0590e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-019-collection.png",
+          "wechatBytes": 214315,
+          "webFile": "511232a5789566af7716d60b87dfb30b4a151da0067fe7a19499679260462aaa.webp",
+          "webBytes": 148796,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-019-silhouette.png",
+          "wechatBytes": 17040,
+          "webFile": "56a661b494eedf0e0676f129e101352ed74e475216230ca564506ae5561838e0.webp",
+          "webBytes": 14140,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 67,
+      "levelId": "expert-animal-domestic-016",
+      "animalId": "animal-domestic-016",
+      "fingerprint": "89136b1d5e7d7015c50871159966118742ac84ea72a354c738cc5ed7495a2c00",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-016-collection.png",
+          "wechatBytes": 204223,
+          "webFile": "ffc47e14598f0b2104b2425790b49546ae05a5e817d540bc9bc4bba3efc5da2a.webp",
+          "webBytes": 142140,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-016-silhouette.png",
+          "wechatBytes": 11641,
+          "webFile": "238d5070acfc6d67262348918eb3b0f541843574e25e4b77e44d5d14dc59076f.webp",
+          "webBytes": 9238,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 68,
+      "levelId": "expert-animal-domestic-021",
+      "animalId": "animal-domestic-021",
+      "fingerprint": "460a190618d28e314442fb07c44852faa66ecb0fc93b3b7f72f0cd990c1bca90",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-021-collection.png",
+          "wechatBytes": 202122,
+          "webFile": "3d96736a8390bfd272b88f12a2a97cad6231ba07d19a177607dd7eba09e497a5.webp",
+          "webBytes": 144948,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-021-silhouette.png",
+          "wechatBytes": 14214,
+          "webFile": "38f7c82a1c08802bd1bfe45726e3a199f1a5e4017cdc86d25d4dcd4cbc81aa75.webp",
+          "webBytes": 11528,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 69,
+      "levelId": "expert-animal-ocean-024",
+      "animalId": "animal-ocean-024",
+      "fingerprint": "ff7adf09a38a067aa5d25c0d3539b466891646ad88fd6b08052d2f3537dbd4b9",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-024-collection.png",
+          "wechatBytes": 197099,
+          "webFile": "2ca090be77722219d054ccc6736e520315688b920dcab3e667fe686cbe1010e1.webp",
+          "webBytes": 139564,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-024-silhouette.png",
+          "wechatBytes": 10251,
+          "webFile": "a710e704bb2be13d57429c687e3ea1b10d172795bf9334d3f9d05a69f7cc8959.webp",
+          "webBytes": 8138,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 70,
+      "levelId": "expert-animal-domestic-025",
+      "animalId": "animal-domestic-025",
+      "fingerprint": "3e309638a31ba58b51ee95295ee469d2d6b31707881e1b1cb35d97aa79144c9f",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-025-collection.png",
+          "wechatBytes": 169774,
+          "webFile": "f001a36079e2eb9d840fd72e9d48570a5aa6042b56a4f7bfecb60e37b5a3a35b.webp",
+          "webBytes": 121226,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-025-silhouette.png",
+          "wechatBytes": 14404,
+          "webFile": "1406a9946958737890b1c94b34e2d96e53c51f30c24f31886705d2fa43b7cf42.webp",
+          "webBytes": 11712,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 71,
+      "levelId": "expert-animal-grassland-004",
+      "animalId": "animal-grassland-004",
+      "fingerprint": "ea55f940a88486bceecd455aed25b1e93ce225f83816d8c0091302678c6071ec",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-004-collection.png",
+          "wechatBytes": 182049,
+          "webFile": "38630ef5739c7d5b01b8c2eb75893b0953b8dee6754dc4535a82e8ee742646c6.webp",
+          "webBytes": 126914,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-004-silhouette.png",
+          "wechatBytes": 16580,
+          "webFile": "3c01b2b4e2389da57492dea32675bdc387f5a7de2ad4c4d810829d664b77e687.webp",
+          "webBytes": 13660,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 72,
+      "levelId": "expert-animal-ocean-010",
+      "animalId": "animal-ocean-010",
+      "fingerprint": "824020e0a6218ada8ec88673347cd0eacc5a6e9833fe2c412cfcfbe736bf61d2",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-010-collection.png",
+          "wechatBytes": 254729,
+          "webFile": "ac02bf734048eb6a98deee601de523b08f82be3678f41403436af74f96fc486f.webp",
+          "webBytes": 183106,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-010-silhouette.png",
+          "wechatBytes": 22697,
+          "webFile": "ac491fb96935579998b745e480c76930dc610203815b9e33ac1c7f4e8d430fff.webp",
+          "webBytes": 19738,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 73,
+      "levelId": "expert-animal-grassland-010",
+      "animalId": "animal-grassland-010",
+      "fingerprint": "371bba50da8d38ea24e19f02c6d7c5cf40dd41eab9a41746b3c8282244388cdf",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-010-collection.png",
+          "wechatBytes": 153771,
+          "webFile": "bfc8ad28748043059ac81859905a9e6867cab1d1fcee7c8cf6220d14d53eda0f.webp",
+          "webBytes": 111116,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-010-silhouette.png",
+          "wechatBytes": 22416,
+          "webFile": "807a54202bcb37ea943140c3b500190a148bccde91a2bda41ab9508c1afcd6f8.webp",
+          "webBytes": 20042,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 74,
+      "levelId": "expert-animal-forest-004",
+      "animalId": "animal-forest-004",
+      "fingerprint": "515839ac439a0551b6487d1cb83b27feb05db6df7975696c65dfafd3ff21e25e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-004-collection.png",
+          "wechatBytes": 202504,
+          "webFile": "ed672f70c20f74c4f9a74dbc141465ec81327ce08d69f21cd349f993e3ae3bc7.webp",
+          "webBytes": 139384,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-004-silhouette.png",
+          "wechatBytes": 19386,
+          "webFile": "21e22343395fea01202bd7ca07f81aeee3d1395f30272805b2414b5c1df67473.webp",
+          "webBytes": 16286,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 75,
+      "levelId": "expert-animal-grassland-011",
+      "animalId": "animal-grassland-011",
+      "fingerprint": "042e3b24de161809798519480257cbc5f70942a3df98c5d605745898f81d132d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-011-collection.png",
+          "wechatBytes": 119945,
+          "webFile": "b0de526cf6be4aefb8e73c02ee6199bd317bbd9006e3e3eaebe244ee72dd4749.webp",
+          "webBytes": 86474,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-011-silhouette.png",
+          "wechatBytes": 16875,
+          "webFile": "9e79bef88c18dacbc657ea0e69dc74715264f075d5ea62d755c1bb0202733ca6.webp",
+          "webBytes": 14094,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 76,
+      "levelId": "expert-animal-forest-009",
+      "animalId": "animal-forest-009",
+      "fingerprint": "e8d3fa0546f1f9e47eade0181bac31052be08a8dae6e9c0e4074a8e8d764d1fa",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-009-collection.png",
+          "wechatBytes": 273807,
+          "webFile": "949876eddaf69fa86b2c06fde6934499cda7c8763ae4a4d028e3974f47222a7b.webp",
+          "webBytes": 192972,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-009-silhouette.png",
+          "wechatBytes": 21243,
+          "webFile": "8de90a1f13ff3eaa107deb56e8b4e79ced93353adf5e4cd4a612dc1f505d47cf.webp",
+          "webBytes": 18058,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 77,
+      "levelId": "expert-animal-ocean-008",
+      "animalId": "animal-ocean-008",
+      "fingerprint": "02c655bcd2cd34b35470da3b5734539cce32122d097409d3460ab52030ce639b",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-008-collection.png",
+          "wechatBytes": 142476,
+          "webFile": "6f3648b3b94a78372cf29290bebb1caf27dbd47f1b8deefc25c0d06cdce4b815.webp",
+          "webBytes": 101360,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-008-silhouette.png",
+          "wechatBytes": 11820,
+          "webFile": "42dd224c8d1b7561a6b9af3868eaedae0db88a45a5c29de0aac2b492c9dfb54f.webp",
+          "webBytes": 9658,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 78,
+      "levelId": "expert-animal-domestic-003",
+      "animalId": "animal-domestic-003",
+      "fingerprint": "c9eb3beeee407c0bfc59e5b1b84ff3e89d3792ecc16c3b69ebc0d5092f549569",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-003-collection.png",
+          "wechatBytes": 218462,
+          "webFile": "63dd07247d24905302df535aaa304c372018c77093d751c04aa8dde49b11341d.webp",
+          "webBytes": 153796,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-003-silhouette.png",
+          "wechatBytes": 15341,
+          "webFile": "0cc4318ffa76839824cd29fed48a6ea589bc1a0988676f2ffa0498a07619b131.webp",
+          "webBytes": 12888,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 79,
+      "levelId": "expert-animal-domestic-012",
+      "animalId": "animal-domestic-012",
+      "fingerprint": "5f6e2197500dc2863483e8ff37f56f7c9928f949758a35833b8efb524ffafe98",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-012-collection.png",
+          "wechatBytes": 252425,
+          "webFile": "104aa8d0b4ad2a738fc2720bf68a41f2657ab0059537ecdf029424b8fe407fe7.webp",
+          "webBytes": 181260,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-012-silhouette.png",
+          "wechatBytes": 21293,
+          "webFile": "599ce944d12da3cdfccd4cd782bc8322f0b11bab6b682ff1c7169651c637427c.webp",
+          "webBytes": 18202,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 80,
+      "levelId": "expert-animal-grassland-007",
+      "animalId": "animal-grassland-007",
+      "fingerprint": "fa4e1745ee81a82d153fdf8fb0771099af3bf07b22bc4877b9ca992d3150b363",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-007-collection.png",
+          "wechatBytes": 185520,
+          "webFile": "02006fd804d4c0e0879409ba4cd3249c81c067a43e57ac3e5d79f4dab0b6e7a4.webp",
+          "webBytes": 130934,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-007-silhouette.png",
+          "wechatBytes": 10434,
+          "webFile": "95f0653ce0b3c3e17eebdac5bb2bbc8882d513c44f1256d97708f2bef8f56c86.webp",
+          "webBytes": 8062,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 81,
+      "levelId": "expert-animal-grassland-003",
+      "animalId": "animal-grassland-003",
+      "fingerprint": "9ea576763e50f7b682bb563e7fee176edd40894707f714b6fc154ae9483f4301",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-003-collection.png",
+          "wechatBytes": 128423,
+          "webFile": "a1da2475de46a15cac1718f98816ce8b02f872025493d467ffd5d62b3985c863.webp",
+          "webBytes": 91168,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-003-silhouette.png",
+          "wechatBytes": 14862,
+          "webFile": "8ecbb2d1530423a30aab70bb5e87ba9c14163c2fae7a79fd5f757e529f776d8e.webp",
+          "webBytes": 12272,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 82,
+      "levelId": "expert-animal-grassland-015",
+      "animalId": "animal-grassland-015",
+      "fingerprint": "1dbcf17f6b6264223b4de2e93bd4c5b399f05659d088ccb4c36b67648265f017",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-015-collection.png",
+          "wechatBytes": 178937,
+          "webFile": "616e5225d65ed5c2e4f80d1189eb15821107d0d8c73b229057b8910a9a8b177d.webp",
+          "webBytes": 122144,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-015-silhouette.png",
+          "wechatBytes": 14513,
+          "webFile": "65d23294b9c9df2769a045e535fd4b6f4952d3c9568b11262fe709e6128b2d83.webp",
+          "webBytes": 11588,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 83,
+      "levelId": "expert-animal-grassland-024",
+      "animalId": "animal-grassland-024",
+      "fingerprint": "81e503ff6ae3f0c3f0d6affc6670d98fc6b1e7dba792abe9b9a29bebdced2618",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-024-collection.png",
+          "wechatBytes": 201221,
+          "webFile": "eef0e7f4f27e1aa22667265849a68fddb412fd2733e9c90adbb631f5ded97029.webp",
+          "webBytes": 145590,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-024-silhouette.png",
+          "wechatBytes": 19813,
+          "webFile": "1a3be6aad63fd7981b3849b72ab3f874da48f6116e839ceecb5e842fe2ef6ade.webp",
+          "webBytes": 16798,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 84,
+      "levelId": "expert-animal-grassland-023",
+      "animalId": "animal-grassland-023",
+      "fingerprint": "2c94ef1e45cd658bf8af43b71693ed5d7f6c3daba3f15580163a3b625f8f3960",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery06/animal-grassland-023-collection.png",
+          "wechatBytes": 202277,
+          "webFile": "f1b7a50ff562a1f50b6de403d68a5690fae0b0acb1f7e8d700f42fd218dc6baa.webp",
+          "webBytes": 140112,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery06/animal-grassland-023-silhouette.png",
+          "wechatBytes": 20001,
+          "webFile": "4fd7b0c5591fd69b54ca7fd447a83d4a08b3632ad92954e3ed97f8739f9948fe.webp",
+          "webBytes": 17128,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 85,
+      "levelId": "expert-animal-domestic-015",
+      "animalId": "animal-domestic-015",
+      "fingerprint": "dc0221159ffedce861b8656ca90119c2d0aceab5869a29a864fc51ae991c8a92",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-015-collection.png",
+          "wechatBytes": 237882,
+          "webFile": "7ad44095804c4b18a3d669b914b37b442a6294e295a8f38949279c80cf45bbe1.webp",
+          "webBytes": 174820,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-015-silhouette.png",
+          "wechatBytes": 22081,
+          "webFile": "842f9c86e372b03d4677dddf8398fc1e89d4ca1c1fa0b50025133d98e2464b41.webp",
+          "webBytes": 18768,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 86,
+      "levelId": "expert-animal-ocean-009",
+      "animalId": "animal-ocean-009",
+      "fingerprint": "656785be04a3f3c86538c91a2cbc6c0888b45ebc63baf7526c0af6c89ea93c05",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-009-collection.png",
+          "wechatBytes": 182322,
+          "webFile": "a9d56b1527954dec539f38cfa0bc25f2b78d21e9c30d7224c56c4e159faeb1e3.webp",
+          "webBytes": 128970,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-009-silhouette.png",
+          "wechatBytes": 12682,
+          "webFile": "48e66cba90901a4de4f6eb991234e1ec0ab05fc04913702baeea514f7a0169e3.webp",
+          "webBytes": 10280,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 87,
+      "levelId": "expert-animal-forest-005",
+      "animalId": "animal-forest-005",
+      "fingerprint": "c44f75f945c31c728d8283b5889938ef875418f3636df62b4ecbaa07ad909c67",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-005-collection.png",
+          "wechatBytes": 144765,
+          "webFile": "d7e79e9136e53bc284bde449940fc2e0281898bef34ebdd82c10730eab93b237.webp",
+          "webBytes": 105014,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-005-silhouette.png",
+          "wechatBytes": 17569,
+          "webFile": "eb5f1f689fc2409ecaedb26bb48b6acde0740a4795622392a259898598532220.webp",
+          "webBytes": 14508,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 88,
+      "levelId": "expert-animal-ocean-007",
+      "animalId": "animal-ocean-007",
+      "fingerprint": "9e15ca1bb3c384065b77b5cbb65b16599954468b601a5efd48f47644fd94410d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery07/animal-ocean-007-collection.png",
+          "wechatBytes": 167090,
+          "webFile": "7e77775d193e8bcbb9b4d32b7e9516e241ef929f117c05e6465782144f5d09de.webp",
+          "webBytes": 119720,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery07/animal-ocean-007-silhouette.png",
+          "wechatBytes": 10763,
+          "webFile": "8a6fcff7399b1f71e06bae3af78d9dab392d8c5747e7b134b3de52170dca3614.webp",
+          "webBytes": 8438,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 89,
+      "levelId": "expert-animal-forest-022",
+      "animalId": "animal-forest-022",
+      "fingerprint": "7f850340d267527423868baa1545e37f9c6c779d750239bd7dd82b33fcac1256",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery04/animal-forest-022-collection.png",
+          "wechatBytes": 184231,
+          "webFile": "2109c4f3b52b42f9f665017f8bb02941b8ce45575b174c8a846982267afe7a5a.webp",
+          "webBytes": 130988,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery04/animal-forest-022-silhouette.png",
+          "wechatBytes": 15920,
+          "webFile": "19485e5a0c961142e9a899ca9aecf52e33c12a6b4ef5840b4b5e31d304faf620.webp",
+          "webBytes": 13144,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 90,
+      "levelId": "expert-animal-grassland-009",
+      "animalId": "animal-grassland-009",
+      "fingerprint": "86c1db993ef03b924832155181d0b5a6209f665b4c67e5afd5f2147f852a4605",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-009-collection.png",
+          "wechatBytes": 213544,
+          "webFile": "b835bca50eb7c04e4c3f6511505747f3977c27afd0b307146dd9fed2372c8cd8.webp",
+          "webBytes": 149064,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-009-silhouette.png",
+          "wechatBytes": 22154,
+          "webFile": "953f9da99be7987c62fdd87a9d282f9eb8cfdd7325652a10d5c25941fd3e30ff.webp",
+          "webBytes": 18986,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 91,
+      "levelId": "expert-animal-ocean-018",
+      "animalId": "animal-ocean-018",
+      "fingerprint": "39979940f37d986dfd670b5af4e11c6e688668cf55c12d3add85fd9e7cb16d84",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-018-collection.png",
+          "wechatBytes": 237102,
+          "webFile": "d0a8be0598edf470cbd6411d6f6caf9af2ed0234ddec99ffda77edb8a5cacd63.webp",
+          "webBytes": 174150,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-018-silhouette.png",
+          "wechatBytes": 32900,
+          "webFile": "d985f1438b454729b530f9c4e5014f0445f62251749d6e5eeca7dd4fa809d25c.webp",
+          "webBytes": 30122,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 92,
+      "levelId": "expert-animal-ocean-014",
+      "animalId": "animal-ocean-014",
+      "fingerprint": "8f1f4f902340a30f7d2ed1a8edd7e119dae4777cf728e5a571330a6cc8f9d11a",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-014-collection.png",
+          "wechatBytes": 152755,
+          "webFile": "904f48fac707398f92616980ad468a6453d1445eddabc68d258faa5720f05413.webp",
+          "webBytes": 116750,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-014-silhouette.png",
+          "wechatBytes": 11108,
+          "webFile": "ce5bb20c1b20543fce70c0702bcd9e04fd4e2f72ebc9b44d2342399edcd142e6.webp",
+          "webBytes": 8758,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 93,
+      "levelId": "expert-animal-forest-007",
+      "animalId": "animal-forest-007",
+      "fingerprint": "dec15f9e9e1a750007f158c794663d74ccb493c6398d424e5b901cf34c2e6426",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-007-collection.png",
+          "wechatBytes": 236251,
+          "webFile": "2f3a7b612ab8ec2de533129f9f203ea38a1adfbde17d82dff88a29882caa93da.webp",
+          "webBytes": 167876,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-007-silhouette.png",
+          "wechatBytes": 25520,
+          "webFile": "2bf7bad3732cafca56bab821bfc59ae24b8cbd656b7505d1f5a672f1ab33dd79.webp",
+          "webBytes": 22502,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 94,
+      "levelId": "expert-animal-ocean-013",
+      "animalId": "animal-ocean-013",
+      "fingerprint": "fd3c459d07b1da3edfa085370e229a2c8a16a0b4d772da1ec7fb642e2a578415",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-013-collection.png",
+          "wechatBytes": 135942,
+          "webFile": "c903ef69a7b85ffd3ee07c9dba5107c64ed228a6d9dadc04ea26831bd7c8310a.webp",
+          "webBytes": 101394,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-013-silhouette.png",
+          "wechatBytes": 12233,
+          "webFile": "20d45f1e15bcc9fbf23fef5e15458f08e172f17d4c560067cec9a57aceb7f436.webp",
+          "webBytes": 9968,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 95,
+      "levelId": "expert-animal-domestic-024",
+      "animalId": "animal-domestic-024",
+      "fingerprint": "702fcd9921321f35630c23c0785888d532f7696dbba7c0d8111649fdba31c5e7",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery02/animal-domestic-024-collection.png",
+          "wechatBytes": 259261,
+          "webFile": "43a8c2a172f9b73d9e8904610f4b9be3cd49d28dd0b067fd5ff4238294bf30f5.webp",
+          "webBytes": 187254,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery02/animal-domestic-024-silhouette.png",
+          "wechatBytes": 19342,
+          "webFile": "f444b82519f007968185737a609bbb51d2e9d8a6f123f5d90cfd4a3cef35c484.webp",
+          "webBytes": 16890,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 96,
+      "levelId": "expert-animal-ocean-019",
+      "animalId": "animal-ocean-019",
+      "fingerprint": "06232f74d88a56f489b401439ea54f9d783b8de94bbf9bc188383f1969848a84",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-019-collection.png",
+          "wechatBytes": 183316,
+          "webFile": "4b968317cf08fb82a9bfabf35824a3e0cb7a740d2107ff33092002a49e3f2055.webp",
+          "webBytes": 140944,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-019-silhouette.png",
+          "wechatBytes": 12556,
+          "webFile": "12bc152499214d2382a585c873a93f706b9020a32e9a8c1f9f837fee6dc1b730.webp",
+          "webBytes": 10074,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 97,
+      "levelId": "expert-animal-grassland-006",
+      "animalId": "animal-grassland-006",
+      "fingerprint": "b82fefddcc81f5ec7ea1ca9e7ccda9a6d60a00a021e30e58d7a613135e9341a5",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery05/animal-grassland-006-collection.png",
+          "wechatBytes": 174869,
+          "webFile": "d6c09c626520ea2efdae177d2281571cda1420ff1fa508f5cc1d08cc1f4dc8cf.webp",
+          "webBytes": 126596,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery05/animal-grassland-006-silhouette.png",
+          "wechatBytes": 18840,
+          "webFile": "0c2f35bb5ef8ad8b9276bd4a0d0b0e367f2bd72223908fcb49e57cbe8862cae0.webp",
+          "webBytes": 16194,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 98,
+      "levelId": "expert-animal-domestic-005",
+      "animalId": "animal-domestic-005",
+      "fingerprint": "404236be156079771d805d86085a9f9bd490b184ea13f69905c45d6b9d5b57c6",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery01/animal-domestic-005-collection.png",
+          "wechatBytes": 194792,
+          "webFile": "41792eaedec8b3499f25ca8285985b316f748e40ec2a56bebf7b28d9f8d4cb71.webp",
+          "webBytes": 137210,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery01/animal-domestic-005-silhouette.png",
+          "wechatBytes": 14371,
+          "webFile": "8dc35930021ec6e97fbbd8cc721a96f65bb6990b6f2a1948b6fb79c431e4b92e.webp",
+          "webBytes": 11876,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 99,
+      "levelId": "expert-animal-forest-006",
+      "animalId": "animal-forest-006",
+      "fingerprint": "36342e932df00cbab735126cac6beab0952fdbf06763d31cc5188b3497fb44b9",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery03/animal-forest-006-collection.png",
+          "wechatBytes": 197190,
+          "webFile": "4395135e1930876ae015f2beda84d4ddd995b4a4016974a198e8043ae4a1fcc4.webp",
+          "webBytes": 142234,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery03/animal-forest-006-silhouette.png",
+          "wechatBytes": 19084,
+          "webFile": "76c3470cc6b0d6a248a33b6b211c67d10193a11df46776ae5163e1ade8d16702.webp",
+          "webBytes": 16362,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 100,
+      "levelId": "expert-animal-ocean-025",
+      "animalId": "animal-ocean-025",
+      "fingerprint": "f0dc370c41efc89a2a79828713addff5a22e9c76f15356a2c71355d72e01d987",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery08/animal-ocean-025-collection.png",
+          "wechatBytes": 158718,
+          "webFile": "f18669cb2170448ea157bcadfdcc1fed2b8163a9adffb68e11496283e0982d66.webp",
+          "webBytes": 111956,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery08/animal-ocean-025-silhouette.png",
+          "wechatBytes": 12374,
+          "webFile": "868967faa660cb84bd6df0fd859f9cc105112573ea262babee694bfc762594d2.webp",
+          "webBytes": 9558,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 101,
+      "levelId": "zoo-001",
+      "animalId": "animal-zoo-001",
+      "fingerprint": "bffe1cd25fa15223982fc92941f479369ae7d5aa17c66153cf07ee3950f6009e",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-001-collection.png",
+          "wechatBytes": 283149,
+          "webFile": "78fe2273a8deffad5b7755b192b2ce0a6d3c0e658dad6d6b722f3c3354836a8e.png",
+          "webBytes": 294640,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-001-silhouette.png",
+          "wechatBytes": 13317,
+          "webFile": "659fdc32ab47dbe39f26a57d3f08d42f6805bb9e20bcc820f2caaf92274a64ca.png",
+          "webBytes": 22692,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 102,
+      "levelId": "zoo-002",
+      "animalId": "animal-zoo-002",
+      "fingerprint": "e590c70f2740b842218b82a2596569140758a1251ab60d93440fb30f86c6ba13",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-002-collection.png",
+          "wechatBytes": 316587,
+          "webFile": "65f55f9231a7f02c71703630a6869b469a86230ae66d9a1c3e7470f5749d717f.webp",
+          "webBytes": 219864,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-002-silhouette.png",
+          "wechatBytes": 30369,
+          "webFile": "0dbd1f16ab9eb081ad78217c78fabb5db6200e0fd89a139203430978eb573a45.webp",
+          "webBytes": 27436,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 103,
+      "levelId": "zoo-003",
+      "animalId": "animal-zoo-003",
+      "fingerprint": "90f0f4f9363d1fc8e28977ac5a665bb1205b2866cc0bb05f9074b03857bb9ae7",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-003-collection.png",
+          "wechatBytes": 329000,
+          "webFile": "429d69da2943dd39fa494b985e0e919c3ef0a2c46711f37c56fc187d8686d358.webp",
+          "webBytes": 230876,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-003-silhouette.png",
+          "wechatBytes": 27535,
+          "webFile": "820dab4001a899a02a2e5115343a4cf78836dfecfe5e35cf8eba1cb5ba9c0b61.webp",
+          "webBytes": 24832,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 104,
+      "levelId": "zoo-004",
+      "animalId": "animal-zoo-004",
+      "fingerprint": "81fe8c12f32c669888a0fb959aa11f2dae00d0193cb6f1a031abaa5e19ae535b",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-004-collection.png",
+          "wechatBytes": 297469,
+          "webFile": "6c85870bb605487ce963ebd326f35651c0ce8042469e7c0f26141bfde4697938.webp",
+          "webBytes": 204538,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-004-silhouette.png",
+          "wechatBytes": 21962,
+          "webFile": "6fd28cfabea5f5f6e32b19e4a976baaea641444c865e9e4ae468238c59812929.webp",
+          "webBytes": 19420,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 105,
+      "levelId": "zoo-005",
+      "animalId": "animal-zoo-005",
+      "fingerprint": "086c9d2a3c220dd850c845d02f3188af112b31bb087a88861bc1556c02685411",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-005-collection.png",
+          "wechatBytes": 310510,
+          "webFile": "914c2facf8336967436e022aa030203f5fc63ad8831d98a65e1902ee2a00084d.webp",
+          "webBytes": 213502,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-005-silhouette.png",
+          "wechatBytes": 26590,
+          "webFile": "8bb212eec19c0a2e96b142fd1996357d4a0bf1130ba4953f64ac62e7f49b0cb4.webp",
+          "webBytes": 23700,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 106,
+      "levelId": "zoo-006",
+      "animalId": "animal-zoo-006",
+      "fingerprint": "84d84a46af1cf17f44b6c6365b2da1e7d8409298052e77829f8b4956ffe618a4",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-006-collection.png",
+          "wechatBytes": 332335,
+          "webFile": "0d4beffdfb1bb9ef2b3f9d69670235d09cdd036b4ab29e9889038ba6f61b5396.webp",
+          "webBytes": 236596,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-006-silhouette.png",
+          "wechatBytes": 30431,
+          "webFile": "6e29ca12139d337d7e01dafecf07e31a6185f881f1feaa3a0260daef7f7ac9a8.webp",
+          "webBytes": 27760,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 107,
+      "levelId": "zoo-007",
+      "animalId": "animal-zoo-007",
+      "fingerprint": "e9579362163ea75706cc851fc420d1aa19590850c161bd3a39bc5b35f858819f",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-007-collection.png",
+          "wechatBytes": 335976,
+          "webFile": "a756abb1c063721a837398f39617f7a0c9bb965481e07b15ce3e8bc640782b27.webp",
+          "webBytes": 234046,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-007-silhouette.png",
+          "wechatBytes": 30774,
+          "webFile": "82712345fbb43f1a1db8a0a6299d2e49ada504dfabd158d35fd741f64cff55c4.webp",
+          "webBytes": 28064,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 108,
+      "levelId": "zoo-008",
+      "animalId": "animal-zoo-008",
+      "fingerprint": "88975c7d37f580dc25b67093c221cdbdf69a2d28c17a92d79c127cd08e56fd25",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-008-collection.png",
+          "wechatBytes": 278907,
+          "webFile": "5915303446e4c17fc9bc2e1cc3dde719705a453751e099381a1047a4b0f04ad1.webp",
+          "webBytes": 190746,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-008-silhouette.png",
+          "wechatBytes": 24195,
+          "webFile": "26616814949b1006473883c0aa989d3f36cb3148f240823ce5f231708c7eddb0.webp",
+          "webBytes": 21170,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 109,
+      "levelId": "zoo-009",
+      "animalId": "animal-zoo-009",
+      "fingerprint": "93409ae3a98e88042d633dcdbbded06c9d8271e3c19735a777f45a7f20069e6f",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-009-collection.png",
+          "wechatBytes": 340049,
+          "webFile": "beaf6347e7e5abd9babb577542011c2d5cb7830fa28e4d7d64205a9d5d0675e8.webp",
+          "webBytes": 240314,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-009-silhouette.png",
+          "wechatBytes": 23542,
+          "webFile": "d53904ddc2a6eeb7f5618edb998ee23c322aed4aa85c46c74a95244116dd79f1.webp",
+          "webBytes": 21288,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 110,
+      "levelId": "zoo-010",
+      "animalId": "animal-zoo-010",
+      "fingerprint": "2b0cb1dd5d21a2f2441f943f5815c4cd387fc03e56e1b5d9b9068855cda787d4",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-010-collection.png",
+          "wechatBytes": 221409,
+          "webFile": "22f0491865e7b0b7881445adf48b5399cef3b7384551f386641e3cb472acda44.webp",
+          "webBytes": 154866,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-010-silhouette.png",
+          "wechatBytes": 16984,
+          "webFile": "d6894efda5bcaf9219ceec9e8a61247f69dc6aee2b33079926e0c6cbebd62a2b.webp",
+          "webBytes": 14588,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 111,
+      "levelId": "zoo-012",
+      "animalId": "animal-zoo-012",
+      "fingerprint": "13be8a1aab8b2abe4a364a3371649fc813b05ba19471d42c45330e962d52c1a3",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-012-collection.png",
+          "wechatBytes": 375612,
+          "webFile": "b6ef8583ede9a1724df07fa932d2d1f443c04631551c918e4a816b9fb198eff9.webp",
+          "webBytes": 264890,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-012-silhouette.png",
+          "wechatBytes": 24859,
+          "webFile": "19dd320e9a35f8b28b5bb9ddf4ae55bd36231f787021442cdc55d210e4dff112.webp",
+          "webBytes": 22372,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 112,
+      "levelId": "zoo-011",
+      "animalId": "animal-zoo-011",
+      "fingerprint": "e36a6894bf93654f7dab06588dd0f8b6cd221545a49cb8ee34ca9847991c7ead",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery09/animal-zoo-011-collection.png",
+          "wechatBytes": 199863,
+          "webFile": "d212a2bc49d2e2f13f5ff28c5d0bc32bbbbf5905ab944caa8e30e28b16f81b5e.png",
+          "webBytes": 208828,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery09/animal-zoo-011-silhouette.png",
+          "wechatBytes": 9660,
+          "webFile": "582130c728df6469952c9f591a1f2859a6bf4c90881d7f1d4d31ccd5d2ca4de3.png",
+          "webBytes": 16602,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 113,
+      "levelId": "zoo-013",
+      "animalId": "animal-zoo-013",
+      "fingerprint": "bbf5b5dc8b165a5445cff1514cad4a118139d64625ad853ad030c5cf1eda9708",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-013-collection.png",
+          "wechatBytes": 242891,
+          "webFile": "33b55311c5cef85fad60c2e5652b53923bbf6acb7ce51618fdbda23e2f464524.webp",
+          "webBytes": 171686,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-013-silhouette.png",
+          "wechatBytes": 20097,
+          "webFile": "8a47584d52022e61858acfdc7971c8f4fa1afafd06804b35aef5fe4d3fcf9e2a.webp",
+          "webBytes": 17604,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 114,
+      "levelId": "zoo-014",
+      "animalId": "animal-zoo-014",
+      "fingerprint": "eec14a3d2e745cc59ddfcf681d3bf4cedbaa5b1e636550aa7a46a40f2dad7e42",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-014-collection.png",
+          "wechatBytes": 350715,
+          "webFile": "2c9b2233bbf3542e5020392b4388f7e33e7d9095895670765e38860e91de3ead.webp",
+          "webBytes": 248914,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-014-silhouette.png",
+          "wechatBytes": 24800,
+          "webFile": "cdd3d8754a2030a4e662e06bdb40f80b4ac99f88ee1c675b7591548ebc051af6.webp",
+          "webBytes": 22284,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 115,
+      "levelId": "zoo-015",
+      "animalId": "animal-zoo-015",
+      "fingerprint": "d9a5dbce2a57c4508a2797e119ae09c2cda645ab90cf84307d1356015e35b438",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-015-collection.png",
+          "wechatBytes": 329674,
+          "webFile": "200d199ca7506c4f2251996941ef70d76c6d7d09da84ec54e8c3f4c4c148bc81.webp",
+          "webBytes": 235634,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-015-silhouette.png",
+          "wechatBytes": 23449,
+          "webFile": "1bdd13b1a7c6af9d1cbca019afd5a93756f74f3fa25f42550cefaca69ce3f61c.webp",
+          "webBytes": 20946,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 116,
+      "levelId": "zoo-016",
+      "animalId": "animal-zoo-016",
+      "fingerprint": "2e922a9cd3d44b66dfc9ff055daa2a95e75d6185bc29469158ce76b85482b2eb",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-016-collection.png",
+          "wechatBytes": 259385,
+          "webFile": "072e4a986bbb208cf0abd482180624f023e44559c6a62d89f2c0e88bf4c0fe89.webp",
+          "webBytes": 185426,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-016-silhouette.png",
+          "wechatBytes": 18020,
+          "webFile": "f1f3d6b202dd683831aa2e14e684f5b17a20ae8568a1bcb42a1788619818f9c4.webp",
+          "webBytes": 15728,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 117,
+      "levelId": "zoo-017",
+      "animalId": "animal-zoo-017",
+      "fingerprint": "cb262f0bfd2270000770ef4a9d7d4815c23f79b577b22680603988e87ffef384",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-017-collection.png",
+          "wechatBytes": 236190,
+          "webFile": "572cb5d44e3414f4206a7392872f724971dab3c8f74fa97c2e1ecf517562324b.webp",
+          "webBytes": 167814,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-017-silhouette.png",
+          "wechatBytes": 18899,
+          "webFile": "531a9401d55d05cf629967b4fb52be27e33f4a95ab326f395d4d27fcfa3f08a3.webp",
+          "webBytes": 16260,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 118,
+      "levelId": "zoo-018",
+      "animalId": "animal-zoo-018",
+      "fingerprint": "1cd89cf8931bd57fc698db0a2ab7230bd3a432267ac82e7ce68e76f1b48ac82d",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-018-collection.png",
+          "wechatBytes": 359294,
+          "webFile": "0df2cb3ed1459c5cc41f08c68c53c81bf1649ed02802eed66ce112da633c96d4.webp",
+          "webBytes": 250436,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-018-silhouette.png",
+          "wechatBytes": 31130,
+          "webFile": "9cf4723f020dd3f379d10742ab624dfc28bc633dff470dde34002cb9874f0cf0.webp",
+          "webBytes": 28528,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 119,
+      "levelId": "zoo-019",
+      "animalId": "animal-zoo-019",
+      "fingerprint": "afb9a59c5901113714d6666639acbc95ae76cd5571d8eddeaec40cde6447f125",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-019-collection.png",
+          "wechatBytes": 478251,
+          "webFile": "2769f5a97de17b949fc84832926bd729db285076fd5a3343c8bd4c3ce3c8a4e7.webp",
+          "webBytes": 370736,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-019-silhouette.png",
+          "wechatBytes": 29833,
+          "webFile": "8433dc6939d4aeceb03590cb1a6f86639a4b1b168c52088e1a34a42c32e73ac3.webp",
+          "webBytes": 26818,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 120,
+      "levelId": "zoo-020",
+      "animalId": "animal-zoo-020",
+      "fingerprint": "d1aa6c9a529a67127ae1d9a5c4a1462e09f60092c2ab0156685027f7f6373c44",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-020-collection.png",
+          "wechatBytes": 321213,
+          "webFile": "827eeaee6a2ce6ba272cdd7bf72a6ef628131754ac12e7f82bb006a2a3b5f97a.webp",
+          "webBytes": 236846,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-020-silhouette.png",
+          "wechatBytes": 23197,
+          "webFile": "892c4c1e3a827bc9def5c234b023be301d865397f076988483c98ee2916b0919.webp",
+          "webBytes": 20688,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 121,
+      "levelId": "zoo-022",
+      "animalId": "animal-zoo-022",
+      "fingerprint": "8f26bc82bf05f5c54a796fcfa04ed644ce865a34f8fa3bfe41e46a72ee1edc21",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-022-collection.png",
+          "wechatBytes": 246839,
+          "webFile": "59631515203bd9e47a6ec9bdcfe9ececd6e57b621623ddcbeb33cb4e7e72a176.webp",
+          "webBytes": 176654,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-022-silhouette.png",
+          "wechatBytes": 18466,
+          "webFile": "ad0f9c87572b43a9514b21a3deed21577b1c2d55fb3035c5e0ca389099892a41.webp",
+          "webBytes": 16180,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 122,
+      "levelId": "zoo-021",
+      "animalId": "animal-zoo-021",
+      "fingerprint": "d7b134971a9ab75ec9b65a55a0628666fd7268a5f2e3a9d5cfea07905b14638c",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-021-collection.png",
+          "wechatBytes": 126485,
+          "webFile": "1aa3667359401c7b046c4c9da427ad28aae38c38cf6168e2e9a1265acbed48d2.png",
+          "webBytes": 129301,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-021-silhouette.png",
+          "wechatBytes": 11597,
+          "webFile": "4c9d7dd55a808b668ef1d5c59d8422a45a43be38fcf70c5cb07640ceaa4eb4bb.png",
+          "webBytes": 19704,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 123,
+      "levelId": "zoo-024",
+      "animalId": "animal-zoo-024",
+      "fingerprint": "6605d3a7910438a4baa2b0b1a7ce9cc9df95175ed08906058fe6b720acd9f86f",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-024-collection.png",
+          "wechatBytes": 341766,
+          "webFile": "8f5fabd0d471907b97426487fbea095e81b9036d9150dad8e8eddefdcce7c2f6.webp",
+          "webBytes": 258098,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-024-silhouette.png",
+          "wechatBytes": 23632,
+          "webFile": "355c02ebbe1ba65bf5b44068a67a95064fe2a221b724eab005c7c580d1ee7688.webp",
+          "webBytes": 20996,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 124,
+      "levelId": "zoo-023",
+      "animalId": "animal-zoo-023",
+      "fingerprint": "b2d4b0a721b0e75c7946660255559f2d3a72cd101cbefab65eb83d4b30dc6a62",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-023-collection.png",
+          "wechatBytes": 118591,
+          "webFile": "1a510a617a7500193dc39006f121e47960aca633f427502e8778af7a5e545657.png",
+          "webBytes": 123938,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-023-silhouette.png",
+          "wechatBytes": 7937,
+          "webFile": "ecea3b11027f6ea10bb856d487b89708224b7968574acf1195fd5b046f500561.png",
+          "webBytes": 14289,
+          "webSourcePixelsEqual": true
+        }
+      }
+    },
+    {
+      "order": 125,
+      "levelId": "zoo-025",
+      "animalId": "animal-zoo-025",
+      "fingerprint": "975d27f575c8580da6df1590c920210c424bb2723d111a618fdef1b70cbc3a45",
+      "sourcesVerified": {
+        "collection": {
+          "wechatFile": "gallery10/animal-zoo-025-collection.png",
+          "wechatBytes": 239693,
+          "webFile": "ee21ddeb4da91b5696fb5496e1b4844cbbfc9487a7c9cee7b315833cc795bfd2.png",
+          "webBytes": 248625,
+          "webSourcePixelsEqual": true
+        },
+        "silhouette": {
+          "wechatFile": "gallery10/animal-zoo-025-silhouette.png",
+          "wechatBytes": 9604,
+          "webFile": "7bcf0b6f1ba6cd05c7e263c80523c2aaa30d8c751914d707ea6c149610103791.png",
+          "webBytes": 16746,
+          "webSourcePixelsEqual": true
+        }
+      }
+    }
+  ]
+}

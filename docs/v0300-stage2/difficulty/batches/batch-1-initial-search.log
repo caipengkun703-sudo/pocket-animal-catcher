@@ -1,0 +1,16 @@
+Frozen 山魈 d051ee697b36ead2a80bb20ffc948a7e707b39f3b94fb6bee4c8fd648ea6391a 48 0.0025 0.04
+Frozen 环尾狐猴 086c9d2a3c220dd850c845d02f3188af112b31bb087a88861bc1556c02685411 49 0.0225 0.43
+Frozen 黑猩猩 90f0f4f9363d1fc8e28977ac5a665bb1205b2866cc0bb05f9074b03857bb9ae7 40 0.04 0.4
+Frozen 蜜熊 84d84a46af1cf17f44b6c6365b2da1e7d8409298052e77829f8b4956ffe618a4 41 0.165 0.79
+Frozen 白颊长臂猿 e590c70f2740b842218b82a2596569140758a1251ab60d93440fb30f86c6ba13 36 0.1175 0.515
+山魈 rechecking divergent training profile before opening either audited group
+file:///D:/AnimalCatcher/v0300-stage1/scripts/v0300/stage2-levels-batch.mjs:18
+    child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error(script+' '+id+' exited '+code)));
+                                                                             ^
+
+Error: stage2-levels-verify.mjs animal-zoo-002 exited 4294967295
+    at ChildProcess.<anonymous> (file:///D:/AnimalCatcher/v0300-stage1/scripts/v0300/stage2-levels-batch.mjs:18:78)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+Node.js v24.22.0

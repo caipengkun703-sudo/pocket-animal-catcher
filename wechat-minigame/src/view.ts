@@ -32,6 +32,9 @@ const tools:Tool[]=['undo','extra','grab','net'];
 const toolNames=['撤回','+1槽','随手拿','捕捉网'];
 const toolbarColors=[['#eaf8ed','#b5d7be','#395d43'],['#f3eaff','#d5bcec','#7554a1'],['#fff2d8','#e7bd65','#8c6224'],['#e7f4ff','#8eb8d6','#37617f']];
 
+declare const __ZOO_STAGE2_REVIEW__:boolean;
+const zooChapterReview=typeof __ZOO_STAGE2_REVIEW__!=='undefined'&&__ZOO_STAGE2_REVIEW__;
+
 export class GameView {
   private ctx:Ctx;
   private lookup:PictureLookup;
@@ -148,7 +151,7 @@ export class GameView {
     surface(c,rect(12,62,w-24,h-64),22,'#fffdf4','#a4cfad',3);
     drawSymbol(c,album?'paw':'map',w/2-(album?72:51),100,23);
     label(c,album?'我的动物图鉴':'关卡选择',w/2+13,100,23,'#478f68',700,'center');
-    label(c,album?'已收集 '+done+' / '+m.cards.length+' 种规划动物':'完成前一关，解锁下一只动物',w/2,133,13,'#6c8e76',400,'center');
+    label(c,album?'已收集 '+done+' / '+m.cards.length+' 种规划动物':zooChapterReview?'任选关卡试玩，进度单独保存':'完成前一关，解锁下一只动物',w/2,133,13,'#6c8e76',400,'center');
     // Keep navigation reachable while the 34 rows scroll; neither button overlaps the card hit region.
     this.button(rect(23,79,46,33),'返回',{type:'back'},'#fffaf2','#527e63',12,'#cbddc6');
     if(!album)this.button(rect(w-94,79,70,33),'定位当前关',{type:'locate'},'#fffaf2','#527e63',11,'#cbddc6');
@@ -207,7 +210,7 @@ export class GameView {
     this.paragraph(a.description,nameY+36,width-58,14);
     const tail=y+height-144;
     this.paragraph(a.collected?'已收集':'通关任一关联关卡即可首次解锁；使用道具同样有效。',tail-37,width-54,14);
-    label(c,a.collected?'对应关卡：'+stageTitle(a):'通关第 '+a.level.order+' 关即可收藏',mid,tail+10,14,'#375e42',500,'center');
+    label(c,a.collected?'对应关卡：'+stageTitle(a):'通关第 '+(a.sortOrder??a.level.order)+' 关即可收藏',mid,tail+10,14,'#375e42',500,'center');
     this.button(rect(x+26,y+height-104,width-52,67),'关闭',{type:'album'},'#70bf89','#fff',19,'#66ad7f');
   }
   private paragraph(text:string,y:number,width:number,size:number){
@@ -261,7 +264,7 @@ export class GameView {
     headerIcon(front,rect(w-39,hy,32,32),'settings');
     }
     surface(c,g.field,13,'#fffef6','#ced9c7');
-    label(c,m.practice?'捕捉体验 · 小鸡':a.categoryId==='zoo'&&m.cards.length===5?'画布试玩 · '+stageTitle(a):'第 '+a.level.order+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
+    label(c,m.practice?'捕捉体验 · 小鸡':zooChapterReview?'动物园试玩 · '+stageTitle(a):a.categoryId==='zoo'&&m.cards.length===5?'画布试玩 · '+stageTitle(a):'第 '+(a.sortOrder??a.level.order)+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
     label(c,captured+' / '+total+' 像素',inner+innerWidth,g.field.y+panelPad+8,11,'#506457',400,'right');
     surface(c,rect(inner,g.field.y+panelPad+21,innerWidth,4),2,'#d8dfce');
     if(captured>0)surface(c,rect(inner,g.field.y+panelPad+21,innerWidth*captured/total,4),2,'#56856a');
@@ -365,7 +368,9 @@ export class GameView {
         if(t<1){for(const side of [-1,1])star(c,mid+side*(34+12*t),y+33-9*t,5*Math.sin(Math.PI*t),'#e6af3c');return true;}}
       return false;
     }
-    this.paragraph(fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':'捕捉槽位已满。',y+96,width-42,14);
+    const last=m.cards[m.cards.length-1]===a;
+    const allWon=win&&last&&m.cards.every(card=>card.completed);
+    this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':'捕捉槽位已满。',y+96,width-42,14);
     let animating=false;
     if(fresh){
       const size=Math.min(210,w*.56,h*.26),artY=y+115;
@@ -377,7 +382,7 @@ export class GameView {
       const group=m.cards.filter(item=>item.category===a.category);
       label(c,'图鉴 '+order(a.displayNumber)+' · '+a.category+' '+group.filter(item=>item.collected).length+' / '+group.length,mid,artY+size+43,13,'#58665e',500,'center');
     }
-    const count=win?3:2,by=y+height-62,gap=win?6:10,bw=(width-38-gap*(count-1))/count,last=m.cards[m.cards.length-1]===a;
+    const count=win?3:2,by=y+height-62,gap=win?6:10,bw=(width-38-gap*(count-1))/count;
     this.button(rect(x+19,by,bw,44),fresh?(last?'再次挑战':'继续挑战'):win&&!last?'下一关':'重新挑战',win&&!last?{type:'next'}:{type:'retry'},win?'#397658':'#bd6256','#fff',14,win?'#397658':'#bd6256');
     if(win)this.button(rect(x+19+bw+gap,by,bw,44),fresh?'查看图鉴':'再玩一局',fresh?{type:'album'}:{type:'retry'},'#fff','#273a30',14,'#fff');
     this.button(rect(x+19+(bw+gap)*(count-1),by,bw,44),'返回首页',{type:'home'},'#e6e8df','#426a50',14,'#e6e8df');return animating;

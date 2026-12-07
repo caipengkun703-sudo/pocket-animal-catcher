@@ -10,7 +10,8 @@ import {SaveJournal,type OperationsSave} from './operations-save';
 import type {EconomyPresentation} from './view-model';
 
 type Settled=OperationsSave['settlements'][string];
-interface Options {reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:{id:string;provider?:string})=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+interface CatalogAnimal {animalId:string;categoryId:string;category:string;name:string;displayNumber:number;caption:string}
+interface Options {catalogAnimals?:readonly CatalogAnimal[];reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:{id:string;provider?:string})=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -52,6 +53,18 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(options.reviewAnimals){
       this.library.categories=[{categoryId:'zoo',name:'动物园动物',sortOrder:5}];
       this.library.animals=options.reviewAnimals.map(a=>({animalId:a.animalId,categoryId:'zoo',name:a.name,displayNumber:a.displayNumber,sortOrder:a.displayNumber,description:a.caption,enabled:true,image:null,silhouette:{mode:'alpha',assetId:null}}));
+    }
+    if(options.catalogAnimals && !this.review){
+      const known=new Set(this.library.animals.map(a=>a.animalId));
+      for(const a of options.catalogAnimals){
+        if(known.has(a.animalId))continue;
+        if(!this.library.categories.some(c=>c.categoryId===a.categoryId)){
+          this.library.categories.push({categoryId:a.categoryId,name:a.category,sortOrder:this.library.categories.length+1});
+        }
+        this.library.animals.push({animalId:a.animalId,categoryId:a.categoryId,name:a.name,displayNumber:a.displayNumber,
+          sortOrder:a.displayNumber,description:a.caption,enabled:true,image:null,silhouette:{mode:'alpha',assetId:null}});
+        known.add(a.animalId);
+      }
     }
     this.library.entries=entries.map((entry,i)=>({...entry,name:entry.level.name,sortOrder:i+1,enabled:true,archived:false,proof:null,analysisSummary:null}));
     this.data=initial(this.config,this.now());

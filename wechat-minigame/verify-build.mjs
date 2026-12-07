@@ -3,15 +3,16 @@ import {createHash} from 'node:crypto';
 import {readdir,readFile} from 'node:fs/promises';
 import {join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {artPackage,prepareReleaseContent,readReleaseEntries} from './build.mjs';
+import {artPackage,prepareOfficialContent} from './build.mjs';
+import {readOfficialEntries} from '../scripts/v0300/stage2-content.mjs';
 import {packStage} from './packed-level.mjs';
-import {packPng} from './pack-png.mjs';
+import {packGalleryPng} from './pack-gallery.mjs';
 import {playerAudioFiles} from './music.mjs';
 
 const out=fileURLToPath(new URL('./dist/',import.meta.url));
-const {entries,images}=await prepareReleaseContent();
+const {entries,images}=await prepareOfficialContent();
 const music=await playerAudioFiles();
-const source=await readReleaseEntries();
+const source=await readOfficialEntries();
 const read=path=>readFile(join(out,path));
 const json=async path=>JSON.parse(await read(path));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -20,7 +21,7 @@ assert.equal(config.compileType,'game');
 assert.equal(game.deviceOrientation,'portrait');
 if(config.appid!==undefined)assert.match(config.appid,/^wx[0-9a-f]{16}$/);
 const packages=[...new Set(entries.slice(3).map(e=>artPackage(e.level.order,e.animalId)))].sort();
-assert.equal(packages.length,8);
+assert.equal(new Set(entries.map(e=>e.categoryId)).size,5);
 assert.deepEqual(game.subpackages,packages.map(name=>({name,root:name+'/'})));
 const members=await readdir(out,{recursive:true,withFileTypes:true});
 const actual=members.filter(item=>item.isFile()).map(item=>relative(out,join(item.parentPath,item.name)).replaceAll('\\','/'))
@@ -33,8 +34,8 @@ const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
 assert.doesNotMatch(script,/\bwx\.(?:request|connectSocket|uploadFile|downloadFile)\s*\(/);
 assert.doesNotMatch(script,/跳过教学|重新体验教学|animal-catcher-tutorial-v1|T05 绑定/,'正式小游戏不得载入历史教学');
-assert.doesNotMatch(script,/vconsole|模拟失败|仅供开发验收|test-0262:|任意关卡解锁|自动通关/i);
-for(const [path,original] of images)assert.equal(sha(await read(path)),sha(packPng(original)));
+assert.doesNotMatch(script,/vconsole|模拟失败|仅供开发验收|test-0262:|zoo-stage2-review:|任意关卡解锁|自动通关/i);
+for(const [path,original] of images)assert.equal(sha(await read(path)),sha(await packGalleryPng(original)));
 const galleryBytes=(await Promise.all([...images.keys()].map(async p=>(await read(p)).length))).reduce((a,b)=>a+b,0);
 for(const [path,original] of music)assert.equal(sha(await read(path)),sha(original));
 for(const [i,entry] of entries.entries()){
@@ -54,12 +55,12 @@ const report={
   gallery:{files:images.size,bytes:galleryBytes,sourceBytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Losslessly repacked 512 x 512 PNG'},
   packedStageJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(packStage))),
   rawLevelJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(e=>e.level))),
-  levelDataMeasurement:'Canonical compact JSON length of the 100 boards, before lossless level packing; encoded fields are included in game.js.',
+  levelDataMeasurement:'Canonical compact JSON length of the shipped boards, before lossless level packing; encoded fields are included in game.js.',
   mediaAudioBytes:[...music.values()].reduce((sum,b)=>sum+b.length,0),
   audioMedia:Object.fromEntries([...music].map(([path,b])=>[path,b.length])),
   audioNote:'The original web MP3 is shared by home and battle; 17 local sound clips render all 13 web cues, including tone variants.',
   subpackages:Object.fromEntries([...groups].filter(([name])=>name!=='main')),
-  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-03',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
-  levels:entries.map(({levelId,animalId,version,level,fingerprint})=>({order:level.order,levelId,animalId,version,fingerprint}))
+  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-07',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
+  levels:entries.map(({levelId,animalId,version,level,sortOrder,fingerprint})=>({order:sortOrder??level.order,levelId,animalId,version,fingerprint}))
 };
 console.log(JSON.stringify(report,null,2));

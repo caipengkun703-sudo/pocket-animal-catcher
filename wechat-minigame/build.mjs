@@ -12,8 +12,10 @@ import {verifyProof} from '../packages/operations/model.mjs';
 import {playerRulesPlugin} from '../scripts/v0250/web-rules.mjs';
 import {parseAdUnits} from './ad-config.mjs';
 import {packPng} from './pack-png.mjs';
+import {packGalleryPng} from './pack-gallery.mjs';
 import {packStage,openStage} from './packed-level.mjs';
 import {playerAudioFiles} from './music.mjs';
+import {readZooRelease} from '../scripts/v0300/stage2-content.mjs';
 import {prepareZooContent} from './zoo-content.mjs';
 import {readDiagonalEntries} from '../scripts/diagonal-bonds/release-entries.mjs';
 
@@ -66,9 +68,9 @@ export async function prepareContent() {
 export const releaseSource = order => order<=3 ? 'V0.26.0 / V0.25.1 stage1' : 'V0.26.2.1 / visible-diagonal-v1';
 export function artPackage(order,animalId){
   if(order<=3)return 'assets';
-  const match=/^animal-(domestic|forest|grassland|ocean)-(\d{3})$/.exec(animalId);
+  const match=/^animal-(domestic|forest|grassland|ocean|zoo)-(\d{3})$/.exec(animalId);
   assert(match&&+match[2]>0&&+match[2]<=25,'Unmapped gallery animal '+animalId);
-  const category=['domestic','forest','grassland','ocean'].indexOf(match[1]);
+  const category=['domestic','forest','grassland','ocean','zoo'].indexOf(match[1]);
   const part=1+2*category+Number(+match[2]>12);
   return 'gallery'+String(part).padStart(2,'0');
 }
@@ -111,6 +113,27 @@ export async function prepareReleaseContent(){
   return {entries,images};
 }
 
+export async function prepareOfficialContent(original){
+  const baseline=original??await prepareReleaseContent();
+  const entries=baseline.entries.slice(),images=new Map(baseline.images);
+  for(const {entry,animal,assetBase} of await readZooRelease()){
+    await verifyProof(entry);
+    assert.equal(entries.length+1,animal.order);
+    const stage={animalId:animal.animalId,name:animal.name,category:'动物园动物',categoryId:'zoo',caption:animal.caption,
+      level:entry.level,levelId:entry.levelId,version:entry.version,fingerprint:entry.proof.fingerprint,
+      displayNumber:animal.displayNumber,sortOrder:animal.order};
+    for(const role of ['collection','silhouette']){
+      const path=artPackage(animal.order,animal.animalId)+'/'+animal.animalId+'-'+role+'.png';
+      const bytes=await readFile(join(root,assetBase,role+'.png'));
+      assert.equal(bytes.readUInt32BE(16),512);assert.equal(bytes.readUInt32BE(20),512);
+      assert(!images.has(path));images.set(path,bytes);stage[role]=path;
+    }
+    entries.push(stage);
+  }
+  for(const key of ['animalId','levelId'])assert.equal(new Set(entries.map(e=>e[key])).size,entries.length);
+  return {entries,images};
+}
+
 async function textIfPresent(file) {
   try { return await readFile(file,'utf8'); }
   catch(error) { if(error.code==='ENOENT')return null; throw error; }
@@ -134,21 +157,29 @@ async function emit(file,bytes) {
   }finally{await rm(tmp,{force:true});}
 }
 
-export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck=false,homePerf=false,zooReview=false,zooDifficulty=false}={}) {
-  if(zooDifficulty)zooReview=true;
-  const sampleCatalog=zooDifficulty?'runtime-zoo-hard.json':'runtime-zoo.json';
+export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck=false,homePerf=false,zooReview=false,zooDifficulty=false,zooStage2Review=false}={}) {
+  if(zooStage2Review&&(zooDifficulty||zooReview))throw Error('请选择一项动物园试玩构建');
+  if(zooDifficulty||zooStage2Review)zooReview=true;
+  const sampleCatalog=zooStage2Review?'runtime-zoo-stage2.json':zooDifficulty?'runtime-zoo-hard.json':'runtime-zoo.json';
   const legacy=await prepareContent();
   await emit(join(project,'generated/catalog.json'),JSON.stringify(legacy.entries)+'\n');
   const release=await prepareReleaseContent();
   await emit(join(project,'generated/campaign.json'),JSON.stringify(release.entries)+'\n');
-  if(zooReview)await emit(join(project,'generated/runtime-campaign.json'),JSON.stringify(release.entries.map(packStage))+'\n');
-  const {entries,images}=zooReview?await prepareZooContent({difficulty:zooDifficulty}):release;
+  // On a clean checkout TypeScript still resolves the default JSON when building a review edition.
+  if(zooReview && await textIfPresent(join(project,'generated/runtime-campaign.json'))===null){
+    await emit(join(project,'generated/runtime-campaign.json'),JSON.stringify(release.entries.map(packStage))+'\n');
+  }
+  const content=zooReview&&!zooStage2Review?await prepareZooContent({difficulty:zooDifficulty}):await prepareOfficialContent(release);
+  // The review edition selects the same released payloads and only changes access and storage scope.
+  const entries=zooStage2Review?content.entries.filter(e=>e.categoryId==='zoo'):content.entries;
+  const publishedArt=new Set(entries.flatMap(e=>[e.collection,e.silhouette]));
+  const images=zooStage2Review?new Map([...content.images].filter(([path])=>publishedArt.has(path))):content.images;
   const packed=entries.map(packStage);
   for(const [index,stage] of packed.entries())assert.deepEqual(openStage(stage),entries[index]);
   await emit(join(project,zooReview?'generated/'+sampleCatalog:'generated/runtime-campaign.json'),JSON.stringify(packed)+'\n');
   if(prepareOnly)return;
   if([devAds,clubAudioCheck,homePerf,zooReview].filter(Boolean).length>1)throw Error('请选择一种测试构建');
-  const out = join(project,zooDifficulty?'dist-zoo-difficulty-v2':zooReview?'dist-zoo':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
+  const out = join(project,zooStage2Review?'dist-zoo-stage2-review':zooDifficulty?'dist-zoo-difficulty-v2':zooReview?'dist-zoo':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
   const template = await readJson(join(project,'templates/project.config.json'));
   const configured = await textIfPresent(join(project,'appid.local.txt'));
   let appid = configured;
@@ -158,14 +189,17 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
     const existing=prior ? JSON.parse(prior).appid : null;
     if(typeof existing==='string' && /^wx[0-9a-f]{16}$/.test(existing))appid=existing;
   }
-  const config = makeProjectConfig({...template,projectname:devAds?'animal-catcher-v0263-test':'animal-catcher-v0263'},appid);
+  const label=zooStage2Review
+    ?{projectname:'animal-catcher-zoo-stage2-review',description:'口袋动物捕捉 V0.30.0 · 动物园独立试玩'}
+    :{projectname:devAds?'animal-catcher-v0263-test':'animal-catcher-v0263'};
+  const config=makeProjectConfig({...template,...label},appid);
   const require = createRequire(import.meta.url);
   const check = spawnSync(process.execPath,[require.resolve('typescript/bin/tsc'),'-p',join(project,'tsconfig.json')],{cwd:root,stdio:'inherit'});
   if(check.status!==0)throw Error('小游戏 TypeScript 检查未通过');
-  const units=devAds?{}:parseAdUnits(await textIfPresent(join(project,'ad-units.local.json')));
+  const units=devAds||zooReview?{}:parseAdUnits(await textIfPresent(join(project,'ad-units.local.json')));
   const compiled = await build({
     resolve:{alias:zooReview?[{find:'../generated/runtime-campaign.json',replacement:join(project,'generated',sampleCatalog)}]:[]},
-    define:{__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
+    define:{__ZOO_STAGE2_REVIEW__:JSON.stringify(zooStage2Review),__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
     build:{target:'es2018',write:false,sourcemap:false,minify:'esbuild',
       lib:{entry:join(project,'src/main.ts'),formats:['iife'],name:'AnimalCatcher'},
       rollupOptions:{output:{inlineDynamicImports:true}}},
@@ -183,8 +217,8 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   const files = new Map(await playerAudioFiles());
   files.set('assets/ui/home-meadow.jpg',await readFile(join(project,'art/home-meadow.jpg')));
   files.set('assets/ui/game-club-home.png',await readFile(join(project,'art/game-club-home.png')));
-  for(const [path,png] of images)files.set(path,packPng(png));
-  const packages=zooReview?[]:[...new Set(entries.slice(3).map(e=>artPackage(e.level.order,e.animalId)))].sort();
+  for(const [path,png] of images)files.set(path,zooReview&&!zooStage2Review?packPng(png):await packGalleryPng(png));
+  const packages=[...new Set([...images.keys()].map(path=>path.split('/')[0]).filter(name=>/^gallery\d+$/.test(name)))].sort();
   const game=await readJson(join(project,'templates/game.json'));
   game.subpackages=packages.map(name=>({name,root:name+'/'}));
   for(const name of packages)files.set(name+'/game.js',Buffer.from('"use strict";\n'));
@@ -205,17 +239,17 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
       if(!files.has(path))await rm(join(out,path),{force:true});
     }
   }
-  for(const old of ['gallery09','gallery10']){
+  for(const old of ['gallery09','gallery10'].filter(name=>!packages.includes(name))){
     await rm(join(out,old,'game.js'),{force:true});
     try{await rmdir(join(out,old));}catch(error){if(!['ENOENT','ENOTEMPTY'].includes(error.code))throw error;}
   }
   // This file was generated by V0.26.1 and is superseded by the original web recording.
   await rm(join(out,'assets/audio/battle.mp3'),{force:true});
   console.log('微信小游戏目录 '+out);
-  console.log((zooReview?'V0.30.0 第一阶段 · 5 个独立样例 · ':'V0.29.0 · 捕捉体验及 100 关 · 200 张无损透明 PNG · ')+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
+  console.log((zooStage2Review?'V0.30.0 动物园独立试玩 · '+entries.length+' 关 · ':zooReview?'V0.30.0 第一阶段 · 5 个独立样例 · ':'V0.30.0 · 捕捉体验及 '+entries.length+' 关 · '+images.size+' 张图鉴素材 · ')+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
   console.log(config.appid?'已采用本地配置的 AppID。':'项目未设置 AppID，请在微信开发者工具中填写自己的小游戏 AppID。');
 }
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  await buildWechat({zooReview:process.argv.includes('--zoo-stage1'),zooDifficulty:process.argv.includes('--zoo-difficulty-v2'),prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
+  await buildWechat({zooStage2Review:process.argv.includes('--zoo-stage2-review'),zooReview:process.argv.includes('--zoo-stage1'),zooDifficulty:process.argv.includes('--zoo-difficulty-v2'),prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
 }

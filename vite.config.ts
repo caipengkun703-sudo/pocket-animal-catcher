@@ -1,3 +1,4 @@
+import {editorCatalogBytes,officialPlayerFiles,readZooRelease} from './scripts/v0300/stage2-content.mjs';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { resolve, dirname } from 'node:path';
@@ -14,6 +15,22 @@ export default defineConfig({
       return html.replace('动物捕捉器 V0.23.0 · 外部关卡客户端', `动物捕捉器 V${version} · 外部关卡客户端`);
     },
     configureServer(server) {
+      let releaseFiles:ReturnType<typeof officialPlayerFiles>|undefined;
+      server.middlewares.use('/game/content',async(req,res,next)=>{
+        const name='content/'+(req.url||'').split('?')[0].replace(/^\//,'');
+        if(!/^content\/[a-z0-9./-]+$/.test(name)||name.includes('..'))return next();
+        try{
+          releaseFiles??=officialPlayerFiles();
+          const bytes=(await releaseFiles).get(name);
+          if(!bytes)return next();
+          res.setHeader('Content-Type',name.endsWith('.json')?'application/json':name.endsWith('.webp')?'image/webp':'image/png');res.end(bytes);
+        }catch(error){releaseFiles=undefined;next(error);}
+      });
+      for(const [name,summary] of [['official',false],['links',true]] as const){
+        server.middlewares.use('/editor-content/'+name+'.json',async(_req,res,next)=>{
+          try{res.setHeader('Content-Type','application/json; charset=utf-8');res.end(await editorCatalogBytes(summary));}catch(error){next(error);}
+        });
+      }
       server.middlewares.use('/levels', (req, res, next) => {
         const file = (req.url || '').split('?')[0].replace(/^\//, '');
         if (!/^(index|level-\d{2})\.json$/.test(file)) return next();
@@ -21,7 +38,15 @@ export default defineConfig({
         catch { res.statusCode = 404; res.end('Level not found'); }
       });
     },
-    generateBundle() {
+    async generateBundle() {
+      for(const [fileName,source] of await officialPlayerFiles())this.emitFile({type:'asset',fileName:'game/'+fileName,source});
+      for(const [name,summary] of [['official',false],['links',true]] as const){
+        this.emitFile({type:'asset',fileName:'editor-content/'+name+'.json',source:await editorCatalogBytes(summary)});
+      }
+      for(const {animal,assetBase} of await readZooRelease()){
+        const pngs=['level.png','collection.png','silhouette.png'];
+        for(const file of pngs)this.emitFile({type:'asset',fileName:assetBase+file,source:readFileSync(resolve(root,assetBase,file))});
+      }
       const galleryRoot = 'assets/cartoon-gallery/';
       const catalogBytes = readFileSync(resolve(root,galleryRoot,'catalog.json'));
       const gallery = JSON.parse(catalogBytes.toString('utf8'));

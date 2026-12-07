@@ -1,0 +1,770 @@
+{
+  "phase": "batch",
+  "commitBefore": "447f2d84a7703c3d8304528badb28680c3d3ebd5",
+  "count": 5,
+  "proofsPassed": 5,
+  "capacityPass": 5,
+  "rows": [
+    {
+      "order": 118,
+      "levelId": "zoo-018",
+      "animalId": "animal-zoo-018",
+      "version": 1,
+      "existing100": false,
+      "acceptedSample": false,
+      "width": 24,
+      "height": 32,
+      "pixels": [
+        60,
+        75,
+        74,
+        51,
+        66,
+        81
+      ],
+      "capacity": [
+        60,
+        75,
+        74,
+        51,
+        66,
+        81
+      ],
+      "balls": 55,
+      "fingerprint": "1cd89cf8931bd57fc698db0a2ab7230bd3a432267ac82e7ce68e76f1b48ac82d",
+      "proofSha256": "8ae3294f284d0fca4e35afeaf0532069d4023322394d3f402c7ce80e1f2dd7b5",
+      "fullPath": [
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        0,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "proofPassed": true,
+      "pathLength": 53,
+      "slots": 5,
+      "tools": false,
+      "rescues": 0,
+      "staticActivations": 2,
+      "dynamicActivations": 0,
+      "activeDiagonalPositions": [
+        {
+          "step": 0,
+          "kind": "static",
+          "ids": [
+            6,
+            46
+          ],
+          "positions": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "step": 5,
+          "kind": "static",
+          "ids": [
+            14,
+            35
+          ],
+          "positions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "jointPicks": 2,
+      "refusalsWithOneFreeSlot": 4,
+      "motion": {
+        "pixels": 407,
+        "originsChecked": 407,
+        "distinctCaptured": 407,
+        "seenInFlight": 407,
+        "maxConcurrent": 4,
+        "turnsWithParallelFlights": 12
+      },
+      "randomWalks": {
+        "seed": 927519,
+        "runs": 48,
+        "positionsChecked": 392,
+        "activePairObservations": 256,
+        "initialActivationsObserved": 70,
+        "wins": 0,
+        "lossWithNoSlot": 48,
+        "lossWithOnlyOneSlot": 0,
+        "unexplainedStalls": 0
+      }
+    },
+    {
+      "order": 119,
+      "levelId": "zoo-019",
+      "animalId": "animal-zoo-019",
+      "version": 1,
+      "existing100": false,
+      "acceptedSample": false,
+      "width": 28,
+      "height": 28,
+      "pixels": [
+        46,
+        87,
+        192,
+        65,
+        43,
+        113
+      ],
+      "capacity": [
+        46,
+        87,
+        192,
+        65,
+        43,
+        113
+      ],
+      "balls": 69,
+      "fingerprint": "afb9a59c5901113714d6666639acbc95ae76cd5571d8eddeaec40cde6447f125",
+      "proofSha256": "5815c9c4d7d1c7366afae01bb7f2316e7a180797d4cf36f0d8a9317f8fbbdfd1",
+      "fullPath": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        1,
+        3,
+        3,
+        3,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "proofPassed": true,
+      "pathLength": 67,
+      "slots": 5,
+      "tools": false,
+      "rescues": 0,
+      "staticActivations": 2,
+      "dynamicActivations": 0,
+      "activeDiagonalPositions": [
+        {
+          "step": 0,
+          "kind": "static",
+          "ids": [
+            1,
+            9
+          ],
+          "positions": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "step": 56,
+          "kind": "static",
+          "ids": [
+            39,
+            43
+          ],
+          "positions": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ],
+      "jointPicks": 2,
+      "refusalsWithOneFreeSlot": 4,
+      "motion": {
+        "pixels": 546,
+        "originsChecked": 546,
+        "distinctCaptured": 546,
+        "seenInFlight": 546,
+        "maxConcurrent": 4,
+        "turnsWithParallelFlights": 22
+      },
+      "randomWalks": {
+        "seed": 927520,
+        "runs": 48,
+        "positionsChecked": 398,
+        "activePairObservations": 241,
+        "initialActivationsObserved": 48,
+        "wins": 0,
+        "lossWithNoSlot": 48,
+        "lossWithOnlyOneSlot": 0,
+        "unexplainedStalls": 0
+      }
+    },
+    {
+      "order": 120,
+      "levelId": "zoo-020",
+      "animalId": "animal-zoo-020",
+      "version": 1,
+      "existing100": false,
+      "acceptedSample": false,
+      "width": 28,
+      "height": 28,
+      "pixels": [
+        36,
+        138,
+        45,
+        31,
+        102,
+        81
+      ],
+      "capacity": [
+        36,
+        138,
+        45,
+        31,
+        102,
+        81
+      ],
+      "balls": 54,
+      "fingerprint": "d1aa6c9a529a67127ae1d9a5c4a1462e09f60092c2ab0156685027f7f6373c44",
+      "proofSha256": "6d561f10a0103ac16209f3a19591c2010ddf014eba19eb06aae87689c0f6a9f3",
+      "fullPath": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        0,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "proofPassed": true,
+      "pathLength": 52,
+      "slots": 5,
+      "tools": false,
+      "rescues": 0,
+      "staticActivations": 2,
+      "dynamicActivations": 0,
+      "activeDiagonalPositions": [
+        {
+          "step": 0,
+          "kind": "static",
+          "ids": [
+            10,
+            14
+          ],
+          "positions": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "step": 0,
+          "kind": "static",
+          "ids": [
+            35,
+            36
+          ],
+          "positions": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "jointPicks": 2,
+      "refusalsWithOneFreeSlot": 4,
+      "motion": {
+        "pixels": 433,
+        "originsChecked": 433,
+        "distinctCaptured": 433,
+        "seenInFlight": 433,
+        "maxConcurrent": 4,
+        "turnsWithParallelFlights": 19
+      },
+      "randomWalks": {
+        "seed": 927521,
+        "runs": 48,
+        "positionsChecked": 362,
+        "activePairObservations": 415,
+        "initialActivationsObserved": 96,
+        "wins": 0,
+        "lossWithNoSlot": 48,
+        "lossWithOnlyOneSlot": 0,
+        "unexplainedStalls": 0
+      }
+    },
+    {
+      "order": 121,
+      "levelId": "zoo-022",
+      "animalId": "animal-zoo-022",
+      "version": 1,
+      "existing100": false,
+      "acceptedSample": false,
+      "width": 36,
+      "height": 24,
+      "pixels": [
+        129,
+        79,
+        124,
+        71,
+        19,
+        65
+      ],
+      "capacity": [
+        129,
+        79,
+        124,
+        71,
+        19,
+        65
+      ],
+      "balls": 51,
+      "fingerprint": "8f26bc82bf05f5c54a796fcfa04ed644ce865a34f8fa3bfe41e46a72ee1edc21",
+      "proofSha256": "f72953646b27a9119fc48fba5264c6932af20a0c47ca480ed8211044ba7c6275",
+      "fullPath": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        2,
+        3,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        1
+      ],
+      "proofPassed": true,
+      "pathLength": 49,
+      "slots": 5,
+      "tools": false,
+      "rescues": 0,
+      "staticActivations": 2,
+      "dynamicActivations": 0,
+      "activeDiagonalPositions": [
+        {
+          "step": 0,
+          "kind": "static",
+          "ids": [
+            2,
+            19
+          ],
+          "positions": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "step": 20,
+          "kind": "static",
+          "ids": [
+            12,
+            13
+          ],
+          "positions": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "jointPicks": 2,
+      "refusalsWithOneFreeSlot": 4,
+      "motion": {
+        "pixels": 487,
+        "originsChecked": 487,
+        "distinctCaptured": 487,
+        "seenInFlight": 487,
+        "maxConcurrent": 5,
+        "turnsWithParallelFlights": 17
+      },
+      "randomWalks": {
+        "seed": 927522,
+        "runs": 48,
+        "positionsChecked": 905,
+        "activePairObservations": 413,
+        "initialActivationsObserved": 92,
+        "wins": 0,
+        "lossWithNoSlot": 48,
+        "lossWithOnlyOneSlot": 0,
+        "unexplainedStalls": 0
+      }
+    },
+    {
+      "order": 123,
+      "levelId": "zoo-024",
+      "animalId": "animal-zoo-024",
+      "version": 1,
+      "existing100": false,
+      "acceptedSample": false,
+      "width": 28,
+      "height": 28,
+      "pixels": [
+        66,
+        69,
+        96,
+        49,
+        63,
+        71
+      ],
+      "capacity": [
+        66,
+        69,
+        96,
+        49,
+        63,
+        71
+      ],
+      "balls": 57,
+      "fingerprint": "6605d3a7910438a4baa2b0b1a7ce9cc9df95175ed08906058fe6b720acd9f86f",
+      "proofSha256": "66cd29218cab84a982611adbea65297e7d806e75df6317c134cf0b4ba34e6b42",
+      "fullPath": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "proofPassed": true,
+      "pathLength": 55,
+      "slots": 5,
+      "tools": false,
+      "rescues": 0,
+      "staticActivations": 2,
+      "dynamicActivations": 0,
+      "activeDiagonalPositions": [
+        {
+          "step": 0,
+          "kind": "static",
+          "ids": [
+            2,
+            8
+          ],
+          "positions": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "step": 10,
+          "kind": "static",
+          "ids": [
+            13,
+            24
+          ],
+          "positions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "jointPicks": 2,
+      "refusalsWithOneFreeSlot": 4,
+      "motion": {
+        "pixels": 414,
+        "originsChecked": 414,
+        "distinctCaptured": 414,
+        "seenInFlight": 414,
+        "maxConcurrent": 4,
+        "turnsWithParallelFlights": 19
+      },
+      "randomWalks": {
+        "seed": 927524,
+        "runs": 48,
+        "positionsChecked": 771,
+        "activePairObservations": 245,
+        "initialActivationsObserved": 54,
+        "wins": 0,
+        "lossWithNoSlot": 48,
+        "lossWithOnlyOneSlot": 0,
+        "unexplainedStalls": 0
+      }
+    }
+  ]
+}

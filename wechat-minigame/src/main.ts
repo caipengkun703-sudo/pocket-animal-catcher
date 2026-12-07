@@ -21,6 +21,7 @@ import {usesVisibleBonds} from '../../packages/visible-bonds/index.mjs';
 import type {ViewAction, ViewModel, Screen, AnimalCard} from './view-model';
 
 declare const __ZOO_REVIEW__:boolean;
+declare const __ZOO_STAGE2_REVIEW__:boolean;
 const zooReview=typeof __ZOO_REVIEW__!=='undefined'&&__ZOO_REVIEW__;
 declare const wx: WxPlatform;
 declare const __CLUB_AUDIO_CHECK__:boolean;
@@ -42,13 +43,14 @@ function startGame(host:WxPlatform) {
   const measureNow=()=>typeof performance!=='undefined'&&typeof performance.now==='function'?performance.now():Date.now();
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
-  const storage=wxStorage(host,zooReview?'zoo-stage1-art2:':development?'test-0262:':'');
-  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.29.0');
+  const reviewPrefix=typeof __ZOO_STAGE2_REVIEW__!=='undefined'&&__ZOO_STAGE2_REVIEW__?'zoo-stage2-review:':'zoo-stage1-art2:';
+  const storage=wxStorage(host,zooReview?reviewPrefix:development?'test-0262:':'');
+  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.30.0');
   analytics.event('game_launch');
   host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
   host.onUnhandledRejection?.(()=>analytics.event('client_error',{kind:'promise'}));
   const time=trialClock(storage);
-  const session=new OperationsSession(stages,storage,{reviewAnimals:zooReview?stages:undefined,onRescueSettlement:(summary,receipt)=>{
+  const session=new OperationsSession(stages,storage,{catalogAnimals:stages,reviewAnimals:zooReview?stages:undefined,onRescueSettlement:(summary,receipt)=>{
     analytics.record('rescue-'+summary.status,'revive',receipt.id,summary,receipt.provider);
   },config:{...DEFAULT_CONFIG,
     energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}});
@@ -266,7 +268,7 @@ function startGame(host:WxPlatform) {
         }
         void analytics.exportData('json').then(events=>{
           const timing=time.snapshot();
-          const data={format:'pocket-animal-trial',version:1,build:'0.29.0',scope:development?'internal':'official',
+          const data={format:'pocket-animal-trial',version:1,build:'0.30.0',scope:development?'internal':'official',
             gameClubAudio:{revision:2,musicEnabled:audio.musicEnabled,effectsEnabled:audio.enabled,events:audio.clubAudioReport()},timing,gameplay:session.testHistory(timing.since),events};
           const feedback=(message:string)=>{note(message);invalidate();};
           host.setClipboardData?.({data:JSON.stringify(data),success:()=>feedback('测试记录已复制'),fail:()=>feedback('复制失败，请重试')});

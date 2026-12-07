@@ -1,4 +1,10 @@
-# 口袋动物捕捉 V0.30.0 第一阶段
+# 口袋动物捕捉 V0.30.0
+
+正式游戏含 125 关与五类动物图鉴。微信开发者工具导入交付包内的 `wechat-minigame/dist`；从工程根目录运行 `npm ci` 和 `npm run build:wechat` 可重新构建。
+
+[本版试玩码、运行说明和验收结果](docs/v0300-stage2/README.md) · [25 关难度对比](docs/v0300-stage2/difficulty/README.md) · [新增动物美术总览](docs/v0300-stage2/art/20-animals.png)
+
+## 第一阶段历史试玩包
 
 [五关困难梯度试玩、微信预览码与验收报告](docs/v0300-stage1/difficulty-v2/README.md)
 

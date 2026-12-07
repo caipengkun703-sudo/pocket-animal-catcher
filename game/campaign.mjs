@@ -18,13 +18,15 @@ function picture(library,animal,locked=false){
   image.alt=locked?'动物剪影':animal.name;return image;
 }
 export async function loadCampaign(){
-  const content=bundledPlayer
+  const edition=new URLSearchParams(location.search).get('campaign');
+  const bundledDevelopment=!publicPlayer&&(edition==='zoo-release'||edition==='internal');
+  const content=bundledPlayer||bundledDevelopment
     ? await (await import('./bundled-campaign.mjs')).openBundledCampaign()
     : usesOnlineContent(location.search)
     ? await (await import('./remote-campaign.mjs')).openOnlineCampaign()
-    : await (await import('./expert-content.mjs')).openCampaignContent(new URLSearchParams(location.search).get('campaign'));
+    : await (await import('./expert-content.mjs')).openCampaignContent(edition);
   const {store,databaseName,catalogKey,otherCatalogKey,expert,internalTest,remote,bundled}=content;
-  const library=!publicPlayer && expert && !remote
+  const library=!publicPlayer && expert && !remote && !bundledDevelopment
     ? await (await import('./local-cartoon-gallery.mjs')).withBuiltInGallery(content.library)
     : content.library;
   const testStore=internalTest?await openEconomy({name:databaseName,catalogKey}):null;
@@ -65,17 +67,18 @@ export async function loadCampaign(){
     }));
   }
   let lastProgress;
-  function front(enter){
-    // This catalog and test profile are fixed for the lifetime of this page.
+  function front(enter,homeVisit=false){
+    // Re-entering home changes only the featured animal; the full catalog rerenders on progress changes.
     const progressKey=JSON.stringify([player.completed,player.unlocked]);
+    if(homeVisit||lastProgress!==progressKey){
+      const owned=library.animals.filter(a=>a.enabled&&player.unlocked[a.animalId]);
+      const featured=owned.length?owned[Math.floor(Math.random()*owned.length)]:library.animals.find(a=>a.animalId==='animal-domestic-001'&&a.enabled);
+      $('homeAnimal').replaceChildren(featured?picture(library,featured):element('span','动物图鉴','album-placeholder'));
+      $('homeAnimalName').textContent=entries.length?'已捕捉 '+owned.length+'/'+library.animals.filter(a=>a.enabled).length:'新关卡准备中';
+    }
     if(lastProgress===progressKey)return;
     lastProgress=progressKey;
-    const access=levelAccess(library,player),view=collection(library,player),t=view.total;
-    const latest=Object.keys(player.unlocked).at(-1),animal=library.animals.find(a=>a.animalId===latest);
-    const upcoming=access.find(e=>e.accessible&&!e.completed);
-    const featured=animal??library.animals.find(a=>a.animalId===upcoming?.animalId);
-    $('homeAnimal').replaceChildren(featured?picture(library,featured,!animal):element('span','动物图鉴','album-placeholder'));
-    $('homeAnimalName').textContent=!entries.length?'新关卡准备中':animal?'最近捕捉：'+animal.name:'';
+    const access=levelAccess(library,player);
     $('frontStart').disabled=!entries.length;$('frontStart').textContent=entries.length?'开始捕捉':'新关卡准备中';
     $('levelCards').replaceChildren(...access.map((entry,i)=>{
       const e=testProfile?.anyLevel?{...entry,accessible:true}:entry;

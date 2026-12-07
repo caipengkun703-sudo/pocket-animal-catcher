@@ -7,7 +7,7 @@ export {EXPERT_DATABASE};
 const V2='expert100-v2';
 export async function openCampaignContent(edition,loadPack=async(name)=>{
   const response=await fetch('/'+name+'/release.json');
-  if(!response.ok)throw Error('100关内容包加载失败（'+response.status+'）');
+  if(!response.ok)throw Error('关卡内容包加载失败（'+response.status+'）');
   return response.json();
 }){
   const internalTest=edition==='internal';

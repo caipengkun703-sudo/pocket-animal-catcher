@@ -39,8 +39,8 @@ export function mountExperience({storage,internalTest,testStore,testProfile,onli
   const exports=node('div','','experience-actions');
   for(const format of ['json','csv'])exports.append(button('导出行为 '+format.toUpperCase(),()=>analytics.download(format)));
   section.append(exports,message);panel.append(section);
-  const switchMode=node('a',internalTest?'返回正式百关':'进入内部玩家测试','front-button experience-switch');
-  switchMode.href=internalTest?'?campaign=expert100-v2':'?campaign=internal';
+  const switchMode=node('a',internalTest?'返回正式游戏':'进入内部玩家测试','front-button experience-switch');
+  switchMode.href=internalTest?'?campaign=zoo-release':'?campaign=internal';
   if(!internalTest){if(!online || (typeof __ONLINE_PLAYER__!=='undefined'&&!__ONLINE_PLAYER__))section.append(switchMode);return;}
   document.body.classList.add('internal-playtest');
   const badge=node('p','内部玩家测试 · 独立存档','internal-badge');

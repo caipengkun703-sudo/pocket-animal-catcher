@@ -5,19 +5,26 @@ import {openOperations,type OperationsStore} from '../../packages/operations/sto
 import type {Library} from '../../packages/operations/model.mjs';
 import type {ImageApplication} from './image-workflow';
 import {artworkPath,basePath,catalogAnimals,filterCatalog,importLibraryPixels,loadArtwork,sizes,type ArtEntry,type Variant} from './library-catalog';
+import {zooArtwork,withZooAnimals,zooNumberConflict} from './zoo-catalog';
 import {prepareAtlas,withAtlas} from './library-atlas';
 
 const props=defineProps<{currentName:string|null;disabled:boolean}>();
 const emit=defineEmits<{create:[ImageApplication];apply:[ImageApplication]}>();
 const manifest=shallowRef<ArtEntry[]>([]),workspace=shallowRef<Library>(),published=shallowRef<Library>();
+const released=shallowRef<{animalId:string}[]>([]);
 const category=ref(''),search=ref(''),unmade=ref(false),selected=ref(''),variant=ref<Variant>('large');
 const error=ref(''),pixelError=ref(''),notice=ref(''),pending=ref(false),saving=ref(false);
 const detail=shallowRef<Awaited<ReturnType<typeof importLibraryPixels>>|null>(null);
-const rows=computed(()=>workspace.value&&published.value?catalogAnimals(manifest.value,workspace.value,published.value):[]);
+const rows=computed(()=>workspace.value&&published.value?catalogAnimals(manifest.value,workspace.value,published.value,released.value):[]);
 const categories=computed(()=>workspace.value?.categories.filter(c=>rows.value.some(r=>r.animal.categoryId===c.categoryId))??[]);
 const filtered=computed(()=>filterCatalog(rows.value,category.value,search.value,unmade.value));
 const selectedRow=computed(()=>filtered.value.find(r=>r.animal.animalId===selected.value)??filtered.value[0]);
 const selectedId=computed(()=>selectedRow.value?.animal.animalId);
+const previewWidth=computed(()=>{
+  const native=selectedRow.value?.art.native,square=sizes[variant.value];
+  const step=Math.min(7,Math.floor(215/(native?.height??square)));
+  return (native?.width??square)*step;
+});
 const letters={small:'S',medium:'M',large:'L'};
 const numberLabel=(n:number)=>String(n).padStart(3,'0');
 let store:OperationsStore|undefined,alive=true,readRevision=0;
@@ -27,7 +34,7 @@ async function refresh(){
   const ticket=++readRevision;
   try{
     const [working,release]=await Promise.all([store.readWorkspace(),store.readPublished()]);
-    if(alive&&ticket===readRevision){workspace.value=working;published.value=release;error.value='';}
+    if(alive&&ticket===readRevision){workspace.value=withZooAnimals(working);published.value=release;error.value=zooNumberConflict(workspace.value);}
   }catch(e){if(alive&&ticket===readRevision)error.value=(e as Error).message;}
 }
 async function connect(){
@@ -41,11 +48,14 @@ async function connect(){
     }
     const response=await fetch(basePath+'manifest.json',{signal:lifetime.signal,headers:{Accept:'application/json'}});
     if(!response.ok)throw Error('无法读取素材清单（HTTP '+response.status+'）');
+    const links=await fetch('/editor-content/links.json',{signal:lifetime.signal});
+    if(!links.ok)throw Error('无法读取正式关卡关联目录');
+    released.value=await links.json();
     const data=await response.json();
     if(!Array.isArray(data.animals))throw Error('素材清单格式无效');
     for(const entry of data.animals)for(const key of ['small','medium','large','collection','silhouette'] as const)artworkPath(entry,key);
     if(new Set(data.animals.map((e:ArtEntry)=>e.animalId)).size!==data.animals.length)throw Error('动物素材 ID 重复');
-    if(alive){manifest.value=data.animals;await refresh();}
+    if(alive){manifest.value=[...data.animals,...zooArtwork];await refresh();}
   }catch(e){if(alive)error.value=(e as Error).message;}
   finally{if(alive)pending.value=false;}
 }
@@ -59,15 +69,15 @@ watch([selectedId,variant,retry],async([id,spec],_,onCleanup)=>{
   if(!id||!row)return;
   try{
     const bytes=await loadArtwork(row.art,spec,control.signal);
-    const result=await importLibraryPixels(bytes,spec);
+    const result=await importLibraryPixels(bytes,spec,row.art.native);
     if(!control.signal.aborted)detail.value=result;
   }catch(e){if(!control.signal.aborted)pixelError.value=(e as Error).message;}
 },{immediate:true,flush:'sync'});
 function apply(action:'create'|'apply'){
   const row=selectedRow.value,b=detail.value?.board;
   if(!b||!row||props.disabled||saving.value||action==='apply'&&!props.currentName)return;
-  const payload:ImageApplication={size:b.size,cells:b.cells.slice(),palette:b.palette.slice(),count:b.count,
-    animalId:row.animal.animalId,name:row.animal.name.slice(0,78)+' '+letters[variant.value],sourceName:row.art.files[variant.value],targetPixels:{min:b.count,max:b.count}};
+  const payload:ImageApplication={size:b.size,height:b.height,cells:b.cells.slice(),palette:b.palette.slice(),count:b.count,
+    animalId:row.animal.animalId,name:row.art.native?row.animal.name:row.animal.name.slice(0,78)+' '+letters[variant.value],sourceName:row.art.files[variant.value],targetPixels:{min:b.count,max:b.count}};
   if(action==='create')emit('create',payload);else emit('apply',payload);
 }
 async function applyAtlas(){
@@ -75,7 +85,7 @@ async function applyAtlas(){
   if(!store||!row||saving.value)return;
   saving.value=true;error.value='';notice.value='';++readRevision;
   try{
-    const working=await store.readWorkspace(),a=working.animals.find(a=>a.animalId===row.animal.animalId);
+    const working=withZooAnimals(await store.readWorkspace()),a=working.animals.find(a=>a.animalId===row.animal.animalId);
     if(!a)throw Error('工作目录中找不到此动物，请刷新');
     if(!alive)return;
     if((a.image||a.silhouette.assetId)&&!await confirmEditor('覆盖「'+a.name+'」现有图鉴图片和剪影？'))return;
@@ -101,19 +111,19 @@ async function applyAtlas(){
     <p v-if="!filtered.length">没有符合条件的动物。请调整分类、名称或编号。</p>
     <div class="art-cards"><button v-for="r in filtered" :key="r.animal.animalId" class="art-card" :disabled="saving" :aria-pressed="selectedId===r.animal.animalId" :aria-label="'选择 '+r.animal.name" @click="selected=r.animal.animalId">
      <img :src="artworkPath(r.art,variant)" loading="lazy" alt=""><span><b>{{r.animal.name}}</b><small>#{{numberLabel(r.animal.displayNumber)}}</small></span>
-     <small v-if="r.working||r.published" class="linked">已关联正式关卡</small>
+     <small v-if="r.working||r.published||r.shipped" class="linked">已关联正式关卡</small>
     </button></div>
    </section>
    <aside v-if="selectedRow" class="art-detail" aria-label="所选动物">
     <header><div><small>{{categories.find(c=>c.categoryId===selectedRow!.animal.categoryId)?.name}} · #{{numberLabel(selectedRow.animal.displayNumber)}}</small><h2>{{selectedRow.animal.name}}</h2></div>
-     <div class="art-sizes" aria-label="原生尺寸"><button v-for="(n,k) in sizes" :key="k" :aria-label="letters[k]+' '+n+'×'+n" :aria-pressed="variant===k" @click="variant=k">{{letters[k]}}</button></div></header>
-    <div class="art-stage"><img :src="artworkPath(selectedRow.art,variant)" :alt="selectedRow.animal.name+'原生像素图'" :style="{width:sizes[variant]*7+'px'}"></div>
+     <div class="art-sizes" aria-label="原生尺寸"><span v-if="selectedRow.art.native">原生 {{selectedRow.art.native.width}} × {{selectedRow.art.native.height}}</span><template v-else><button v-for="(n,k) in sizes" :key="k" :aria-label="letters[k]+' '+n+'×'+n" :aria-pressed="variant===k" @click="variant=k">{{letters[k]}}</button></template></div></header>
+    <div class="art-stage"><img :src="artworkPath(selectedRow.art,variant)" :alt="selectedRow.animal.name+'原生像素图'" :style="{width:previewWidth+'px'}"></div>
     <p v-if="pixelError" role="alert" class="notice error">{{pixelError}} <button @click="retry++">重试</button></p>
     <div v-else-if="detail" class="art-data" aria-live="polite">
-     <dl><div><dt>画布尺寸</dt><dd>{{detail.board.size}} × {{detail.board.size}}</dd></div><div><dt>有效像素</dt><dd>{{detail.board.count}}</dd></div><div><dt>最小 ΔE00</dt><dd>{{detail.minimum.toFixed(2)}}</dd></div></dl>
+     <dl><div><dt>画布尺寸</dt><dd>{{detail.board.size}} × {{detail.board.height??detail.board.size}}</dd></div><div><dt>有效像素</dt><dd>{{detail.board.count}}</dd></div><div><dt>最小 ΔE00</dt><dd>{{detail.minimum.toFixed(2)}}</dd></div></dl>
      <ul class="art-palette" aria-label="实际六色与像素数量"><li v-for="(hex,i) in detail.board.palette" :key="hex"><i :style="{background:hex}"/><code>{{hex}}</code><span>{{detail.board.counts[i]}} 格</span></li></ul>
     </div><p v-else role="status">正在校验原生像素…</p>
-    <p class="art-link-status">{{selectedRow.working||selectedRow.published?'已关联正式关卡':'尚未关联正式关卡'}} · 工作目录 {{selectedRow.working}} / 已发布目录 {{selectedRow.published}}</p>
+    <p class="art-link-status">{{selectedRow.working||selectedRow.published||selectedRow.shipped?'已关联正式关卡':'尚未关联正式关卡'}} · 游戏内 {{selectedRow.shipped}} / 工作目录 {{selectedRow.working}} / 已发布目录 {{selectedRow.published}}</p>
     <button class="button primary" :disabled="!detail||disabled||saving" @click="apply('create')">创建关卡草稿</button>
     <button class="button" :disabled="!detail||!currentName||disabled||saving" @click="apply('apply')">应用至当前草稿</button>
     <small v-if="currentName">当前草稿 · {{currentName}}</small>

@@ -73,7 +73,7 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
   surface(c,bar,3,'#d0ddbd');
   if(visit.collected>0)surface(c,{...bar,w:barW*visit.collected/m.cards.length},3,'#63a574');
   action(s,box(x,start,width,btnH),m.resumable?'继续上次挑战':'开始捕捉',m.resumable?{type:'resume'}:{type:'start',levelId:stage.levelId},'#70bf89','#fff',19,'#438b60',5,15);
-  centered(c,(m.resumable?'继续挑战':stage.completed?'再次挑战':'待挑战')+' · 第 '+String(stage.level.order).padStart(3,'0')+' 关',mid,start+btnH+16,12,'#527762',600);
+  centered(c,(m.resumable?'继续挑战':stage.completed?'再次挑战':'待挑战')+' · 第 '+String(stage.sortOrder??stage.level.order).padStart(3,'0')+' 关',mid,start+btnH+16,12,'#527762',600);
   const gw=(width-gap)/2;
   const links=[['关卡选择','levels','map','#ffdf9b','#765c35','#d8b472'],['我的动物','album','paw','#f4dded','#925b7c','#d4b4ce']] as const;
   links.forEach(([title,type,icon,bg,fg,shadow],i)=>{
@@ -82,4 +82,4 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
     drawSymbol(c,icon,cx-title.length*7.5-3,cy,16);centered(c,title,cx+10,cy,15,fg,800);
   });
 }
-export function stageTitle(a:AnimalCard){return String(a.level.order).padStart(3,'0')+' · '+a.name;}
+export function stageTitle(a:AnimalCard){return String(a.sortOrder??a.level.order).padStart(3,'0')+' · '+a.name;}
