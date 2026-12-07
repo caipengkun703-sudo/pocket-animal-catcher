@@ -1,0 +1,7 @@
+// Capture terminal board poses using the accepted rules. Do not export solve paths.
+const path=require('node:path'),fs=require('node:fs'),vm=require('node:vm'),{pathToFileURL}=require('node:url');
+(async()=>{const root=path.resolve(__dirname,'..'),src=path.resolve(process.argv[2]);const {readOfficialEntries}=await import(pathToFileURL(path.join(src,'scripts/v0300/stage2-content.mjs')));
+const box={structuredClone};vm.runInNewContext(fs.readFileSync(path.join(root,'preview-rules.js'),'utf8'),box);const poses={};
+for(const idx of [0,32]){const e=(await readOfficialEntries())[idx];const create=()=>{const g=new box.PreviewRules.GameSession([e],{get:()=>undefined,set:()=>{}});g.start(e.levelId);return g;};const g=create();for(const c of e.proof.path){if(!g.pick(c).ok)throw Error('unreplayable sample');}
+if(g.outcome!=='win')throw Error('no win');let loss=null;for(let seed=1;!loss&&seed<=140;seed++){const s=create();let rng=seed;while(s.outcome==='play'){const choices=[0,1,2,3].filter(c=>s.canSelect(c,0));if(!choices.length)break;rng=(Math.imul(rng,1664525)+1013904223)>>>0;s.pick(choices[Math.floor(rng/4294967296*choices.length)]);}if(s.outcome==='lose')loss=s.runtime;}
+if(!loss)throw Error('no loss');poses[idx+1]={won:g.runtime,lost:loss};}fs.writeFileSync(path.join(root,'poses.js'),'const REVIEW_POSES='+JSON.stringify(poses)+';');})().catch(e=>{console.error(e);process.exitCode=1});

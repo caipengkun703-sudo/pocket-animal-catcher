@@ -1,0 +1,12 @@
+const THEME=Object.freeze({green:'#62C846',deepGreen:'#286E2D',sky:'#91D7FA',paleSky:'#D9F2FF',gold:'#FFD34D',orange:'#FF9238',violet:'#B99AF0',cream:'#FFF5D9',blue:'#347EA2',red:'#F56B7C',ink:'#34465C',disabled:'#E1EAF0'});
+const MOTION=Object.freeze({pixel:240,enter:180,open:100,complete:180,exit:200,advance:150,transition:500,steal:3200});
+for(const [key,v] of Object.entries(THEME))document.documentElement.style.setProperty('--'+key,v);
+const art=(name)=>'assets/'+name+'.webp';
+const img=(name,cls='')=>'<img draggable="false" alt="" class="'+cls+'" src="'+art(name)+'">';
+const el=id=>document.getElementById(id);
+const cats=['domestic','forest','grassland','ocean','zoo'];
+const catNames=['家养','森林','草原','海洋','动物园'];
+const stageName={home:'首页',battle:'挑战',win:'通关结算',rescue:'失败救援',lose:'最终失败',settings:'设置',levels:'关卡选择',gallery:'动物图鉴',detail:'动物详情',energy:'体力补充'};
+const cssEscape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+window.RC2Stats={picks:0,launches:0,arrivals:0,duplicates:0,maxParallel:0,shows:0,realAds:0,transitions:0,starts:0,freed:0};

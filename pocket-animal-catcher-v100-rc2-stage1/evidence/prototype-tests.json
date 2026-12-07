@@ -1,0 +1,153 @@
+{
+  "runtime": "Windows Chrome / independent HTML prototype",
+  "realDevice": false,
+  "realAds": false,
+  "errors": [],
+  "screens": [
+    "home",
+    "battle",
+    "absorb",
+    "levels",
+    "gallery",
+    "detail",
+    "settings",
+    "energy",
+    "win",
+    "rescue",
+    "lose"
+  ],
+  "checks": {
+    "actualFlight": {
+      "picks": 2,
+      "launches": 11,
+      "arrivals": 11,
+      "duplicates": 0,
+      "maxParallel": 2,
+      "shows": 0,
+      "realAds": 0,
+      "transitions": 1,
+      "starts": 1,
+      "freed": 1
+    },
+    "numericPlate": [
+      {
+        "color": "#101e36",
+        "actual": "#101e36",
+        "match": true
+      },
+      {
+        "color": "#e58116",
+        "actual": "#e58116",
+        "match": true
+      },
+      {
+        "color": "#f93665",
+        "actual": "#f93665",
+        "match": true
+      },
+      {
+        "color": "#8174d7",
+        "actual": "#8174d7",
+        "match": true
+      },
+      {
+        "color": "#fff5e1",
+        "actual": "#fff5e1",
+        "match": true
+      },
+      {
+        "color": "#1cc3ad",
+        "actual": "#1cc3ad",
+        "match": true
+      }
+    ],
+    "ownedCycle": true,
+    "noReward": {
+      "realAds": 0,
+      "energy": 3,
+      "次数": 0
+    },
+    "preferenceReload": true,
+    "directFile": true
+  },
+  "movies": [
+    {
+      "name": "home-performance",
+      "actualFrames": 571,
+      "seconds": 5.938470125198364
+    },
+    {
+      "name": "battle-interaction",
+      "actualFrames": 424,
+      "seconds": 4.813299894332886
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "sequence": [
+    0,
+    2
+  ],
+  "sizes": [
+    {
+      "w": 320,
+      "h": 568,
+      "toolsBottom": 555,
+      "boardHeight": 350.671875,
+      "viewport": 568,
+      "targets": 12,
+      "width": 320,
+      "top": 69
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "toolsBottom": 627,
+      "boardHeight": 408.375,
+      "viewport": 640,
+      "targets": 12,
+      "width": 360,
+      "top": 69
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "toolsBottom": 654,
+      "boardHeight": 429.28125,
+      "viewport": 667,
+      "targets": 12,
+      "width": 375,
+      "top": 69
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "toolsBottom": 831,
+      "boardHeight": 574.953125,
+      "viewport": 844,
+      "targets": 12,
+      "width": 390,
+      "top": 69
+    },
+    {
+      "w": 393,
+      "h": 852,
+      "toolsBottom": 839,
+      "boardHeight": 582.03125,
+      "viewport": 852,
+      "targets": 12,
+      "width": 393,
+      "top": 69
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "toolsBottom": 919,
+      "boardHeight": 652.84375,
+      "viewport": 932,
+      "targets": 12,
+      "width": 430,
+      "top": 69
+    }
+  ],
+  "passed": true
+}
