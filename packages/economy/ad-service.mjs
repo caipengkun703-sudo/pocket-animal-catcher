@@ -7,12 +7,12 @@ export function createAdService(store,adapter,platform={}){
   return {
     get busy(){return !!running;},
     cancel(){running?.abort();},
-    async show(scene,session){
+    async show(scene,session,requestId){
       if(running)throw Error('已有广告正在播放');
       const message=adapter?.unavailable?.(scene);
       if(!adapter || message)return {status:'unavailable',message:message||'广告暂不可用，可继续游戏。'};
       const controller=platform.createController?.()??new AbortController();
-      const id='ad-'+(platform.makeId?.()??crypto.randomUUID());
+      const id=requestId??('ad-'+(platform.makeId?.()??crypto.randomUUID()));
       running=controller;
       let playingPromise=null,playing=false,acceptEvents=true,abortHandler;
       try{
@@ -35,7 +35,9 @@ export function createAdService(store,adapter,platform={}){
           }catch(e){error=e.message;terminal=playing?'play-failed':'load-failed';}
         }
         acceptEvents=false;
-        const state=controller.signal.aborted?'closed':terminal;
+        // The first terminal signal wins. A cancellation while committing an already
+        // confirmed completion must not discard that earned reward.
+        const state=terminal;
         await store.dispatch({type:'ad-state',id,state});
         if(state!=='completed')return {status:state,id,...(error?{error}:{})};
         const update=await store.dispatch({type:'ad-claim',id});return {status:'rewarded',id,update};

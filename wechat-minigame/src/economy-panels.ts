@@ -1,3 +1,4 @@
+import {WECHAT_GAME_VERSION} from './version';
 import {label, type Ctx} from './paint';
 import {surface, webButton} from './web-paint';
 import type {ActionTarget} from './web-front';
@@ -87,7 +88,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     control(s,box(left,y+55,inner,43),'背景音乐：'+(m.music===false?'关':'开'),{type:'music'});
     control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
     if(m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
-    label(c,'微信小游戏 V0.30.0',center,y+(m.canExportAds?213:170),12,secondary,500,'center');
+    label(c,'微信小游戏 V'+WECHAT_GAME_VERSION,center,y+(m.canExportAds?213:170),12,secondary,500,'center');
     close();return;
   }
   if(m.screen==='rules'){

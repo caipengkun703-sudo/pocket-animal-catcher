@@ -1,4 +1,10 @@
-# 口袋动物捕捉 V0.30.0
+# 口袋动物捕捉 V0.30.1
+
+微信小游戏商业化构建支持六种激励视频场景。可直接将 `wechat-minigame/dist` 导入微信开发者工具。
+
+[本版交付与真机预览](docs/v0301/README.md) · [广告配置及奖励](docs/v0301/广告配置及奖励.md) · [测试报告](docs/v0301/qa/README.md)
+
+## V0.30.0 动物园章节
 
 正式游戏含 125 关与五类动物图鉴。微信开发者工具导入交付包内的 `wechat-minigame/dist`；从工程根目录运行 `npm ci` 和 `npm run build:wechat` 可重新构建。
 

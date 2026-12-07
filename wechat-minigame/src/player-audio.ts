@@ -37,6 +37,7 @@ export class GameAudio {
   private hidden=false;
   private interrupted=false;
   private advert=false;
+  private checkAdReturn=false;
   private clubVisit:'away'|'returned'|null=null;
   private musicPosition=0;
   private resumeTimer?:ReturnType<typeof setTimeout>;
@@ -97,7 +98,7 @@ export class GameAudio {
       });
       host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;
         if(this.clubVisit==='away'&&!this.hidden)this.restoreClubAudio();
-        this.syncMusic();});
+        this.resumeAfterOverlay();});
     } catch(error){this.warn('session',error);}
   }
   private configureSession(){
@@ -257,7 +258,17 @@ export class GameAudio {
   trim(){for(const voice of [...this.voices])if(!voice.busy)this.discard(voice);}
   setAdvertActive(active:boolean){
     if(this.advert===active)return;
-    this.advert=active;if(active){this.stopResumeCheck();this.pauseAll();}else this.syncMusic();
+    this.advert=active;
+    this.checkAdReturn=!active;
+    if(active){this.stopResumeCheck();this.pauseAll();}
+    else this.resumeAfterOverlay();
+  }
+  private resumeAfterOverlay(){
+    this.syncMusic();
+    if(this.checkAdReturn&&this.allowed){
+      this.checkAdReturn=false;
+      this.checkResume();
+    }
   }
   private pauseAll(){this.pauseMusic();this.stopEffects();}
   hide(home=false){
@@ -277,6 +288,6 @@ export class GameAudio {
         this.resumeTimer=setTimeout(()=>{if(!this.hidden&&!this.advert&&this.interrupted)this.restoreClubAudio();},700);
       } else {this.syncMusic();this.checkResume();}
     }
-    this.syncMusic();
+    this.resumeAfterOverlay();
   }
 }

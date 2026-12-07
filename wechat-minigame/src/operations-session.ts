@@ -1,6 +1,6 @@
 import {DEFAULT_CONFIG,assertConfig,rewardText,type EconomyConfig} from '../../packages/economy/config.mjs';
 import {
-  dayKey,energyView,milestoneView,newEconomy,reduceEconomy,type EconomyResult,type ChallengeRecord,
+  dayKey,energyView,milestoneView,newEconomy,reduceEconomy,type EconomyResult,type ChallengeRecord,type AdReceipt,
 } from '../../packages/economy/model.mjs';
 import {emptyLibrary,emptyPlayer,type Library} from '../../packages/operations/model.mjs';
 import {runtimeFor,runtimeOutcome,planRescue,type RuntimeState,type CaptureEvent} from '../../packages/runtime-rescue/index.mjs';
@@ -11,7 +11,7 @@ import type {EconomyPresentation} from './view-model';
 
 type Settled=OperationsSave['settlements'][string];
 interface CatalogAnimal {animalId:string;categoryId:string;category:string;name:string;displayNumber:number;caption:string}
-interface Options {catalogAnimals?:readonly CatalogAnimal[];reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:{id:string;provider?:string})=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+interface Options {catalogAnimals?:readonly CatalogAnimal[];reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:AdReceipt)=>void;onAdRecovery?:(phase:'closed'|'rewarded',ad:AdReceipt,challenge:Settled|undefined)=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -74,7 +74,17 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       if(saved)this.data=saved;
       else this.migrate(storage);
       const interrupted=Object.values(this.economy.ads).filter(ad=>ad.state==='loading'||ad.state==='playing');
-      this.apply([...interrupted.map(ad=>({type:'ad-state',id:ad.id,state:'closed'})),{type:'read'}]);
+      const recovered=this.apply([...interrupted.map(ad=>({type:'ad-state',id:ad.id,state:'closed'})),{type:'read'}]);
+      if(options.onAdRecovery){
+        const report=(phase:'closed'|'rewarded',id:string)=>{
+          const ad=this.economy.ads[id];
+          if(!ad)return;
+          const challenge=ad.challengeId ? this.economy.sessions[ad.challengeId]??this.data.settlements[ad.challengeId] : undefined;
+          try{options.onAdRecovery?.(phase,ad,challenge);}catch{/* Reporting cannot prevent save recovery. */}
+        };
+        for(const ad of interrupted)report('closed',ad.id);
+        for(const id of recovered.recoveredRewards??[])report('rewarded',id);
+      }
       // Older builds could persist a terminal board before the final animation frame.
       const pending=this.challenge;
       if(pending && pending.status!=='rescue-pending' && runtimeOutcome(runtimeFor(pending.level),pending.runtime)==='lose'){

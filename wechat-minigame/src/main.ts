@@ -3,7 +3,8 @@ import type {ActionResult} from './session';
 import {OperationsSession} from './operations-session';
 import {DEFAULT_CONFIG} from '../../packages/economy/config.mjs';
 import {wechatVideo,type VideoUnits} from './wechat-video';
-import {videoAnalytics} from './ad-analytics.mjs';
+import {videoAnalytics,wechatAdContext} from './ad-analytics.mjs';
+import {WECHAT_GAME_VERSION} from './version';
 declare const __WECHAT_AD_UNITS__:VideoUnits;
 import {TestVideo,rewardedAds,makeReceiptId} from './rewarded-ads';
 import type {AdScene,AdState,EconomyPresentation,Tool} from './view-model';
@@ -45,28 +46,38 @@ function startGame(host:WxPlatform) {
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const reviewPrefix=typeof __ZOO_STAGE2_REVIEW__!=='undefined'&&__ZOO_STAGE2_REVIEW__?'zoo-stage2-review:':'zoo-stage1-art2:';
   const storage=wxStorage(host,zooReview?reviewPrefix:development?'test-0262:':'');
-  const analytics=videoAnalytics(storage,development,makeReceiptId,'0.30.0');
+  const units=typeof __WECHAT_AD_UNITS__==='undefined'?{}:__WECHAT_AD_UNITS__;
+  const adContext=wechatAdContext(host,development,units);
+  const analytics=videoAnalytics(storage,development,makeReceiptId,WECHAT_GAME_VERSION,adContext);
   analytics.event('game_launch');
   host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
   host.onUnhandledRejection?.(()=>analytics.event('client_error',{kind:'promise'}));
   const time=trialClock(storage);
-  const session=new OperationsSession(stages,storage,{catalogAnimals:stages,reviewAnimals:zooReview?stages:undefined,onRescueSettlement:(summary,receipt)=>{
-    analytics.record('rescue-'+summary.status,'revive',receipt.id,summary,receipt.provider);
-  },config:{...DEFAULT_CONFIG,
-    energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}});
+  const session=new OperationsSession(stages,storage,{catalogAnimals:stages,reviewAnimals:zooReview?stages:undefined,
+    onAdRecovery:(phase,receipt,challenge)=>{
+      analytics.record(phase,receipt.scene,receipt.id,challenge,receipt.provider,{adUnitId:receipt.adUnitId,environment:receipt.environment??'unknown'});
+    },
+    onRescueSettlement:(summary,receipt)=>{
+      analytics.record('rescue-'+summary.status,'revive',receipt.id,summary,receipt.provider,{adUnitId:receipt.adUnitId,environment:receipt.environment??'unknown'});
+    },
+    config:{...DEFAULT_CONFIG,energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}
+  });
   let adState:AdState='loading',adReady=false,adScene:AdScene='energy';
   const simulator=development?new TestVideo((state,ready)=>{adState=state;adReady=ready;invalidate();}):null;
-  const native=development?null:wechatVideo(host,typeof __WECHAT_AD_UNITS__==='undefined'?{}:__WECHAT_AD_UNITS__,
-    (scene,id)=>analytics.record('loaded',scene,id,session.challenge));
+  const native=development?null:wechatVideo(host,units,
+    (scene,id)=>analytics.record('loaded',scene,id,session.challenge),
+    (scene,id,detail)=>analytics.record('error',scene,id,session.challenge,'platform',{errorKind:detail.kind,errorPhase:detail.phase,errorCode:detail.code}));
   const adAdapter=simulator??native?.adapter??null;
   const ads=rewardedAds({dispatch:async action=>{
-    const current=session.challenge,update=await session.adStore.dispatch(action);
+    const current=session.challenge;
+    const attributed=action.type==='ad-begin'?{...action,...adContext(action.scene)}:action;
+    const update=await session.adStore.dispatch(attributed);
     const id=String(action.id),receipt=update.state.ads[id];
     if(receipt){
-      const phase=action.type==='ad-begin'?'request':action.type==='ad-claim'?'rewarded':action.state;
+      const phase=action.type==='ad-claim'?'rewarded':action.state;
       if(phase==='playing')adState='playing';
       if(simulator&&phase==='playing')analytics.record('loaded',receipt.scene,id,current);
-      analytics.record(phase,receipt.scene,id,current);
+      if(phase&&!update.result.alreadyClaimed)analytics.record(phase,receipt.scene,id,current,receipt.provider);
     }
     return update;
   }},adAdapter);
@@ -180,7 +191,7 @@ function startGame(host:WxPlatform) {
       animating=view.draw(model(),display.view,now);
     }
     images.endFrame();
-    const scene=screen==='energy'?'energy':screen==='rescue'?'revive':screen==='get-tool'?requestedTool:undefined;
+    const scene=practice.game?undefined:screen==='energy'?'energy':screen==='rescue'?'revive':screen==='get-tool'?requestedTool:undefined;
     if(scene!==offer){
       offer=scene;
       if(scene){analytics.record('exposure',scene,null,session.challenge);native?.preload(scene);}
@@ -225,25 +236,30 @@ function startGame(host:WxPlatform) {
     session.home();modalBase='home';settling=false;view.resetEffects();toast='';screen=target;
   }
   async function showAd(scene:AdScene){
-    if(ads.busy)return;
+    if(practice.game||ads.busy)return;
     if(screen!=='rescue'&&screen!=='energy'&&screen!=='get-tool')return;
     if((screen==='rescue'&&scene!=='revive')||(screen==='energy'&&scene!=='energy'))return;
     if(screen==='get-tool'&&(!requestedTool||scene!==requestedTool||session.stats.inventory[requestedTool]>0))return;
-    analytics.record('click',scene,null,session.challenge);
+    const requestId='ad-'+makeReceiptId(),challenge=session.challenge;
+    analytics.record('click',scene,requestId,challenge);
+    analytics.record('request',scene,requestId,challenge);
     const disabled=native?.adapter.unavailable?.(scene);
-    if(disabled){analytics.record('unavailable',scene,null,session.challenge);note(disabled);invalidate();return;}
+    if(disabled){analytics.record('unavailable',scene,requestId,challenge);note(disabled);invalidate();return;}
     adScene=scene;adReturn=screen;adState='loading';adReady=false;
     if(adAdapter){animationTime.pause('advert');audio.setAdvertActive(true);}
     screen='advert';syncTracking();invalidate();
     try{
-      const result=await ads.show(scene,session.challenge);
+      const result=await ads.show(scene,challenge,requestId);
       screen=adReturn;
       if(result.status==='rewarded'){
         if(scene==='revive'){screen='play';view.resetEffects();note('救援成功');}
         else if(scene==='energy')note('体力已补充');
         else {screen='play';requestedTool=undefined;note('已获得道具');}
       }else note(result.message??(result.status==='closed'?'完整观看视频后可获得奖励。':native?.failure??'视频加载失败，请稍后重试。'));
-    }catch(error){screen=adReturn;note(error instanceof Error?error.message:'奖励保存失败，请重试');}
+    }catch(error){
+      analytics.record('error',scene,requestId,challenge,undefined,{errorKind:'transaction',errorPhase:'settlement'});
+      screen=adReturn;note(error instanceof Error?error.message:'奖励保存失败，请重试');
+    }
     finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}syncTracking();invalidate();}
   }
   function go(target:Screen){
@@ -253,7 +269,7 @@ function startGame(host:WxPlatform) {
     leave(target);
   }
   function handle(action:ViewAction){
-    if(settling||ads.busy&&screen!=='advert')return;
+    if(settling||ads.busy&&(screen!=='advert'||!['close-ad','back','sim-complete','sim-close','sim-fail'].includes(action.type)))return;
     if(!['pick','tool','sound','pet'].includes(action.type))audio.play('click');
     switch(action.type){
       case 'pet':{
@@ -268,7 +284,7 @@ function startGame(host:WxPlatform) {
         }
         void analytics.exportData('json').then(events=>{
           const timing=time.snapshot();
-          const data={format:'pocket-animal-trial',version:1,build:'0.30.0',scope:development?'internal':'official',
+          const data={format:'pocket-animal-trial',version:1,build:WECHAT_GAME_VERSION,scope:development?'internal':'official',
             gameClubAudio:{revision:2,musicEnabled:audio.musicEnabled,effectsEnabled:audio.enabled,events:audio.clubAudioReport()},timing,gameplay:session.testHistory(timing.since),events};
           const feedback=(message:string)=>{note(message);invalidate();};
           host.setClipboardData?.({data:JSON.stringify(data),success:()=>feedback('测试记录已复制'),fail:()=>feedback('复制失败，请重试')});
@@ -292,7 +308,7 @@ function startGame(host:WxPlatform) {
       case 'category':categoryId=action.categoryId;break;
       case 'claim-milestone':{const result=session.claimMilestone(action.id);note(result.message||'已领取图鉴奖励');break;}
       case 'ad':void showAd(action.scene);break;
-      case 'close-ad':case 'sim-close':if(!native?.nativeOverlay)ads.cancel();break;
+      case 'close-ad':case 'sim-close':ads.cancel();break;
       case 'sim-complete':simulator?.choose('complete');break;
       case 'sim-fail':simulator?.choose('fail');break;
       case 'abandon':{
@@ -329,7 +345,7 @@ function startGame(host:WxPlatform) {
         break;
       }
       case 'back':
-        if(screen==='advert'){if(!native?.nativeOverlay)ads.cancel();break;}
+        if(screen==='advert'){ads.cancel();break;}
         if(screen==='exit-confirm'){screen='play';break;}
         if(screen==='rescue')break;
         if(['get-tool','energy','rewards','settings','rules'].includes(screen)){screen=modalBase;requestedTool=undefined;break;}

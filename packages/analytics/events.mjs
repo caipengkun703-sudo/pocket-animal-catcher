@@ -19,7 +19,7 @@ const fields = {
   tool_use:{tool}, level_fail:{rescueOffered:bool, revives:int}, revive:{revives:int},
   challenge_settled:{result:oneOf('won','lost','exited'),elapsedMs:int}, client_error:{kind:oneOf('script','promise','resource')},
   level_win:{usedTools:bool, revives:int}, animal_unlock:{animalId:key},
-  reward_video:{scene:ad.scene,provider:oneOf('platform','simulated'),phase:oneOf('exposure','click','request','loaded','playing','completed','closed','load-failed','play-failed','unavailable','rewarded','rescue-won','rescue-lost','rescue-exited'),requestId:key},
+  reward_video:{scene:ad.scene,provider:oneOf('platform','simulated'),phase:oneOf('exposure','click','request','loaded','playing','completed','closed','load-failed','play-failed','unavailable','error','rewarded','rescue-won','rescue-lost','rescue-exited'),requestId:key},
   ad_start:ad, ad_complete:ad, ad_cancel:ad, ad_fail:adsFailed,
   energy_spend:energy, energy_recover:energy
 };
@@ -31,6 +31,20 @@ export function eventData(type, params = {}, session = null) {
   for (const [name, validate] of Object.entries(schema)) {
     if (!validate(params[name])) throw Error('行为参数无效 '+name);
     selected[name] = Array.isArray(params[name]) ? params[name].slice() : params[name];
+  }
+  if(type==='reward_video'){
+    const optional={
+      adUnitId:value=>typeof value==='string'&&/^adunit-[a-zA-Z0-9_-]{1,80}$/.test(value),
+      environment:oneOf('develop','trial','release','simulated','unknown'),
+      errorKind:oneOf('no-fill','network','sdk','timeout','transaction'),
+      errorPhase:oneOf('load','show','playback','settlement'),
+      errorCode:value=>Number.isSafeInteger(value)
+    };
+    for(const [field,validate] of Object.entries(optional)){
+      if(params[field]===undefined)continue;
+      if(!validate(params[field]))throw Error('行为参数无效 '+field);
+      selected[field]=params[field];
+    }
   }
   const sessionId = session?.id ?? session?.sessionId ?? null;
   const levelId = session?.levelId ?? null;

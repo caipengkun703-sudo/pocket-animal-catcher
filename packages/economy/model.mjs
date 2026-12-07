@@ -40,6 +40,8 @@ export function assertEconomy(s){
   const adCounts={};
   for(const [id,v] of Object.entries(s.ads)){
     ensure(keyValid(id)&&record(v)&&v.id===id&&SCENES.includes(v.scene)&&['loading','playing','completed','closed','load-failed','play-failed'].includes(v.state)&&timestamp(v.at)&&v.at<=s.clock&&validDay(v.day)&&typeof v.claimed==='boolean','广告奖励记录无效');
+    if(v.adUnitId!==undefined)ensure(v.provider==='platform'&&typeof v.adUnitId==='string'&&/^adunit-[a-zA-Z0-9_-]{1,80}$/.test(v.adUnitId),'广告位配置无效');
+    if(v.environment!==undefined)ensure(['develop','trial','release','simulated','unknown'].includes(v.environment),'广告运行环境无效');
     ensure(v.scene==='revive'?keyValid(v.sessionId)&&integer(v.sessionRevision)&&!!s.sessions[v.sessionId]:v.sessionId===null&&v.sessionRevision===null,'广告关联会话无效');
     if(v.claimed){ensure(v.state==='completed'&&timestamp(v.claimedAt)&&v.claimedAt<=s.clock&&ledgerIds.has(id),'广告奖励记录与流水不一致');if(v.scene==='energy')adCounts[v.day]=(adCounts[v.day]??0)+1;}
   }
@@ -95,7 +97,8 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
   };
   const claimAd=ad=>{
     ensure(ad,'广告流水不存在');if(ad.claimed)return {alreadyClaimed:true};
-    ensure(ad.state==='completed','只有完整观看才能领取奖励');let claimResult={};
+    ensure(ad.state==='completed','只有完整观看才能领取奖励');
+    ensure(config.simulatedAds||ad.provider==='platform','测试广告已关闭');let claimResult={};
     if(ad.scene==='energy'){
       ensure(day===ad.day&&day>=Math.max(0,...Object.keys(s.adDays).map(Number)),'广告跨日或日期回退，请重试');ensure((s.adDays[day]??0)<config.energy.adDailyLimit,'今日体力广告额度已用完');
       reward(s,config,{energy:config.energy.adAmount},ad.id,'ad-energy',effective);s.adDays[day]=(s.adDays[day]??0)+1;
@@ -155,7 +158,10 @@ export function reduceEconomy(source,action,{config=DEFAULT_CONFIG,library,playe
       ensure(action.provider==='platform'||config.simulatedAds,'测试广告已关闭');ensure(SCENES.includes(action.scene)&&keyValid(action.id)&&!s.ads[action.id],'广告场景或流水ID无效');
       if(action.scene==='energy'){ensure(s.energy.value<config.energy.maximum,'体力已满');ensure(day>=Math.max(0,...Object.keys(s.adDays).map(Number)),'本地日期回退，广告额度暂停');ensure((s.adDays[day]??0)<config.energy.adDailyLimit,'今日广告补充体力次数已用完');}
       let v;if(action.scene==='revive'){v=active();ensure(v.status==='rescue-pending'&&v.revives<v.reviveLimit,'本局无法再次复活');planRescue(runtimeFor(v.level),v.runtime);}
-      s.ads[action.id]={id:action.id,scene:action.scene,challengeId:action.sessionId??null,provider:action.provider==='platform'?'platform':'simulated',state:'loading',at:effective,day,sessionId:v?.id??null,sessionRevision:v?.revision??null,claimed:false};result={receipt:copy(s.ads[action.id])};break;
+      const receipt={id:action.id,scene:action.scene,challengeId:action.sessionId??null,provider:action.provider==='platform'?'platform':'simulated',state:'loading',at:effective,day,sessionId:v?.id??null,sessionRevision:v?.revision??null,claimed:false};
+      if(action.adUnitId!==undefined)receipt.adUnitId=action.adUnitId;
+      if(action.environment!==undefined)receipt.environment=action.environment;
+      s.ads[action.id]=receipt;result={receipt:copy(receipt)};break;
     }
     case 'ad-state': {
       const ad=s.ads[action.id];ensure(ad,'广告流水不存在');

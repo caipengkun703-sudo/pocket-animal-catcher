@@ -1,92 +1,173 @@
 import type {RewardAdapter,Terminal} from '../../packages/economy/ad-service.mjs';
 
 export type VideoUnits=Readonly<Record<string,string>>;
-type VideoError={errCode?:number};
+export interface NativeVideoFailure {
+  kind:'no-fill'|'network'|'sdk'|'timeout';
+  code?:number;
+  phase:'load'|'show'|'playback';
+}
 type Closed={isEnded?:boolean}|undefined;
+type Loaded={useFallbackSharePage?:boolean}|undefined;
+type VideoError={errCode?:number;errMsg?:string;message?:string};
 interface Video {
-  load():Promise<void>;show():Promise<void>;destroy():void;
-  onError(cb:(e:VideoError)=>void):void;offError(cb:(e:VideoError)=>void):void;
-  onClose(cb:(e:Closed)=>void):void;offClose(cb:(e:Closed)=>void):void;
+  load():Promise<void>;
+  show():Promise<void>;
+  destroy():void;
+  onError(cb:(e:VideoError)=>void):void;
+  offError(cb:(e:VideoError)=>void):void;
+  onClose(cb:(e:Closed)=>void):void;
+  offClose(cb:(e:Closed)=>void):void;
+  onLoad?(cb:(e:Loaded)=>void):void;
+  offLoad?(cb:(e:Loaded)=>void):void;
 }
 export interface VideoHost {
   getAppBaseInfo?():{SDKVersion?:string};
   getSystemInfoSync?():{SDKVersion?:string};
-  createRewardedVideoAd?(opts:{adUnitId:string;multiton:true}):Video;
+  createRewardedVideoAd?(opts:{adUnitId:string;multiton:true;disableFallbackSharePage?:true}):Video;
 }
 const unavailable='暂无可用视频，请稍后再试。';
 const failed='视频加载失败，请稍后重试。';
+const timedOut=Symbol('ad-timeout');
 
-export function wechatVideo(host:VideoHost,units:VideoUnits,loaded:(scene:string,id:string)=>void=()=>{}){
-  let supported=false;
+function sdkVersion(host:VideoHost){
   try{
-    const version=host.getAppBaseInfo?.().SDKVersion??host.getSystemInfoSync?.().SDKVersion??'';
-    const [major,minor]=version.split('.').map(Number);
-    supported=!!host.createRewardedVideoAd&&(major>2||major===2&&minor>=8);
-  }catch{/* Unsupported hosts can still play. */}
-  let message=failed;
-  let prepared:ReturnType<typeof prepare>|null=null;
-  let active=false,opening=false;
-  function prepare(scene:string){
-    const video=host.createRewardedVideoAd!({adUnitId:units[scene],multiton:true});
-    let lastError:VideoError|undefined;
-    let disposed=false;
-    let rejectLoad!:(error:unknown)=>void;
-    let playbackError:((e:VideoError)=>void)|undefined;
-    const sdkError=new Promise<never>((_,reject)=>{rejectLoad=reject;});
-    const onError=(e:VideoError)=>{lastError=e;rejectLoad(e);playbackError?.(e);};
+    const value=host.getAppBaseInfo?.().SDKVersion;
+    if(value)return value;
+  }catch{/* Older libraries can still report their version through system info. */}
+  try{return host.getSystemInfoSync?.().SDKVersion??'';}catch{return '';}
+}
+
+function classify(reason:unknown,phase:NativeVideoFailure['phase']):NativeVideoFailure{
+  const error=reason as VideoError|undefined;
+  const code=typeof error?.errCode==='number'&&Number.isSafeInteger(error.errCode)?error.errCode:undefined;
+  const message=error?.errMsg??error?.message??'';
+  let kind:NativeVideoFailure['kind']='sdk';
+  if(code===1004)kind='no-fill';
+  else if(reason===timedOut)kind='timeout';
+  else if(/network|offline|disconnect|断网|网络/i.test(message))kind='network';
+  return code===undefined?{kind,phase}:{kind,code,phase};
+}
+
+function cleanup(fn:()=>void){
+  try{fn();}catch{/* A released native object may reject listener cleanup. */}
+}
+
+function prepareVideo(video:Video,scene:string){
+  let errorState:{reason:unknown}|null=null;
+  let disposed=false;
+  let rejectLoad!:(reason:unknown)=>void;
+  let playbackError:((reason:unknown)=>void)|undefined;
+  const sdkError=new Promise<never>((_,reject)=>{rejectLoad=reject;});
+  const onError=(reason:unknown)=>{
+    if(disposed||errorState)return;
+    errorState={reason};rejectLoad(reason);playbackError?.(reason);
+  };
+  const onLoad=(event:Loaded)=>{
+    if(event?.useFallbackSharePage===true)onError({errCode:1004});
+  };
+  const timer=setTimeout(()=>onError(timedOut),15000);
+  const ready=Promise.race([sdkError,Promise.resolve().then(()=>{
+    if(disposed||errorState)throw errorState?.reason??Error('released');
+    return video.load();
+  })]).finally(()=>clearTimeout(timer));
+  // A speculative preload can reject before the player's explicit watch request.
+  void ready.catch(()=>{});
+  function dispose(){
+    if(disposed)return;
+    disposed=true;playbackError=undefined;clearTimeout(timer);rejectLoad(Error('released'));
+    cleanup(()=>video.offError(onError));
+    cleanup(()=>video.offLoad?.(onLoad));
+    cleanup(()=>video.destroy());
+  }
+  try{
     video.onError(onError);
-    const timer=setTimeout(()=>rejectLoad(Error('load timeout')),15000);
-    const ready=Promise.race([sdkError,Promise.resolve().then(()=>{if(disposed)throw Error('released');return video.load();})]).finally(()=>clearTimeout(timer));
-    void ready.catch(()=>{}); // Preload failures are handled when the user requests playback.
-    return {video,scene,ready,watch:(listener:(e:VideoError)=>void)=>{playbackError=listener;if(lastError)listener(lastError);},
-      dispose(){disposed=true;clearTimeout(timer);rejectLoad(Error('released'));video.offError(onError);video.destroy();}};
+    video.onLoad?.(onLoad);
+  }catch(reason){dispose();throw reason;}
+  return {video,scene,ready,dispose,watch(listener:(reason:unknown)=>void){
+    playbackError=listener;if(errorState)listener(errorState.reason);
+  }};
+}
+
+export function wechatVideo(host:VideoHost,units:VideoUnits,
+  loaded:(scene:string,id:string)=>void=()=>{},
+  onFailure:(scene:string,id:string,detail:NativeVideoFailure)=>void=()=>{}){
+  const [major,minor,patch]=sdkVersion(host).split('.').map(Number);
+  const supported=typeof host.createRewardedVideoAd==='function'&&(major>2||major===2&&minor>=8);
+  const hasShareFallback=major>3||major===3&&(minor>7||minor===7&&patch>=7);
+  let message=failed;
+  let prepared:ReturnType<typeof prepareVideo>|null=null;
+  let active=false,opening=false;
+  function release(){
+    const previous=prepared;prepared=null;previous?.dispose();
   }
-  function release(){const old=prepared;prepared=null;try{old?.dispose();}catch{/* Stale native instance. */}}
-  function preload(scene:string){
-    if(active||!supported||!units[scene]||prepared?.scene===scene)return;
+  function prepare(scene:string){
+    if(prepared?.scene===scene)return prepared;
     release();
-    try{prepared=prepare(scene);}catch{release();}
+    // From 3.7.7 the SDK may substitute a share page for a no-fill error by default.
+    const video=host.createRewardedVideoAd!({adUnitId:units[scene],multiton:true,
+      ...(hasShareFallback?{disableFallbackSharePage:true as const}:{})});
+    prepared=prepareVideo(video,scene);
+    return prepared;
   }
-  const adapter:RewardAdapter={
-    kind:'platform',unavailable:scene=>supported&&units[scene]?undefined:unavailable,
+  function unavailableFor(scene:string){
+    return supported&&Object.prototype.hasOwnProperty.call(units,scene)&&units[scene]?undefined:unavailable;
+  }
+  function preload(scene:string){
+    if(active||unavailableFor(scene))return;
+    try{prepare(scene);}catch{/* An explicit watch can try again and receives its own result. */}
+  }
+  const adapter:RewardAdapter={kind:'platform',unavailable:unavailableFor,
     async play({scene,rewardId,signal,onState}){
-      if(active||!supported||!units[scene])return 'load-failed';
-      preload(scene);const current=prepared;
-      if(!current)return 'load-failed';
+      if(active||unavailableFor(scene))return 'load-failed';
       active=true;message=failed;
-      const {video}=current;
-      let done=false,confirmed=false,called=false,closed:{value:Closed}|null=null;
+      let done=false,showCalled=false,shown=false,confirmed=false,closed:{value:Closed}|null=null;
       let watchdog:ReturnType<typeof setTimeout>|undefined;
       let finish!:(s:Terminal)=>void;
-      const terminal=new Promise<Terminal>(resolve=>{finish=s=>{if(!done){done=true;resolve(s);}};});
+      const terminal=new Promise<Terminal>(resolve=>{
+        finish=s=>{if(!done){done=true;resolve(s);}};
+      });
       const cancel=()=>finish('closed');
-      const error=(e:VideoError)=>{message=e?.errCode===1004?unavailable:failed;finish(called?'play-failed':'load-failed');};
-      const onClose=(e:Closed)=>{
-        if(!called||closed||done)return;
-        closed={value:e};
-        if(confirmed)finish(e?.isEnded===true?'completed':'closed');
+      const error=(reason:unknown)=>{
+        if(done)return;
+        const detail=classify(reason,shown?'playback':showCalled?'show':'load');
+        message=detail.kind==='no-fill'?unavailable:failed;
+        finish(showCalled?'play-failed':'load-failed');
+        try{onFailure(scene,rewardId,detail);}catch{/* Telemetry cannot change the terminal state. */}
       };
+      const onClose=(event:Closed)=>{
+        if(!showCalled||closed||done)return;
+        closed={value:event};
+        if(confirmed)finish(event?.isEnded===true?'completed':'closed');
+      };
+      let video:Video|undefined;
       try{
         signal.addEventListener('abort',cancel);
-        current.watch(error);video.onClose(onClose);
-        if(signal.aborted)cancel();
+        if(signal.aborted){cancel();return await terminal;}
+        const current=prepare(scene);
+        video=current.video;
+        current.watch(error);
+        video.onClose(onClose);
         void current.ready.then(async()=>{
           if(done)return;
-          loaded(scene,rewardId);
-          called=true;opening=true;
-          watchdog=setTimeout(()=>error({}),20000);
-          await video.show();
-          clearTimeout(watchdog);
+          try{loaded(scene,rewardId);}catch{/* Playback is independent of local telemetry. */}
+          showCalled=true;opening=true;
+          watchdog=setTimeout(()=>error(timedOut),20000);
+          await current.video.show();clearTimeout(watchdog);
           if(done)return;
+          shown=true;
           await onState('playing');
           if(done)return;
           confirmed=true;
           if(closed)finish(closed.value?.isEnded===true?'completed':'closed');
         }).catch(error);
         return await terminal;
+      }catch(reason){
+        error(reason);
+        return await terminal;
       }finally{
         signal.removeEventListener('abort',cancel);clearTimeout(watchdog);
-        try{video.offClose(onClose);}finally{release();active=false;opening=false;}
+        cleanup(()=>video?.offClose(onClose));
+        release();active=false;opening=false;
       }
     }
   };

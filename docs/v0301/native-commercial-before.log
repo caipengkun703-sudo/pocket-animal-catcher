@@ -1,0 +1,163 @@
+✖ 无填充分享页自 3.7.7 起显式禁用，旧多实例基础库正常加载 (3.7216ms)
+✖ 平台报告兜底分享时按无填充处理，完整关闭事件不能授奖 (0.8236ms)
+✖ 共用道具位的前一个关闭和错误回调无法完成后一请求或更改其提示 (2.2927ms)
+✖ SDK 同时返回 promise 和事件错误只记录一次，可重新选择其他场景 (2.015ms)
+✖ 创建广告组件异常按当前请求记录一次且不尝试显示 (0.3151ms)
+✖ 关闭时只接受布尔真，缺失参数或展示失败均不能确认完整观看 (3.4245ms)
+✔ 取消未确认的原生遮罩后可恢复操作，迟到 SDK 事件被丢弃 (0.9777ms)
+✖ 清理监听器抛错仍销毁对象，已获确认的结果可正常结算 (0.7482ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.1834
+
+✖ failing tests:
+
+test at tests\wechat-commercial-video.test.mjs:31:1
+✖ 无填充分享页自 3.7.7 起显式禁用，旧多实例基础库正常加载 (3.7216ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:37:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wechat-commercial-video.test.mjs:42:1
+✖ 平台报告兜底分享时按无填充处理，完整关闭事件不能授奖 (0.8236ms)
+  TypeError [Error]: f.instances[0].loaded is not a function
+      at TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:44:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\wechat-commercial-video.test.mjs:50:1
+✖ 共用道具位的前一个关闭和错误回调无法完成后一请求或更改其提示 (2.2927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '暂无可用视频，请稍后再试。'
+  - '视频加载失败，请稍后重试。'
+  
+      at TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:58:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂无可用视频，请稍后再试。',
+    expected: '视频加载失败，请稍后重试。',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wechat-commercial-video.test.mjs:63:1
+✖ SDK 同时返回 promise 和事件错误只记录一次，可重新选择其他场景 (2.015ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'energy',
+  -     'e1',
+  -     {
+  -       code: 1000,
+  -       kind: 'network',
+  -       phase: 'load'
+  -     }
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:69:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'energy', 'e1', [Object] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wechat-commercial-video.test.mjs:74:1
+✖ 创建广告组件异常按当前请求记录一次且不尝试显示 (0.3151ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'undo',
+  -     'u3',
+  -     {
+  -       code: 1002,
+  -       kind: 'sdk',
+  -       phase: 'load'
+  -     }
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:77:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'undo', 'u3', [Object] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wechat-commercial-video.test.mjs:80:1
+✖ 关闭时只接受布尔真，缺失参数或展示失败均不能确认完整观看 (3.4245ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'net',
+  -     'n3',
+  -     {
+  -       code: 1003,
+  -       kind: 'sdk',
+  -       phase: 'show'
+  -     }
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:87:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'net', 'n3', [Object] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wechat-commercial-video.test.mjs:97:1
+✖ 清理监听器抛错仍销毁对象，已获确认的结果可正常结算 (0.7482ms)
+  Error: native callback already removed
+      at sdk.offClose (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:99:27)
+      at Object.play (data:text/javascript;base64,Ly8gd2VjaGF0LW1pbmlnYW1lL3NyYy93ZWNoYXQtdmlkZW8udHMKdmFyIHVuYXZhaWxhYmxlID0gIlx1NjY4Mlx1NjVFMFx1NTNFRlx1NzUyOFx1ODlDNlx1OTg5MVx1RkYwQ1x1OEJGN1x1N0EwRFx1NTQwRVx1NTE4RFx1OEJENVx1MzAwMiI7CnZhciBmYWlsZWQgPSAiXHU4OUM2XHU5ODkxXHU1MkEwXHU4RjdEXHU1OTMxXHU4RDI1XHVGRjBDXHU4QkY3XHU3QTBEXHU1NDBFXHU5MUNEXHU4QkQ1XHUzMDAyIjsKZnVuY3Rpb24gd2VjaGF0VmlkZW8oaG9zdCwgdW5pdHMsIGxvYWRlZCA9ICgpID0+IHsKfSkgewogIGxldCBzdXBwb3J0ZWQgPSBmYWxzZTsKICB0cnkgewogICAgY29uc3QgdmVyc2lvbiA9IGhvc3QuZ2V0QXBwQmFzZUluZm8/LigpLlNES1ZlcnNpb24gPz8gaG9zdC5nZXRTeXN0ZW1JbmZvU3luYz8uKCkuU0RLVmVyc2lvbiA/PyAiIjsKICAgIGNvbnN0IFttYWpvciwgbWlub3JdID0gdmVyc2lvbi5zcGxpdCgiLiIpLm1hcChOdW1iZXIpOwogICAgc3VwcG9ydGVkID0gISFob3N0LmNyZWF0ZVJld2FyZGVkVmlkZW9BZCAmJiAobWFqb3IgPiAyIHx8IG1ham9yID09PSAyICYmIG1pbm9yID49IDgpOwogIH0gY2F0Y2ggewogIH0KICBsZXQgbWVzc2FnZSA9IGZhaWxlZDsKICBsZXQgcHJlcGFyZWQgPSBudWxsOwogIGxldCBhY3RpdmUgPSBmYWxzZSwgb3BlbmluZyA9IGZhbHNlOwogIGZ1bmN0aW9uIHByZXBhcmUoc2NlbmUpIHsKICAgIGNvbnN0IHZpZGVvID0gaG9zdC5jcmVhdGVSZXdhcmRlZFZpZGVvQWQoeyBhZFVuaXRJZDogdW5pdHNbc2NlbmVdLCBtdWx0aXRvbjogdHJ1ZSB9KTsKICAgIGxldCBsYXN0RXJyb3I7CiAgICBsZXQgZGlzcG9zZWQgPSBmYWxzZTsKICAgIGxldCByZWplY3RMb2FkOwogICAgbGV0IHBsYXliYWNrRXJyb3I7CiAgICBjb25zdCBzZGtFcnJvciA9IG5ldyBQcm9taXNlKChfLCByZWplY3QpID0+IHsKICAgICAgcmVqZWN0TG9hZCA9IHJlamVjdDsKICAgIH0pOwogICAgY29uc3Qgb25FcnJvciA9IChlKSA9PiB7CiAgICAgIGxhc3RFcnJvciA9IGU7CiAgICAgIHJlamVjdExvYWQoZSk7CiAgICAgIHBsYXliYWNrRXJyb3I/LihlKTsKICAgIH07CiAgICB2aWRlby5vbkVycm9yKG9uRXJyb3IpOwogICAgY29uc3QgdGltZXIgPSBzZXRUaW1lb3V0KCgpID0+IHJlamVjdExvYWQoRXJyb3IoImxvYWQgdGltZW91dCIpKSwgMTVlMyk7CiAgICBjb25zdCByZWFkeSA9IFByb21pc2UucmFjZShbc2RrRXJyb3IsIFByb21pc2UucmVzb2x2ZSgpLnRoZW4oKCkgPT4gewogICAgICBpZiAoZGlzcG9zZWQpIHRocm93IEVycm9yKCJyZWxlYXNlZCIpOwogICAgICByZXR1cm4gdmlkZW8ubG9hZCgpOwogICAgfSldKS5maW5hbGx5KCgpID0+IGNsZWFyVGltZW91dCh0aW1lcikpOwogICAgdm9pZCByZWFkeS5jYXRjaCgoKSA9PiB7CiAgICB9KTsKICAgIHJldHVybiB7CiAgICAgIHZpZGVvLAogICAgICBzY2VuZSwKICAgICAgcmVhZHksCiAgICAgIHdhdGNoOiAobGlzdGVuZXIpID0+IHsKICAgICAgICBwbGF5YmFja0Vycm9yID0gbGlzdGVuZXI7CiAgICAgICAgaWYgKGxhc3RFcnJvcikgbGlzdGVuZXIobGFzdEVycm9yKTsKICAgICAgfSwKICAgICAgZGlzcG9zZSgpIHsKICAgICAgICBkaXNwb3NlZCA9IHRydWU7CiAgICAgICAgY2xlYXJUaW1lb3V0KHRpbWVyKTsKICAgICAgICByZWplY3RMb2FkKEVycm9yKCJyZWxlYXNlZCIpKTsKICAgICAgICB2aWRlby5vZmZFcnJvcihvbkVycm9yKTsKICAgICAgICB2aWRlby5kZXN0cm95KCk7CiAgICAgIH0KICAgIH07CiAgfQogIGZ1bmN0aW9uIHJlbGVhc2UoKSB7CiAgICBjb25zdCBvbGQgPSBwcmVwYXJlZDsKICAgIHByZXBhcmVkID0gbnVsbDsKICAgIHRyeSB7CiAgICAgIG9sZD8uZGlzcG9zZSgpOwogICAgfSBjYXRjaCB7CiAgICB9CiAgfQogIGZ1bmN0aW9uIHByZWxvYWQoc2NlbmUpIHsKICAgIGlmIChhY3RpdmUgfHwgIXN1cHBvcnRlZCB8fCAhdW5pdHNbc2NlbmVdIHx8IHByZXBhcmVkPy5zY2VuZSA9PT0gc2NlbmUpIHJldHVybjsKICAgIHJlbGVhc2UoKTsKICAgIHRyeSB7CiAgICAgIHByZXBhcmVkID0gcHJlcGFyZShzY2VuZSk7CiAgICB9IGNhdGNoIHsKICAgICAgcmVsZWFzZSgpOwogICAgfQogIH0KICBjb25zdCBhZGFwdGVyID0gewogICAga2luZDogInBsYXRmb3JtIiwKICAgIHVuYXZhaWxhYmxlOiAoc2NlbmUpID0+IHN1cHBvcnRlZCAmJiB1bml0c1tzY2VuZV0gPyB2b2lkIDAgOiB1bmF2YWlsYWJsZSwKICAgIGFzeW5jIHBsYXkoeyBzY2VuZSwgcmV3YXJkSWQsIHNpZ25hbCwgb25TdGF0ZSB9KSB7CiAgICAgIGlmIChhY3RpdmUgfHwgIXN1cHBvcnRlZCB8fCAhdW5pdHNbc2NlbmVdKSByZXR1cm4gImxvYWQtZmFpbGVkIjsKICAgICAgcHJlbG9hZChzY2VuZSk7CiAgICAgIGNvbnN0IGN1cnJlbnQgPSBwcmVwYXJlZDsKICAgICAgaWYgKCFjdXJyZW50KSByZXR1cm4gImxvYWQtZmFpbGVkIjsKICAgICAgYWN0aXZlID0gdHJ1ZTsKICAgICAgbWVzc2FnZSA9IGZhaWxlZDsKICAgICAgY29uc3QgeyB2aWRlbyB9ID0gY3VycmVudDsKICAgICAgbGV0IGRvbmUgPSBmYWxzZSwgY29uZmlybWVkID0gZmFsc2UsIGNhbGxlZCA9IGZhbHNlLCBjbG9zZWQgPSBudWxsOwogICAgICBsZXQgd2F0Y2hkb2c7CiAgICAgIGxldCBmaW5pc2g7CiAgICAgIGNvbnN0IHRlcm1pbmFsID0gbmV3IFByb21pc2UoKHJlc29sdmUpID0+IHsKICAgICAgICBmaW5pc2ggPSAocykgPT4gewogICAgICAgICAgaWYgKCFkb25lKSB7CiAgICAgICAgICAgIGRvbmUgPSB0cnVlOwogICAgICAgICAgICByZXNvbHZlKHMpOwogICAgICAgICAgfQogICAgICAgIH07CiAgICAgIH0pOwogICAgICBjb25zdCBjYW5jZWwgPSAoKSA9PiBmaW5pc2goImNsb3NlZCIpOwogICAgICBjb25zdCBlcnJvciA9IChlKSA9PiB7CiAgICAgICAgbWVzc2FnZSA9IGU/LmVyckNvZGUgPT09IDEwMDQgPyB1bmF2YWlsYWJsZSA6IGZhaWxlZDsKICAgICAgICBmaW5pc2goY2FsbGVkID8gInBsYXktZmFpbGVkIiA6ICJsb2FkLWZhaWxlZCIpOwogICAgICB9OwogICAgICBjb25zdCBvbkNsb3NlID0gKGUpID0+IHsKICAgICAgICBpZiAoIWNhbGxlZCB8fCBjbG9zZWQgfHwgZG9uZSkgcmV0dXJuOwogICAgICAgIGNsb3NlZCA9IHsgdmFsdWU6IGUgfTsKICAgICAgICBpZiAoY29uZmlybWVkKSBmaW5pc2goZT8uaXNFbmRlZCA9PT0gdHJ1ZSA/ICJjb21wbGV0ZWQiIDogImNsb3NlZCIpOwogICAgICB9OwogICAgICB0cnkgewogICAgICAgIHNpZ25hbC5hZGRFdmVudExpc3RlbmVyKCJhYm9ydCIsIGNhbmNlbCk7CiAgICAgICAgY3VycmVudC53YXRjaChlcnJvcik7CiAgICAgICAgdmlkZW8ub25DbG9zZShvbkNsb3NlKTsKICAgICAgICBpZiAoc2lnbmFsLmFib3J0ZWQpIGNhbmNlbCgpOwogICAgICAgIHZvaWQgY3VycmVudC5yZWFkeS50aGVuKGFzeW5jICgpID0+IHsKICAgICAgICAgIGlmIChkb25lKSByZXR1cm47CiAgICAgICAgICBsb2FkZWQoc2NlbmUsIHJld2FyZElkKTsKICAgICAgICAgIGNhbGxlZCA9IHRydWU7CiAgICAgICAgICBvcGVuaW5nID0gdHJ1ZTsKICAgICAgICAgIHdhdGNoZG9nID0gc2V0VGltZW91dCgoKSA9PiBlcnJvcih7fSksIDJlNCk7CiAgICAgICAgICBhd2FpdCB2aWRlby5zaG93KCk7CiAgICAgICAgICBjbGVhclRpbWVvdXQod2F0Y2hkb2cpOwogICAgICAgICAgaWYgKGRvbmUpIHJldHVybjsKICAgICAgICAgIGF3YWl0IG9uU3RhdGUoInBsYXlpbmciKTsKICAgICAgICAgIGlmIChkb25lKSByZXR1cm47CiAgICAgICAgICBjb25maXJtZWQgPSB0cnVlOwogICAgICAgICAgaWYgKGNsb3NlZCkgZmluaXNoKGNsb3NlZC52YWx1ZT8uaXNFbmRlZCA9PT0gdHJ1ZSA/ICJjb21wbGV0ZWQiIDogImNsb3NlZCIpOwogICAgICAgIH0pLmNhdGNoKGVycm9yKTsKICAgICAgICByZXR1cm4gYXdhaXQgdGVybWluYWw7CiAgICAgIH0gZmluYWxseSB7CiAgICAgICAgc2lnbmFsLnJlbW92ZUV2ZW50TGlzdGVuZXIoImFib3J0IiwgY2FuY2VsKTsKICAgICAgICBjbGVhclRpbWVvdXQod2F0Y2hkb2cpOwogICAgICAgIHRyeSB7CiAgICAgICAgICB2aWRlby5vZmZDbG9zZShvbkNsb3NlKTsKICAgICAgICB9IGZpbmFsbHkgewogICAgICAgICAgcmVsZWFzZSgpOwogICAgICAgICAgYWN0aXZlID0gZmFsc2U7CiAgICAgICAgICBvcGVuaW5nID0gZmFsc2U7CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfTsKICByZXR1cm4geyBhZGFwdGVyLCBwcmVsb2FkLCBkaXNjYXJkKCkgewogICAgaWYgKCFhY3RpdmUpIHJlbGVhc2UoKTsKICB9LCBnZXQgbmF0aXZlT3ZlcmxheSgpIHsKICAgIHJldHVybiBvcGVuaW5nOwogIH0sIGdldCBmYWlsdXJlKCkgewogICAgcmV0dXJuIG1lc3NhZ2U7CiAgfSB9Owp9CmV4cG9ydCB7CiAgd2VjaGF0VmlkZW8KfTsK:128:17)
+      at async TestContext.<anonymous> (file:///C:/Users/10651/.codex/worktrees/v0301-ad/pocket-animal-catcher/tests/wechat-commercial-video.test.mjs:102:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

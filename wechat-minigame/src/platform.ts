@@ -8,6 +8,7 @@ export interface Touches {touches:TouchPoint[];changedTouches:TouchPoint[]}
 import type {VideoHost} from './wechat-video';
 import type {GameClubHost} from './game-club';
 export interface WxPlatform extends VideoHost, GameClubHost {
+  getAccountInfoSync?():{miniProgram?:{envVersion?:string}};
   setClipboardData?(options:{data:string;success?:()=>void;fail?:()=>void}):void;
   createCanvas(): HTMLCanvasElement;
   createOffscreenCanvas?(options:{type:'2d';width:number;height:number}):HTMLCanvasElement;

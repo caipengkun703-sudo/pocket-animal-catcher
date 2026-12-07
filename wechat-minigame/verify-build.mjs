@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readdir,readFile} from 'node:fs/promises';
 import {join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {productionAdUnits} from './production-ads.mjs';
 import {artPackage,prepareOfficialContent} from './build.mjs';
 import {readOfficialEntries} from '../scripts/v0300/stage2-content.mjs';
 import {packStage} from './packed-level.mjs';
@@ -34,6 +35,10 @@ const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
 assert.doesNotMatch(script,/\bwx\.(?:request|connectSocket|uploadFile|downloadFile)\s*\(/);
 assert.doesNotMatch(script,/跳过教学|重新体验教学|animal-catcher-tutorial-v1|T05 绑定/,'正式小游戏不得载入历史教学');
+const productionUnits = await productionAdUnits();
+for (const id of new Set(Object.values(productionUnits))) assert.ok(script.includes(id),'正式包缺少配置的激励视频广告位');
+assert.ok(script.includes('createRewardedVideoAd'));
+assert.doesNotMatch(script,/create(?:BannerAd|InterstitialAd|SplashAd)|setEnableDebug\(\{enableDebug:true/);
 assert.doesNotMatch(script,/vconsole|模拟失败|仅供开发验收|test-0262:|zoo-stage2-review:|任意关卡解锁|自动通关/i);
 for(const [path,original] of images)assert.equal(sha(await read(path)),sha(await packGalleryPng(original)));
 const galleryBytes=(await Promise.all([...images.keys()].map(async p=>(await read(p)).length))).reduce((a,b)=>a+b,0);
@@ -50,6 +55,7 @@ for(const path of actual){
 const main=groups.get('main'),total=[...groups.values()].reduce((sum,n)=>sum+n,0);
 assert.ok(main<=4*1024*1024 && total<=30*1024*1024);
 const report={
+  rewardedVideo:{mode:'wechat',configuredScenes:Object.keys(productionUnits),placementCount:new Set(Object.values(productionUnits)).size},
   gameJsSha256:sha(script),gameJsBytes:Buffer.byteLength(script),mainPackageBytesIncludingProjectConfig:main,
   buildBytesIncludingProjectConfig:total,files:actual.length,configuredAppId:Boolean(config.appid),
   gallery:{files:images.size,bytes:galleryBytes,sourceBytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Losslessly repacked 512 x 512 PNG'},

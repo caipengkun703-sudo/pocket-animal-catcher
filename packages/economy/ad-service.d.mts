@@ -11,4 +11,4 @@ export interface RewardAdapter {
 }
 export function createAdService(store:{dispatch(action:any):Promise<unknown>},adapter:RewardAdapter|null,platform?:{
   makeId?:()=>string; createController?:()=>{signal:RewardSignal;abort():void};
-}):{readonly busy:boolean; cancel():void; show(scene:string,session?:{id:string;revision:number}|null):Promise<{status:Terminal|'rewarded'|'unavailable';message?:string;error?:string;id?:string;update?:unknown}>};
+}):{readonly busy:boolean; cancel():void; show(scene:string,session?:{id:string;revision:number}|null,requestId?:string):Promise<{status:Terminal|'rewarded'|'unavailable';message?:string;error?:string;id?:string;update?:unknown}>};

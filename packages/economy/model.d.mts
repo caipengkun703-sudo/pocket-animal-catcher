@@ -9,7 +9,9 @@ export interface ChallengeRecord {
   started:boolean;chargeable:boolean;usedTools:boolean;revives:number;reviveLimit:number;
   createdAt:number;settledAt?:number;energyCharged?:number;runtime:RuntimeState;history:RuntimeState[];
 }
+export type AdEnvironment = 'develop'|'trial'|'release'|'simulated'|'unknown';
 export interface AdReceipt {
+  challengeId?:string|null;provider?:'platform'|'simulated';adUnitId?:string;environment?:AdEnvironment;
   id:string;scene:Tool|'energy'|'revive';sessionId:string|null;sessionRevision:number|null;
   state:'loading'|'playing'|'completed'|'closed'|'load-failed'|'play-failed';claimed:boolean;at:number;day:number;claimedAt?:number;
 }
