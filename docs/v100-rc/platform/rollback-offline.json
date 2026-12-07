@@ -1,0 +1,63 @@
+{
+  "baseline": "3c647e9a483120a1ccead21cc253faeec64bd706",
+  "environment": "Windows Node, offline fixture, no live SDK or live player",
+  "officialLevels": 125,
+  "scenarios": {
+    "oldProgressExtendedThenRestored": {
+      "initial": {
+        "energy": 4,
+        "inventory": {
+          "undo": 4,
+          "extra": 2,
+          "grab": 3,
+          "net": 3
+        },
+        "collection": 120,
+        "completed": 120,
+        "levelId": "zoo-022",
+        "id": "v0301-baseline-21",
+        "runtimeHash": "02200041e0e145544bca093e1150912aba7edc53ecfdd7bc7cc6c80a2a319f50"
+      },
+      "afterUsingExtra": {
+        "energy": 4,
+        "inventory": {
+          "undo": 4,
+          "extra": 1,
+          "grab": 3,
+          "net": 3
+        },
+        "collection": 120,
+        "completed": 120,
+        "levelId": "zoo-022",
+        "id": "v0301-baseline-21",
+        "runtimeHash": "cdad2868b1360b14eab9e75ae5c626cb47cbbce92bbf5f991babdb0242831b3d"
+      },
+      "rollback": {
+        "energy": 4,
+        "inventory": {
+          "undo": 4,
+          "extra": 1,
+          "grab": 3,
+          "net": 3
+        },
+        "collection": 120,
+        "completed": 120,
+        "levelId": "zoo-022",
+        "id": "v0301-baseline-21",
+        "runtimeHash": "cdad2868b1360b14eab9e75ae5c626cb47cbbce92bbf5f991babdb0242831b3d"
+      }
+    },
+    "confirmedBeforeClaim": {
+      "receiptClaimedOnce": true,
+      "inventoryAfterRollback": 1,
+      "inventoryAfterRestart": 1,
+      "boardPreserved": true
+    },
+    "claimedAndConsumed": {
+      "receiptClaimedOnce": true,
+      "inventoryAfterRollback": 0,
+      "inventoryAfterRestart": 0,
+      "boardPreserved": true
+    }
+  }
+}

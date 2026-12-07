@@ -153,6 +153,16 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   override get stats(){return this.playerStats;}
   override get resumable(){return !!this.challenge;}
   override get resumeLevelId(){return this.challenge?.levelId;}
+  protected override get spentExtra():boolean {
+    const id=this.challenge?.id;
+    return !!id&&this.economy.ledger.some(row=>row.sessionId===id&&row.kind==='tool-use'&&row.tool==='extra');
+  }
+  toolForTurn(tool:Tool,turn:{id:string;revision:number},freeSlots:number):ActionResult {
+    const active=this.challenge;
+    if(!active||active.id!==turn.id||active.revision!==turn.revision||
+      (active.status!=='playing'&&active.status!=='revived'))return rejected('道具已存入库存');
+    return this.tool(tool,freeSlots);
+  }
   protected override get history(){return this.challenge?.history;}
   getEnergy(){return energyView({clock:this.economy.clock,energy:this.economy.energy},this.config,this.now());}
   getMilestones(categoryId?:string){

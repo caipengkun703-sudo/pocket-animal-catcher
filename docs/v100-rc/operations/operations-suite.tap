@@ -1,0 +1,513 @@
+TAP version 13
+# Subtest: economy: new player receives configured energy and three of each tool exactly once
+ok 1 - economy: new player receives configured energy and three of each tool exactly once
+  ---
+  duration_ms: 4.1309
+  type: 'test'
+  ...
+# Subtest: economy: V0236 official tool stock migrates without resetting or another initial gift
+ok 2 - economy: V0236 official tool stock migrates without resetting or another initial gift
+  ---
+  duration_ms: 0.3941
+  type: 'test'
+  ...
+# Subtest: energy: entry and unstarted exit do not charge
+ok 3 - energy: entry and unstarted exit do not charge
+  ---
+  duration_ms: 2.0261
+  type: 'test'
+  ...
+# Subtest: energy: started exit charges exactly once despite repeated final callback
+ok 4 - energy: started exit charges exactly once despite repeated final callback
+  ---
+  duration_ms: 1.9952
+  type: 'test'
+  ...
+# Subtest: energy: natural and offline recovery use elapsed intervals and retain remainder
+ok 5 - energy: natural and offline recovery use elapsed intervals and retain remainder
+  ---
+  duration_ms: 1.4889
+  type: 'test'
+  ...
+# Subtest: energy: no banked full-energy time and no negative recovery on clock rollback
+ok 6 - energy: no banked full-energy time and no negative recovery on clock rollback
+  ---
+  duration_ms: 1.3077
+  type: 'test'
+  ...
+# Subtest: energy: zero blocks chargeable level but free/replayed/disabled-energy levels work
+ok 7 - energy: zero blocks chargeable level but free/replayed/disabled-energy levels work
+  ---
+  duration_ms: 1.7502
+  type: 'test'
+  ...
+# Subtest: energy: first five protection uses enabled ordering, snapshots eligibility
+ok 8 - energy: first five protection uses enabled ordering, snapshots eligibility
+  ---
+  duration_ms: 1.5811
+  type: 'test'
+  ...
+# Subtest: session: duplicate begin resumes the existing unique session
+ok 9 - session: duplicate begin resumes the existing unique session
+  ---
+  duration_ms: 0.9335
+  type: 'test'
+  ...
+# Subtest: session: success is engine-validated, no energy cost, atomic collection and idempotent settlement
+ok 10 - session: success is engine-validated, no energy cost, atomic collection and idempotent settlement
+  ---
+  duration_ms: 2.6977
+  type: 'test'
+  ...
+# Subtest: tools: successful checkpoint consumes once; invalid state and stale update consume nothing
+ok 11 - tools: successful checkpoint consumes once; invalid state and stale update consume nothing
+  ---
+  duration_ms: 1.2889
+  type: 'test'
+  ...
+# Subtest: retired daily rewards cannot be claimed by new players on any day
+ok 12 - retired daily rewards cannot be claimed by new players on any day
+  ---
+  duration_ms: 1.4278
+  type: 'test'
+  ...
+# Subtest: an eight-day legacy reward balance survives a clock rollback without another grant
+ok 13 - an eight-day legacy reward balance survives a clock rollback without another grant
+  ---
+  duration_ms: 1.5114
+  type: 'test'
+  ...
+# Subtest: milestone: counts unique animal IDs, blocks early and repeated claims, records badge
+ok 14 - milestone: counts unique animal IDs, blocks early and repeated claims, records badge
+  ---
+  duration_ms: 2.0503
+  type: 'test'
+  ...
+# Subtest: ads: completed viewing grants once with immutable reward ID
+ok 15 - ads: completed viewing grants once with immutable reward ID
+  ---
+  duration_ms: 0.9526
+  type: 'test'
+  ...
+# Subtest: ads: closed, load failure, play failure never reward
+ok 16 - ads: closed, load failure, play failure never reward
+  ---
+  duration_ms: 1.7908
+  type: 'test'
+  ...
+# Subtest: ads: skipping playing or unknown scene is rejected; disabled adapter cannot issue receipt
+ok 17 - ads: skipping playing or unknown scene is rejected; disabled adapter cannot issue receipt
+  ---
+  duration_ms: 0.9983
+  type: 'test'
+  ...
+# Subtest: ads: energy clamp, daily limit and cross-midnight receipt rejection
+ok 18 - ads: energy clamp, daily limit and cross-midnight receipt rejection
+  ---
+  duration_ms: 1.3994
+  type: 'test'
+  ...
+# Subtest: config: validates every configurable group and requires seven-day cycle
+ok 19 - config: validates every configurable group and requires seven-day cycle
+  ---
+  duration_ms: 0.4726
+  type: 'test'
+  ...
+# Subtest: store: inventory/config survive reopen; concurrent reward callbacks issue one reward
+ok 20 - store: inventory/config survive reopen; concurrent reward callbacks issue one reward
+  ---
+  duration_ms: 16.5578
+  type: 'test'
+  ...
+# Subtest: store: configuration compare-and-swap and invalid configuration rollback
+ok 21 - store: configuration compare-and-swap and invalid configuration rollback
+  ---
+  duration_ms: 2.4879
+  type: 'test'
+  ...
+# Subtest: store: version 1 database migrates without deleting operating player/collection/catalog
+ok 22 - store: version 1 database migrates without deleting operating player/collection/catalog
+  ---
+  duration_ms: 2.5101
+  type: 'test'
+  ...
+# Subtest: store: failed action rolls back all writes including clock and reward ledger
+ok 23 - store: failed action rolls back all writes including clock and reward ledger
+  ---
+  duration_ms: 2.1487
+  type: 'test'
+  ...
+# Subtest: ad service: adapter completed callback only rewards after persistent playing/completed transitions
+ok 24 - ad service: adapter completed callback only rewards after persistent playing/completed transitions
+  ---
+  duration_ms: 3.1935
+  type: 'test'
+  ...
+# Subtest: save validation: unknown schema and invalid inventory are not silently reset
+ok 25 - save validation: unknown schema and invalid inventory are not silently reset
+  ---
+  duration_ms: 0.1697
+  type: 'test'
+  ...
+# Subtest: old energy anchor restores zero to five in fifty minutes including offline time
+ok 26 - old energy anchor restores zero to five in fifty minutes including offline time
+  ---
+  duration_ms: 0.6079
+  type: 'test'
+  ...
+# Subtest: persisted legacy twenty-minute config migrates without replacing the anchor or operator settings
+ok 27 - persisted legacy twenty-minute config migrates without replacing the anchor or operator settings
+  ---
+  duration_ms: 2.5499
+  type: 'test'
+  ...
+# Subtest: 设备诊断区分收费与重玩，已通关数量 5
+ok 28 - 设备诊断区分收费与重玩，已通关数量 5
+  ---
+  duration_ms: 65.091
+  type: 'test'
+  ...
+# Subtest: 设备诊断区分收费与重玩，已通关数量 6
+ok 29 - 设备诊断区分收费与重玩，已通关数量 6
+  ---
+  duration_ms: 27.173
+  type: 'test'
+  ...
+# Subtest: 空和不可读的设备存档返回明确说明
+ok 30 - 空和不可读的设备存档返回明确说明
+  ---
+  duration_ms: 0.1754
+  type: 'test'
+  ...
+# Subtest: Home requests one official image button and leaves circle routing to WeChat
+ok 31 - Home requests one official image button and leaves circle routing to WeChat
+  ---
+  duration_ms: 1.8186
+  type: 'test'
+  ...
+# Subtest: A single button follows window changes while hidden and visible
+ok 32 - A single button follows window changes while hidden and visible
+  ---
+  duration_ms: 0.1879
+  type: 'test'
+  ...
+# Subtest: Missing or failing optional native capability leaves the game usable
+ok 33 - Missing or failing optional native capability leaves the game usable
+  ---
+  duration_ms: 0.3222
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 320×568
+ok 34 - Club, energy, book and settings fit the safe area at 320×568
+  ---
+  duration_ms: 0.3951
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 360×640
+ok 35 - Club, energy, book and settings fit the safe area at 360×640
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 375×667
+ok 36 - Club, energy, book and settings fit the safe area at 375×667
+  ---
+  duration_ms: 0.1058
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 390×844
+ok 37 - Club, energy, book and settings fit the safe area at 390×844
+  ---
+  duration_ms: 0.0889
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 393×852
+ok 38 - Club, energy, book and settings fit the safe area at 393×852
+  ---
+  duration_ms: 0.1197
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 430×932
+ok 39 - Club, energy, book and settings fit the safe area at 430×932
+  ---
+  duration_ms: 0.1226
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 844×390
+ok 40 - Club, energy, book and settings fit the safe area at 844×390
+  ---
+  duration_ms: 0.1866
+  type: 'test'
+  ...
+# Subtest: Club, energy, book and settings fit the safe area at 1024×1366
+ok 41 - Club, energy, book and settings fit the safe area at 1024×1366
+  ---
+  duration_ms: 0.0874
+  type: 'test'
+  ...
+# 微信音频 option 旧宿主不支持全局音频选项
+# Subtest: 存档 V2 主档和备用档各自独立读取，两个均损坏时保留原值
+ok 42 - 存档 V2 主档和备用档各自独立读取，两个均损坏时保留原值
+  ---
+  duration_ms: 10.441
+  type: 'test'
+  ...
+# Subtest: 旧 V1 存档有一个键类型损坏仍可迁移进行中的盘面及库存，原键保留
+ok 43 - 旧 V1 存档有一个键类型损坏仍可迁移进行中的盘面及库存，原键保留
+  ---
+  duration_ms: 13.21
+  type: 'test'
+  ...
+# Subtest: 分块快照在三个分块、备份指针、主指针的任一写入失败后都能重新打开上一有效盘面
+ok 44 - 分块快照在三个分块、备份指针、主指针的任一写入失败后都能重新打开上一有效盘面
+  ---
+  duration_ms: 23.2028
+  type: 'test'
+  ...
+# Subtest: 主指针已经持久化后宿主报告异常，已完成的道具广告仅发一次
+ok 45 - 主指针已经持久化后宿主报告异常，已完成的道具广告仅发一次
+  ---
+  duration_ms: 1.8748
+  type: 'test'
+  ...
+# Subtest: 三代分块轮转后仅保留最近两个完整版本，转小档后释放过期分块
+ok 46 - 三代分块轮转后仅保留最近两个完整版本，转小档后释放过期分块
+  ---
+  duration_ms: 6.2005
+  type: 'test'
+  ...
+# Subtest: 超出可恢复分块上限的写入在改动存储前明确拒绝
+ok 47 - 超出可恢复分块上限的写入在改动存储前明确拒绝
+  ---
+  duration_ms: 16.2098
+  type: 'test'
+  ...
+# Subtest: 广告、后台交叉暂停期间展示时间保持原帧，重复回调与恢复顺序不产生时间跳跃
+ok 48 - 广告、后台交叉暂停期间展示时间保持原帧，重复回调与恢复顺序不产生时间跳跃
+  ---
+  duration_ms: 0.2886
+  type: 'test'
+  ...
+# Subtest: 广告及系统中断各自保持音乐暂停，释放闲置音效不影响仍在播放的音乐
+ok 49 - 广告及系统中断各自保持音乐暂停，释放闲置音效不影响仍在播放的音乐
+  ---
+  duration_ms: 1.5369
+  type: 'test'
+  ...
+# 运营存档写入失败 wx-mxcuspl2-ldzqdrp5t8r-e [ 'checkpoint' ] quota
+# Subtest: 微信运营：V1活动棋盘、撤销历史、库存迁移一次且源档保留
+ok 50 - 微信运营：V1活动棋盘、撤销历史、库存迁移一次且源档保留
+  ---
+  duration_ms: 19.8718
+  type: 'test'
+  ...
+# Subtest: 微信运营：当前挑战仅在有效退出时扣一次，离线恢复、上限和倒计时引用正式配置
+ok 51 - 微信运营：当前挑战仅在有效退出时扣一次，离线恢复、上限和倒计时引用正式配置
+  ---
+  duration_ms: 5.667
+  type: 'test'
+  ...
+# Subtest: 微信运营：零体力拦截、前五关保护、免费重玩与关闭体力系统
+ok 52 - 微信运营：零体力拦截、前五关保护、免费重玩与关闭体力系统
+  ---
+  duration_ms: 12.9966
+  type: 'test'
+  ...
+# Subtest: 历史七日周期领取记录跨重启与日期回拨保留，新版不提供签到奖励
+ok 53 - 历史七日周期领取记录跨重启与日期回拨保留，新版不提供签到奖励
+  ---
+  duration_ms: 3.3195
+  type: 'test'
+  ...
+# Subtest: 微信运营：图鉴唯一动物计数，分分类按次领取，旧收藏保留
+ok 54 - 微信运营：图鉴唯一动物计数，分分类按次领取，旧收藏保留
+  ---
+  duration_ms: 2.0368
+  type: 'test'
+  ...
+# Subtest: 微信运营：四种道具和真实捕捉网像素，取消、无效操作、重复操作不扣库存
+ok 55 - 微信运营：四种道具和真实捕捉网像素，取消、无效操作、重复操作不扣库存
+  ---
+  duration_ms: 15.9936
+  type: 'test'
+  ...
+# Subtest: 微信运营：救援转移两个真实槽，双区并行、像素归属及复活通关结算
+ok 56 - 微信运营：救援转移两个真实槽，双区并行、像素归属及复活通关结算
+  ---
+  duration_ms: 14.6641
+  type: 'test'
+  ...
+# Subtest: 微信运营：待救援重启、拒绝广告后放弃、同一会话唯一最终扣费
+ok 57 - 微信运营：待救援重启、拒绝广告后放弃、同一会话唯一最终扣费
+  ---
+  duration_ms: 6.19
+  type: 'test'
+  ...
+# Subtest: 微信运营：广告完整观看后补充道具与体力，回调幂等，生产默认禁止模拟
+ok 58 - 微信运营：广告完整观看后补充道具与体力，回调幂等，生产默认禁止模拟
+  ---
+  duration_ms: 2.1366
+  type: 'test'
+  ...
+# Subtest: 微信运营：写入失败回滚棋盘及库存，主档损坏回退，双份损坏保留原件
+ok 59 - 微信运营：写入失败回滚棋盘及库存，主档损坏回退，双份损坏保留原件
+  ---
+  duration_ms: 4.7524
+  type: 'test'
+  ...
+# Subtest: 微信运营：已完整播放但奖励未提交时再启动只补发一次，未完成观看绝不补发
+ok 60 - 微信运营：已完整播放但奖励未提交时再启动只补发一次，未完成观看绝不补发
+  ---
+  duration_ms: 1.2471
+  type: 'test'
+  ...
+# 运营存档写入失败 wx-mxcuspmb-6u2h42oabz-l [ 'finish' ] 结算存档回读不符
+# 运营存档写入失败 wx-mxcuspmb-6u2h42oabz-l [ 'finish' ] 结算存档回读不符
+# Subtest: 微信运营：新旧存档分键且支持超过单键容量的分块记录，中途中断不破坏可恢复代际
+ok 61 - 微信运营：新旧存档分键且支持超过单键容量的分块记录，中途中断不破坏可恢复代际
+  ---
+  duration_ms: 21.3917
+  type: 'test'
+  ...
+# Subtest: 微信运营：体力广告第五次后限制、下一自然日恢复且不跨日期补领
+ok 62 - 微信运营：体力广告第五次后限制、下一自然日恢复且不跨日期补领
+  ---
+  duration_ms: 2.7778
+  type: 'test'
+  ...
+# Subtest: 微信运营：每个图鉴分类到25种可领徽章和四项道具，重启仍为已领取
+ok 63 - 微信运营：每个图鉴分类到25种可领徽章和四项道具，重启仍为已领取
+  ---
+  duration_ms: 1.9339
+  type: 'test'
+  ...
+# Subtest: rescue is persisted independently of presentation and a restarted session settles once
+ok 64 - rescue is persisted independently of presentation and a restarted session settles once
+  ---
+  duration_ms: 8.6882
+  type: 'test'
+  ...
+# Subtest: paid terminal move and debit survive immediate close without any animation callback
+ok 65 - paid terminal move and debit survive immediate close without any animation callback
+  ---
+  duration_ms: 3.2511
+  type: 'test'
+  ...
+# Subtest: a silently dropped or failed final save never publishes a false failure screen or double debit
+ok 66 - a silently dropped or failed final save never publishes a false failure screen or double debit
+  ---
+  duration_ms: 4.1923
+  type: 'test'
+  ...
+# Subtest: 收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 false
+ok 67 - 收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 false
+  ---
+  duration_ms: 4.5544
+  type: 'test'
+  ...
+# Subtest: 收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 true
+ok 68 - 收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 true
+  ---
+  duration_ms: 25.7964
+  type: 'test'
+  ...
+# 微信音频 create audio device unavailable
+# Subtest: 玩家首页与战斗循环同一份正式网页原曲；首次触摸和加载回调运行，快点不重新播放
+ok 69 - 玩家首页与战斗循环同一份正式网页原曲；首次触摸和加载回调运行，快点不重新播放
+  ---
+  duration_ms: 26.5268
+  type: 'test'
+  ...
+# Subtest: 未收到播放回调的请求可在下一次触摸重试；关闭音乐与微信中断不复播
+ok 70 - 未收到播放回调的请求可在下一次触摸重试；关闭音乐与微信中断不复播
+  ---
+  duration_ms: 0.4015
+  type: 'test'
+  ...
+# Subtest: 正式微信运行对没有振荡器的宿主播放17种本地音效变体，16毫秒内的五条吸附轨迹共用一次音效
+ok 71 - 正式微信运行对没有振荡器的宿主播放17种本地音效变体，16毫秒内的五条吸附轨迹共用一次音效
+  ---
+  duration_ms: 0.7391
+  type: 'test'
+  ...
+# Subtest: 复用已播完的原生音效，池上限6路，保留结算音效，后台立即停响
+ok 72 - 复用已播完的原生音效，池上限6路，保留结算音效，后台立即停响
+  ---
+  duration_ms: 0.4596
+  type: 'test'
+  ...
+# Subtest: 应用内音频实现不可用或初始化抛错时仍可继续选球与切换页面
+ok 73 - 应用内音频实现不可用或初始化抛错时仍可继续选球与切换页面
+  ---
+  duration_ms: 0.5216
+  type: 'test'
+  ...
+# Subtest: 真机音频诊断须主动启用，只保存最近80个宿主回调，无持久化或联网写入
+ok 74 - 真机音频诊断须主动启用，只保存最近80个宿主回调，无持久化或联网写入
+  ---
+  duration_ms: 0.3672
+  type: 'test'
+  ...
+# Subtest: 游戏圈返回缺少 interruption-end 时重建音乐与音效，旧播放器回调不影响新实例
+ok 75 - 游戏圈返回缺少 interruption-end 时重建音乐与音效，旧播放器回调不影响新实例
+  ---
+  duration_ms: 0.5746
+  type: 'test'
+  ...
+# Subtest: 游戏圈原生页未触发 hide/show 时首次真实触摸可恢复，迟到中断也可恢复
+ok 76 - 游戏圈原生页未触发 hide/show 时首次真实触摸可恢复，迟到中断也可恢复
+  ---
+  duration_ms: 0.371
+  type: 'test'
+  ...
+# Subtest: 返回游戏圈入口后遵守两个声音开关及广告暂停，重复前台不会重建播放器
+ok 77 - 返回游戏圈入口后遵守两个声音开关及广告暂停，重复前台不会重建播放器
+  ---
+  duration_ms: 0.2312
+  type: 'test'
+  ...
+# Subtest: 游戏圈点击晚于前台通知时没有新触屏也不会暂停音乐或拦截音效
+ok 78 - 游戏圈点击晚于前台通知时没有新触屏也不会暂停音乐或拦截音效
+  ---
+  duration_ms: 0.2716
+  type: 'test'
+  ...
+# Subtest: 返回后原生播放器第一声 play 无效时自动重试，无需点屏
+ok 79 - 返回后原生播放器第一声 play 无效时自动重试，无需点屏
+  ---
+  duration_ms: 465.4341
+  type: 'test'
+  ...
+# Subtest: 前台先到、中断通知迟到且没有 end 时自动恢复两种声音
+ok 80 - 前台先到、中断通知迟到且没有 end 时自动恢复两种声音
+  ---
+  duration_ms: 858.0649
+  type: 'test'
+  ...
+# Subtest: 原生首页按钮未上报 tap，平台只发送前后台且中断结束缺失时可自动恢复
+ok 81 - 原生首页按钮未上报 tap，平台只发送前后台且中断结束缺失时可自动恢复
+  ---
+  duration_ms: 853.2064
+  type: 'test'
+  ...
+# Subtest: the 125-level catalog separates zoo display order from the signed boards
+ok 82 - the 125-level catalog separates zoo display order from the signed boards
+  ---
+  duration_ms: 5.0473
+  type: 'test'
+  ...
+# Subtest: formal WeChat and web ship the same signed levels, only player fields, and both gallery roles
+ok 83 - formal WeChat and web ship the same signed levels, only player fields, and both gallery roles
+  ---
+  duration_ms: 964.7828
+  type: 'test'
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3883.9353

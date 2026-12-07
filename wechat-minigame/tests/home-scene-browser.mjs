@@ -1,3 +1,4 @@
+import {readOfficialEntries} from '../../scripts/v0300/stage2-content.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -7,7 +8,8 @@ import {openHost} from './operations-host.mjs';
 import {installClubProbe} from './game-club-host.mjs';
 
 const before=process.argv.includes('--before');
-const output=resolve('docs/v0290/home-scene'),report={environment:'Windows Chrome · 390×844 Canvas host · local WeChat API fixture',errors:[],touches:[],screens:[],movies:[]};
+const catalogSize=(await readOfficialEntries()).length;
+const output=resolve(process.env.AC_QA_OUTPUT??'docs/v0290/home-scene'),report={environment:'Windows Chrome · 390×844 Canvas host · local WeChat API fixture',errors:[],touches:[],screens:[],movies:[]};
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',args:['--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});
 let h;
@@ -20,13 +22,13 @@ try{
   await page.waitForTimeout(250);
   await page.screenshot({path:resolve(output,before?'before.png':'after.png')});
   if(!before){
-    await h.label('已捕捉 0/100');
+    await h.label(`已捕捉 0/${catalogSize}`);
     assert((await page.evaluate(()=>testProbe.art)).includes('assets/animal-domestic-001-collection.png'));
     const assets=async()=>{const s=await h.saved();return [s?.player,s?.economy?.inventory,s?.economy?.energy?.value];};
     const initial=await assets();
     await h.movie('animal-interaction',async()=>{
       await page.waitForTimeout(1100);
-      const title=await h.label('口袋动物捕捉'),progress=await h.label('已捕捉 0/100');
+      const title=await h.label('口袋动物捕捉'),progress=await h.label(`已捕捉 0/${catalogSize}`);
       const animal={x:title.x,y:(title.y+progress.y)/2+12};
       assert(animal);const tap=()=>page.touchscreen.tap(Math.round(animal.x),Math.round(animal.y));
       await tap();await page.waitForTimeout(180);
@@ -44,13 +46,13 @@ try{
     const stages=await readReleaseEntries(),owned=stages.slice(0,3);
     const seed={version:1,active:null,stats:{completed:owned.map(s=>s.levelId),collected:owned.map(s=>s.animalId),inventory:{undo:2,extra:1,grab:0,net:0}}};
     h=await openHost(browser,{output,report,beforeGame:installClubProbe,seed});
-    await h.label('已捕捉 3/100');await h.label('待挑战 · 第 004 关');
+    await h.label(`已捕捉 3/${catalogSize}`);await h.label('待挑战 · 第 004 关');
     const asset=()=>h.page.waitForFunction(()=>testProbe.art.find(p=>p.endsWith('-collection.png'))).then(handle=>handle.jsonValue());
-    report.returningPlayer={progress:'3/100',nextLevel:4,portraits:[]};
+    report.returningPlayer={progress:`3/${catalogSize}`,nextLevel:4,portraits:[]};
     for(let i=0;i<4;i++){
       const file=await asset();report.returningPlayer.portraits.push(file);
       assert(owned.some(stage=>file.endsWith('/'+stage.animalId+'-collection.png')));
-      await h.tap('我的动物');await h.label('已收集 3 / 100 种规划动物');await h.tap('返回');
+      await h.tap('我的动物');await h.label(`已收集 3 / ${catalogSize} 种规划动物`);await h.tap('返回');
     }
     const hp=h.page;
     await hp.evaluate(()=>{

@@ -7,7 +7,7 @@ import {openHost} from '../../wechat-minigame/tests/operations-host.mjs';
 
 const [previousDirectory,currentDirectory='wechat-minigame/dist']=process.argv.slice(2);
 assert(previousDirectory,'Pass the previously built official 100-level WeChat directory');
-const output=resolve('docs/v0300-stage2/audit');
+const output=resolve(process.env.AC_QA_OUTPUT??'docs/v0300-stage2/audit');
 await mkdir(output,{recursive:true});
 function measureInHost(){
   const started=performance.now(),old=wx.createCanvas.bind(wx);

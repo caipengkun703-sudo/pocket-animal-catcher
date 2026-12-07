@@ -1,0 +1,51 @@
+{
+  "gameJsSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+  "formalFiles": 283,
+  "formalRealPlacements": 3,
+  "developmentRealPlacements": 0,
+  "regulatedProductionExclusionsPassed": true,
+  "unchangedSourceRoots": [
+    "campaign",
+    "assets",
+    "packages/core",
+    "packages/visible-bonds",
+    "packages/economy",
+    "wechat-minigame/music",
+    "wechat-minigame/art",
+    "wechat-minigame/content",
+    "wechat-minigame/ad-units.production.json"
+  ],
+  "historicalTestFilesPresent": 149,
+  "suites": {
+    "baseline-all": {
+      "tests": 1199,
+      "pass": 1199,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "baseline-wechat": {
+      "tests": 168,
+      "pass": 168,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "final-all": {
+      "tests": 1206,
+      "pass": 1206,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "final-wechat": {
+      "tests": 175,
+      "pass": 175,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "proofs": 125,
+  "physicalDevices": "See 真机记录.md"
+}

@@ -1,0 +1,47 @@
+{
+  "environment": "Windows Chrome · 390×844 Canvas host · local WeChat API fixture",
+  "errors": [],
+  "touches": [
+    "开始捕捉",
+    "我的动物",
+    "返回",
+    "我的动物",
+    "返回",
+    "我的动物",
+    "返回",
+    "我的动物",
+    "返回",
+    "设置",
+    "关闭",
+    "关卡选择"
+  ],
+  "screens": [],
+  "movies": [
+    {
+      "name": "animal-interaction",
+      "frames": 309,
+      "durationSeconds": 6.505617904663086,
+      "sha256": "e499a7e9389dff698b31aa67f5fdb611b6a9ece8fbef9580445d9019a9bfdfdb",
+      "observations": {
+        "first": "很高兴见到你！",
+        "initialCollection": 0
+      }
+    }
+  ],
+  "binary": {
+    "file": "C:\\Users\\10651\\.codex\\worktrees\\v100-rc\\pocket-animal-catcher\\wechat-minigame\\dist/game.js",
+    "sha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108"
+  },
+  "returningPlayer": {
+    "progress": "3/125",
+    "nextLevel": 4,
+    "portraits": [
+      "assets/animal-domestic-001-collection.png",
+      "assets/animal-domestic-001-collection.png",
+      "assets/animal-forest-001-collection.png",
+      "assets/animal-domestic-001-collection.png"
+    ]
+  },
+  "lifecycle": "动画在首页绘制，切后台、打开设置及进入关卡选择后停止，回到前台恢复。",
+  "browser": "158.0.8127.108"
+}

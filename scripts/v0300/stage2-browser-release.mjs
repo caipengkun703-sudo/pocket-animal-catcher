@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core';
 import {preview} from 'vite';
 import {servePlayer} from '../v0242/serve-player.mjs';
 
-const output=resolve('docs/v0300-stage2/integration');
+const output=resolve(process.env.AC_QA_OUTPUT??'docs/v0300-stage2/integration');
 await mkdir(output,{recursive:true});
 const server=await servePlayer({port:0,directory:resolve('player-dist')});
 const editorServer=await preview({configFile:false,build:{outDir:resolve('dist')},preview:{host:'127.0.0.1',port:0},logLevel:'error'});

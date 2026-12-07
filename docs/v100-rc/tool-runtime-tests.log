@@ -1,0 +1,32 @@
+✔ all six scenes have per-placement local telemetry and share only the configured tool slot (4.9887ms)
+✔ confirmed but interrupted transaction restores one reward with original placement after restart (8.8801ms)
+✔ commercial upgrade retains earned inventory but never grants a pending simulated reward (1.4736ms)
+✔ caller request ID is the same in the SDK and durable ledger and cannot grant twice or cross scenes (1.307ms)
+✔ cancelling after SDK completion while its playing write finishes preserves that confirmed reward (2.0368ms)
+✔ native player retries a silent first music resume after ad close and preserves effect controls (502.5784ms)
+✔ 运营弹窗命中范围限定在可见安全区域 320 (12.8815ms)
+✔ 运营弹窗命中范围限定在可见安全区域 390 (6.0748ms)
+✔ 图鉴独立于关卡顺序，按编号展示，切换分类后只展示本分类立绘与剪影 (1.1108ms)
+✔ 图鉴详情只允许关闭，首次解锁可继续、查看图鉴和回首页 (1.3174ms)
+✔ 首页和补充对话框使用当前体力与倒计时，已满或今日用尽时没有领奖命中区 (0.9847ms)
+✔ 四种局内道具在同一按钮按库存切换使用或自愿视频动作，禁用时没有广告热区 (6.3507ms)
+✔ 首页和挑战没有签到或背包入口；图鉴奖励仍按实际收藏付给玩家 (2.4178ms)
+✔ 救援界面隔离棋盘命中；广告不可用可放弃，广告提前关闭无完成按钮 (2.5675ms)
+✔ 网效果逐次遮显已确认的源像素，可取消且不触碰实际网格 (0.295ms)
+✔ 救援完成后仍展示两个可见救援槽，和解锁进度使用各自的独立数据 (1.1758ms)
+✔ 微信首页双图标等大并列，局内和首页仅在独立设置弹窗内提供音频开关 (2.3207ms)
+✔ zero-stock preflight requires a live challenge, undo history, and a physically free grab slot (8.3146ms)
+✔ grab eligibility checks visible legal pairs against the actual slots including departing balls (1.1174ms)
+✔ net offers require real exposed pixels of a color whose capacity can be consumed (0.6505ms)
+✔ expansion is unavailable after the slot was used in this session even if undo restored a five-slot board (2.5193ms)
+✔ confirmed ad keeps its inventory when the challenge revision changes (4.3407ms)
+✔ confirmed ad keeps its inventory when the challenge challenge changes (2.4171ms)
+✔ restart after confirmed close keeps unused tool; restart immediately after tool use keeps the same board and debit (2.5206ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 665.1988

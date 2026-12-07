@@ -1,0 +1,498 @@
+{
+  "environment": "Node 24.22.0 / win32; local journal and controlled SDK signals, no network ads or real-device operations",
+  "energy": {
+    "rules": {
+      "enabled": true,
+      "initial": 5,
+      "maximum": 5,
+      "intervalMinutes": 10,
+      "protectedLevels": 5,
+      "adAmount": 2,
+      "adDailyLimit": 5
+    },
+    "grants": [
+      {
+        "offer": 1,
+        "before": 3,
+        "after": 5,
+        "daily": 1
+      },
+      {
+        "offer": 2,
+        "before": 3,
+        "after": 5,
+        "daily": 2
+      },
+      {
+        "offer": 3,
+        "before": 3,
+        "after": 5,
+        "daily": 3
+      },
+      {
+        "offer": 4,
+        "before": 3,
+        "after": 5,
+        "daily": 4
+      },
+      {
+        "offer": 5,
+        "before": 3,
+        "after": 5,
+        "daily": 5
+      }
+    ],
+    "sixthOfferRejected": true,
+    "offlineAt599999ms": 4,
+    "offlineAt600000ms": 5,
+    "chargedExitSurvivedRestart": true,
+    "confirmedRewardOncePerId": true
+  },
+  "replay": {
+    "fixture": "Generated local acceptance data using official challenge and settlement APIs at a fixed time; no real player identifiers.",
+    "legacyMidChallenge": {
+      "resumedId": "expert-animal-ocean-025",
+      "savedGridCells": 784,
+      "savedSerial": 26,
+      "completedAfterFinish": 100
+    },
+    "zooRewards": {
+      "counts": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "awardEnabledByOriginalConfig": true,
+      "secondClaimBlockedAfterRestart": true,
+      "inventoryAfterFivePrizes": {
+        "undo": 5,
+        "extra": 4,
+        "grab": 5,
+        "net": 5
+      }
+    },
+    "oldCompletedCarried": 100,
+    "oldCollectionsCarried": 100,
+    "zooAnimalsInitiallyUncollected": 25,
+    "initiallyAccessibleZooLevels": 1,
+    "firstAccessibleZoo": "zoo-001",
+    "lastLevel": "zoo-025",
+    "orderTransitions": 25,
+    "firstWinsWithFirstCatch": 25,
+    "repeatFinalFirstCatch": false,
+    "completed": 125,
+    "collected": 125,
+    "energyBefore": 4,
+    "energyAfter": 4,
+    "inventoryBefore": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "inventoryAfter": {
+      "undo": 3,
+      "extra": 2,
+      "grab": 3,
+      "net": 3
+    },
+    "preferences": [
+      "off",
+      "on",
+      "skipped"
+    ],
+    "musicSetting": "off",
+    "soundSetting": "on",
+    "practiceSetting": "skipped",
+    "entireSaveSurvivesSecondRestart": true,
+    "checkpoints": [
+      {
+        "unique": 5,
+        "rewards": [
+          {
+            "id": "zoo-5",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 5,
+            "collected": 5,
+            "reward": {
+              "tools": {
+                "undo": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-10",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 10,
+            "collected": 5,
+            "reward": {
+              "tools": {
+                "net": 1
+              }
+            },
+            "status": "locked"
+          },
+          {
+            "id": "zoo-15",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 15,
+            "collected": 5,
+            "reward": {
+              "tools": {
+                "grab": 1
+              }
+            },
+            "status": "locked"
+          },
+          {
+            "id": "zoo-20",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 20,
+            "collected": 5,
+            "reward": {
+              "tools": {
+                "extra": 1
+              }
+            },
+            "status": "locked"
+          },
+          {
+            "id": "zoo-25",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 25,
+            "collected": 5,
+            "reward": {
+              "badge": true,
+              "tools": {
+                "undo": 1,
+                "extra": 1,
+                "grab": 1,
+                "net": 1
+              }
+            },
+            "status": "locked"
+          }
+        ]
+      },
+      {
+        "unique": 10,
+        "rewards": [
+          {
+            "id": "zoo-5",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 5,
+            "collected": 10,
+            "reward": {
+              "tools": {
+                "undo": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-10",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 10,
+            "collected": 10,
+            "reward": {
+              "tools": {
+                "net": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-15",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 15,
+            "collected": 10,
+            "reward": {
+              "tools": {
+                "grab": 1
+              }
+            },
+            "status": "locked"
+          },
+          {
+            "id": "zoo-20",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 20,
+            "collected": 10,
+            "reward": {
+              "tools": {
+                "extra": 1
+              }
+            },
+            "status": "locked"
+          },
+          {
+            "id": "zoo-25",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 25,
+            "collected": 10,
+            "reward": {
+              "badge": true,
+              "tools": {
+                "undo": 1,
+                "extra": 1,
+                "grab": 1,
+                "net": 1
+              }
+            },
+            "status": "locked"
+          }
+        ]
+      },
+      {
+        "unique": 15,
+        "rewards": [
+          {
+            "id": "zoo-5",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 5,
+            "collected": 15,
+            "reward": {
+              "tools": {
+                "undo": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-10",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 10,
+            "collected": 15,
+            "reward": {
+              "tools": {
+                "net": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-15",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 15,
+            "collected": 15,
+            "reward": {
+              "tools": {
+                "grab": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-20",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 20,
+            "collected": 15,
+            "reward": {
+              "tools": {
+                "extra": 1
+              }
+            },
+            "status": "locked"
+          },
+          {
+            "id": "zoo-25",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 25,
+            "collected": 15,
+            "reward": {
+              "badge": true,
+              "tools": {
+                "undo": 1,
+                "extra": 1,
+                "grab": 1,
+                "net": 1
+              }
+            },
+            "status": "locked"
+          }
+        ]
+      },
+      {
+        "unique": 20,
+        "rewards": [
+          {
+            "id": "zoo-5",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 5,
+            "collected": 20,
+            "reward": {
+              "tools": {
+                "undo": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-10",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 10,
+            "collected": 20,
+            "reward": {
+              "tools": {
+                "net": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-15",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 15,
+            "collected": 20,
+            "reward": {
+              "tools": {
+                "grab": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-20",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 20,
+            "collected": 20,
+            "reward": {
+              "tools": {
+                "extra": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-25",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 25,
+            "collected": 20,
+            "reward": {
+              "badge": true,
+              "tools": {
+                "undo": 1,
+                "extra": 1,
+                "grab": 1,
+                "net": 1
+              }
+            },
+            "status": "locked"
+          }
+        ]
+      },
+      {
+        "unique": 25,
+        "rewards": [
+          {
+            "id": "zoo-5",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 5,
+            "collected": 25,
+            "reward": {
+              "tools": {
+                "undo": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-10",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 10,
+            "collected": 25,
+            "reward": {
+              "tools": {
+                "net": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-15",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 15,
+            "collected": 25,
+            "reward": {
+              "tools": {
+                "grab": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-20",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 20,
+            "collected": 25,
+            "reward": {
+              "tools": {
+                "extra": 1
+              }
+            },
+            "status": "available"
+          },
+          {
+            "id": "zoo-25",
+            "categoryId": "zoo",
+            "name": "动物园动物",
+            "count": 25,
+            "collected": 25,
+            "reward": {
+              "badge": true,
+              "tools": {
+                "undo": 1,
+                "extra": 1,
+                "grab": 1,
+                "net": 1
+              }
+            },
+            "status": "available"
+          }
+        ]
+      }
+    ]
+  },
+  "suite": {
+    "cases": [
+      "zoo-formal-release",
+      "economy",
+      "wechat-operations",
+      "wechat-game-club",
+      "wechat-player-audio",
+      "wechat-lifecycle-v0263",
+      "wechat-energy-device-report"
+    ],
+    "tests": 83,
+    "passed": 83,
+    "failed": 0,
+    "skipped": 0
+  }
+}

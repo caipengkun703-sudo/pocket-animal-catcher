@@ -83,6 +83,7 @@ export class GameView {
     const ball=state.queue[col]?.[row];
     return !!ball && this.motion.freeNormalSlots(state,now)>=(ball.bond!=null?2:1);
   }
+  freeSlots(state:Runtime,now:number){return this.motion.freeNormalSlots(state,now);}
   netBusy(now:number){return this.net.active(now);}
   animateNet(pixels:readonly number[],color:number,now:number){this.net.begin(pixels,color,now);}
   animatePick(before:Runtime,after:Runtime,events:readonly FlightEvent[],now:number){this.motion.pick(before,after,events,now);}
@@ -125,14 +126,14 @@ export class GameView {
         if(a.categoryId||a.category){this.list({...m,screen:'album'});this.targets=[];}
         this.albumDialog(a);
         break;
-      case 'settings':case 'rules':case 'get-tool':case 'energy':case 'rewards':case 'rescue':case 'exit-confirm':case 'advert':{
+      case 'settings':case 'rules':case 'energy':case 'rewards':case 'rescue':case 'exit-confirm':case 'advert':{
         const base=m.screen==='advert'?m.adReturn:undefined;
-        if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
+        if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||base==='play'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
         else if(m.modalBase==='levels')this.list({...m,screen:'levels'});
         else if(m.screen==='rewards'||m.modalBase==='album')this.list({...m,screen:'album'});
         else homeScreen(this.front(m),this.homeVisit,0,this.lookup);
         const viewport=rect(-this.frame.x,-this.frame.y,v.width,v.height);
-        if(base==='rescue'||base==='get-tool'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
+        if(base==='rescue'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
         this.targets=[];economyPanel({...this.front(m),viewport},this.rewardList);break;
       }
       case 'play':active=this.battle(m,a,now);break;
@@ -292,11 +293,18 @@ export class GameView {
     }else{
     surface(c,g.toolPanel,13,'#fffef6','#ced9c7');if(!g.compact)label(c,'道具',inner,g.toolPanel.y+panelPad+6,11,'#234337',700);
     for(const [i,t] of g.tools.entries()){
-      const tool=tools[i],colors=toolbarColors[i],disabled=m.inventory[tool]===0||(tool==='undo'&&captured===0&&!r.slots.some(Boolean));
+      const tool=tools[i],colors=toolbarColors[i],watch=m.inventory[tool]===0,disabled=m.toolEnabled?!m.toolEnabled(tool):tool==='undo'&&captured===0&&!r.slots.some(Boolean);
       c.save();if(disabled)c.globalAlpha=.55;
       surface(c,t,9,colors[0],m.grabMode&&tool==='grab'?'#f0ad30':colors[1],2);
       const p=center(t);if(w>380)drawSymbol(c,tool,p.x-15,p.y-6,15);label(c,toolNames[i],p.x+(w>380?8:0),p.y-6,11,colors[2],800,'center');
-      label(c,'库存 '+m.inventory[tool],p.x,p.y+9,10,colors[2],500,'center');c.restore();this.target(t,{type:'tool',tool});
+      if(watch){
+        const iconX=p.x-19,iconY=p.y+5;
+        c.lineWidth=1.1;surface(c,rect(iconX,iconY,11,8),2,colors[0],colors[2]);
+        c.fillStyle=colors[2];c.beginPath();c.moveTo(iconX+4,iconY+1.7);c.lineTo(iconX+8,iconY+4);c.lineTo(iconX+4,iconY+6.3);c.closePath();c.fill();
+        label(c,'看视频',p.x+7,p.y+9,10,colors[2],500,'center');
+      }else label(c,'库存 '+m.inventory[tool],p.x,p.y+9,10,colors[2],500,'center');
+      c.restore();
+      if(!disabled)this.target(t,watch?{type:'tool',tool,watch:true}:{type:'tool',tool});
     }
     }
     surface(c,g.queuePanel,13,'#fffef6','#ced9c7');

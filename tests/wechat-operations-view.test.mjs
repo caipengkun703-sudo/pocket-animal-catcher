@@ -43,8 +43,8 @@ function mounted(){
 for(const [width,height,top,bottom] of [[320,568,66,16],[390,844,88,34]]){
   test('运营弹窗命中范围限定在可见安全区域 '+width,()=>{
     const {view,draw}=mounted();
-    for(const screen of ['home','album','detail','settings','rules','energy','get-tool','rewards','rescue','advert','exit-confirm']){
-      draw(screen,{requestedTool:'undo',adReturn:'rescue',adState:'playing',adReady:true},{width,height,top,bottom,left:0,right:0});
+    for(const screen of ['home','album','detail','settings','rules','energy','play','rewards','rescue','advert','exit-confirm']){
+      draw(screen,{toolEnabled:()=>true,adReturn:'rescue',adState:'playing',adReady:true},{width,height,top,bottom,left:0,right:0});
       for(const r of view.regions){
         assert.ok(r.x>=0&&r.x+r.w<=width+.01&&r.y>=top-.01&&r.y+r.h<=height-bottom+.01,screen);
         assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action,screen+' overlapping control');
@@ -81,13 +81,16 @@ test('首页和补充对话框使用当前体力与倒计时，已满或今日�
     assert.ok(!a.some(a=>a.scene==='energy'));
   }
 });
-test('四种局内道具各自打开获取弹窗，仅缺货的当前道具可领取',()=>{
-  const {draw,labels}=mounted(),inventory={undo:0,extra:0,grab:0,net:0};
-  for(const [tool,title] of Object.entries({undo:'撤销',extra:'增加槽位',grab:'随手拿',net:'捕捉网'})){
-    const actions=draw('get-tool',{inventory,requestedTool:tool,modalBase:'play'});
-    assert.deepEqual(actions,[{type:'ad',scene:tool},{type:'back'}]);
-    assert.ok(labels.includes('获取'+title));assert.ok(labels.includes('当前库存：0'));
-    assert.ok(!draw('get-tool',{inventory:{...inventory,[tool]:1},requestedTool:tool}).some(a=>a.type==='ad'));
+test('四种局内道具在同一按钮按库存切换使用或自愿视频动作，禁用时没有广告热区',()=>{
+  const {draw,labels}=mounted(),empty={undo:0,extra:0,grab:0,net:0};
+  for(const tool of Object.keys(empty)){
+    const enabled=t=>t===tool;
+    const select=(inventory)=>draw('play',{inventory,toolEnabled:enabled}).filter(a=>a.type==='tool');
+    assert.deepEqual(select(empty),[{type:'tool',tool,watch:true}]);
+    assert.equal(labels.filter(t=>t==='看视频').length,4);
+    assert.ok(!labels.some(t=>t.startsWith('获取')||t==='库存 0'));
+    assert.deepEqual(select({...empty,[tool]:1}),[{type:'tool',tool}]);
+    assert.ok(labels.includes('库存 1'));
   }
 });
 test('首页和挑战没有签到或背包入口；图鉴奖励仍按实际收藏付给玩家',()=>{

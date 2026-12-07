@@ -8,11 +8,11 @@ import {join,resolve} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {gzipSync,gunzipSync} from 'node:zlib';
 
-const revision='31ea239b783567f0a3daeb240643908b518b61f9';
+const revision=process.env.AC_QA_BASELINE??'31ea239b783567f0a3daeb240643908b518b61f9';
 const [phase,checkout]=process.argv.slice(2);
 assert(['baseline','final'].includes(phase),'Use baseline or final; an optional second argument selects the checkout.');
 const root=resolve(checkout??'.');
-const out=fileURLToPath(new URL('../../docs/v0301/qa/',import.meta.url));
+const out=process.env.AC_QA_OUTPUT?resolve(process.env.AC_QA_OUTPUT):fileURLToPath(new URL('../../docs/v0301/qa/',import.meta.url));
 await mkdir(out,{recursive:true});
 const read=(p)=>readFile(join(root,p));
 const json=async(p)=>JSON.parse(await read(p));

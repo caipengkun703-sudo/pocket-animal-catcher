@@ -1,6 +1,6 @@
 import type { Ball } from '../../packages/core/index.js';
 
-export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'rules' | 'get-tool' | 'energy' | 'rewards' | 'rescue' | 'advert' | 'exit-confirm';
+export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'rules' | 'energy' | 'rewards' | 'rescue' | 'advert' | 'exit-confirm';
 export type Tool = 'undo' | 'extra' | 'grab' | 'net';
 export interface AnimalCard {
   levelId: string;
@@ -40,8 +40,8 @@ export interface ViewModel {
   inventory: Record<Tool, number>;
   categoryId?:string;
   modalBase?:'home'|'album'|'play'|'rescue'|'levels';
-  requestedTool?:Tool;
-  adReturn?:'energy'|'get-tool'|'rescue';
+  toolEnabled?:(tool:Tool)=>boolean;
+  adReturn?:'energy'|'play'|'rescue';
   economy?:EconomyPresentation;
   adScene?:AdScene;
   adState?:AdState;
@@ -70,7 +70,7 @@ export type ViewAction =
   | { type: 'category';categoryId:string }
   | { type: 'claim-milestone';id:string }
   | { type: 'pick'; column: number; row: number }
-  | { type: 'tool'; tool: Tool };
+  | { type: 'tool'; tool: Tool; watch?:true };
 export interface FlightEvent { ballId: number; slot: number; color: number; pixel: number; remaining: number }
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface HitRegion extends Rect { action: ViewAction }

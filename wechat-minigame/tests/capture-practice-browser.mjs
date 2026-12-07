@@ -1,3 +1,4 @@
+import {readOfficialEntries} from '../../scripts/v0300/stage2-content.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -12,6 +13,7 @@ const {outputFiles}=await build({stdin:{contents:"export {fitPage} from './wecha
 const {fitPage,webBattleLayout}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 const browser=await chromium.launch({channel:'chrome',args:['--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});
 const report={environment:'Production game.js in Windows Chrome with local WeChat API host, scripted touches; audio captured from decoded HTML media',browser:browser.version(),touches:[],errors:[],screens:[]};
+const catalogSize=(await readOfficialEntries()).length;
 const marker='animal-catcher.wechat.capture-practice.v1';
 const totals=s=>({player:s.player,settlements:s.settlements,energy:s.economy.energy.value,tools:s.economy.inventory,ads:s.economy.ads,active:s.economy.activeSessionId});
 const newHost=async seed=>openHost(browser,{output:out,report,seed,practiceStatus:null});
@@ -19,7 +21,7 @@ const h=await newHost();
 const size={width:390,height:844,left:0,right:0,top:69,bottom:18},f=fitPage(size);
 const g=webBattleLayout(360*f.scale,f.h*f.scale,5,0);
 const ball=async col=>{const b=g.queue[col][0];await h.page.touchscreen.tap(Math.round(f.x+b.x+b.w/2),Math.round(f.y+b.y+b.h/2));};
-async function book(host){await host.page.touchscreen.tap(310,97);await host.tap('重新体验捕捉');await host.label('捕捉体验 · 小鸡');}
+async function book(host){await host.tap('玩法');await host.tap('重新体验捕捉');await host.label('捕捉体验 · 小鸡');}
 async function observeRecording(){
   const ctx=new AudioContext(),sink=ctx.createMediaStreamDestination(),Native=window.Audio;
   const cues=window.playedCues=[];
@@ -51,7 +53,7 @@ try{
   report.scriptedDurationMs=Date.now()-began;report.guide=guide;assert.equal(new Set(guide).size,5);
   assert.equal(await h.page.evaluate(k=>localStorage.getItem(k),marker),'completed');
   assert.deepEqual(totals(await h.saved()),initial);
-  await h.tap('开始正式挑战');await h.label('第 1 / 100 关 · 001 · 小鸡');
+  await h.tap('开始正式挑战');await h.label(`第 1 / ${catalogSize} 关 · 001 · 小鸡`);
   report.audioCues=await h.page.evaluate(()=>playedCues);
   const audioNames=report.audioCues.map(e=>e.file);
   assert(audioNames.includes('home.mp3')&&audioNames.includes('win.mp3')&&audioNames.includes('click.mp3')&&audioNames.includes('full.mp3')&&audioNames.some(f=>f.startsWith('suck-')));
@@ -65,13 +67,13 @@ try{
   await h.page.reload();await h.label('继续上次挑战');
   await book(h);await h.tap('跳过试玩');await h.label('继续上次挑战');
   assert.equal(await h.page.evaluate(k=>localStorage.getItem(k),marker),'completed');
-  const skip=await newHost();try{await skip.tap('开始捕捉');await skip.tap('跳过试玩');await skip.label('第 1 / 100 关 · 001 · 小鸡');
-    await skip.page.reload();await skip.tap('继续上次挑战');await skip.label('第 1 / 100 关 · 001 · 小鸡');
+  const skip=await newHost();try{await skip.tap('开始捕捉');await skip.tap('跳过试玩');await skip.label(`第 1 / ${catalogSize} 关 · 001 · 小鸡`);
+    await skip.page.reload();await skip.tap('继续上次挑战');await skip.label(`第 1 / ${catalogSize} 关 · 001 · 小鸡`);
     assert.equal(await skip.page.evaluate(k=>localStorage.getItem(k),marker),'skipped');
   }finally{await skip.close();}
   const stages=await readReleaseEntries();
   const old=await newHost({version:1,active:null,stats:{completed:[stages[0].levelId],collected:[stages[0].animalId],inventory:{undo:2,extra:1,net:0,grab:1}}});
-  try{await old.tap('开始捕捉');await old.label('第 2 / 100 关 · '+stages[1].name);assert.equal(await old.page.evaluate(k=>localStorage.getItem(k),marker),null);}
+  try{await old.tap('开始捕捉');await old.label(`第 2 / ${catalogSize} 关 · `+stages[1].name);assert.equal(await old.page.evaluate(k=>localStorage.getItem(k),marker),null);}
   finally{await old.close();}
   assert.deepEqual(report.errors,[]);report.passed=true;await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2));console.log(report.scriptedDurationMs,report.recordingLUFS,report.recordingDbTP);
 }finally{await h.close();await browser.close();}

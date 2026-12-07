@@ -1,5 +1,5 @@
 import {assertQueueLineage} from '../../packages/runtime-rescue/queue-bonds.mjs';
-import type {Rules} from '../../packages/core/index.js';
+import type {NetPlan, Rules} from '../../packages/core/index.js';
 import type {PolicyLevel as Level} from '../../packages/visible-bonds/index.mjs';
 import {DEFAULT_CONFIG, TOOLS} from '../../packages/economy/config.mjs';
 import {
@@ -194,28 +194,74 @@ export class GameSession<T extends GameEntry = GameEntry> {
     }
     return this.turn(proposed,this.grabMode?'grab':undefined);
   }
-  tool(tool:Tool):ActionResult {
+  protected get spentExtra():boolean { return false; }
+  private readonly netPlans = new WeakMap<RuntimeState, NetPlan|null>();
+  private readonly netTargets = new WeakMap<RuntimeState, boolean>();
+
+  private hasNetTarget(state:RuntimeState):boolean {
+    const cached=this.netTargets.get(state);
+    if(cached!==undefined)return cached;
+    const colors=new Set([...state.slots,...state.rescueSlots,...state.queue.flat()].filter(b=>b&&b.n>0).map(b=>b!.c));
+    const found=state.grid.some((color,index)=>colors.has(color)&&this.rules!.exposed(state.grid,index));
+    this.netTargets.set(state,found);
+    return found;
+  }
+
+  // Compute the existing net planner only on a real tap, and reuse its result
+  // when the completed video returns to this exact immutable board.
+  private netPlan(state:RuntimeState):NetPlan|null {
+    if(this.netPlans.has(state))return this.netPlans.get(state)!;
+    const colors=[...new Set(state.grid.filter((c,i)=>c>=0&&this.rules!.exposed(state.grid,i)))];
+    const slots=state.rescueSlots.some(Boolean)?[...state.slots,...state.rescueSlots]:state.slots;
+    const plan=this.rules!.findBalancedNetPlan(state.grid,state.queue,slots,colors);
+    this.netPlans.set(state,plan);
+    return plan;
+  }
+
+  toolUnavailable(tool:Tool,freeSlots?:number):string {
+    const state=this.runtime, rules=this.rules;
+    if(this.outcome!=='play'||!state||!rules||!this.history)return '请在挑战中使用道具。';
+    switch(tool){
+      case 'undo':return this.history.length?'':'还没有可撤回的捕捉操作。';
+      case 'extra':return this.spentExtra?'每局只能增加一次槽位':state.extraMode!==0?'第六槽正在使用中。':'';
+      case 'grab':{
+        if(this.grabMode)return '';
+        const free=freeSlots??state.slots.filter(s=>!s).length;
+        const legal=free>0&&state.queue.some((column,c)=>column.slice(0,3).some((_,row)=>{
+          const picks=rules.selection(state.queue,state.slots,c,row,true);
+          return picks && picks.length<=free;
+        }));
+        return legal?'':'暂无可选捕捉球。';
+      }
+      case 'net':return this.hasNetTarget(state)?'':'当前没有可用的捕捉网方案。';
+    }
+  }
+
+  canOfferToolAd(tool:Tool,freeSlots:number):boolean {
+    return this.stats.inventory[tool]===0&&!this.toolUnavailable(tool,freeSlots)
+      &&(tool!=='net'||!!this.netPlan(this.runtime!)?.pixels.length);
+  }
+
+  tool(tool:Tool,freeSlots?:number):ActionResult {
     if (this.outcome!=='play' || !this.runtime || !this.rules || !this.history) return rejected('请在挑战中使用道具。');
     if (!this.stats.inventory[tool]) return rejected('道具已用完。');
+    const blocked=this.toolUnavailable(tool,freeSlots);
+    if(blocked)return rejected(blocked);
     const history=this.history;
     if (tool==='undo') {
-      if (!history.length) return rejected('还没有可撤回的捕捉操作。');
       return this.finish(history[history.length-1],history.slice(0,-1),'undo');
     }
     if (tool==='extra') {
-      if (this.runtime.extraMode!==0) return rejected('第六槽正在使用中。');
       const state:RuntimeState={...this.runtime,extraMode:1,slots:[...this.runtime.slots,null]};
       return this.finish(state,history,'extra');
     }
     if (tool==='grab') {
-      if (!this.runtime.slots.includes(null) || !this.runtime.queue.some(c=>c.length)) return rejected('暂无可选捕捉球。');
       this.grabMode=!this.grabMode;
       return accepted([],this.grabMode?'选择三排中任意一颗可用球。':'已取消随手拿。');
     }
+    const plan=this.netPlan(this.runtime);
     const state:RuntimeState=structuredClone(this.runtime);
-    const available=[...new Set(state.grid.filter((c,i)=>c>=0 && this.rules!.exposed(state.grid,i)))];
     const occupied=state.rescueSlots.some(Boolean)?[...state.slots,...state.rescueSlots]:state.slots;
-    const plan=this.rules.findBalancedNetPlan(state.grid,state.queue,occupied,available);
     if (!plan?.pixels.length) return rejected('当前没有可用的捕捉网方案。');
     for (const pixel of plan.pixels) state.grid[pixel]=-1;
     const retained=new Set(plan.slots.map(ball=>ball?.id));

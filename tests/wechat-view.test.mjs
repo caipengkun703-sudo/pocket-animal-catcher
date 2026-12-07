@@ -34,7 +34,16 @@ for(const [width,height,top,bottom] of [[320,568,66,16],[360,640,70,18],[375,667
       if(screen==='play'){
         const targets=view.regions.filter(r=>r.action.type==='pick');
         assert.equal(targets.length,12);
-        assert.equal(view.regions.filter(r=>r.action.type==='tool').length,4);
+        assert.deepEqual(view.regions.filter(r=>r.action.type==='tool').map(r=>r.action.tool),['extra','grab','net']);
+        // A fresh board has no history; check the bounds and hit boxes for all four
+        // controls separately when the running game allows every action.
+        view.draw({...model,screen,toolEnabled:()=>true},area,0);
+        const four=view.regions.filter(r=>r.action.type==='tool');
+        assert.equal(four.length,4);
+        for(const r of four){
+          assert.ok(r.x>=0&&r.x+r.w<=width+.01&&r.y>=top-.01&&r.y+r.h<=height-bottom+.01);
+          assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action);
+        }
         assert.ok(targets.every(r=>r.w>=41&&r.h>=24));
       }
       assert.equal(view.hit(1,0),null);

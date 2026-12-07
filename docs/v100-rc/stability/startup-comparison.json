@@ -1,0 +1,263 @@
+{
+  "protocol": {
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "iterations": 8,
+    "conditions": "Offline installed local files; fresh browser context per run. Cold/warm device launch and first network download are not measured. Script evaluation→first real Canvas button and animal draw; 1.25s static-home sampling."
+  },
+  "platform": "win32",
+  "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+  "browser": "158.0.8127.108",
+  "results": {
+    "baseline": {
+      "runs": 8,
+      "medianButtonMs": 31.8,
+      "medianAnimalMs": 41.2,
+      "medianP95HomeDrawIntervalMs": 34.9,
+      "imagesRequested": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "loadedGalleryPackages": 0
+    },
+    "final": {
+      "runs": 8,
+      "medianButtonMs": 33.7,
+      "medianAnimalMs": 44.3,
+      "medianP95HomeDrawIntervalMs": 35,
+      "imagesRequested": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "loadedGalleryPackages": 0
+    }
+  },
+  "runs": [
+    {
+      "phase": "baseline",
+      "run": 1,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 116.20000000018626,
+      "firstAnimalMs": 279.20000000018626,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 40,
+      "p95DrawIntervalMs": 86.6000000005588
+    },
+    {
+      "phase": "final",
+      "run": 1,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 41.39999999944121,
+      "firstAnimalMs": 50.39999999944121,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 36.5
+    },
+    {
+      "phase": "final",
+      "run": 2,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 49.200000000186265,
+      "firstAnimalMs": 62.10000000055879,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 35.5
+    },
+    {
+      "phase": "baseline",
+      "run": 2,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 39.39999999944121,
+      "firstAnimalMs": 51.5,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 42,
+      "p95DrawIntervalMs": 35.09999999962747
+    },
+    {
+      "phase": "baseline",
+      "run": 3,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 38.700000000186265,
+      "firstAnimalMs": 48.89999999944121,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.89999999944121
+    },
+    {
+      "phase": "final",
+      "run": 3,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 32.90000000037253,
+      "firstAnimalMs": 44.59999999962747,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.80000000074506
+    },
+    {
+      "phase": "final",
+      "run": 4,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 40.5,
+      "firstAnimalMs": 51.90000000037253,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 35.10000000055879
+    },
+    {
+      "phase": "baseline",
+      "run": 4,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 31.90000000037253,
+      "firstAnimalMs": 41.200000000186265,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.89999999944121
+    },
+    {
+      "phase": "baseline",
+      "run": 5,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 31.699999999254942,
+      "firstAnimalMs": 41.19999999925494,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.90000000037253
+    },
+    {
+      "phase": "final",
+      "run": 5,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 30.700000000186265,
+      "firstAnimalMs": 39.40000000037253,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.90000000037253
+    },
+    {
+      "phase": "final",
+      "run": 6,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 29.799999999813735,
+      "firstAnimalMs": 38,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.89999999944121
+    },
+    {
+      "phase": "baseline",
+      "run": 6,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 31.299999999813735,
+      "firstAnimalMs": 40.299999999813735,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.90000000037253
+    },
+    {
+      "phase": "baseline",
+      "run": 7,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 29.299999999813735,
+      "firstAnimalMs": 37.5,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.89999999944121
+    },
+    {
+      "phase": "final",
+      "run": 7,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 34.40000000037253,
+      "firstAnimalMs": 44,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 35.59999999962747
+    },
+    {
+      "phase": "final",
+      "run": 8,
+      "gameSha256": "e5685755ab9e16f536fef40349f62819e970bfe4694c412f01f58dcad8b77108",
+      "firstButtonMs": 29.600000000558794,
+      "firstAnimalMs": 38.40000000037253,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 34.90000000037253
+    },
+    {
+      "phase": "baseline",
+      "run": 8,
+      "gameSha256": "018d20869b20ecd4e5e84256ab07197efc46764fab5da1ee5fc832ea31efc629",
+      "firstButtonMs": 26.09999999962747,
+      "firstAnimalMs": 33.90000000037253,
+      "images": [
+        "assets/animal-domestic-001-collection.png",
+        "assets/ui/home-meadow.jpg"
+      ],
+      "requestedArtPackages": [],
+      "homeDraws": 41,
+      "p95DrawIntervalMs": 35
+    }
+  ]
+}
