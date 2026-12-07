@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 捕捉体验独立协议数据与共享引擎证明
+ok 1 - 捕捉体验独立协议数据与共享引擎证明
+  ---
+  duration_ms: 5.7524
+  type: 'test'
+  ...
+# Subtest: 首次推荐、任意合法操作、逐步提示、计时和完成重启与正式资产隔离
+ok 2 - 首次推荐、任意合法操作、逐步提示、计时和完成重启与正式资产隔离
+  ---
+  duration_ms: 11.0307
+  type: 'test'
+  ...
+# Subtest: 跳过与重试独立记录，写入失败可重试且不丢旧数据
+ok 3 - 跳过与重试独立记录，写入失败可重试且不丢旧数据
+  ---
+  duration_ms: 0.7106
+  type: 'test'
+  ...
+# Subtest: 试玩事件通过正式匿名导出，失败与正式关卡失败保持独立
+ok 4 - 试玩事件通过正式匿名导出，失败与正式关卡失败保持独立
+  ---
+  duration_ms: 1.9774
+  type: 'test'
+  ...
+# Subtest: 混音配置和实测素材一致，吸附与完成音分离，混合峰值留有余量
+ok 5 - 混音配置和实测素材一致，吸附与完成音分离，混合峰值留有余量
+  ---
+  duration_ms: 6.2015
+  type: 'test'
+  ...
+# Subtest: the 125-level catalog separates zoo display order from the signed boards
+ok 6 - the 125-level catalog separates zoo display order from the signed boards
+  ---
+  duration_ms: 20.3358
+  type: 'test'
+  ...
+# Subtest: formal WeChat and web ship the same signed levels, only player fields, and both gallery roles
+ok 7 - formal WeChat and web ship the same signed levels, only player fields, and both gallery roles
+  ---
+  duration_ms: 3455.7971
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4971.0913

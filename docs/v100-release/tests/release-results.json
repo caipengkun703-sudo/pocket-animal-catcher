@@ -1,0 +1,73 @@
+{
+  "baseCommit": "a89b886080a9f3e094cc308163641cbc567a1431",
+  "baseTag": "v1.0.0-rc.1",
+  "branch": "release/v1.0.0",
+  "sourceChanges": "game/web-version.mjs\nwechat-minigame/build.mjs\nwechat-minigame/templates/project.config.json",
+  "releaseSourceSha256": {
+    "wechat-minigame/build.mjs": "d78d0ce702042f98968990830239329f9ce468e3424c522bbb390df9da1a3126",
+    "wechat-minigame/templates/project.config.json": "333bec43836e3b5b0dddb5ab41f10a12490086d04a34d3af92f7f07069c1e140",
+    "game/web-version.mjs": "7f95b4c34599f39e01d5b653b7f22e24a3728243b136800b53f9eb6b24899723"
+  },
+  "testCasesChangedVsAcceptedRc": "",
+  "node": "v24.22.0",
+  "npm": "11.19.1",
+  "windows": "Microsoft Windows [Version 10.0.26200.9974]",
+  "timezone": "Asia/Shanghai",
+  "version": "1.0.0",
+  "startedAt": "2026-12-07T14:13:38.523+08:00",
+  "suites": [
+    {
+      "command": "npm.cmd test",
+      "expected": 1206,
+      "startedAt": "2026-12-07T14:13:38.523+08:00",
+      "endedAt": "2026-12-07T14:13:54.150+08:00",
+      "wallSeconds": 15.635,
+      "exit": 0,
+      "summary": {
+        "tests": 1206,
+        "suites": 0,
+        "pass": 1206,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 15219.8494
+      },
+      "sha256": "520d58af2c8e4f898c2636dac0c4b49b0ffc3d36929911bdb167eeae50088044",
+      "log": "release-all.log"
+    },
+    {
+      "command": "npm.cmd run test:wechat",
+      "expected": 175,
+      "startedAt": "2026-12-07T14:13:38.524+08:00",
+      "endedAt": "2026-12-07T14:13:44.684+08:00",
+      "wallSeconds": 6.174,
+      "exit": 0,
+      "summary": {
+        "tests": 175,
+        "suites": 0,
+        "pass": 175,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 5733.6916
+      },
+      "sha256": "6a3b097c2ab7a61e5ad1baa87bf2c1c006b6db642c3eb48b22191b535402c737",
+      "log": "release-wechat.log"
+    }
+  ],
+  "overlap": {
+    "matchingPassNames": 169,
+    "wechatOnly": [
+      "the preview receipt gate rejects a subpackage containing only its JS entry point",
+      "100 release boards match the selected sources by content and stable identity",
+      "every animal uses both shipped, distinct lossless gallery files and resolvable package paths",
+      "the mini-game uses the current three reordered boards and gallery IDs, in production order",
+      "six original PNGs are packaged without resampling and without source art or answers",
+      "shared project template carries no account and malformed local AppIDs are rejected"
+    ],
+    "combinedDistinctTests": 1212
+  },
+  "endedAt": "2026-12-07T14:13:54.159+08:00"
+}
