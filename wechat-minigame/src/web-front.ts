@@ -1,4 +1,6 @@
-import {animalScene,homeLayout,HomeVisit,pageNature} from './home-scene';
+import {art,theme} from './rc2-theme';
+import registry from '../art/rc2/visuals.json';
+import {homeLayout,HomeVisit} from './home-scene';
 import {homeHeaderLayout} from './game-club';
 import {drawSymbol} from './web-symbols';
 import {label, type Ctx} from './paint';
@@ -42,14 +44,13 @@ export function frontHeader(s:Front){
 export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined){
   const {c,w,h,m}=s;
   const layout=homeLayout(w,h);
-  pageNature(c,w,h,layout);
   const header=homeHeaderLayout(w,m.screen==='home' && !!m.gameClubShown);
   const power=m.economy?.energy;
   if(power){
     const r=header.energy,cy=r.y+r.h/2,remaining=power.enabled&&power.remainingMs>0;
     surface(c,r,15,'#fffaf0');
     const narrow=r.w<90;
-    drawSymbol(c,'homeBolt',r.x+(narrow?13:20),cy,18);
+    s.picture(art('bolt'),box(r.x+3,cy-14,27,27));
     centered(c,power.enabled?power.value+'/'+power.maximum:'免费',r.x+r.w/2,cy-(remaining?7:0),narrow?14:17,'#242821',700);
     if(remaining)centered(c,recoveryTime(power.remainingMs),r.x+r.w/2,cy+12,narrow?8:9,'#506a55',500);
     if(power.enabled){centered(c,'+',r.x+r.w-15,cy,18,'#60806a',500);s.target(r,{type:'energy'});}
@@ -57,29 +58,34 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
   for(const kind of ['book','settings'] as const){
     const r=header[kind],cx=r.x+r.w/2;
     surface(c,r,r.w/3,'#fffaf0');
-    drawSymbol(c,kind==='book'?'homeBook':'homeGear',cx,r.y+r.h/2,r.w*.49);
+    s.picture(art(kind==='book'?'book':'settings'),box(r.x+5,r.y+4,r.w-10,r.h-8));
     centered(c,kind==='book'?'玩法':'设置',cx,r.y+r.h*60.5/45,r.w/3,'#486650',500);
     s.target({...r,h:r.h*72/45},{type:kind==='book'?'rules':'settings'});
   }
   const stage=(m.resumable?m.cards.find(a=>a.levelId===m.resumeLevelId):undefined)??m.cards.find(a=>a.unlocked&&!a.completed)??m.cards[m.cards.length-1];
-  const {x,width,gap,card,animal,start,btnH}=layout,mid=w/2;
-  animalScene(c,layout,visit,now,lookup,s.picture);
-  if(visit.featured)s.target(animal,{type:'pet'});
-  const progressY=card.y+card.h+17,barW=Math.min(107,width*.32);
-  const caption='已捕捉 '+visit.collected+'/'+m.cards.length;
-  const textWidth=caption.length*8.3,groupX=mid-(textWidth+12+barW)/2;
-  centered(c,caption,groupX+textWidth/2,progressY,13,'#4a7357',700);
-  const bar=box(groupX+textWidth+12,progressY-3,barW,6);
-  surface(c,bar,3,'#d0ddbd');
-  if(visit.collected>0)surface(c,{...bar,w:barW*visit.collected/m.cards.length},3,'#63a574');
-  action(s,box(x,start,width,btnH),m.resumable?'继续上次挑战':'开始捕捉',m.resumable?{type:'resume'}:{type:'start',levelId:stage.levelId},'#70bf89','#fff',19,'#438b60',5,15);
-  centered(c,(m.resumable?'继续挑战':stage.completed?'再次挑战':'待挑战')+' · 第 '+String(stage.sortOrder??stage.level.order).padStart(3,'0')+' 关',mid,start+btnH+16,12,'#527762',600);
+  const {x,width,gap,animal,island,logo,start,btnH,linkH,links,caption}=layout,mid=w/2;
+  s.picture(art('logo'),logo);
+  const a=visit.featured;
+  if(a){
+    const key=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
+    const scene=(registry.islands as Record<string,string>)[key];
+    if(scene)s.picture(scene,island);
+    const brand=(registry.brands as Record<string,{image:string}>)[a.animalId];
+    s.picture(brand?.image??a.portrait,animal);
+    s.target(animal,{type:'pet'});
+    centered(c,a.name,mid,caption,Math.min(19,w*.047),'#263e50',500);
+  }
+  centered(c,'已捕捉 '+visit.collected+' / '+m.cards.length,mid,caption+20,12,'#394b57',400);
+  action(s,box(x,start,width,btnH),m.resumable?'继续上次挑战':'开始捕捉',m.resumable?{type:'resume'}:{type:'start',levelId:stage.levelId},
+    '#70cd42','#fff',Math.min(21,w*.052),'#286e2d',5,17,'#499734');
   const gw=(width-gap)/2;
-  const links=[['关卡选择','levels','map','#ffdf9b','#765c35','#d8b472'],['我的动物','album','paw','#f4dded','#925b7c','#d4b4ce']] as const;
-  links.forEach(([title,type,icon,bg,fg,shadow],i)=>{
-    const r=box(x+i*(gw+gap),layout.links,gw,btnH),cx=r.x+r.w/2,cy=r.y+r.h/2;
-    surface(c,r,12,bg,undefined,1,shadow,4);s.target(r,{type});
-    drawSymbol(c,icon,cx-title.length*7.5-3,cy,16);centered(c,title,cx+10,cy,15,fg,800);
+  const actions=[['关卡选择','levels','map','#ffdc83','#795225','#b4863b'],['我的动物','album','album','#dcbaf5','#6d447a','#8f6eac']] as const;
+  actions.forEach(([title,type,icon,bg,fg,shadow],i)=>{
+    const r=box(x+i*(gw+gap),links,gw,linkH),cx=r.x+r.w/2;
+    surface(c,r,15,bg,shadow,1,shadow,4);s.target(r,{type});
+    const size=Math.min(30,linkH*.48);
+    s.picture(art(icon),box(cx-size/2,r.y+3,size,size));
+    centered(c,title,cx,r.y+linkH*.75,Math.min(15,linkH*.28),fg,800);
   });
 }
 export function stageTitle(a:AnimalCard){return String(a.sortOrder??a.level.order).padStart(3,'0')+' · '+a.name;}

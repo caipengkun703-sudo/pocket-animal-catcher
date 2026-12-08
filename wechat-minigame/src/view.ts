@@ -110,9 +110,10 @@ export class GameView {
     const c=this.ctx,fg=!['play','lose','win','rescue','exit-confirm'].includes(m.screen)&&m.modalBase!=='play'&&m.modalBase!=='rescue';
     c.fillStyle=fg?vertical(c,0,v.height,'#c5f2e1','#f8f3d5'):'#e7f4e6';c.fillRect(0,0,v.width,v.height);
     if(m.screen==='home'||(m.modalBase==='home'&&['settings','rules','energy','advert'].includes(m.screen))){
-      const end=this.frame.y+86;
-      c.fillStyle='#d6efdf';c.fillRect(0,0,v.width,end);
-      if(end<v.height){c.fillStyle=vertical(c,end,v.height-end,'#d6efdf','#f8f3d5');c.fillRect(0,end,v.width,v.height-end);}
+      const sky=this.lookup(art('sky')) as HTMLImageElement|null;
+      if(sky){const factor=Math.max(v.width/(sky.width||v.width),v.height/(sky.height||v.height));
+        const sw=(sky.width||v.width)*factor,sh=(sky.height||v.height)*factor;c.drawImage(sky,(v.width-sw)/2,(v.height-sh)/2,sw,sh);}
+
     }
     c.save();c.translate(this.frame.x,this.frame.y);
     if(this.current!==m.screen){if(this.current==='home')this.homeVisit.leave();this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
