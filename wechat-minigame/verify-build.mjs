@@ -1,3 +1,4 @@
+import {rc2Textures,galleryFile,convertedGallery} from './rc2-assets.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readdir,readFile} from 'node:fs/promises';
@@ -28,8 +29,10 @@ const members=await readdir(out,{recursive:true,withFileTypes:true});
 const actual=members.filter(item=>item.isFile()).map(item=>relative(out,join(item.parentPath,item.name)).replaceAll('\\','/'))
   .filter(path=>path!=='project.private.config.json').sort();
 assert.deepEqual(await read('assets/ui/game-club-home.png'),await readFile(new URL('./art/game-club-home.png',import.meta.url)));
-assert.deepEqual(await read('assets/ui/home-meadow.jpg'),await readFile(new URL('./art/home-meadow.jpg',import.meta.url)));
-const expected=['assets/ui/home-meadow.jpg','game.js','game.json','project.config.json','assets/ui/game-club-home.png',...images.keys(),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
+const textures=await rc2Textures();
+for(const [path,data] of textures)assert.deepEqual(await read(path),data);
+const physical=p=>convertedGallery[p]?.output??p;
+const expected=[...textures.keys(),'game.js','game.json','project.config.json','assets/ui/game-club-home.png',...[...images.keys()].map(physical),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
 assert.deepEqual(actual,expected,'构建目录必须只含已登记的玩家文件');
 const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
@@ -40,8 +43,8 @@ for (const id of new Set(Object.values(productionUnits))) assert.ok(script.inclu
 assert.ok(script.includes('createRewardedVideoAd'));
 assert.doesNotMatch(script,/create(?:BannerAd|InterstitialAd|SplashAd)|setEnableDebug\(\{enableDebug:true/);
 assert.doesNotMatch(script,/vconsole|模拟失败|仅供开发验收|test-0262:|zoo-stage2-review:|任意关卡解锁|自动通关/i);
-for(const [path,original] of images)assert.equal(sha(await read(path)),sha(await packGalleryPng(original)));
-const galleryBytes=(await Promise.all([...images.keys()].map(async p=>(await read(p)).length))).reduce((a,b)=>a+b,0);
+for(const [path,original] of images)assert.equal(sha(await read(physical(path))),sha((await galleryFile(path,original))[1]));
+const galleryBytes=(await Promise.all([...images.keys()].map(async p=>(await read(physical(p))).length))).reduce((a,b)=>a+b,0);
 for(const [path,original] of music)assert.equal(sha(await read(path)),sha(original));
 for(const [i,entry] of entries.entries()){
   assert.ok(script.includes(entry.fingerprint),'缺少真实队列指纹 '+entry.levelId);
@@ -58,7 +61,7 @@ const report={
   rewardedVideo:{mode:'wechat',configuredScenes:Object.keys(productionUnits),placementCount:new Set(Object.values(productionUnits)).size},
   gameJsSha256:sha(script),gameJsBytes:Buffer.byteLength(script),mainPackageBytesIncludingProjectConfig:main,
   buildBytesIncludingProjectConfig:total,files:actual.length,configuredAppId:Boolean(config.appid),
-  gallery:{files:images.size,bytes:galleryBytes,sourceBytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Losslessly repacked 512 x 512 PNG'},
+  gallery:{files:images.size,bytes:galleryBytes,sourceBytes:[...images.values()].reduce((sum,b)=>sum+b.length,0),format:'Lossless 512 x 512 PNG / WebP'},
   packedStageJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(packStage))),
   rawLevelJsonBytes:Buffer.byteLength(JSON.stringify(entries.map(e=>e.level))),
   levelDataMeasurement:'Canonical compact JSON length of the shipped boards, before lossless level packing; encoded fields are included in game.js.',

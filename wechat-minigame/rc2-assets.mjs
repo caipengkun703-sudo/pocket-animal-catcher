@@ -1,0 +1,23 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import textures from './art/rc2/files.json' with {type:'json'};
+import gallery from './art/rc2/gallery.json' with {type:'json'};
+import {packGalleryPng} from './pack-gallery.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+async function readAsset(row){
+  const bytes=await readFile(new URL('./art/rc2/'+row.file,import.meta.url));
+  assert.equal(sha(bytes),row.sha256,row.file);
+  return bytes;
+}
+export async function rc2Textures(){
+  const pairs=await Promise.all(textures.map(async row=>[row.output,await readAsset(row)]));
+  return new Map(pairs);
+}
+export async function galleryFile(path,source){
+  const image=gallery[path];
+  if(!image)return [path,await packGalleryPng(source)];
+  assert.equal(sha(source),image.original,'Source portrait changed: '+path);
+  return [image.output,await readAsset(image)];
+}
+export const convertedGallery=gallery;

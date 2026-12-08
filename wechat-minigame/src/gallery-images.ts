@@ -1,3 +1,4 @@
+import aliases from '../art/rc2/gallery-paths.json';
 import type {WxPlatform} from './platform';
 
 const MAX_IMAGES=18,MAX_DECODE=4,MAX_DOWNLOAD=2;
@@ -106,7 +107,7 @@ export class GalleryImages {
       if(this.visible)this.refresh();
     };
     try{
-      image=this.host.createImage();image.onload=()=>done(true);image.onerror=()=>done(false);image.src=path;
+      image=this.host.createImage();image.onload=()=>done(true);image.onerror=()=>done(false);image.src=(aliases as Record<string,string>)[path]??path;
     }catch{done(false);}
   }
 

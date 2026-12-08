@@ -1,3 +1,4 @@
+import {rc2Textures,galleryFile,convertedGallery} from './rc2-assets.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
@@ -216,9 +217,9 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
     assert.ok(!/(?:^|\/)(?:analysis|solver|admin|backend|editor|tests|scripts)(?:\/|$)/.test(id),'非玩家模块：'+id);
   }
   const files = new Map(await playerAudioFiles());
-  files.set('assets/ui/home-meadow.jpg',await readFile(join(project,'art/home-meadow.jpg')));
+  for(const [path,data] of await rc2Textures())files.set(path,data);
   files.set('assets/ui/game-club-home.png',await readFile(join(project,'art/game-club-home.png')));
-  for(const [path,png] of images)files.set(path,zooReview&&!zooStage2Review?packPng(png):await packGalleryPng(png));
+  for(const [path,png] of images){const [physical,data]=await galleryFile(path,png);files.set(physical,data);}
   const packages=[...new Set([...images.keys()].map(path=>path.split('/')[0]).filter(name=>/^gallery\d+$/.test(name)))].sort();
   const game=await readJson(join(project,'templates/game.json'));
   game.subpackages=packages.map(name=>({name,root:name+'/'}));
@@ -230,6 +231,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   const mainBytes=[...files].filter(([path])=>!packages.includes(path.split('/')[0])).reduce((sum,[,data])=>sum+data.length,0);
   assert.ok(mainBytes<4*1024*1024,'主包超出 4 MiB');
   assert.ok(bytes<30*1024*1024,'总包超出 30 MiB');
+  for(const obsolete of ['assets/ui/home-meadow.jpg',...Object.keys(convertedGallery)])if(!files.has(obsolete))await rm(join(out,obsolete),{force:true});
   for(const [file,data] of files)await emit(join(out,file),data);
   // Remove only artefacts emitted by the previous order-based layout. Keep any
   // Developer Tools configuration or unrelated files in an existing import directory.
