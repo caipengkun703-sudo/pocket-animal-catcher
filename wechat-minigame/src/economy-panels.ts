@@ -1,3 +1,5 @@
+import {art,theme} from './rc2-theme';
+import {slotRing} from './web-paint';
 import {WECHAT_GAME_VERSION} from './version';
 import {label, type Ctx} from './paint';
 import {surface, webButton} from './web-paint';
@@ -7,7 +9,7 @@ import type {AnimalCard, Rect, Tool, ViewAction, ViewModel} from './view-model';
 const toolNames:Record<Tool,string>={undo:'撤销',extra:'增加槽位',grab:'随手拿',net:'捕捉网'};
 const green='#264b31', secondary='#496344';
 const box=(x:number,y:number,w:number,h:number)=>({x,y,w,h});
-type Panel={c:Ctx;w:number;h:number;m:ViewModel;target:ActionTarget;viewport?:Rect};
+type Panel={c:Ctx;w:number;h:number;m:ViewModel;target:ActionTarget;viewport?:Rect;picture?:(path:string,box:Rect)=>boolean};
 export class PanelScroll{
   private offset=0;
   private max=0;
@@ -61,12 +63,12 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   const {c,m,w,h}=s,e=m.economy;
   const headings:Partial<Record<ViewModel['screen'],string>>={
     settings:'设置',rules:'玩法说明',energy:e?.energy.value===0?'体力不足':'补充体力',
-    rewards:'图鉴分类收集奖励',rescue:'挑战受阻 · 失败救援',advert:m.economy?.simulatedAds?'测试广告':'激励视频', 'exit-confirm':'退出当前挑战？'
+    rewards:'图鉴分类收集奖励',rescue:'还有机会！',advert:m.economy?.simulatedAds?'测试广告':'激励视频', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={settings:m.canExportAds?292:244,rules:343,rewards:h-28,energy:220,rescue:205,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const heights:Partial<Record<ViewModel['screen'],number>>={settings:m.canExportAds?292:244,rules:343,rewards:h-28,energy:280,rescue:300,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
   const viewport=s.viewport??box(0,0,w,h);
   surface(c,viewport,0,'rgba(20,35,29,.80)');
-  const natural=['settings','rules'].includes(m.screen)?342:m.screen==='rescue'?(e?.simulatedAds?316:270):m.screen==='exit-confirm'?320:494;
+  const natural=['settings','rules'].includes(m.screen)?342:m.screen==='rescue'?344:m.screen==='exit-confirm'?320:494;
   const width=Math.min(natural,w*.95),height=Math.min(h-14,heights[m.screen]??280);
   // The page sits below the WeChat capsule. Centre the modal on the screen
   // itself, constraining it to the safe page only when it would overlap an edge.
@@ -74,8 +76,9 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   const y=Math.max(7,Math.min(h-height-7,viewport.y+(viewport.h-height)/2));
   const center=x+width/2;
   const pad=18,left=x+pad,inner=width-2*pad,footer=y+height-56;
-  surface(c,box(x,y,width,height),18,'#fffdf4','#b8c9b4');
-  label(c,headings[m.screen]??'',center,y+28,Math.min(22,w*.062),green,700,'center');
+  surface(c,box(x,y,width,height),22,'#fff7df','#ffe2a3',3,'#93734a',5);
+  if(m.screen==='rescue')s.picture?.(art('lifering'),box(center-24,y+12,48,48));
+  label(c,headings[m.screen]??'',center,y+(m.screen==='rescue'?73:28),Math.min(22,w*.062),green,700,'center');
   const close=(a:ViewAction={type:'back'})=>control(s,box(center-32,footer,64,44),'关闭',a);
   const pair=(first:string,a:ViewAction|undefined,second:string,b:ViewAction)=>{
     const gap=10;
@@ -133,9 +136,12 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     }
     case 'rescue':{
       const r=e.rescue;
-      const textY=centered(r.reason||('观看'+adLabel+'可将两颗未完成球移至救援区。'),y+67);
-      centered('本局复活 '+r.used+' / '+r.limit+' · '+(r.chargeable?'放弃后扣 1 体力':'本关免费，不扣体力'),textY+9);
-      pair('观看'+adLabel+'复活',r.available?{type:'ad',scene:'revive'}:undefined,'放弃挑战',{type:'abandon'});break;
+      const slots=m.runtime?.slots??[],full=slots.length>0&&slots.every(Boolean);
+      slotRing(c,center-36,y+123,23,true);slotRing(c,center+36,y+123,23,true);
+      centered(full?'捕捉槽位已满！':r.reason||'当前没有可继续的捕捉操作。',y+163);
+      centered('观看视频，解锁2个救援槽位，继续挑战！',y+188,13);
+      control(s,box(left,footer-38,inner,35),'看视频继续捕捉',r.available?{type:'ad',scene:'revive'}:undefined,true);
+      pair('重新挑战',{type:'rescue-exit',destination:'retry'},'返回首页',{type:'rescue-exit',destination:'home'});break;
     }
     case 'exit-confirm':
       centered('退出后将结束本次挑战。',y+60);

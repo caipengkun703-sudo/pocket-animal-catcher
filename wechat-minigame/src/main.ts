@@ -351,6 +351,13 @@ function startGame(host:WxPlatform) {
       case 'close-ad':case 'sim-close':ads.cancel();break;
       case 'sim-complete':simulator?.choose('complete');break;
       case 'sim-fail':simulator?.choose('fail');break;
+      case 'rescue-exit':{
+        if(screen!=='rescue')break;
+        const settled=session.abandonRescue();if(!settled.ok){note(settled.message);break;}
+        screen='lose';
+        if(action.destination==='home')leave('home');else enter(session.retry());
+        break;
+      }
       case 'abandon':{
         const result=session.abandonRescue();
         if(!result.ok){note(result.message);break;}

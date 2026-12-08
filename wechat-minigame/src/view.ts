@@ -352,13 +352,14 @@ export class GameView {
   private result(m:ViewModel,a:AnimalCard,now:number){
     const {ctx:c,w,h}=this;this.battle(m,a,now);this.targets=[];
     surface(c,rect(0,0,w,h),0,'rgba(20,36,29,.80)');
-    const win=m.screen==='win',fresh=win&&m.firstCatch,width=Math.min(350,w*.92),height=fresh?Math.min(448,h-22):win?225:187;
+    const win=m.screen==='win',fresh=win&&m.firstCatch,width=Math.min(350,w*.92),height=fresh?Math.min(448,h-22):win?264:216;
     const x=(w-width)/2,mid=w/2;
     const y=m.practice?Math.max(0,Math.min(h-height,this.safeCenterY-height/2)):(h-height)/2;
-    surface(c,rect(x,y,width,height),18,'#fffdf4',win?'#bcccb6':'#bd6256');
-    if(win){drawSymbol(c,'celebrate',mid,y+32,32);}
-    else{c.save();c.translate(mid,y+32);c.beginPath();c.moveTo(-2,13);c.bezierCurveTo?.(-23,-2,-14,-19,-2,-9);c.lineTo(2,-4);c.lineTo(-2,0);c.lineTo(3,4);c.closePath();c.fillStyle='#bd6256';c.fill();c.beginPath();c.moveTo(4,11);c.lineTo(6,4);c.lineTo(2,0);c.lineTo(6,-5);c.bezierCurveTo?.(20,-20,25,-1,4,11);c.fill();c.restore();}
-    label(c,fresh?'新动物解锁！':win?'捕捉成功！':'挑战失败！',mid,y+61,23,'#273a30',900,'center');
+    surface(c,rect(x,y,width,height),21,theme.cream,win?'#e6b656':'#d79c82',3,'#93734a',5);
+    const full=m.runtime?.slots.length&&m.runtime.slots.every(Boolean);
+    const final=win&&!m.practice&&m.cards[m.cards.length-1]===a&&m.cards.every(card=>card.completed);
+    this.picture(art(win?'ribbon':'heart'),rect(mid-(win?102:26),y+5,win?204:52,win?79:50));
+    label(c,final?'全部关卡完成！':win?'捕捉成功！':'挑战失败！',mid,y+(win?49:65),win?22:21,win?'#855015':'#8b4c49',800,'center');
     if(m.practice){
       this.paragraph(win?'你已经掌握捕捉技巧，快去收集更多动物吧！':'再试一次，先选底部同色的球。',y+98,width-42,14);
       const by=y+height-62,gap=10,two=!win||m.practice.book;
@@ -372,7 +373,7 @@ export class GameView {
     }
     const last=m.cards[m.cards.length-1]===a;
     const allWon=win&&last&&m.cards.every(card=>card.completed);
-    this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':'捕捉槽位已满。',y+96,width-42,14);
+    this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':full?'捕捉槽位已满！':'当前没有可继续的捕捉操作。',y+96,width-42,14);
     let animating=false;
     if(fresh){
       const size=Math.min(210,w*.56,h*.26),artY=y+115;
@@ -384,9 +385,9 @@ export class GameView {
       const group=m.cards.filter(item=>item.category===a.category);
       label(c,'图鉴 '+order(a.displayNumber)+' · '+a.category+' '+group.filter(item=>item.collected).length+' / '+group.length,mid,artY+size+43,13,'#58665e',500,'center');
     }
-    const count=win?3:2,by=y+height-62,gap=win?6:10,bw=(width-38-gap*(count-1))/count;
-    this.button(rect(x+19,by,bw,44),fresh?(last?'再次挑战':'继续挑战'):win&&!last?'下一关':'重新挑战',win&&!last?{type:'next'}:{type:'retry'},win?'#397658':'#bd6256','#fff',14,win?'#397658':'#bd6256');
-    if(win)this.button(rect(x+19+bw+gap,by,bw,44),fresh?'查看图鉴':'再玩一局',fresh?{type:'album'}:{type:'retry'},'#fff','#273a30',14,'#fff');
-    this.button(rect(x+19+(bw+gap)*(count-1),by,bw,44),'返回首页',{type:'home'},'#e6e8df','#426a50',14,'#e6e8df');return animating;
+    const by=y+height-60,gap=8,bw=(width-44-gap)/2;
+    this.button(rect(x+22,by,bw,43),win&&!last?'下一关':'重新挑战',win&&!last?{type:'next'}:{type:'retry'},'#71c64b','#fff',15,'#4a903d');
+    this.button(rect(x+22+bw+gap,by,bw,43),'返回首页',{type:'home'},'#fff4d5','#79582e',15,'#d7ac61');
+    return animating;
   }
 }
