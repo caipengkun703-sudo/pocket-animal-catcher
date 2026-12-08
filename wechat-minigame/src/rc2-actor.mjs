@@ -13,14 +13,22 @@ export class NativeActor{
  render(c,a,box,now,lookup){
    const model=registry.brands[a.animalId];const base=lookup(model?.image??a.portrait);
    const sheet=model?lookup(model.atlas):null;
+   if(this.id&&this.id!==a.animalId&&this.paint&&this.last!=null){
+     if(this.state!=='MORPH')this.action('MORPH');
+     this.total+=Math.max(0,Math.min(100,now-this.last));this.last=now;
+     if(this.total-this.since<actions.MORPH){
+       c.save();c.translate(box.x,box.y);c.scale(box.w/512,box.h/512);this.ctx=c;this.draw();c.restore();return;
+     }
+   }
    if(this.id!==a.animalId){
-     this.release('LOADING');this.id=a.animalId;this.total=0;this.since=0;
+     const switching=!!this.id;
+     this.release('LOADING');this.id=a.animalId;this.switching=switching;this.total=0;this.since=0;
      this.geometry=model?rigs[model.key]:null;this.visual={key:model?.key};this.nextBlink=2400;this.nextShow=23000+Math.random()*12000;this.serial=0;
    }
    if(!base)return;
    if(!this.layer && this.create){this.layer=this.create(512,512);this.baseLayer=this.create(512,512);this.paint=this.layer?.getContext('2d');}
    this.base=base;this.sheet=sheet;
-   if(this.state==='LOADING'){this.state='ASSEMBLE';this.since=0;}
+   if(this.state==='LOADING'){this.state=this.switching?'REASSEMBLE':'ASSEMBLE';this.since=0;}
    if(this.last!=null)this.total+=Math.max(0,Math.min(100,now-this.last));this.last=now;
    if(this.state!=='IDLE'&&this.total-this.since>=actions[this.state]){
      const previous=this.state;

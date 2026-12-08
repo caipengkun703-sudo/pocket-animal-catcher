@@ -1,0 +1,32 @@
+✔ Home requests one official image button and leaves circle routing to WeChat (1.7566ms)
+✔ A single button follows window changes while hidden and visible (0.1815ms)
+✔ Missing or failing optional native capability leaves the game usable (0.3519ms)
+✔ Club, energy, book and settings fit the safe area at 320×568 (0.2753ms)
+✔ Club, energy, book and settings fit the safe area at 360×640 (0.1681ms)
+✔ Club, energy, book and settings fit the safe area at 375×667 (0.1329ms)
+✔ Club, energy, book and settings fit the safe area at 390×844 (0.1058ms)
+✔ Club, energy, book and settings fit the safe area at 393×852 (0.137ms)
+✔ Club, energy, book and settings fit the safe area at 430×932 (0.1219ms)
+✔ Club, energy, book and settings fit the safe area at 844×390 (0.2768ms)
+✔ Club, energy, book and settings fit the safe area at 1024×1366 (0.1416ms)
+微信音频 option 旧宿主不支持全局音频选项
+✔ 存档 V2 主档和备用档各自独立读取，两个均损坏时保留原值 (6.8968ms)
+✔ 旧 V1 存档有一个键类型损坏仍可迁移进行中的盘面及库存，原键保留 (10.2524ms)
+✔ 分块快照在三个分块、备份指针、主指针的任一写入失败后都能重新打开上一有效盘面 (22.4284ms)
+✔ 主指针已经持久化后宿主报告异常，已完成的道具广告仅发一次 (2.434ms)
+✔ 三代分块轮转后仅保留最近两个完整版本，转小档后释放过期分块 (5.6034ms)
+✔ 超出可恢复分块上限的写入在改动存储前明确拒绝 (11.3419ms)
+✔ 广告、后台交叉暂停期间展示时间保持原帧，重复回调与恢复顺序不产生时间跳跃 (0.2099ms)
+✔ 广告及系统中断各自保持音乐暂停，释放闲置音效不影响仍在播放的音乐 (1.152ms)
+✔ 100 packed boards materialize on first use and preserve the full verified published data (99.0231ms)
+✔ lossless PNG repacking preserves all filtered scanline bytes and colour metadata (85.5279ms)
+✔ gallery requests only visible assets, shares a package, reports progress, and retries failed downloads (0.9208ms)
+✔ gallery limits four live image decoders and evicts old art, including out-of-view or hidden completions (0.3147ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.0091

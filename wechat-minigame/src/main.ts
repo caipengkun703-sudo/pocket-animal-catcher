@@ -132,7 +132,7 @@ function startGame(host:WxPlatform) {
       cachedLedger=session.economy;tick=second;
     }
     const board=practice.game??session;
-    const gameClubShown=gameClub.sync(visible && screen==='home'?gameClubWindowRect(display.view):null);
+    const gameClubShown=gameClub.sync(visible && screen==='home'&&!view.transitioning?gameClubWindowRect(display.view):null);
     return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:!!homeSample||(typeof __CLUB_AUDIO_CHECK__!=='undefined'&&__CLUB_AUDIO_CHECK__)||typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,toolEnabled,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>board.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn:practice.game&&practice.step===0?practice.recommended:hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
@@ -177,12 +177,12 @@ function startGame(host:WxPlatform) {
     const now=animationTime.now();
     // The engine has committed the turn. Present its final flight and exit before opening the result.
     images.beginFrame();
-    const cached=onlyMotion&&screen==='home'&&homeModel;
+    const cached=onlyMotion&&screen==='home'&&!view.transitioning&&homeModel;
     const data=cached||model();
     const start=homeSample&&screen==='home'?measureNow():0;
     let animating=view.draw(data,display.view,now);
     if(screen==='home')homeSample?.frame(start,measureNow());
-    if(screen==='home'){homeModel=data;scheduleHomeMotion();}else stopHomeMotion();
+    if(screen==='home'){homeModel=view.transitioning||!data.gameClubShown?undefined:data;scheduleHomeMotion();}else stopHomeMotion();
     if(cached){images.endFrame();return;}
     if(settling&&!animationTime.paused&&!view.effectsActive(now)){
       settling=false;

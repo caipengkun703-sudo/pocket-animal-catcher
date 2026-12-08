@@ -88,14 +88,21 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     control(s,box(center+gap/2,footer,bw,44),second,b);
   };
   if(m.screen==='settings'){
-    control(s,box(left,y+55,inner,43),'背景音乐：'+(m.music===false?'关':'开'),{type:'music'});
-    control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
+    s.picture?.(art('settings'),box(center-19,y+36,38,38));
+    for(const [i,kind] of (['music','sound'] as const).entries()){
+      const on=kind==='music'?m.music!==false:m.sound,ry=y+78+i*37,r=box(left,ry,inner,34);
+      label(c,kind==='music'?'背景音乐':'游戏音效',left+8,ry+17,15,theme.ink,700);
+      const tx=left+inner-51;
+      surface(c,box(tx,ry+6,44,23),12,on?'#72bb4e':'#a4adb3');
+      surface(c,box(tx+(on?22:3),ry+8,19,19),10,'#fff8e4');
+      s.target(r,{type:kind});
+    }
     if(m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
     label(c,'微信小游戏 V'+WECHAT_GAME_VERSION,center,y+(m.canExportAds?213:170),12,secondary,500,'center');
     if(m.modalBase==='play'){
       control(s,box(center-95,footer-43,190,34),'退出挑战',{type:'home'});
     }
-    close();return;
+    control(s,box(left,footer,inner,40),'完成',{type:'back'},true);return;
   }
   if(m.screen==='rules'){
     const lines=['三行四列：从每列最上方选择捕捉球。','按颜色捕捉：球的数字表示剩余容量。','同色像素从暴露的外层飞入对应的球。','五个槽位：未装满的球会留在槽中。','绑定球须双双露出，并有两个空槽。','捕捉完所有像素，即可收集对应动物。'];
@@ -113,10 +120,10 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   switch(m.screen){
     case 'energy':{
       const n=e.energy;
-      s.picture?.(art('bolt'),box(center-24,y+132,48,48));
-      label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+65,19,green,700,'center');
-      label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+91,14,secondary,500,'center');
-      centered('每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+117);
+      s.picture?.(art('bolt'),box(center-22,y+36,44,44));
+      label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+98,19,green,700,'center');
+      label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+122,14,secondary,500,'center');
+      centered('每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+147);
       if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+193,13);
       pair(adLabel+'补充体力',n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,'关闭',{type:'back'});break;
     }

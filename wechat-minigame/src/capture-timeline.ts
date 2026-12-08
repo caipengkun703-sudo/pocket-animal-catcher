@@ -36,7 +36,7 @@ function easing(x1:number,y1:number,x2:number,y2:number) {
 const flightEase=easing(.4,.05,.7,1), exitEase=easing(0,0,.58,1), shellEase=easing(.25,.1,.25,1);
 
 export interface MotionFrame {
-  grid:number[];remaining:number;slots:(BallVisual|null)[];rescueSlots:(BallVisual|null)[];
+  grid:number[];remaining:number;engineRemaining:number;slots:(BallVisual|null)[];rescueSlots:(BallVisual|null)[];
   flights:Airborne[];arrivals:FlyingBall[];active:boolean;queueOffset:(column:number,row:number)=>number;
 }
 
@@ -171,8 +171,9 @@ export class CaptureTimeline {
       const start=Math.max(now,lane.land+(lane.origin?MOTION.shell:0),...previous.map(f=>f.end));
       // A new burst may append to an existing stream before its closing cue.
       if(previous.length)this.cues=this.cues.filter(c=>!(c.kind==='close'&&c.ball===id&&c.time===start));
-      this.cues.push({time:start,kind:'open'});
-      return {lane,list,next:0,start,first:start,end:start};
+      const openAt=lane.origin?Math.max(now,start-MOTION.shell):start;
+      this.cues.push({time:openAt,kind:'open'});
+      return {lane,list,next:0,start,first:openAt,end:start};
     });
     while(rounds.some(r=>r.next<r.list.length)){
       for(const r of rounds){
@@ -242,7 +243,7 @@ export class CaptureTimeline {
       if(lane.origin&&now<lane.land)arrivals.push({id:lane.id,color:lane.color,capacity:lane.capacity,
         zone:lane.zone,slot:lane.slot,origin:lane.origin,t:clip((now-lane.start)/MOTION.land)});
     }
-    return {grid:cells,remaining,slots,rescueSlots,arrivals,flights:this.visible,active:this.active(now),
+    return {grid:cells,remaining,engineRemaining:this.engineRemaining,slots,rescueSlots,arrivals,flights:this.visible,active:this.active(now),
       queueOffset:(col,row)=>{
         const bump=this.bumps.get(col);if(!bump||row!==bump.row)return 0;
         const t=exitEase((now-bump.at)/MOTION.shift);
