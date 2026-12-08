@@ -311,6 +311,7 @@ function startGame(host:WxPlatform) {
     if(settling||ads.busy&&(screen!=='advert'||!['close-ad','back','sim-complete','sim-close','sim-fail'].includes(action.type)))return;
     if(!['pick','tool','sound','pet'].includes(action.type))audio.play('click');
     switch(action.type){
+      case 'cycle-animal':view.cycle(action.direction);break;
       case 'pet':{
         const now=animationTime.now();
         if(view.pet(now)){animateJumpUntil=now+HOME_JUMP_MS;audio.play('click');}
@@ -453,6 +454,10 @@ function startGame(host:WxPlatform) {
     if(visible&&down?.dragged&&frameId!==null){cancelFrame(frameId);frameId=null;redraw();}
     if(!visible||!down||down.dragged||event.touches.length)return;
     const point=Array.from(event.changedTouches).find(t=>t.identifier===down.id);
+    if(point&&screen==='home'&&down.key===JSON.stringify({type:'pet'})){
+      const dx=point.clientX-down.x,dy=point.clientY-down.y;
+      if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)*1.4){view.cycle(dx<0?1:-1);invalidate();return;}
+    }
     if(!point||Math.hypot(point.clientX-down.x,point.clientY-down.y)>22)return;
     const action=hit(point.clientX,point.clientY);
     if(!action||JSON.stringify(action)!==down.key)return;

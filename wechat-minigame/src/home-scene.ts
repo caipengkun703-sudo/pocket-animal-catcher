@@ -19,6 +19,12 @@ export class HomeVisit {
     this.collected=owned.length;
     this.featured=owned.length?owned[Math.floor(this.random()*owned.length)]:(cards.find(a=>a.animalId==='animal-domestic-001')??(cards[0]?.categoryId==='zoo'?cards[0]:undefined));
   }
+  cycle(direction:number){
+    const owned=this.cards?.filter(a=>a.collected)??[];
+    if(owned.length<2)return false;
+    const at=owned.findIndex(a=>a.animalId===this.featured?.animalId);
+    this.featured=owned[(at+direction+owned.length)%owned.length];return true;
+  }
   leave(){this.arrived=false;this.started=-Infinity;this.message='';}
   tap(now:number){
     if(!this.arrived||!this.featured||now-this.started<HOME_JUMP_MS)return false;

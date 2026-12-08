@@ -1,3 +1,4 @@
+import type {NativeActor} from './rc2-actor.mjs';
 import {art,theme} from './rc2-theme';
 import registry from '../art/rc2/visuals.json';
 import {homeLayout,HomeVisit} from './home-scene';
@@ -41,7 +42,7 @@ export function frontHeader(s:Front){
   headerIcon(s,box(w-108,6,44,44),'book');
   headerIcon(s,box(w-56,6,44,44),'settings');
 }
-export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined){
+export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined,actor:NativeActor){
   const {c,w,h,m}=s;
   const layout=homeLayout(w,h);
   const header=homeHeaderLayout(w,m.screen==='home' && !!m.gameClubShown);
@@ -70,9 +71,13 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
     const key=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
     const scene=(registry.islands as Record<string,string>)[key];
     if(scene)s.picture(scene,island);
-    const brand=(registry.brands as Record<string,{image:string}>)[a.animalId];
-    s.picture(brand?.image??a.portrait,animal);
+    actor.render(c,a,animal,now,lookup);
     s.target(animal,{type:'pet'});
+    if(visit.collected>1)for(const dir of [-1,1] as const){
+      const r=box(dir<0?8:w-42,animal.y+animal.h*.50,34,38);
+      webButton(c,r,dir<0?'‹':'›','#fff9e4','#43758a',24,'#7ba5b1',2,14);
+      s.target(r,{type:'cycle-animal',direction:dir});
+    }
     centered(c,a.name,mid,caption,Math.min(19,w*.047),'#263e50',500);
   }
   centered(c,'已捕捉 '+visit.collected+' / '+m.cards.length,mid,caption+20,12,'#394b57',400);

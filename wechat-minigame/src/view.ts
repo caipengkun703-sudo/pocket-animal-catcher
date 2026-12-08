@@ -1,3 +1,4 @@
+import {NativeActor} from './rc2-actor.mjs';
 import {art,theme,contain} from './rc2-theme';
 import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
 import {BallAtlas} from './ball-atlas';
@@ -49,7 +50,10 @@ export class GameView {
   private albumList=new CardList();
   private current:Screen|null=null;
   private homeVisit=new HomeVisit();
-  pet(now:number){return this.current==='home'&&this.homeVisit.tap(now);}
+  private actor:NativeActor;
+  pet(now:number){const ok=this.current==='home'&&this.homeVisit.tap(now);if(ok)this.actor.action('JUMP');return ok;}
+  cycle(direction:number){return this.current==='home'&&this.homeVisit.cycle(direction);}
+
   private locate=true;
   private revealAt:number|null=null;
   private readonly motion:CaptureTimeline;
@@ -62,7 +66,7 @@ export class GameView {
   private originalBoard:{cells:number[];total:number}|null=null;
   private geometry:{w:number;h:number;slots:number;rescue:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
-    this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
+    this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
   get regions():readonly HitRegion[]{return this.targets;}
   hit(x:number,y:number){
@@ -77,7 +81,7 @@ export class GameView {
   resetEffects(){this.motion.reset();this.net.reset();this.revealAt=null;}
   releaseResources(){
     this.queueInfo=null;this.originalBoard=null;this.geometry=null;
-    this.texture.release();this.spheres.release();
+    this.actor.release();this.texture.release();this.spheres.release();
   }
   effectsActive(now:number){return this.motion.active(now)||this.net.active(now);}
   hasRoom(state:Runtime,col:number,row:number,now:number){
@@ -116,12 +120,12 @@ export class GameView {
 
     }
     c.save();c.translate(this.frame.x,this.frame.y);
-    if(this.current!==m.screen){if(this.current==='home')this.homeVisit.leave();this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
+    if(this.current!==m.screen){if(this.current==='home'&&m.modalBase!=='home'){this.homeVisit.leave();this.actor.release('TRANSITION');}this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
     const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
     let active=false;
     if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
     else switch(m.screen){
-      case 'home':this.homeVisit.enter(m.cards);homeScreen(this.front(m),this.homeVisit,now,this.lookup);break;
+      case 'home':this.homeVisit.enter(m.cards);homeScreen(this.front(m),this.homeVisit,now,this.lookup,this.actor);break;
       case 'levels':case 'album':this.list(m);break;
       case 'detail':
         if(a.categoryId||a.category){this.list({...m,screen:'album'});this.targets=[];}
@@ -132,7 +136,7 @@ export class GameView {
         if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||base==='play'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
         else if(m.modalBase==='levels')this.list({...m,screen:'levels'});
         else if(m.screen==='rewards'||m.modalBase==='album')this.list({...m,screen:'album'});
-        else homeScreen(this.front(m),this.homeVisit,0,this.lookup);
+        else homeScreen(this.front(m),this.homeVisit,0,this.lookup,this.actor);
         const viewport=rect(-this.frame.x,-this.frame.y,v.width,v.height);
         if(base==='rescue'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
         this.targets=[];economyPanel({...this.front(m),viewport},this.rewardList);break;
