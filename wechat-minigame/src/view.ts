@@ -1,3 +1,4 @@
+import {Iris} from './iris';
 import {NativeActor} from './rc2-actor.mjs';
 import {art,theme,contain} from './rc2-theme';
 import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
@@ -51,6 +52,9 @@ export class GameView {
   private current:Screen|null=null;
   private homeVisit=new HomeVisit();
   private actor:NativeActor;
+  private iris:Iris;
+  get transitioning(){return this.iris.active;}
+  interruptTransition(){this.iris.reset();}
   pet(now:number){const ok=this.current==='home'&&this.homeVisit.tap(now);if(ok)this.actor.action('JUMP');return ok;}
   cycle(direction:number){return this.current==='home'&&this.homeVisit.cycle(direction);}
 
@@ -66,10 +70,11 @@ export class GameView {
   private originalBoard:{cells:number[];total:number}|null=null;
   private geometry:{w:number;h:number;slots:number;rescue:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
-    this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
+    this.iris=new Iris(createLayer);this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
   get regions():readonly HitRegion[]{return this.targets;}
   hit(x:number,y:number){
+    if(this.iris.active)return null;
     for(let i=this.targets.length-1;i>=0;i--){const r=this.targets[i];if(x>=r.x&&y>=r.y&&x<r.x+r.w&&y<r.y+r.h)return r.action;}
     return null;
   }
@@ -108,6 +113,7 @@ export class GameView {
   }
   private front(m:ViewModel){return {c:this.ctx,w:this.w,h:this.h,target:this.target,picture:this.picture,m};}
   draw(m:ViewModel,v:Viewport,now:number){
+    this.iris.change(this.current,m.screen,now,this.ctx);
     if(!m.runtime&&this.queueInfo)this.releaseResources();
     this.frame=fitPage(v);this.safeCenterY=v.height/2-this.frame.y;this.ratio=v.pixelRatio||this.ctx.canvas?.width/v.width||1;
     this.w=360*this.frame.scale;this.h=this.frame.h*this.frame.scale;this.targets=[];
@@ -146,7 +152,7 @@ export class GameView {
     }
     if(m.toast){const msg=m.toast;c.font='600 13px sans-serif';const width=Math.min(this.w-24,c.measureText(msg).width+24),y=fg?this.h-50:41;
       surface(c,rect((this.w-width)/2,y,width,30),10,'#2d4e3e');label(c,msg,this.w/2,y+15,13,'#fffdf6',650,'center');}
-    c.restore();return active;
+    c.restore();return this.iris.overlay(c,v,now)||active;
   }
   private list(m:ViewModel){
     const c=this.ctx,{w,h}=this,album=m.screen==='album',list=album?this.albumList:this.stageList;

@@ -469,13 +469,13 @@ function startGame(host:WxPlatform) {
     stopHomeMotion();
     gameClub.sync(null);
     images.hide();
-    visible=false;syncTracking();analytics.event('game_background');touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
+    visible=false;view.interruptTransition();syncTracking();analytics.event('game_background');touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
     audio.hide(screen==='home');
   });
   host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show(screen==='home');useEarnedTool();});
   host.onMemoryWarning?.(()=>{images.trim();audio.trim();view.releaseResources();invalidate();});
-  host.onWindowResize?.(()=>{touch=null;resize();});
+  host.onWindowResize?.(()=>{touch=null;view.interruptTransition();resize();});
   resize(false);redraw();syncTracking();
 }
 try{startGame(wx);}catch(error){
