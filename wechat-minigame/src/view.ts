@@ -15,7 +15,7 @@ import {albumCategories,economyPanel,PanelScroll} from './economy-panels';
 import {circle,label,roundPath,star,type Ctx} from './paint';
 import {surface,webBall,webButton,slotRing,vertical} from './web-paint';
 import {HomeVisit} from './home-scene';
-import {homeScreen,frontHeader,headerIcon,energyBadge,stageTitle} from './web-front';
+import {homeImages,homeScreen,frontHeader,headerIcon,energyBadge,stageTitle} from './web-front';
 import type {AnimalCard,FlightEvent,HitRegion,Rect,Screen,Tool,ViewAction,ViewModel,Viewport} from './view-model';
 
 type Runtime=NonNullable<ViewModel['runtime']>;
@@ -52,9 +52,14 @@ export class GameView {
   private current:Screen|null=null;
   private homeVisit=new HomeVisit();
   private actor:NativeActor;
-  private iris:Iris;
+  private iris=new Iris();
+  private lastScene:ViewModel|null=null;
+  private clubSeen=false;
   get transitioning(){return this.iris.active;}
-  interruptTransition(){this.iris.reset();}
+  interruptTransition(){
+    this.iris.reset();
+    if(this.current!=='home'){this.homeVisit.leave();this.actor.release('TRANSITION');}
+  }
   pet(now:number){const ok=this.current==='home'&&this.homeVisit.tap(now);if(ok)this.actor.action('JUMP');return ok;}
   cycle(direction:number){return this.current==='home'&&this.homeVisit.cycle(direction);}
 
@@ -70,7 +75,7 @@ export class GameView {
   private originalBoard:{cells:number[];total:number}|null=null;
   private geometry:{w:number;h:number;slots:number;rescue:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
-    this.iris=new Iris(createLayer);this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
+    this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
   get regions():readonly HitRegion[]{return this.targets;}
   hit(x:number,y:number){
@@ -115,8 +120,36 @@ export class GameView {
   }
   private front(m:ViewModel){return {c:this.ctx,w:this.w,h:this.h,target:this.target,picture:this.picture,m};}
   draw(m:ViewModel,v:Viewport,now:number){
-    this.iris.change(this.current,m.screen,now,this.ctx);
-    if(!m.runtime&&this.queueInfo)this.releaseResources();
+    const changed=this.current!==m.screen;
+    if(changed){
+      this.iris.change(this.lastScene,m,now);
+      if(this.current==='home'&&!this.iris.active&&(['levels','album'].includes(m.screen)||m.modalBase!=='home')){
+        this.homeVisit.leave();this.actor.release('TRANSITION');
+      }
+      this.revealAt=null;this.locate ||=m.screen==='levels';
+      this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();
+    }
+    this.lastScene=m;
+    if(m.gameClubShown)this.clubSeen=true;
+    if(m.screen==='home')this.homeVisit.enter(m.cards);
+    const wasActive=this.iris.active;
+    if(wasActive){
+      const ready=()=>{
+        const paths=m.screen==='home'?homeImages(this.homeVisit.featured):m.practice?[]:['settings',...tools].map(art);
+        if(m.screen==='rescue')paths.push(art('lifering'));
+        return paths.map(path=>this.lookup(path)).every(Boolean);
+      };
+      if(this.iris.compose(this.ctx,v,now,m,ready,scene=>{this.paintScene(scene,v,now,true);})){
+        this.targets=[];return true;
+      }
+      if(m.screen!=='home'){this.homeVisit.leave();this.actor.release('TRANSITION');}
+    }
+    if(!m.runtime&&this.queueInfo){
+      this.queueInfo=null;this.originalBoard=null;this.geometry=null;this.texture.release();this.spheres.release();
+    }
+    return this.paintScene(m,v,now,false);
+  }
+  private paintScene(m:ViewModel,v:Viewport,now:number,composing:boolean){
     this.frame=fitPage(v);this.safeCenterY=v.height/2-this.frame.y;this.ratio=v.pixelRatio||this.ctx.canvas?.width/v.width||1;
     this.w=360*this.frame.scale;this.h=this.frame.h*this.frame.scale;this.targets=[];
     const c=this.ctx,fg=!['play','lose','win','rescue','exit-confirm'].includes(m.screen)&&m.modalBase!=='play'&&m.modalBase!=='rescue';
@@ -128,12 +161,11 @@ export class GameView {
 
     }
     c.save();c.translate(this.frame.x,this.frame.y);
-    if(this.current!==m.screen){if(this.current==='home'&&(m.screen==='play'||m.screen==='levels'||m.screen==='album'||m.modalBase!=='home')){this.homeVisit.leave();this.actor.release('TRANSITION');}this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
     const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
     let active=false;
     if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
     else switch(m.screen){
-      case 'home':this.homeVisit.enter(m.cards);homeScreen(this.front(m),this.homeVisit,now,this.lookup,this.actor);break;
+      case 'home':homeScreen(this.front(m),this.homeVisit,now,this.lookup,this.actor,composing&&this.clubSeen);break;
       case 'levels':case 'album':this.list(m);break;
       case 'detail':
         if(a.categoryId||a.category){this.list({...m,screen:'album'});this.targets=[];}
@@ -154,7 +186,7 @@ export class GameView {
     }
     if(m.toast){const msg=m.toast;c.font='600 13px sans-serif';const width=Math.min(this.w-24,c.measureText(msg).width+24),y=fg?this.h-50:41;
       surface(c,rect((this.w-width)/2,y,width,30),10,'#2d4e3e');label(c,msg,this.w/2,y+15,13,'#fffdf6',650,'center');}
-    c.restore();return this.iris.overlay(c,v,now)||active;
+    c.restore();return active;
   }
   private chapters(m:ViewModel){
     const {ctx:c,w,h}=this,catOf=(a:AnimalCard)=>a.categoryId||a.category||'domestic';

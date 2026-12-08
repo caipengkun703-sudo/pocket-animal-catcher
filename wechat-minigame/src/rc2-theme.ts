@@ -11,3 +11,12 @@ export function contain(image:CanvasImageSource,box:Rect):Rect{
   const scale=Math.min(box.w/iw,box.h/ih),w=iw*scale,h=ih*scale;
   return {x:box.x+(box.w-w)/2,y:box.y+(box.h-h)/2,w,h};
 }
+
+// Home distances are logical screen pixels measured from the actual native header.
+export const homeSpacing = {
+  textGap: 12, logoScale: .94, logoSceneGap: 6, nameOffset: 44, countOffset: 20,
+  islandWidth: .98, islandHeight: .65, islandContact: .45,
+  actorMaxWidth: .60, motionHeadroom: .27, captionFontMax: 19,
+} as const;
+export const panelAction = {widthRatio: .75, gap: 6, depth: 3} as const;
+export const irisLimits = {edge: 2, prepareMs: 1200} as const;

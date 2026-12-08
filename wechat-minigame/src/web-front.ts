@@ -1,5 +1,5 @@
 import type {NativeActor} from './rc2-actor.mjs';
-import {art,theme} from './rc2-theme';
+import {art,theme,homeSpacing} from './rc2-theme';
 import registry from '../art/rc2/visuals.json';
 import {homeLayout,HomeVisit} from './home-scene';
 import {homeHeaderLayout} from './game-club';
@@ -42,10 +42,28 @@ export function frontHeader(s:Front){
   headerIcon(s,box(w-108,6,44,44),'book');
   headerIcon(s,box(w-56,6,44,44),'settings');
 }
-export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined,actor:NativeActor){
+export function homeImages(a?:AnimalCard){
+  const paths=['sky','logo','bolt','book','settings','map','album'].map(art);
+  if(a){
+    const registryBrands=registry.brands as Record<string,{image:string;atlas:string}>;
+    const brand=registryBrands[a.animalId],category=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
+    const island=(registry.islands as Record<string,string>)[category];
+    if(island)paths.push(island);
+    paths.push(brand?.image??a.portrait);
+    if(brand)paths.push(brand.atlas);
+  }
+  return paths;
+}
+export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined,actor:NativeActor,clubSnapshot=false){
   const {c,w,h,m}=s;
-  const layout=homeLayout(w,h);
-  const header=homeHeaderLayout(w,m.screen==='home' && !!m.gameClubShown);
+  const featured=visit.featured;
+  const biome=featured&&(featured.categoryId||(registry.animals as Record<string,string>)[featured.animalId]);
+  const layout=homeLayout(w,h,featured?.animalId,biome);
+  const header=homeHeaderLayout(w,m.screen==='home' && (!!m.gameClubShown||clubSnapshot));
+  if(clubSnapshot&&header.club){
+    const tile=header.club;
+    s.picture('assets/ui/game-club-home.png',{...tile,h:tile.h*72/45});
+  }
   const power=m.economy?.energy;
   if(power){
     const r=header.energy,cy=r.y+r.h/2,remaining=power.enabled&&power.remainingMs>0;
@@ -78,9 +96,9 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
       webButton(c,r,dir<0?'‹':'›','#fff9e4','#43758a',24,'#7ba5b1',2,14);
       s.target(r,{type:'cycle-animal',direction:dir});
     }
-    centered(c,a.name,mid,caption,Math.min(19,w*.047),'#263e50',500);
+    centered(c,a.name,mid,caption,layout.nameSize,'#263e50',500);
   }
-  centered(c,'已捕捉 '+visit.collected+' / '+m.cards.length,mid,caption+20,12,'#394b57',400);
+  centered(c,'已捕捉 '+visit.collected+' / '+m.cards.length,mid,caption+homeSpacing.countOffset,12,'#394b57',400);
   action(s,box(x,start,width,btnH),m.resumable?'继续上次挑战':'开始捕捉',m.resumable?{type:'resume'}:{type:'start',levelId:stage.levelId},
     '#70cd42','#fff',Math.min(21,w*.052),'#286e2d',5,17,'#499734');
   const gw=(width-gap)/2;

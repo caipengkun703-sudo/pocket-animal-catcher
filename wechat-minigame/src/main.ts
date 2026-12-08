@@ -182,6 +182,7 @@ function startGame(host:WxPlatform) {
     const start=homeSample&&screen==='home'?measureNow():0;
     const wasTransitioning=view.transitioning;
     let animating=view.draw(data,display.view,now);
+    if(view.transitioning)gameClub.sync(null);
     if(screen==='home')homeSample?.frame(start,measureNow());
     if(screen==='home'){homeModel=view.transitioning||wasTransitioning?undefined:data;scheduleHomeMotion();}else stopHomeMotion();
     if(cached){images.endFrame();return;}
@@ -443,7 +444,7 @@ function startGame(host:WxPlatform) {
   }
   let touch:{id:number;x:number;y:number;lastY:number;key:string;dragged:boolean}|null=null;
   host.onTouchStart((event:Touches)=>{
-    if(!visible||event.touches.length!==1){touch=null;return;}
+    if(!visible||view.transitioning||event.touches.length!==1){touch=null;return;}
     audio.unlock();
     images.retryVisible();
     const point=event.touches[0];
@@ -483,7 +484,7 @@ function startGame(host:WxPlatform) {
     audio.hide(screen==='home');
   });
   host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show(screen==='home');useEarnedTool();});
-  host.onMemoryWarning?.(()=>{images.trim();audio.trim();view.releaseResources();invalidate();});
+  host.onMemoryWarning?.(()=>{view.interruptTransition();images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;view.interruptTransition();resize();});
   resize(false);redraw();syncTracking();
 }

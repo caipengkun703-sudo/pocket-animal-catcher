@@ -1,3 +1,6 @@
+import visible from '../art/rc2/home-bounds.json';
+import {homeHeaderLayout} from './game-club';
+import {homeSpacing as space} from './rc2-theme';
 import type {AnimalCard, Rect} from './view-model';
 
 export const HOME_JUMP_MS=620;
@@ -37,16 +40,36 @@ export class HomeVisit {
   }
 }
 
-export function homeLayout(w:number,h:number){
+
+function visibleWithin(bounds:number[], box:Rect):Rect {
+  const [l,t,r,b,w,h]=bounds;
+  return {x:box.x+box.w*l/w, y:box.y+box.h*t/h, w:box.w*(r-l)/w, h:box.h*(b-t)/h};
+}
+
+export function homeLayout(w:number,h:number,id='animal-domestic-001',biome='domestic'){
   const gap=w*.05,width=w*.75,x=(w-width)/2;
   const btnH=Math.min(76,Math.max(42,h*.095)),linkH=Math.min(62,Math.max(36,h*.079));
   const links=h-linkH-9,start=links-Math.max(9,h*.015)-btnH;
-  const caption=start-44,top=75,logoH=Math.min(w*.20,(caption-top)*.22);
-  const artTop=top+logoH+3,room=Math.max(58,caption-artTop-4);
-  const iw=Math.min(w*.98,room*1.74),ih=iw*.64,ground=caption-7-ih*.39;
-  const island={x:(w-iw)/2,y:ground-ih*.53,w:iw,h:ih};
-  const side=Math.min(w*.60,Math.max(35,ground-artTop+6));
-  const animal={x:(w-side)/2,y:ground-side*.95,w:side,h:side};
-  return {card:{x:0,y:top,w,h:caption-top},animal,island,logo:{x:w*.07,y:top-10,w:w*.86,h:logoH+14},
-    caption,gap,x,width,btnH,linkH,start,links};
+  const caption=start-space.nameOffset,nameSize=Math.min(space.captionFontMax,w*.047);
+  const header=homeHeaderLayout(w,true);
+  const headerBottom=Math.max(header.energy.y+header.energy.h,header.book.y+header.book.h*72/45);
+  const top=headerBottom+space.textGap;
+  const logoWidth=Math.min(w*.86,(caption-top)*.22*visible.logo[4]/visible.logo[5])*space.logoScale;
+  const logo={x:(w-logoWidth)/2,y:top,w:logoWidth,h:logoWidth*visible.logo[5]/visible.logo[4]};
+  const sceneTop=logo.y+logo.h+space.logoSceneGap;
+  const sceneBottom=caption-nameSize*.65-space.textGap;
+  const room=Math.max(1,sceneBottom-sceneTop);
+  const ib=(visible.islands as Record<string,number[]>)[biome]??visible.islands.domestic;
+  const [il,it,ir,ibot,iw,ih]=ib;
+  const scale=Math.min(w*space.islandWidth/(ir-il),room*space.islandHeight/(ibot-it));
+  const island={x:w/2-(il+ir)*.5*scale,y:sceneBottom-ibot*scale,w:iw*scale,h:ih*scale};
+  const islandInk=visibleWithin(ib,island);
+  const ground=islandInk.y+islandInk.h*space.islandContact;
+  const ab=(visible.animals as Record<string,number[]>)[id]??[0,0,512,512,512,512];
+  const [al,at,ar,abottom,aw,ah]=ab;
+  // The live actor draws on a 512-square rig. Reserve the jump/rotation envelope above its feet.
+  const side=Math.min(w*space.actorMaxWidth,(ground-sceneTop)/((abottom-at)/ah+space.motionHeadroom));
+  const animal={x:w/2-side*(al+ar)/(2*aw),y:ground-side*abottom/ah,w:side,h:side};
+  return {card:{x:0,y:top,w,h:caption-top},animal,island,logo,animalInk:visibleWithin(ab,animal),islandInk,
+    headerBottom,sceneTop,sceneBottom,nameSize,caption,gap,x,width,btnH,linkH,start,links};
 }

@@ -1,4 +1,4 @@
-import {art,theme} from './rc2-theme';
+import {art,theme,panelAction} from './rc2-theme';
 import {slotRing} from './web-paint';
 import {WECHAT_GAME_VERSION} from './version';
 import {label, type Ctx} from './paint';
@@ -79,6 +79,8 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   surface(c,box(x,y,width,height),22,'#fff7df','#ffe2a3',3,'#93734a',5);
   if(m.screen==='rescue')s.picture?.(art('lifering'),box(center-24,y+12,48,48));
   label(c,headings[m.screen]??'',center,y+(m.screen==='rescue'?73:m.screen==='settings'||m.screen==='energy'?63:28),Math.min(22,w*.062),green,700,'center');
+  const videoWidth=inner*panelAction.widthRatio;
+  const videoBox=(at:number,height:number)=>box(center-videoWidth/2,at,videoWidth,height);
   const close=(a:ViewAction={type:'back'})=>control(s,box(center-32,footer,64,44),'关闭',a);
   const pair=(first:string,a:ViewAction|undefined,second:string,b:ViewAction)=>{
     const gap=10;
@@ -120,13 +122,14 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   switch(m.screen){
     case 'energy':{
       const n=e.energy;
+      const amount=Math.max(0,Math.min(n.adAmount,n.maximum-n.value));
       s.picture?.(art('bolt'),box(center-23,y+7,46,46));
       label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+94,19,green,700,'center');
       label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+119,14,secondary,500,'center');
-      centered('每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+147);
+      centered('本次可恢复 '+amount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+147);
       if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+169,12);
-      control(s,box(left,footer-33,inner,34),adLabel+'补充体力 +'+n.adAmount,n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,true);
-      control(s,box(left,footer+8,inner,34),'稍后再说',{type:'back'});break;
+      control(s,videoBox(footer+8-34-panelAction.gap-panelAction.depth,34),adLabel+'补充体力 +'+amount,n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,true);
+      control(s,videoBox(footer+8,34),'稍后再说',{type:'back'});break;
     }
     case 'rewards':{
       const rows=e.milestones.filter(v=>!m.categoryId||v.categoryId===m.categoryId);
@@ -152,7 +155,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       slotRing(c,center-36,y+123,23,true);slotRing(c,center+36,y+123,23,true);
       centered(full?'捕捉槽位已满！':r.reason||'当前没有可继续的捕捉操作。',y+163);
       centered('观看视频，解锁2个救援槽位，继续挑战！',y+188,13);
-      control(s,box(left,footer-38,inner,35),'看视频继续捕捉',r.available?{type:'ad',scene:'revive'}:undefined,true);
+      control(s,videoBox(footer-35-panelAction.gap-panelAction.depth,35),'▷ 看视频继续捕捉',r.available?{type:'ad',scene:'revive'}:undefined,true);
       pair('重新挑战',{type:'rescue-exit',destination:'retry'},'返回首页',{type:'rescue-exit',destination:'home'});break;
     }
     case 'exit-confirm':

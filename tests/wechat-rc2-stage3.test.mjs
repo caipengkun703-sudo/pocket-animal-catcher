@@ -34,12 +34,14 @@ test('普通动物首页使用真实原画，不另行加载品牌图集',()=>{
  assert.deepEqual(paths,['owned.webp']);assert.ok(c.ops.some(o=>o[0]==='drawImage'));
 });
 test('圆形转场在同一时钟向两个方向绘制，重复画帧不重启并可安全中断',()=>{
- const c=ctx(),layer=ctx(),iris=new Iris((width,height)=>({width,height,getContext:()=>layer}));
- const v={width:390,height:844};iris.change('home','play',100,c);assert.ok(iris.active);
- iris.overlay(c,v,350);const a=c.ops.find(o=>o[0]==='arc');assert.ok(Math.abs(a[5]-Math.hypot(195,422)/2)<.01);
- iris.change('play','play',470,c);assert.equal(iris.overlay(c,v,600),false);
- iris.change('play','exit-confirm',800,c);iris.change('exit-confirm','home',900,c);
- assert.ok(iris.overlay(c,v,1000));iris.reset();assert.equal(iris.overlay(c,v,1050),false);
+ const c=ctx(),iris=new Iris(),home={screen:'home'},play={screen:'play'},v={width:390,height:844};
+ const order=[],paint=s=>order.push(s.screen),ready=()=>true;
+ iris.change(home,play,100);assert.ok(iris.active);iris.compose(c,v,100,play,ready,paint);
+ iris.compose(c,v,350,play,ready,paint);const a=c.ops.find(o=>o[0]==='arc');assert.ok(Math.abs(a[5]-(Math.hypot(195,422)+2)/2)<.01);
+ assert.deepEqual(order.slice(-2),['home','play']);
+ iris.change(play,play,470);assert.equal(iris.compose(c,v,600,play,ready,paint),false);
+ iris.change({...play,screen:'exit-confirm',runtime:{}},home,900);assert.ok(iris.compose(c,v,1000,home,ready,paint));
+ assert.deepEqual(order.slice(-2),['home','play']);iris.reset();assert.equal(iris.compose(c,v,1050,home,ready,paint),false);
 });
 test('RC2 颜色球数字底盘为原始 RGB，不同明度有可读字色',()=>{
  for(const color of ['#fff5e1','#151c38','#df369a']){
