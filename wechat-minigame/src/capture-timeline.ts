@@ -1,7 +1,8 @@
+import {timing} from './rc2-theme';
 import type {Ball} from '../../packages/core/index.js';
 import type {FlightEvent, Rect} from './view-model';
 
-export const MOTION = {land:210, fly:220, shell:180, depart:115, shift:260, pulse:120, pool:12, perBall:2} as const;
+export const MOTION = {land:timing.enter, fly:timing.pixel, shell:timing.open, depart:timing.exit, shift:timing.advance, pulse:timing.complete, pool:12, perBall:2} as const;
 export type CaptureCue = 'land'|'open'|'capture'|'hit'|'close'|'full';
 type Zone = 'normal'|'rescue';
 type Event = FlightEvent & {zone?:Zone};
@@ -167,7 +168,7 @@ export class CaptureTimeline {
       const zone=list[0].zone??'normal';
       if(lane.zone!==zone){lane.zone=zone;lane.slot=list[0].slot;}
       const previous=this.flights.filter(f=>f.lane===lane);
-      const start=Math.max(now,lane.land,...previous.map(f=>f.end));
+      const start=Math.max(now,lane.land+(lane.origin?MOTION.shell:0),...previous.map(f=>f.end));
       // A new burst may append to an existing stream before its closing cue.
       if(previous.length)this.cues=this.cues.filter(c=>!(c.kind==='close'&&c.ball===id&&c.time===start));
       this.cues.push({time:start,kind:'open'});
@@ -189,10 +190,10 @@ export class CaptureTimeline {
       if(last&&r.first<=last.until)last.until=r.end;
       else r.lane.bursts.push({from:r.first,until:r.end});
       if(r.list[r.list.length-1].remaining===0){
-        r.lane.depart=r.end+MOTION.depart;this.cues.push({time:r.end,kind:'full'});
+        r.lane.depart=r.end+MOTION.pulse+MOTION.depart;this.cues.push({time:r.end,kind:'full'});
       }
       this.cues.push({time:r.end,kind:'close',ball:r.lane.id});
-      this.tail=Math.max(this.tail,Math.min(r.lane.depart,r.end+MOTION.shell));
+      this.tail=Math.max(this.tail,Number.isFinite(r.lane.depart)?r.lane.depart:r.end+MOTION.shell);
     }
   }
   frame(state:State,now:number,immutable=false):MotionFrame{
@@ -250,17 +251,11 @@ export class CaptureTimeline {
   }
 }
 
-// Web's three flightFrames expressed directly as coordinates rather than CSS transform strings.
+// The signed engine event supplies the source pixel and its receiving ball.
 export function pixelPosition(origin:Point,target:Point,id:number,t:number){
   if(t<=0)return {...origin,scale:1,alpha:1};
-  if(t>=1)return {...target,scale:.22,alpha:.45};
-  const dx=target.x-origin.x,dy=target.y-origin.y,length=Math.max(1,Math.hypot(dx,dy));
-  const bend=(id%2?1:-1)*Math.min(length*.13,23);
-  const mid={x:origin.x+dx*.55-dy/length*bend,y:origin.y+dy*.55+dx/length*bend};
-  const s=flightEase(t);
-  if(s<=.58){const u=s/.58;return {x:lerp(origin.x,mid.x,u),y:lerp(origin.y,mid.y,u),scale:lerp(1,.88,u),alpha:1};}
-  const u=(s-.58)/.42;
-  return {x:lerp(mid.x,target.x,u),y:lerp(mid.y,target.y,u),scale:lerp(.88,.22,u),alpha:lerp(1,.45,u)};
+  if(t>=1)return {...target,scale:.52,alpha:1};
+  return {x:lerp(origin.x,target.x,t),y:lerp(origin.y,target.y,t),scale:lerp(1,.52,t),alpha:1};
 }
 export function drawCaptureMotion(ctx:CanvasRenderingContext2D,f:MotionFrame,g:MotionGeometry,palette:readonly string[],webBall:BallPainter){
   const dest=(z:Zone,i:number)=>(z==='normal'?g.slots:g.rescueSlots)?.[i];
