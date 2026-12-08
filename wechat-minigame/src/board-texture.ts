@@ -45,9 +45,12 @@ export class BoardTexture {
         const x=this.xEdges[col],y=this.yEdges[row],w=this.xEdges[col+1]-x,h=this.yEdges[row+1]-y;
         if(color<0){c.clearRect(x,y,w,h);continue;}
         c.fillStyle=a.level.palette[color];c.fillRect(x,y,w,h);
-        const exposed=row===lowest,border=dpr*(exposed?1:.35);
-        c.strokeStyle=exposed?'rgba(255,255,255,.52)':'rgba(23,29,29,.145)';c.lineWidth=border;
-        c.strokeRect(x+border/2,y+border/2,w-border,h-border);
+        if(w>=4*dpr&&h>=4*dpr){
+          const edge=Math.max(1,Math.round(Math.min(w,h)*.09));
+          c.fillStyle='rgba(255,255,255,.34)';c.fillRect(x,y,w,edge);
+          c.fillStyle='rgba(0,22,36,.22)';c.fillRect(x,y+h-edge,w,edge);
+          if(row===lowest){c.strokeStyle='rgba(47,74,90,.32)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1);}
+        }
       }
     }
     this.snapshot=immutable?grid:null;

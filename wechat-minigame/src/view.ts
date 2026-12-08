@@ -112,7 +112,7 @@ export class GameView {
     this.frame=fitPage(v);this.safeCenterY=v.height/2-this.frame.y;this.ratio=v.pixelRatio||this.ctx.canvas?.width/v.width||1;
     this.w=360*this.frame.scale;this.h=this.frame.h*this.frame.scale;this.targets=[];
     const c=this.ctx,fg=!['play','lose','win','rescue','exit-confirm'].includes(m.screen)&&m.modalBase!=='play'&&m.modalBase!=='rescue';
-    c.fillStyle=fg?vertical(c,0,v.height,'#c5f2e1','#f8f3d5'):'#e7f4e6';c.fillRect(0,0,v.width,v.height);
+    c.fillStyle=fg?vertical(c,0,v.height,'#90d7fa','#fff0c9'):vertical(c,0,v.height,'#92d7f9','#d8f3fa');c.fillRect(0,0,v.width,v.height);
     if(m.screen==='home'||(m.modalBase==='home'&&['settings','rules','energy','advert'].includes(m.screen))){
       const sky=this.lookup(art('sky')) as HTMLImageElement|null;
       if(sky){const factor=Math.max(v.width/(sky.width||v.width),v.height/(sky.height||v.height));
@@ -120,7 +120,7 @@ export class GameView {
 
     }
     c.save();c.translate(this.frame.x,this.frame.y);
-    if(this.current!==m.screen){if(this.current==='home'&&m.modalBase!=='home'){this.homeVisit.leave();this.actor.release('TRANSITION');}this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
+    if(this.current!==m.screen){if(this.current==='home'&&(m.screen==='play'||m.screen==='levels'||m.screen==='album'||m.modalBase!=='home')){this.homeVisit.leave();this.actor.release('TRANSITION');}this.revealAt=null;this.locate ||=m.screen==='levels';this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();}
     const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
     let active=false;
     if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
@@ -255,40 +255,26 @@ export class GameView {
     const cells=a.level.board.cells;
     if(!immutable||this.originalBoard?.cells!==cells)this.originalBoard={cells,total:cells.reduce((n,k)=>n+Number(k>=0),0)};
     const grid=this.net.pending(visual.grid,now),{inner,innerWidth,panelPad}=g,total=this.originalBoard.total;
-    const captured=total-(grid===visual.grid?visual.remaining:grid.reduce((n,k)=>n+Number(k>=0),0));
-    const hy=g.tiny?3:7,small=w<345;
-    const front=this.front(m);
-    if(m.practice){
-      label(c,'口袋动物捕捉',8,hy+16,16,'#234337',750);
-      this.button(rect(w-90,hy,81,32),'跳过试玩',{type:'practice-skip'});
-    }else{
-    energyBadge(front,rect(8,hy,72,32),true);
-    const titleSize=Math.max(9,Math.min(17,(w-235)/6));
-    label(c,'口袋动物捕捉',85,hy+16,titleSize,'#234337',750);
-    this.button(rect(w-147,hy,54,32),'⌂ 首页',{type:'home'});
-    this.button(rect(w-87,hy,42,32),'重开',{type:'retry'});
-    headerIcon(front,rect(w-39,hy,32,32),'settings');
-    }
-    surface(c,g.field,13,'#fffef6','#ced9c7');
-    label(c,m.practice?'捕捉体验 · 小鸡':zooChapterReview?'动物园试玩 · '+stageTitle(a):a.categoryId==='zoo'&&m.cards.length===5?'画布试玩 · '+stageTitle(a):'第 '+(a.sortOrder??a.level.order)+' / '+m.cards.length+' 关 · '+stageTitle(a),inner,g.field.y+panelPad+8,small?11:13,'#234337',700);
-    label(c,captured+' / '+total+' 像素',inner+innerWidth,g.field.y+panelPad+8,11,'#506457',400,'right');
-    surface(c,rect(inner,g.field.y+panelPad+21,innerWidth,4),2,'#d8dfce');
-    if(captured>0)surface(c,rect(inner,g.field.y+panelPad+21,innerWidth*captured/total,4),2,'#56856a');
-    surface(c,g.boardRim,6,'#e6e9db','#c5cfc1',1.5);this.pixelBoard(a,grid,g.board,immutable);
-    surface(c,g.zone,9,'#eef2e7');
+    const actualRemaining=r.grid.reduce((n,k)=>n+Number(k>=0),0);
+    const captured=Math.max(0,total-actualRemaining),percent=total?Math.min(100,Math.floor(captured*100/total)):0;
+    const hy=4,front=this.front(m),mid=w/2;
+    if(m.practice){this.button(rect(w-84,hy,77,31),'跳过试玩',{type:'practice-skip'});}
+    else{energyBadge(front,rect(6,hy,77,32),true);headerIcon(front,rect(w-41,hy,34,33),'settings');}
+    surface(c,rect(mid-61,hy,122,32),14,'#f2fbff','#a9ccda',1,'#78b4cc',2);
+    label(c,m.practice?'捕捉体验 · 小鸡':'第 '+(a.sortOrder??a.level.order)+' 关 · '+a.name,mid,hy+16,Math.min(15,109/(a.name.length+7)),'#34465c',750,'center');
+    label(c,'捕捉进度',inner,g.field.y+2,10,theme.blue,650);
+    const bar=rect(inner+48,g.field.y-1,innerWidth-94,7);
+    surface(c,bar,4,'#c4e5ed');if(percent>0)surface(c,{...bar,w:bar.w*captured/total},4,'#69c447');
+    label(c,percent+'%',inner+innerWidth,g.field.y+2,12,theme.ink,750,'right');
+    surface(c,g.boardRim,12,theme.board,'#d8f1f3',3,'#70adbf',3);this.pixelBoard(a,grid,g.board,immutable);
     const occupied=visual.slots.filter(Boolean).length;
-    if(occupied>=4)surface(c,rect(g.zone.x+3,g.zone.y+(g.compact?3:18),g.zone.w-6,g.zone.h-(g.compact?6:21)),12,occupied>=5?'#f2d3cd':'#f7edce',occupied>=5?'#d44e48':'#d9a83a',2);
-    label(c,'捕捉槽位',inner+5,g.zone.y+(g.compact?g.zone.h/2-6:10),11,'#234337',700);
-    label(c,occupied+'/'+visual.slots.length,g.compact?inner+25:inner+innerWidth-5,g.zone.y+(g.compact?g.zone.h/2+9:10),11,'#506457',800,g.compact?'center':'right');
-    const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots)=>spots.forEach((p,i)=>{
-      const ball=balls[i];if(!ball?.visible){slotRing(c,p.x,p.y,g.ballRadius,i===5);return;}
-      c.save();c.globalAlpha=ball.alpha;webBall(c,p.x,p.y+ball.dy,g.ballRadius*ball.scale,a.level.palette[ball.color],ball.remaining,{open:ball.open,impact:ball.impact});c.restore();
+    label(c,occupied+' / '+visual.slots.length,w-inner,g.zone.y-3,9,theme.blue,650,'right');
+    const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots,rescue=false)=>spots.forEach((p,i)=>{
+      slotRing(c,p.x,p.y,g.slotRadius,rescue);
+      const ball=balls[i];if(!ball?.visible)return;
+      c.save();webBall(c,p.x,p.y+ball.dy,g.slotRadius*ball.scale,a.level.palette[ball.color],ball.remaining,{open:ball.open,impact:ball.impact});c.restore();
     });
-    drawSlots(g.slots,visual.slots);if(g.rescueSlots.length){
-      const ry=g.rescueSlots[0].y;
-      c.save();c.setLineDash?.([4,3]);surface(c,rect(inner,ry-g.ballRadius-3,innerWidth,2*g.ballRadius+6),12,'#e5f3f1','#6a969c');c.restore();
-      label(c,'救援区',inner+8,ry,12,'#285e60',650);drawSlots(g.rescueSlots,visual.rescueSlots);
-    }
+    drawSlots(g.slots,visual.slots);drawSlots(g.rescueSlots,visual.rescueSlots,true);
     if(m.practice){
       surface(c,g.toolPanel,13,'#fff9e9','#dfd5aa');
       const at=center(g.toolPanel),text=guide[m.practice.step];
@@ -312,23 +298,21 @@ export class GameView {
       if(!disabled)this.target(t,watch?{type:'tool',tool,watch:true}:{type:'tool',tool});
     }
     }
-    surface(c,g.queuePanel,13,'#fffef6','#ced9c7');
-    label(c,'捕捉球',inner,g.queuePanel.y+panelPad+7,12,'#234337',700);
     if(!immutable||this.queueInfo?.state!==r||this.queueInfo.grab!==m.grabMode||this.queueInfo.screen!==m.screen)this.queueInfo=inspectQueue(m,r);
     const {count,links,selectable}=this.queueInfo;
-    label(c,'剩余捕捉球：'+count+' 个',inner+innerWidth,g.queuePanel.y+panelPad+7,11,'#506457',400,'right');
+
     const visible=(links.pairs.length||links.hidden.length)?new Map<number,PaintedBall>():null;
     const free=this.motion.freeNormalSlots(r,now);
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const ball=r.queue[col]?.[row];if(!ball)continue;
       const box=g.queue[col][row],p=center(box);p.y+=visual.queueOffset(col,row);
       const room=free>=(ball.bond!=null?2:1),can=room&&selectable[col][row];
-      c.save();if(!can)c.globalAlpha=.60;
-      if(can||ball.bond){c.beginPath();c.arc(p.x,p.y,g.ballRadius+(can?3:1),0,Math.PI*2);c.lineWidth=can?2:1.5;c.strokeStyle=can?'#83a68a':'#e7c47f';c.stroke();}
-      this.spheres.draw(c,p.x,p.y,g.ballRadius,a.level.palette[ball.c],ball.n,this.ratio);
+      const radius=g.ballRadius*(row===0?1:row===1?.83:.76)*(room?1:.86);c.save();
+      if(can||ball.bond){c.beginPath();c.arc(p.x,p.y,radius+(can?2:1),0,Math.PI*2);c.lineWidth=can?2:1.5;c.strokeStyle=can?'#83a68a':'#e7c47f';c.stroke();}
+      this.spheres.draw(c,p.x,p.y,radius,a.level.palette[ball.c],ball.n,this.ratio);
       if(row===0&&(col===m.hintColumn||m.practice?.step===2&&can)){c.beginPath();c.arc(p.x,p.y,g.ballRadius+5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#e6b94d';c.stroke();}
       c.restore();
-      visible?.set(ball.id,{...p,id:ball.id,r:g.ballRadius});if(room)this.target(box,{type:'pick',column:col,row});
+      visible?.set(ball.id,{...p,id:ball.id,r:radius});if(room)this.target(box,{type:'pick',column:col,row});
     }
     const painted=visible?[...visible.values()]:[],routes:ReturnType<typeof bondRoute>[]=[];
     for(const {from,to} of links.pairs){
@@ -341,10 +325,7 @@ export class GameView {
       surface(c,rect(x-9,y-6,18,12),5,'#fff4cf','#855020',1);
       label(c,partnerMarker(from,to),x,y+1,9,'#613d17',700,'center');
     }
-    if(!m.practice){
-    label(c,m.grabMode?'随手拿：选择可见捕捉球':visual.active?'捕捉中 · 可继续选择':'选择合适颜色的捕捉球',8,g.footer+15,11,'#234337',700);
-    this.button(rect(w-64,g.footer,56,30),'提示',{type:'hint'},'#fff','#273a30',12);
-    }
+    if(m.grabMode)label(c,'随手拿：选择可见捕捉球',w/2,g.queuePanel.y-4,10,theme.ink,650,'center');
     drawCaptureMotion(c,visual,{...g,width:a.level.board.width,height:a.level.board.height},a.level.palette,webBall);
     this.net.draw(c,g.board,a.level.board.width,a.level.board.height,a.level.palette,now,()=>this.sound?.('capture'));
     return visual.active||this.net.active(now);
