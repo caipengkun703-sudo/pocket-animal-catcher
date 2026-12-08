@@ -31,7 +31,7 @@ const center=(r:Rect)=>({x:r.x+r.w/2,y:r.y+r.h/2});
 const rect=(x:number,y:number,w:number,h:number):Rect=>({x,y,w,h});
 const order=(n:number)=>String(n).padStart(3,'0');
 const tools:Tool[]=['undo','extra','grab','net'];
-const toolNames=['撤回','+1槽','随手拿','捕捉网'];
+const toolNames=['撤回','增加槽位','随手拿','捕捉网'];
 const toolbarColors=[['#eaf8ed','#b5d7be','#395d43'],['#f3eaff','#d5bcec','#7554a1'],['#fff2d8','#e7bd65','#8c6224'],['#e7f4ff','#8eb8d6','#37617f']];
 
 declare const __ZOO_STAGE2_REVIEW__:boolean;
@@ -282,18 +282,20 @@ export class GameView {
       const focus=m.practice.step===1?g.boardRim:m.practice.step===3?g.zone:null;
       if(focus){c.save();c.strokeStyle='#d6a742';c.lineWidth=2;roundPath(c,focus.x,focus.y,focus.w,focus.h,6);c.stroke();c.restore();}
     }else{
-    surface(c,g.toolPanel,13,'#fffef6','#ced9c7');if(!g.compact)label(c,'道具',inner,g.toolPanel.y+panelPad+6,11,'#234337',700);
     for(const [i,t] of g.tools.entries()){
-      const tool=tools[i],colors=toolbarColors[i],watch=m.inventory[tool]===0,disabled=m.toolEnabled?!m.toolEnabled(tool):tool==='undo'&&captured===0&&!r.slots.some(Boolean);
-      c.save();if(disabled)c.globalAlpha=.55;
-      surface(c,t,9,colors[0],m.grabMode&&tool==='grab'?'#f0ad30':colors[1],2);
-      const p=center(t);if(w>380)drawSymbol(c,tool,p.x-15,p.y-6,15);label(c,toolNames[i],p.x+(w>380?8:0),p.y-6,11,colors[2],800,'center');
+      const tool=tools[i],colors=toolbarColors[i],watch=m.inventory[tool]===0;
+      const disabled=m.toolEnabled?!m.toolEnabled(tool):tool==='undo'&&captured===0&&!r.slots.some(Boolean);
+      c.save();if(disabled)c.globalAlpha=.62;
+      surface(c,t,12,colors[0],m.grabMode&&tool==='grab'?'#e59a26':colors[1],1.5,colors[1],3);
+      const p=center(t),size=Math.min(t.h*.51,39);
+      this.picture(art(tool),rect(p.x-size/2,t.y+2,size,size));
+      label(c,toolNames[i],p.x,t.y+t.h*.64,Math.min(12,t.h*.21),colors[2],750,'center');
       if(watch){
-        const iconX=p.x-19,iconY=p.y+5;
-        c.lineWidth=1.1;surface(c,rect(iconX,iconY,11,8),2,colors[0],colors[2]);
-        c.fillStyle=colors[2];c.beginPath();c.moveTo(iconX+4,iconY+1.7);c.lineTo(iconX+8,iconY+4);c.lineTo(iconX+4,iconY+6.3);c.closePath();c.fill();
-        label(c,'看视频',p.x+7,p.y+9,10,colors[2],500,'center');
-      }else label(c,'库存 '+m.inventory[tool],p.x,p.y+9,10,colors[2],500,'center');
+        const cy=t.y+t.h*.85;
+        surface(c,rect(p.x-22,cy-5,12,9),2,colors[0],colors[2],1);
+        c.fillStyle=colors[2];c.beginPath();c.moveTo(p.x-18,cy-3);c.lineTo(p.x-13,cy);c.lineTo(p.x-18,cy+3);c.fill();
+        label(c,'看视频',p.x+6,cy,10,colors[2],650,'center');
+      }else label(c,'库存 '+m.inventory[tool],p.x,t.y+t.h*.85,10,colors[2],650,'center');
       c.restore();
       if(!disabled)this.target(t,watch?{type:'tool',tool,watch:true}:{type:'tool',tool});
     }
