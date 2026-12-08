@@ -107,7 +107,17 @@ export class GalleryImages {
       if(this.visible)this.refresh();
     };
     try{
-      image=this.host.createImage();image.onload=()=>done(true);image.onerror=()=>done(false);image.src=(aliases as Record<string,string>)[path]??path;
+      image=this.host.createImage();image.onload=()=>done(true);image.onerror=()=>done(false);
+      const logical=(aliases as Record<string,string>)[path]??path;
+      if(!logical.endsWith('.webp')){image.src=logical;return;}
+      // DevTools omits raw .webp files from distributed game packages. Ship the
+      // same RIFF bytes as a binary texture and supply the decoder its MIME type.
+      const filePath=logical+'.bin',fs=this.host.getFileSystemManager?.();
+      if(!fs){image.src=filePath;return;}
+      fs.readFile({filePath,encoding:'base64',success:({data})=>{
+        if(!image||this.epoch!==epoch||!this.visible){done(false);return;}
+        try{image.src='data:image/webp;base64,'+data;}catch{done(false);}
+      },fail:()=>done(false)});
     }catch{done(false);}
   }
 

@@ -55,9 +55,9 @@ for(const [width,height,top,bottom] of [[320,568,66,16],[390,844,88,34]]){
 test('图鉴独立于关卡顺序，按编号展示，切换分类后只展示本分类立绘与剪影',()=>{
   const {view,labels,images,draw}=mounted();
   const all=draw('album');
-  assert.equal(all.filter(a=>a.type==='category').length,5);
+  assert.equal(all.filter(a=>a.type==='category').length,4);
   assert.deepEqual(all.filter(a=>a.type==='detail').slice(0,3).map(a=>a.animalId),['animal-0','animal-4','animal-8']);
-  assert.ok(labels.includes('森林动物 5/25'));
+  assert.ok(labels.includes('森林动物'));assert.ok(labels.includes('已捕捉 5 / 25'));
   assert.ok(all.some(a=>a.type==='rewards'));
   view.scrollBy(10000);
   const forest=draw('album',{categoryId:'group-1'}).filter(a=>a.type==='detail');
@@ -65,11 +65,11 @@ test('图鉴独立于关卡顺序，按编号展示，切换分类后只展示�
   assert.equal(forest[0].animalId,'animal-1');assert.ok(images.includes('full-1'));
   view.scrollBy(10000);draw('album',{categoryId:'group-1'});assert.ok(images.includes('shadow-97'));
 });
-test('图鉴详情只允许关闭，首次解锁可继续、查看图鉴和回首页',()=>{
+test('图鉴详情只允许关闭，首次解锁可继续和回首页',()=>{
   const {draw,labels,images}=mounted();
   assert.deepEqual(draw('detail',{selectedId:'animal-99'}),[{type:'album'}]);
   assert.equal(images.at(-1),'shadow-99');assert.ok(labels.includes('100 · 小鸡'));
-  assert.deepEqual(draw('win',{firstCatch:true}),[{type:'next'},{type:'album'},{type:'home'}]);
+  assert.deepEqual(draw('win',{firstCatch:true}),[{type:'next'},{type:'home'}]);
   assert.ok(images.includes('full-0'));assert.ok(labels.includes('已加入动物图鉴'));
 });
 test('首页和补充对话框使用当前体力与倒计时，已满或今日用尽时没有领奖命中区',()=>{
@@ -106,10 +106,10 @@ test('首页和挑战没有签到或背包入口；图鉴奖励仍按实际收�
 });
 test('救援界面隔离棋盘命中；广告不可用可放弃，广告提前关闭无完成按钮',()=>{
   const {draw,labels}=mounted();
-  assert.deepEqual(draw('rescue'),[{type:'ad',scene:'revive'},{type:'abandon'}]);
-  assert.deepEqual(draw('rescue',{economy:{...economy,rescue:{...economy.rescue,available:false}}}),[{type:'abandon'}]);
+  assert.deepEqual(draw('rescue'),[{type:'ad',scene:'revive'},{type:'rescue-exit',destination:'retry'},{type:'rescue-exit',destination:'home'}]);
+  assert.deepEqual(draw('rescue',{economy:{...economy,rescue:{...economy.rescue,available:false}}}),[{type:'rescue-exit',destination:'retry'},{type:'rescue-exit',destination:'home'}]);
   const pending=draw('advert',{adReturn:'rescue',adScene:'revive',adState:'playing',adReady:false});
-  assert.ok(labels.includes('捕捉槽位'));assert.ok(labels.includes('挑战受阻 · 失败救援'));
+  assert.ok(labels.includes('捕捉进度'));assert.ok(labels.includes('还有机会！'));
   assert.deepEqual(pending,[{type:'sim-fail'},{type:'sim-close'}]);
   assert.ok(draw('advert',{adState:'playing',adReady:true}).some(a=>a.type==='sim-complete'));
   assert.deepEqual(draw('advert',{adState:'closed',adReady:false}),[{type:'close-ad'}]);
@@ -125,16 +125,16 @@ test('网效果逐次遮显已确认的源像素，可取消且不触碰实际�
   net.reset();assert.ok(!net.active(1000));assert.deepEqual(grid,[-1,-1,1,-1]);
 });
 test('救援完成后仍展示两个可见救援槽，和解锁进度使用各自的独立数据',()=>{
-  const {draw,labels}=mounted();
+  const {draw,labels,view}=mounted();
   draw('play',{economy:{...economy,rescue:{...economy.rescue,used:1}}});
-  assert.ok(labels.includes('救援区'));assert.ok(!labels.some(t=>t.includes('等待')));
+  assert.equal(view.geometry.layout.rescueSlots.length,2);assert.ok(!labels.some(t=>t.includes('等待')));
 });
 
 test('微信首页双图标等大并列，局内和首页仅在独立设置弹窗内提供音频开关',()=>{
-  const {draw,view,labels}=mounted();
+  const {draw,view,labels,images}=mounted();
   const home=draw('home');
-  assert.equal(home.length,7);assert.ok(home.some(a=>a.type==='pet'));
-  assert.ok(labels.includes('口袋动物捕捉')&&labels.includes('玩法')&&labels.includes('设置')&&!labels.includes('玩法说明'));
+  assert.equal(home.length,9);assert.ok(home.some(a=>a.type==='pet'));
+  assert.ok(images.includes('assets/rc2/logo.webp')&&labels.includes('玩法')&&labels.includes('设置')&&!labels.includes('玩法说明'));
   const region=name=>view.regions.find(r=>r.action.type===name);
   const book=region('rules'),gear=region('settings'),energy=region('energy');
   assert.ok(energy.x+energy.w<book.x);assert.ok(book.w>=44&&book.h>=44);
@@ -143,8 +143,8 @@ test('微信首页双图标等大并列，局内和首页仅在独立设置弹�
     const baseActions=draw(base);
     assert.ok(baseActions.some(a=>a.type==='settings')&&baseActions.some(a=>a.type==='energy'));
     assert.ok(!baseActions.some(a=>a.type==='music'||a.type==='sound'));
-    assert.deepEqual(draw('settings',{modalBase:base,music:false,sound:true}),[{type:'music'},{type:'sound'},{type:'back'}]);
-    assert.ok(labels.includes('背景音乐：关')&&labels.includes('游戏音效：开'));
+    assert.deepEqual(draw('settings',{modalBase:base,music:false,sound:true}),[{type:'music'},{type:'sound'},...(base==='play'?[{type:'home'}]:[]),{type:'back'}]);
+    assert.ok(labels.includes('背景音乐')&&labels.includes('游戏音效'));
     const close=region('back');assert.equal(close.x+close.w/2,vp.width/2);
   }
 });

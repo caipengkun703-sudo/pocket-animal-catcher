@@ -11,13 +11,13 @@ async function readAsset(row){
   return bytes;
 }
 export async function rc2Textures(){
-  const pairs=await Promise.all(textures.map(async row=>[row.output,await readAsset(row)]));
+  const pairs=await Promise.all(textures.map(async row=>[row.output+".bin",await readAsset(row)]));
   return new Map(pairs);
 }
 export async function galleryFile(path,source){
   const image=gallery[path];
   if(!image)return [path,await packGalleryPng(source)];
   assert.equal(sha(source),image.original,'Source portrait changed: '+path);
-  return [image.output,await readAsset(image)];
+  return [image.output+".bin",await readAsset(image)];
 }
 export const convertedGallery=gallery;

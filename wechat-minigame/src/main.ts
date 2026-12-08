@@ -180,9 +180,10 @@ function startGame(host:WxPlatform) {
     const cached=onlyMotion&&screen==='home'&&!view.transitioning&&homeModel;
     const data=cached||model();
     const start=homeSample&&screen==='home'?measureNow():0;
+    const wasTransitioning=view.transitioning;
     let animating=view.draw(data,display.view,now);
     if(screen==='home')homeSample?.frame(start,measureNow());
-    if(screen==='home'){homeModel=view.transitioning||!data.gameClubShown?undefined:data;scheduleHomeMotion();}else stopHomeMotion();
+    if(screen==='home'){homeModel=view.transitioning||wasTransitioning?undefined:data;scheduleHomeMotion();}else stopHomeMotion();
     if(cached){images.endFrame();return;}
     if(settling&&!animationTime.paused&&!view.effectsActive(now)){
       settling=false;

@@ -57,13 +57,10 @@ test('微信首页画框紧随立绘收边，开始及继续按钮通栏，下�
       const owned={...cards[1],collected:true};
       view.draw({...model,screen:'home',cards:[cards[0],owned],lastAnimalId:owned.animalId,
         resumable,resumeLevelId:cards[0].levelId},{width,height,top,bottom,left:0,right:0},0);
-      const frame=surfaces.find(r=>r.fill==='#fffdf2'),primary=surfaces.find(r=>r.fill==='#70bf89');
-      const art=imageBounds[images.indexOf(owned.portrait)];
-      assert.deepEqual(images,['assets/ui/home-meadow.jpg',owned.portrait]);
-      assert.ok(art.y>frame.top&&art.x>=frame.left&&art.x+art.w<=frame.right);
-      assert.ok(frame.bottom-art.y-art.h>=8&&frame.bottom-art.y-art.h<=20);
-      assert.ok(primary.top-frame.bottom>=40&&primary.top-frame.bottom<=50);
-      assert.ok(Math.abs(primary.left-frame.left)<2&&Math.abs(primary.right-frame.right)<2);
+      assert.ok(images.includes('assets/rc2/logo.webp')&&images.includes('assets/rc2/sky.webp'));
+      assert.ok(images.includes('assets/rc2/islands/forest.webp'));
+      assert.ok(images.includes('assets/rc2/mascots/fox.webp'));
+      assert.ok(!surfaces.some(r=>r.fill==='#fffdf2'));
       const targets=view.regions.slice(-3),[start,levels,album]=targets;
       assert.deepEqual(targets.map(r=>r.action.type),[resumable?'resume':'start','levels','album']);
       assert.ok(levels.y>start.y+start.h&&levels.y===album.y);
@@ -80,7 +77,7 @@ test('锁定图鉴只请求剪影，展示编号与正式关序相互独立',()=
   assert.deepEqual(images,[cards[2].silhouette]);
   assert.ok(text.includes('图鉴 051'));assert.ok(text.includes('通关第 3 关即可收藏'));
   view.draw({...model,screen:'album',cards:cards.map((c,i)=>({...c,collected:i===0}))},vp,0);
-  assert.deepEqual(images.slice(1),[cards[0].portrait,cards[1].silhouette,cards[2].silhouette]);
+  assert.deepEqual(images.slice(1),['assets/rc2/open-album.webp',cards[0].portrait,cards[1].silhouette,cards[2].silhouette]);
 });
 test('并行飞行动效采用不同球的已确认坐标，结束及退出时回收，渲染不修改规则状态',()=>{
   const {view,text}=canvas();
@@ -88,7 +85,7 @@ test('并行飞行动效采用不同球的已确认坐标，结束及退出时�
   const events=[{pixel:31,color:0,slot:0,remaining:0,ballId:1},{pixel:32,color:1,slot:1,remaining:0,ballId:2}];
   view.animate(events,1000);
   assert.equal(view.draw(model,vp,1100),true);
-  assert.equal(view.draw(model,vp,1600),false);
+  assert.equal(view.draw(model,vp,1620),false);
   view.animate(events,1800);view.resetEffects();
   assert.equal(view.draw(model,vp,1810),false);
   assert.equal(JSON.stringify(model.runtime),old);
@@ -113,28 +110,22 @@ test('像素画的共享色块边缘贴齐物理像素，避免分数缩放漏�
   }
 });
 
-test('百关列表只命中可见卡片，滑到末尾及定位当前关均可操作',()=>{
-  const {view}=canvas();
-  const many=Array.from({length:100},(_,n)=>({...cards[0],levelId:'level-'+n,animalId:'animal-'+n,
-    unlocked:n<=74,completed:n<74,collected:n<74,level:{...cards[0].level,order:n+1}}));
+test('分类五列关卡列表定位当前关，切换后锁定关没有点击热区',()=>{
+  const {view,text}=canvas();
+  const many=Array.from({length:125},(_,n)=>({...cards[0],categoryId:'g'+Math.floor(n/25),category:'分类'+Math.floor(n/25),
+    sortOrder:n+1,levelId:'level-'+n,animalId:'animal-'+n,unlocked:n<=74,completed:n<74,collected:n<74,level:{...cards[0].level,order:n+1}}));
   const state={...model,screen:'levels',cards:many};
-  view.draw(state,vp,0);
-  const visible=()=>view.regions.filter(r=>r.action.type==='start');
-  assert.ok(visible().length<25);
-  assert.ok(visible().some(r=>r.action.levelId==='level-74'));
-  assert.ok(view.scrollBy(100000));view.draw(state,vp,0);
-  assert.ok(visible().some(r=>r.action.levelId==='level-99'));
-  assert.equal(view.scrollBy(800),false);
-  for(const r of visible())assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action);
-  view.locateCurrent();view.draw(state,vp,0);
-  assert.ok(visible().some(r=>r.action.levelId==='level-74'));
-  assert.ok(view.scrollBy(-100000));view.draw(state,vp,0);
-  assert.equal(visible()[0].action.levelId,'level-0');
+  const show=()=>{view.draw(state,vp,0);return view.regions.filter(r=>r.action.type==='start');};
+  assert.equal(show().length,25);assert.ok(show().some(r=>r.action.levelId==='level-74'));
+  view.chooseChapter('g4');assert.equal(show().length,0);assert.ok(text.includes('125'));
+  view.locateCurrent();assert.ok(show().some(r=>r.action.levelId==='level-74'));
+  view.chooseChapter('g0');assert.equal(show()[0].action.levelId,'level-0');
+  for(const r of show())assert.deepEqual(view.hit(r.x+r.w/2,r.y+r.h/2),r.action);
 });
 
 test('百种图鉴按需读取可见图片，滚动不改收藏',()=>{
   const {view,images}=canvas();
-  const many=Array.from({length:100},(_,i)=>({...cards[i%3],animalId:'animal-'+i,silhouette:'shadow-'+i,portrait:'portrait-'+i,collected:i===99}));
+  const many=Array.from({length:100},(_,i)=>({...cards[i%3],displayNumber:i+1,animalId:'animal-'+i,silhouette:'shadow-'+i,portrait:'portrait-'+i,collected:i===99}));
   const state={...model,screen:'album',cards:many};
   view.draw(state,vp,0);assert.ok(images.length<24);assert.ok(!images.includes('portrait-99'));
   view.scrollBy(100000);view.draw(state,vp,50);assert.ok(images.includes('portrait-99'));
@@ -147,19 +138,19 @@ test('两个已选球飞入槽位并同时开合，在重玩时清除所有旧�
   const waiting={...model.runtime,queue:model.runtime.queue.map((c,i)=>i<2?c.slice(1):c),slots:[first,second,null,null,null]};
   view.animatePick(model.runtime,waiting,[],555);
   assert.equal(view.draw({...model,runtime:waiting},vp,585),true);
-  assert.equal(view.draw({...model,runtime:waiting},vp,800),true); // Web queue refill is still running at 245 ms.
-  assert.equal(view.draw({...model,runtime:waiting},vp,815),false);
+  assert.equal(view.draw({...model,runtime:waiting},vp,725),true); // The 180 ms landing is still active.
+  assert.equal(view.draw({...model,runtime:waiting},vp,740),false);
   view.animatePick(model.runtime,waiting,[{pixel:32,color:first.c,slot:0,remaining:0,ballId:first.id}],900);
   view.resetEffects();assert.equal(view.draw({...model,runtime:waiting},vp,901),false);
 });
 
 test('结算遮罩仅保留弹窗的触摸命中区',()=>{
   const {view,text}=canvas();view.draw({...model,screen:'win'},vp,0);
-  assert.deepEqual(view.regions.map(r=>r.action.type),['next','retry','home']);
+  assert.deepEqual(view.regions.map(r=>r.action.type),['next','home']);
   view.draw({...model,screen:'lose'},vp,0);
   assert.deepEqual(view.regions.map(r=>r.action.type),['retry','home']);
   assert.deepEqual(text.slice(-2),['重新挑战','返回首页']);
-  assert.ok(text.includes('捕捉槽位已满。'));
+  assert.ok(text.includes('当前没有可继续的捕捉操作。'));
   const [retry,home]=view.regions;
   assert.equal(retry.y,home.y);assert.equal(retry.h,home.h);assert.equal(retry.w,home.w);
   assert.ok(home.x>retry.x+retry.w);assert.ok(Math.abs((retry.x+home.x+home.w)/2-vp.width/2)<1e-6);

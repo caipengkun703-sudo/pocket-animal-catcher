@@ -44,6 +44,8 @@ export function slotRing(c:Ctx,x:number,y:number,r:number,bonus=false){
   circle(c,x,y,r*.84,vertical(c,y-r,2*r,'#91bdce','#dfedf0') as string);
 }
 export function webButton(c:Ctx,r:Rect,text:string,bg:string,fg:string,size=15,shadow?:string,depth=4,radius=12,border?:string){
-  surface(c,r,radius,bg,border,1,shadow,depth);
+  const glossy=!!shadow && depth>0 && /^#[0-9a-f]{6}$/i.test(bg);
+  const tint=glossy?'#'+[1,3,5].map(i=>Math.round(parseInt(bg.slice(i,i+2),16)*.78+255*.22).toString(16).padStart(2,'0')).join(''):bg;
+  surface(c,r,radius,glossy?vertical(c,r.y,r.h,tint,bg):bg,border,1,shadow,depth);
   label(c,text,r.x+r.w/2,r.y+r.h/2+.5,size,fg,shadow?800:650,'center');
 }

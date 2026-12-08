@@ -1,0 +1,26 @@
+口袋动物捕捉 V1.0.0 RC2 Stage3
+微信开发者工具直接导入目录
+D:/AnimalCatcher/pocket-animal-catcher-v100-rc2-stage3/production
+独立开发分支源码
+C:/Users/10651/.codex/worktrees/v100-rc2/pocket-animal-catcher
+分支 feature/v100-rc2-commercial-ui。压缩包解压后也可以直接选择 wechat-minigame/dist。
+使用小游戏项目类型，选择含 game.js、game.json 和 project.config.json 的目录。核对已有小游戏 AppID 后点编译。手机预览码是微信签发的临时预览，失效后可在本地重新点预览。
+
+重新构建
+在完整源码根目录执行 npm ci。将正式小游戏 AppID 单独写入 wechat-minigame/appid.local.txt 后执行 npm run build:wechat。项目设置中的 AppID 可在已交付的正式构建读取。已有公开广告位来自 wechat-minigame/ad-units.production.json。输出为 wechat-minigame/dist。执行 node wechat-minigame/verify-build.mjs 检查实际文件，执行 node wechat-minigame/preview.mjs 请求临时预览及逐包回执。执行 npm test 和 npm run test:wechat 重跑全量和微信专项。
+独立证据入口为 docs/rc2-stage3/index.html。测试存档和证明仅在开发资料目录；导入时选择小游戏 dist，而非项目根目录。
+
+回滚
+稳定分支和 v1.0.0 标签指向 57cb3ee9a1f824813ac7aadb38f5e3acaaf8d9fd。开发前备份位于 D:/AnimalCatcher/pocket-animal-catcher-v100-rc2-stage3/baseline，包含原完整工程归档和原独立微信构建。首先对照 evidence/baseline/baseline.json 核对备份 SHA-256，将稳定微信包解压到新的空目录并导入。保留当前分支和本机存档。
+若需异机恢复源码，可用归档内的 release/source-history.bundle 执行 git clone 到新的空目录，再用 git switch --detach v1.0.0 检出稳定版。需继续本轮工作时切回 feature/v100-rc2-commercial-ui。稳定版与本轮共用原存档结构。生产审核、体验版覆盖与发布由策划另行授权。
+
+已知问题及人工验收
+1. 本轮真正在 Windows Chrome 的微信接口测试环境运行了编译后的原生 game.js，微信开发者工具另行完成官方预览编译。录像、截图与宿主测试的音频事件均按此环境记录。
+2. iOS、安卓实体手机对本轮纹理解码、角色动作观感、低内存和真实广告返回的表现仍待验证。此前版本真机结果只能作参考。
+3. DevTools 曾省略 48 份直接使用 .webp 后缀的资源。交付版把原始 RIFF 纹理放入 .webp.bin，以微信文件系统读取并交由图片解码器处理。四路并发解码，有界缓存。12张图鉴原画使用逐像素无损派生，全部源图保留。回执、包内哈希和本地实际画面均可复核。新设备首次打开未下载过的图鉴分包需要微信分发服务。
+4. 首次首页实测文件字节数包含游戏代码和必要图片。此数值用于资源预算。实体手机冷启动、GPU呈现帧率及触控延迟待采样。
+5. 原始关卡按动物分类交错排列。分类页显示该分类实际最小、最大关序及总关数，五列网格列出真实关号。旧存档的解锁条件继续遵循正式全局关序。
+6. 美术使用策划确认的Stage2资源及原有图鉴。来源记录和排除清单保存在 evidence。商用权属及微信平台资质以原项目材料和策划持有凭证为准。
+
+Stage4 真机测试计划（待授权执行）
+iOS 和安卓各使用一台真实设备，记录机型、系统、微信版本、包校验值。分别验证冷／热启动、五岛及五个品牌动作、普通图鉴高清图和剪影、离线打开已缓存分包；记录前后台切换、低内存、首次解码及帧时间。通过首页进入矩形关，验证快速点击、双球绑定、五六槽和双救援槽；录制满槽至实际恢复点击的过程。通过正常需要的入口检验真实广告完成、提前关闭、无填充和返回音频。读取旧存档、完成挑战后重启并核对体力及收藏。分别记录手机实测和平台接口模拟。本轮停在 Stage3，等待策划验收。

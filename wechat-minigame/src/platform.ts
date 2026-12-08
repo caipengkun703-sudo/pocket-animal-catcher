@@ -13,6 +13,7 @@ export interface WxPlatform extends VideoHost, GameClubHost {
   createCanvas(): HTMLCanvasElement;
   createOffscreenCanvas?(options:{type:'2d';width:number;height:number}):HTMLCanvasElement;
   createImage(): HTMLImageElement;
+  getFileSystemManager?():{readFile(options:{filePath:string;encoding:'base64';success:(res:{data:string})=>void;fail:()=>void}):void};
   getWindowInfo?(): WindowInfo;
   getSystemInfoSync?(): WindowInfo;
   getMenuButtonBoundingClientRect?(): Area;

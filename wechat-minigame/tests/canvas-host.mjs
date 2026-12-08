@@ -1,7 +1,7 @@
 // All instrumentation is on the host side of the native platform boundary.
 export function installCanvasHost({prefix,packages=[],seed,display,practiceStatus}) {
   const canvas=document.createElement('canvas'),c=canvas.getContext('2d');
-  const probe=window.testProbe={labels:[],art:[],loaded:[],imageErrors:[],modals:[],show:[],hide:[],writes:0};
+  const probe=window.testProbe={labels:[],art:[],localReads:[],loaded:[],imageErrors:[],modals:[],show:[],hide:[],writes:0};
   if(!sessionStorage.fixture){
     if(practiceStatus)localStorage.setItem(prefix.replace(/animal-catcher\.wechat\.player\.v1$/,'animal-catcher.wechat.capture-practice.v1'),practiceStatus);
     if(seed)localStorage.setItem(prefix,JSON.stringify(seed));
@@ -20,9 +20,15 @@ export function installCanvasHost({prefix,packages=[],seed,display,practiceStatu
   window.GameGlobal=window;window.wx={
     getWindowInfo:info,getSystemInfoSync:info,getMenuButtonBoundingClientRect:()=>({left:innerWidth-94,top:(display?.capsuleBottom??65)-31,right:innerWidth-10,bottom:display?.capsuleBottom??65}),
     createCanvas(){document.body.appendChild(canvas);return canvas;},
+    getFileSystemManager(){return {readFile({filePath,success,fail}){
+      probe.localReads.push(filePath);const xhr=new XMLHttpRequest();xhr.open('GET',new URL(filePath,document.baseURI));xhr.responseType='blob';
+      xhr.onload=()=>{if(!xhr.response||xhr.response.size===0||xhr.status>=400){fail();return;}
+        const reader=new FileReader();reader.onload=()=>success({data:String(reader.result).split(',')[1]});reader.onerror=fail;reader.readAsDataURL(xhr.response);};
+      xhr.onerror=fail;xhr.send();
+    }};},
     createImage(){
       const img=new Image(),setter=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src').set;
-      Object.defineProperty(img,'src',{set(path){img.dataset.asset=path;setter.call(img,new URL(path,document.baseURI).href);}});
+      Object.defineProperty(img,'src',{set(path){img.dataset.asset=path.startsWith('data:')?'decoded-webp':path;setter.call(img,new URL(path,document.baseURI).href);}});
       img.addEventListener('error',()=>probe.imageErrors.push(img.dataset.asset));return img;
     },
     loadSubpackage({name,success,fail}) {

@@ -23,10 +23,10 @@ test('互动去重、气泡消失并在离开时清除',()=>{
 });
 test('不同竖屏高度中动物与主次按钮及顶部控件保持分离',()=>{
   for(const [w,h] of [[280,440],[320,505],[360,578],[390,727],[430,802]]){
-    const {animal,card,start,btnH,links}=homeLayout(w,h);
-    assert(card.y>=80);assert(animal.w>45);assert(animal.y>card.y+26);
+    const {animal,card,logo,start,btnH,linkH,links}=homeLayout(w,h);
+    assert(logo.y>=60);assert(animal.w>45);assert(animal.y>card.y+26);
     assert(animal.y+animal.h<=card.y+card.h-8);assert(start>=card.y+card.h+36);
-    assert(links>start+btnH+20);assert(links+btnH<h-10);
+    assert(links>=start+btnH+8);assert(links+linkH<=h-8);
   }
 });
 test('性能采样保留上限、排除离开首页或切后台的时间',()=>{

@@ -31,7 +31,7 @@ const actual=members.filter(item=>item.isFile()).map(item=>relative(out,join(ite
 assert.deepEqual(await read('assets/ui/game-club-home.png'),await readFile(new URL('./art/game-club-home.png',import.meta.url)));
 const textures=await rc2Textures();
 for(const [path,data] of textures)assert.deepEqual(await read(path),data);
-const physical=p=>convertedGallery[p]?.output??p;
+const physical=p=>convertedGallery[p]?convertedGallery[p].output+".bin":p;
 const expected=[...textures.keys(),'game.js','game.json','project.config.json','assets/ui/game-club-home.png',...[...images.keys()].map(physical),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
 assert.deepEqual(actual,expected,'构建目录必须只含已登记的玩家文件');
 const script=(await read('game.js')).toString('utf8');

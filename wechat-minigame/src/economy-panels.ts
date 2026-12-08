@@ -52,7 +52,7 @@ function wrapped(c:Ctx,message:string,x:number,y:number,width:number,size=14,row
 function control(s:Panel,r:Rect,text:string,action?:ViewAction,primary=false){
   const active=!!action;
   s.c.save();if(!active)s.c.globalAlpha=.55;
-  webButton(s.c,r,text,primary?'#387447':'#fff',primary?'#fff':'#234f31',13,undefined,0,9,primary?'#387447':'#9bb892');
+  webButton(s.c,r,text,primary?'#72c749':'#fff6dd',primary?'#fff':'#6a583e',14,primary?'#409542':'#c4a26d',3,12,primary?'#559f3f':'#d2b784');
   s.c.restore();if(action)s.target(r,action);
 }
 function line(c:Ctx,x:number,y:number,w:number){
@@ -78,7 +78,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   const pad=18,left=x+pad,inner=width-2*pad,footer=y+height-56;
   surface(c,box(x,y,width,height),22,'#fff7df','#ffe2a3',3,'#93734a',5);
   if(m.screen==='rescue')s.picture?.(art('lifering'),box(center-24,y+12,48,48));
-  label(c,headings[m.screen]??'',center,y+(m.screen==='rescue'?73:28),Math.min(22,w*.062),green,700,'center');
+  label(c,headings[m.screen]??'',center,y+(m.screen==='rescue'?73:m.screen==='settings'||m.screen==='energy'?63:28),Math.min(22,w*.062),green,700,'center');
   const close=(a:ViewAction={type:'back'})=>control(s,box(center-32,footer,64,44),'关闭',a);
   const pair=(first:string,a:ViewAction|undefined,second:string,b:ViewAction)=>{
     const gap=10;
@@ -88,7 +88,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     control(s,box(center+gap/2,footer,bw,44),second,b);
   };
   if(m.screen==='settings'){
-    s.picture?.(art('settings'),box(center-19,y+36,38,38));
+    s.picture?.(art('settings'),box(center-21,y+9,42,42));
     for(const [i,kind] of (['music','sound'] as const).entries()){
       const on=kind==='music'?m.music!==false:m.sound,ry=y+78+i*37,r=box(left,ry,inner,34);
       label(c,kind==='music'?'背景音乐':'游戏音效',left+8,ry+17,15,theme.ink,700);
@@ -120,12 +120,13 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   switch(m.screen){
     case 'energy':{
       const n=e.energy;
-      s.picture?.(art('bolt'),box(center-22,y+36,44,44));
-      label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+98,19,green,700,'center');
-      label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+122,14,secondary,500,'center');
+      s.picture?.(art('bolt'),box(center-23,y+7,46,46));
+      label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+94,19,green,700,'center');
+      label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+119,14,secondary,500,'center');
       centered('每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+147);
-      if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+193,13);
-      pair(adLabel+'补充体力',n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,'关闭',{type:'back'});break;
+      if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+169,12);
+      control(s,box(left,footer-33,inner,34),adLabel+'补充体力 +'+n.adAmount,n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,true);
+      control(s,box(left,footer+8,inner,34),'稍后再说',{type:'back'});break;
     }
     case 'rewards':{
       const rows=e.milestones.filter(v=>!m.categoryId||v.categoryId===m.categoryId);

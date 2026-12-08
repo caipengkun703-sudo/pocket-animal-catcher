@@ -172,7 +172,7 @@ export class GameView {
     const scene=this.chapter==='domestic'?'island':'scenes/'+this.chapter;
     if(short[this.chapter])this.picture(art(scene),rect(16,head+5,w*.44,bannerH-11));
     label(c,'动物世界',w*.50,head+bannerH*.23,13,'#547485',700);
-    label(c,cards[0].category||short[this.chapter]||this.chapter,w*.50,head+bannerH*.49,18,theme.ink,750);
+    label(c,this.chapter==='domestic'?'家畜及家养动物':cards[0].category||short[this.chapter]||this.chapter,w*.50,head+bannerH*.49,18,theme.ink,750);
     label(c,'第 '+number(cards[0])+'–'+number(cards[cards.length-1])+' 关 · '+cards.length+' 关',w*.50,head+bannerH*.77,11,'#536878',550);
     const tabs=head+bannerH+11,tabW=(inner-4*(groups.length-1))/groups.length;
     groups.forEach((id,i)=>this.button(rect(margin+i*(tabW+4),tabs,tabW,33),short[id]??id,{type:'chapter',categoryId:id},id===this.chapter?'#ffcc64':'#fff5d8',theme.ink,12,'#d9b672'));
@@ -233,7 +233,7 @@ export class GameView {
     c.restore();
   }
   private albumDialog(a:AnimalCard){
-    const {ctx:c,w,h}=this, width=w-24,height=Math.min(h-18,606),x=12,y=(h-height)/2,mid=w/2;
+    const {ctx:c,w,h}=this, width=w-24,height=Math.min(h-18,434),x=12,y=(h-height)/2,mid=w/2;
     surface(c,rect(0,0,w,h),0,'rgba(22,42,32,.58)');
     surface(c,rect(x,y,width,height),23,theme.cream,'#f4d79e',3,'#a58660',5);
     label(c,a.category||'图鉴 '+order(a.displayNumber),mid,y+34,13,'#56705b',650,'center');
@@ -242,10 +242,10 @@ export class GameView {
     const nameY=artY+side+20;
     label(c,order(a.displayNumber)+' · '+a.name,mid,nameY,17,'#274d36',750,'center');
     this.paragraph(a.description,nameY+36,width-58,14);
-    const tail=y+height-144;
+    const tail=y+height-94;
     this.paragraph(a.collected?'已收集':'通关任一关联关卡即可首次解锁；使用道具同样有效。',tail-37,width-54,14);
     label(c,a.collected?'对应关卡：'+stageTitle(a):'通关第 '+(a.sortOrder??a.level.order)+' 关即可收藏',mid,tail+10,14,'#375e42',500,'center');
-    this.button(rect(x+26,y+height-104,width-52,67),'关闭',{type:'album'},'#70bf89','#fff',19,'#66ad7f');
+    this.button(rect(x+26,y+height-60,width-52,42),'返回图鉴',{type:'album'},'#c7a7ea','#473455',16,'#9375b1');
   }
   private paragraph(text:string,y:number,width:number,size:number){
     const c=this.ctx;c.font=size+'px sans-serif';let row='';

@@ -23,11 +23,11 @@ test('同一批像素起飞之间复用动画棋盘，新增事件、下一批�
   const parallel=clock.frame(state,60,true);
   assert.notEqual(parallel.grid,first.grid);
   assert.deepEqual(parallel.grid,[-1,-1,2,2,-1,-1,2,2]);
-  const later=clock.frame(state,221,true);
+  const later=clock.frame(state,241,true);
   assert.deepEqual(later.grid,[-1,-1,-1,-1,-1,-1,2,2]);
   assert.equal(later.remaining,6);
   clock.reset();const newState={...state,grid:[1,2,-1,-1,-1,-1,-1,-1]};
-  const reset=clock.frame(newState,222,true);assert.equal(reset.grid,newState.grid);assert.equal(reset.remaining,2);
+  const reset=clock.frame(newState,242,true);assert.equal(reset.grid,newState.grid);assert.equal(reset.remaining,2);
 });
 test('纹理直接复用不可变棋盘；新棋盘、清理显存或调用方提供可变数组后重扫',()=>{
   let reads=0,fills=0;

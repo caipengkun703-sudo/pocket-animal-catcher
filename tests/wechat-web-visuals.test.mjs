@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 const source=await build({stdin:{contents:`export {BoardTexture} from './wechat-minigame/src/board-texture';export {webBattleLayout} from './wechat-minigame/src/web-layout';`,resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
 const {BoardTexture,webBattleLayout}=await import('data:text/javascript;base64,'+Buffer.from(source.outputFiles[0].contents).toString('base64'));
-test('新微信棋盘对齐正式网页的实际 DOM 几何，触摸点位于球的中心',()=>{
+test('新微信棋盘遵守RC2验收布局，触摸点位于球的中心',()=>{
   const g=webBattleLayout(390,742,5);
-  // Captured from the published browser CSS at 390 × 742, rounded by getBoundingClientRect().
-  assert.deepEqual(g.boardRim,{x:64,y:82,w:262,h:262});
-  assert.deepEqual([g.field.x,g.field.y,g.field.w,Math.round(g.field.h)],[8,46,374,384]);
-  const rows=g.queue[2].map(box=>Math.round(box.y));
-  for(const [i,pos] of [537,586,635].entries())assert.ok(Math.abs(rows[i]-pos)<=1);
-  assert.equal(g.tools[0].h,43);assert.ok(Math.abs(g.tools[0].y-457)<1);
+  // RC2 orders the battlefield, slots, queue and tool buttons from top to bottom.
+  assert.equal(g.board.w,g.board.h);assert.ok(g.board.w>=330);
+  assert.ok(g.boardRim.y+g.boardRim.h<g.zone.y);
+  assert.ok(g.zone.y+g.zone.h<g.queue[0][0].y);
+  assert.ok(g.queue[2][2].y+g.queue[2][2].h<g.tools[0].y);
+  assert.ok(g.tools[0].y+g.tools[0].h<=742);
   assert.equal(g.slots.length,5);assert.equal(g.queue.length,4);
 });
 test('原生棋盘缓存复用纹理，只重绘改变及其新暴露的格子',()=>{
@@ -23,8 +23,8 @@ test('原生棋盘缓存复用纹理，只重绘改变及其新暴露的格子',
   const draw=grid=>texture.paint(output,card,grid,rect,origin,2);
   assert.equal(draw([0,1,0,1]),true);
   for(let i=0;i<60;i++)draw([0,1,0,1]);
-  assert.deepEqual(calls,{fill:4,clear:0,draw:61,factory:1});
-  draw([0,1,-1,1]);assert.equal(calls.clear,1);assert.equal(calls.fill,5);
-  draw([0,1,-1,1]);assert.equal(calls.fill,5);
+  assert.deepEqual(calls,{fill:12,clear:0,draw:61,factory:1});
+  draw([0,1,-1,1]);assert.equal(calls.clear,1);assert.equal(calls.fill,15);
+  draw([0,1,-1,1]);assert.equal(calls.fill,15);
   assert.equal(new BoardTexture(()=>null).paint(output,card,[0,1,0,1],rect,origin,2),false);
 });
