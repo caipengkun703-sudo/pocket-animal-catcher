@@ -1,3 +1,4 @@
+import {art,theme,contain} from './rc2-theme';
 import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
 import {BallAtlas} from './ball-atlas';
 import {BoardTexture,type LayerFactory} from './board-texture';
@@ -95,8 +96,7 @@ export class GameView {
       if(status)label(this.ctx,status,area.x+area.w/2,area.y+area.h/2,12,'#527e63',500,'center');
       return false;
     }
-    const side=Math.min(area.w,area.h);
-    this.ctx.drawImage(img,area.x+(area.w-side)/2,area.y+(area.h-side)/2,side,side);
+    const b=contain(img,area);this.ctx.drawImage(img,b.x,b.y,b.w,b.h);
     return true;
   };
   private button(r:Rect,title:string,action:ViewAction,bg='#fbfcf6',fg='#365849',size=12,border?:string){

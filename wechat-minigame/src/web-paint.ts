@@ -1,3 +1,4 @@
+import {contrastInk} from './rc2-theme';
 import {circle,label,roundPath,type Ctx} from './paint';
 import type {Rect} from './view-model';
 
@@ -33,13 +34,14 @@ export function webBall(c:Ctx,x:number,y:number,r:number,color:string,n:number,s
   c.strokeStyle=dark;c.lineWidth=2;c.stroke();
   c.beginPath();c.moveTo(-r+1,-.7);c.lineTo(r-1,-.7);c.lineWidth=2.5;c.stroke();c.restore();
   const cy=7*opening,rr=Math.min(13.5,r*.61)*(1-.1*opening);
-  circle(c,0,cy,rr,'#354039');circle(c,0,cy,Math.max(1,rr-2.9),color);circle(c,0,cy,Math.max(1,rr-4.8),'#fffdf6');
-  label(c,String(n),0,cy+.6,Math.min(15,r*.68),'#26342d',900,'center');c.restore();
+  circle(c,0,cy,rr,'#354039');circle(c,0,cy,Math.max(1,rr-2.9),color);
+  label(c,String(n),0,cy+.6,Math.min(15,r*.68),contrastInk(color),900,'center');c.restore();
 }
 export function slotRing(c:Ctx,x:number,y:number,r:number,bonus=false){
-  c.save();c.setLineDash?.([4,4]);c.lineWidth=bonus?2.7:2;c.strokeStyle=bonus?'#bb8ddf':'#c9cbbb';
-  c.beginPath();c.arc(x,y,r-1,0,Math.PI*2);c.stroke();c.restore();
-  label(c,'+',x,y,15,'#a2a99b',800,'center');
+  c.save();c.shadowColor='rgba(54,95,110,.20)';c.shadowBlur=r*.13;c.shadowOffsetY=r*.11;
+  circle(c,x,y,r,bonus?'#e9b339':'#fffdf1');c.restore();
+  if(bonus)circle(c,x,y,r*.934,'#fff6d7');
+  circle(c,x,y,r*.84,vertical(c,y-r,2*r,'#91bdce','#dfedf0') as string);
 }
 export function webButton(c:Ctx,r:Rect,text:string,bg:string,fg:string,size=15,shadow?:string,depth=4,radius=12,border?:string){
   surface(c,r,radius,bg,border,1,shadow,depth);
