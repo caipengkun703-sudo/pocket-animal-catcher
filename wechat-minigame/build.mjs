@@ -231,7 +231,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   const mainBytes=[...files].filter(([path])=>!packages.includes(path.split('/')[0])).reduce((sum,[,data])=>sum+data.length,0);
   assert.ok(mainBytes<4*1024*1024,'主包超出 4 MiB');
   assert.ok(bytes<30*1024*1024,'总包超出 30 MiB');
-  for(const obsolete of ['assets/ui/home-meadow.jpg',...Object.keys(convertedGallery),...[...files.keys()].filter(p=>p.endsWith('.webp.bin')).map(p=>p.slice(0,-4))])if(!files.has(obsolete))await rm(join(out,obsolete),{force:true});
+  for(const obsolete of ['assets/ui/home-meadow.jpg','assets/rc2/club.webp','assets/rc2/club.webp.bin',...Object.keys(convertedGallery),...[...files.keys()].filter(p=>p.endsWith('.webp.bin')).map(p=>p.slice(0,-4))])if(!files.has(obsolete))await rm(join(out,obsolete),{force:true});
   for(const [file,data] of files)await emit(join(out,file),data);
   // Remove only artefacts emitted by the previous order-based layout. Keep any
   // Developer Tools configuration or unrelated files in an existing import directory.

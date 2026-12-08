@@ -93,3 +93,21 @@ test('six-slot burst rejects repeated taps until each individual departing lane 
  assert.equal(v.freeNormalSlots(empty,914),1);
  assert.equal(v.freeNormalSlots(empty,915),2);
 });
+
+for(const count of [5,6])test('Stage4 / '+count+' occupied lanes reject 2000 rapid selections while draining',()=>{
+  const lane=new CaptureTimeline(),empty=board(Array(count*3).fill(-1),undefined,Array(count).fill(null));
+  const next=(id)=>({...empty,queue:[[ball(id,1,3)],[],[],[]]});
+  for(let i=0;i<count;i++)assert.equal(lane.pick(next(i+1),empty,events(i+1,1,i,3,i*3),i),true);
+  const observed=new Set();
+  for(let i=0;i<2000;i++){
+    const now=10+i*0.35;
+    assert.equal(lane.pick(next(100+i),empty,[],now),false);
+    const frame=lane.frame(empty,now);
+    const pixels=frame.flights.map(f=>f.pixel);
+    assert.equal(new Set(pixels).size,pixels.length);
+    for(const pixel of pixels)observed.add(pixel);
+  }
+  assert.equal(observed.size,count*3);
+  assert.equal(lane.freeNormalSlots(empty,2000),count);
+  assert.equal(lane.frame(empty,2000).active,false);
+});

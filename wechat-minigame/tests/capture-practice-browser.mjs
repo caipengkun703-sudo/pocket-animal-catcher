@@ -1,4 +1,3 @@
-import {readOfficialEntries} from '../../scripts/v0300/stage2-content.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -13,7 +12,8 @@ const {outputFiles}=await build({stdin:{contents:"export {fitPage} from './wecha
 const {fitPage,webBattleLayout}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 const browser=await chromium.launch({channel:'chrome',args:['--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});
 const report={environment:'Production game.js in Windows Chrome with local WeChat API host, scripted touches; audio captured from decoded HTML media',browser:browser.version(),touches:[],errors:[],screens:[]};
-const catalogSize=(await readOfficialEntries()).length;
+const catalog=JSON.parse(await readFile('wechat-minigame/generated/runtime-campaign.json'));
+const title=n=>'第 '+n+' 关 · '+catalog[n-1].name;
 const marker='animal-catcher.wechat.capture-practice.v1';
 const totals=s=>({player:s.player,settlements:s.settlements,energy:s.economy.energy.value,tools:s.economy.inventory,ads:s.economy.ads,active:s.economy.activeSessionId});
 const newHost=async seed=>openHost(browser,{output:out,report,seed,practiceStatus:null});
@@ -23,6 +23,16 @@ const g=webBattleLayout(360*f.scale,f.h*f.scale,5,0);
 const ball=async col=>{const b=g.queue[col][0];await h.page.touchscreen.tap(Math.round(f.x+b.x+b.w/2),Math.round(f.y+b.y+b.h/2));};
 async function book(host){await host.tap('玩法');await host.tap('重新体验捕捉');await host.label('捕捉体验 · 小鸡');}
 async function observeRecording(){
+  // RC2 paints the queue from a 6-by-4 sphere atlas. Count the actual displayed tiles.
+  const surface=document.querySelector('canvas').getContext('2d'),draw=surface.drawImage,label=surface.fillText;
+  surface.fillText=function(text,...args){
+    if(text==='捕捉进度')window.practiceQueueCount=0;
+    return label.call(this,text,...args);
+  };
+  surface.drawImage=function(image,...args){
+    if(args.length===8 && args[2]===args[3] && image.width===6*args[2] && image.height===4*args[3])window.practiceQueueCount++;
+    return draw.call(this,image,...args);
+  };
   const ctx=new AudioContext(),sink=ctx.createMediaStreamDestination(),Native=window.Audio;
   const cues=window.playedCues=[];
   window.Audio=class extends Native{constructor(...args){super(...args);const node=ctx.createMediaElementSource(this);
@@ -38,14 +48,14 @@ async function observeRecording(){
 }
 try{
   await h.label('开始捕捉');const initial=totals(await h.saved());
-  await h.page.evaluate(observeRecording);await h.tap('开始捕捉');await h.label('捕捉体验 · 小鸡');
+  await h.page.evaluate(observeRecording);await h.tap('开始捕捉');await h.label('捕捉体验 · 小鸡');await h.page.waitForTimeout(650);
   await h.shot('first-guide');
   const labels=await h.labels();for(const name of ['体力','道具','撤回','库存','等待','救援','视频','签到','背包'])
     assert(!labels.some(l=>l.t.includes(name)));
   const route=[0,1,2,3,0,2,1,0,3,2,1];
   const began=Date.now(),guide=[];
   for(let i=0;i<route.length;i++){
-    const n=11-i;await h.label('剩余捕捉球：'+n+' 个');
+    await h.page.waitForFunction(expected=>window.practiceQueueCount===expected,route.length-i);
     guide.push((await h.labels()).map(l=>l.t).find(s=>s.includes('捕捉同色')||s.includes('每一列的底部')||s.includes('连点')||s.includes('五个槽位')||s.includes('轮到你')));
     await ball(route[i]);await h.page.waitForTimeout(i===2?90:650);
   }
@@ -53,7 +63,7 @@ try{
   report.scriptedDurationMs=Date.now()-began;report.guide=guide;assert.equal(new Set(guide).size,5);
   assert.equal(await h.page.evaluate(k=>localStorage.getItem(k),marker),'completed');
   assert.deepEqual(totals(await h.saved()),initial);
-  await h.tap('开始正式挑战');await h.label(`第 1 / ${catalogSize} 关 · 001 · 小鸡`);
+  await h.tap('开始正式挑战');await h.label(title(1));
   report.audioCues=await h.page.evaluate(()=>playedCues);
   const audioNames=report.audioCues.map(e=>e.file);
   assert(audioNames.includes('home.mp3')&&audioNames.includes('win.mp3')&&audioNames.includes('click.mp3')&&audioNames.includes('full.mp3')&&audioNames.some(f=>f.startsWith('suck-')));
@@ -67,13 +77,13 @@ try{
   await h.page.reload();await h.label('继续上次挑战');
   await book(h);await h.tap('跳过试玩');await h.label('继续上次挑战');
   assert.equal(await h.page.evaluate(k=>localStorage.getItem(k),marker),'completed');
-  const skip=await newHost();try{await skip.tap('开始捕捉');await skip.tap('跳过试玩');await skip.label(`第 1 / ${catalogSize} 关 · 001 · 小鸡`);
-    await skip.page.reload();await skip.tap('继续上次挑战');await skip.label(`第 1 / ${catalogSize} 关 · 001 · 小鸡`);
+  const skip=await newHost();try{await skip.tap('开始捕捉');await skip.page.waitForTimeout(650);await skip.tap('跳过试玩');await skip.label(title(1));
+    await skip.page.reload();await skip.tap('继续上次挑战');await skip.label(title(1));
     assert.equal(await skip.page.evaluate(k=>localStorage.getItem(k),marker),'skipped');
   }finally{await skip.close();}
   const stages=await readReleaseEntries();
   const old=await newHost({version:1,active:null,stats:{completed:[stages[0].levelId],collected:[stages[0].animalId],inventory:{undo:2,extra:1,net:0,grab:1}}});
-  try{await old.tap('开始捕捉');await old.label(`第 2 / ${catalogSize} 关 · `+stages[1].name);assert.equal(await old.page.evaluate(k=>localStorage.getItem(k),marker),null);}
+  try{await old.tap('开始捕捉');await old.label(title(2));assert.equal(await old.page.evaluate(k=>localStorage.getItem(k),marker),null);}
   finally{await old.close();}
   assert.deepEqual(report.errors,[]);report.passed=true;await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2));console.log(report.scriptedDurationMs,report.recordingLUFS,report.recordingDbTP);
 }finally{await h.close();await browser.close();}

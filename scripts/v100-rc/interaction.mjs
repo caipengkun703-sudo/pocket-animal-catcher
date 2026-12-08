@@ -11,11 +11,11 @@ import {DEFAULT_CONFIG} from '../../packages/economy/config.mjs';
 import {importTypeScript} from '../v0300/difficulty-audit-save.mjs';
 import {installAdvertProbe} from './advert-host.mjs';
 
-const out=resolve('docs/v100-rc/interaction');
+const out=resolve(process.argv[2]??'docs/v100-rc/interaction');
 await mkdir(out,{recursive:true});
 const units=await productionAdUnits(),levels=JSON.parse(await readFile('wechat-minigame/generated/runtime-campaign.json','utf8')).map(openStage);
 const {OperationsSession}=await importTypeScript('wechat-minigame/src/operations-session.ts');
-const tools={undo:'撤回',extra:'+1槽',grab:'随手拿',net:'捕捉网'};
+const tools={undo:'撤回',extra:'增加槽位',grab:'随手拿',net:'捕捉网'};
 const browser=await chromium.launch({channel:'chrome',args:['--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});
 const report={browser:browser.version(),environment:'Windows Chrome, offline 390 x 844 touchscreen Canvas host, shipped game.js, native SDK double',physicalDevice:false,realVideo:false,
   fixtures:'OperationsSession created an isolated starting profile with energy 2 and all four inventories set to 0 or 1, as specified by each run. SDK close events delivered twice; no live impressions or clicks.',
@@ -45,7 +45,7 @@ async function open(stock,practice=false){
   }
   await h.label('开始捕捉');return h;
 }
-async function battle(h){await h.tap('开始捕捉');await h.label('捕捉槽位');}
+async function battle(h){await h.tap('开始捕捉');await h.label('捕捉进度');await h.page.waitForTimeout(660);}
 async function request(h,scene,action,{rapid=false}={}){
   const before=await counts(h),at=await h.label(action);
   await h.tap(action);
@@ -89,7 +89,7 @@ async function runTools(h,ads){
         await close(h,id,true);
       }else{await h.tap(tools[tool]);}
       if(tool==='grab'){
-        await h.label('选择三排中任意一颗可用球。');
+        await h.label('随手拿：选择可见捕捉球');
         assert.deepEqual(queues((await h.session()).runtime),queues(prior));
         assert.equal((await h.saved()).economy.inventory.grab,1);
         await h.pick(0,1,{delay:1800});
@@ -168,16 +168,16 @@ async function negatives(h){
   assert.deepEqual(await h.page.evaluate(()=>adProbe.removedLabels),[]);
 }
 async function rescue(h){
-  await h.tap('+');await h.label('▷ 视频补充体力');
+  await h.tap('+');await h.label('▷ 视频补充体力 +2');
   assert.equal((await counts(h)).shows,0);
-  const id=await request(h,'energy','▷ 视频补充体力');await close(h,id,true);assert.equal((await h.saved()).economy.energy.value,4);
-  await h.tap('关闭');await battle(h);const route=await rescueInputs();
+  const id=await request(h,'energy','▷ 视频补充体力 +2');await close(h,id,true);assert.equal((await h.saved()).economy.energy.value,4);
+  await h.tap('稍后再说');await battle(h);const route=await rescueInputs();
   async function pickWhenLegal(c){
     const front=(await h.session()).runtime.queue[c][0].id;
     await wait(async()=>{await h.pick(c,0,{delay:150});return (await h.session()).runtime.queue[c][0]?.id!==front;},'free capture slot');
   }
   for(const c of route.prefix)await pickWhenLegal(c);
-  const gate='观看▷ 视频复活';await h.label(gate);
+  const gate='▷ 看视频继续捕捉';await h.label(gate);
   assert.equal((await counts(h)).shows,1);
   const revive=await request(h,'revive',gate);await close(h,revive,true);assert.equal((await h.session()).revives,1);
   const rescued=await h.session();assert.deepEqual(rescued.runtime.rescueSlots.map(b=>b?.id),route.plan.ids);
@@ -193,7 +193,7 @@ try{
     current=await open(ads?0:1);await battle(current);await runTools(current,ads);await current.close();current=null;
   }
   current=await open(0);await loadStorage(current,globalThis.interruptedGrant);
-  await current.label('继续上次挑战');await current.tap('继续上次挑战');
+  await current.label('继续上次挑战');await current.tap('继续上次挑战');await current.page.waitForTimeout(660);
   assert.equal((await current.saved()).economy.inventory.extra,1);assert.equal((await current.session()).runtime.slots.length,5);
   await current.tap(tools.extra);assert.equal((await current.saved()).economy.inventory.extra,0);assert.equal((await current.session()).runtime.slots.length,6);
   assert.equal((await counts(current)).shows,0);

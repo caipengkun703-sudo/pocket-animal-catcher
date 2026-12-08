@@ -11,7 +11,9 @@ async function readAsset(row){
   return bytes;
 }
 export async function rc2Textures(){
-  const pairs=await Promise.all(textures.map(async row=>[row.output+".bin",await readAsset(row)]));
+  // WeChat draws the approved club icon with its native game-club-home.png tile.
+  const canvasTextures=textures.filter(row=>row.output!=='assets/rc2/club.webp');
+  const pairs=await Promise.all(canvasTextures.map(async row=>[row.output+".bin",await readAsset(row)]));
   return new Map(pairs);
 }
 export async function galleryFile(path,source){

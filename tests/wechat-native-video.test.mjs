@@ -106,3 +106,26 @@ test('增加槽位的使用次数跟随当前挑战流水，撤销棋盘后也�
   assert.equal(f.game.runtime.extraMode,0);
   assert.equal(f.game.tool('extra').ok,false);assert.equal(f.game.stats.inventory.extra,2);
 });
+
+for (const scene of scenes) {
+  for (const [fault,expected] of [['early','closed'],['load','load-failed'],['no-fill','load-failed'],['show','play-failed']]) {
+    test('Stage4 / '+scene+' / '+fault+' never credits any asset',async()=>{
+      const f=fixture(scene);
+      const assets=()=>structuredClone([f.game.stats.inventory,f.game.getEnergy().value,f.game.challenge.revives,f.game.economy.adDays]);
+      const before=assets();
+      if(fault==='load'||fault==='no-fill')f.load(async()=>{throw {errCode:fault==='load'?1000:1004};});
+      if(fault==='show')f.show(async()=>{throw {errCode:1003};});
+      const pending=f.service.show(scene,f.game.challenge);
+      await turn();
+      if(fault==='early')f.close({isEnded:false});
+      const result=await pending;
+      assert.equal(result.status,expected);
+      assert.deepEqual(assets(),before);
+      assert.equal(f.game.economy.ads[result.id].scene,scene);
+      assert.equal(f.game.economy.ads[result.id].claimed,false);
+      assert.equal(f.game.economy.ledger.some(row=>row.id===result.id),false);
+      assert.equal(f.native.nativeOverlay,false);
+      if(fault==='no-fill')assert.match(f.native.failure,/暂无可用视频/);
+    });
+  }
+}

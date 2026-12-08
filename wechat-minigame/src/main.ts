@@ -310,6 +310,8 @@ function startGame(host:WxPlatform) {
     leave(target);
   }
   function handle(action:ViewAction){
+    // The native video owns input until its close callback. A trailing tap must not cancel it.
+    if(screen==='advert'&&native?.nativeOverlay)return;
     if(settling||ads.busy&&(screen!=='advert'||!['close-ad','back','sim-complete','sim-close','sim-fail'].includes(action.type)))return;
     if(!['pick','tool','sound','pet'].includes(action.type))audio.play('click');
     switch(action.type){
