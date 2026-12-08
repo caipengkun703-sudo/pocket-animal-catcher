@@ -7,7 +7,7 @@ export class NativeActor{
  constructor(create){this.create=create;this.state='LOADING';this.total=0;this.serial=0;}
  release(state='SUSPENDED'){
    for(const cv of [this.layer,this.baseLayer])if(cv)cv.width=cv.height=1;
-   this.layer=this.baseLayer=this.base=this.sheet=this.lastKey=null;this.id=null;this.previous=null;this.last=null;this.state=state;
+   this.layer=this.baseLayer=this.base=this.sheet=this.paint=this.lastKey=null;this.id=null;this.previous=null;this.last=null;this.state=state;
  }
  action(key){if(this.state==='LOADING'||!actions.hasOwnProperty(key))return;this.state=key;this.since=this.total;}
  render(c,a,box,now,lookup){

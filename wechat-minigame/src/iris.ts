@@ -35,7 +35,7 @@ export class Iris {
     if(t>=1){this.reset();return false;}
     const ease=t*t*(3-2*t),cx=v.width/2,cy=v.height/2,r=Math.hypot(cx,cy)*(this.expanding?ease:1-ease);
     c.save();c.beginPath();if(this.expanding)c.rect(0,0,v.width,v.height);
-    c.moveTo(cx+r,cy);c.arc(cx,cy,r,0,2*Math.PI,true);c.clip();
+    c.moveTo(cx+r,cy);c.arc(cx,cy,r,0,-2*Math.PI,true);c.clip();
     c.drawImage(this.frame,0,0,v.width,v.height);c.restore();return true;
   }
 }

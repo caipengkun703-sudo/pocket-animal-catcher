@@ -69,6 +69,7 @@ export type ViewAction =
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }
   | { type: 'ad'; scene:AdScene }
+  | { type: 'chapter';categoryId:string }
   | { type: 'category';categoryId:string }
   | { type: 'claim-milestone';id:string }
   | { type: 'pick'; column: number; row: number }

@@ -302,7 +302,7 @@ function startGame(host:WxPlatform) {
     finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}useEarnedTool();syncTracking();invalidate();}
   }
   function go(target:Screen){
-    if(screen==='play'){
+    if(screen==='play'||screen==='settings'&&modalBase==='play'){
       exitTo=target;modalBase='play';screen='exit-confirm';return;
     }
     leave(target);
@@ -345,6 +345,7 @@ function startGame(host:WxPlatform) {
         if(screen==='home'||screen==='play'||screen==='levels'||screen==='album'){modalBase=screen;screen=action.type;}
         break;
       case 'rewards':modalBase='album';screen='rewards';break;
+      case 'chapter':view.chooseChapter(action.categoryId);break;
       case 'category':categoryId=action.categoryId;break;
       case 'claim-milestone':{const result=session.claimMilestone(action.id);note(result.message||'已领取图鉴奖励');break;}
       case 'ad':void showAd(action.scene);break;

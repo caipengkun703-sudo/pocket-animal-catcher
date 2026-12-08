@@ -65,7 +65,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     settings:'设置',rules:'玩法说明',energy:e?.energy.value===0?'体力不足':'补充体力',
     rewards:'图鉴分类收集奖励',rescue:'还有机会！',advert:m.economy?.simulatedAds?'测试广告':'激励视频', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={settings:m.canExportAds?292:244,rules:343,rewards:h-28,energy:280,rescue:300,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const heights:Partial<Record<ViewModel['screen'],number>>={settings:(m.canExportAds?292:244)+(m.modalBase==='play'?42:0),rules:343,rewards:h-28,energy:280,rescue:300,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
   const viewport=s.viewport??box(0,0,w,h);
   surface(c,viewport,0,'rgba(20,35,29,.80)');
   const natural=['settings','rules'].includes(m.screen)?342:m.screen==='rescue'?344:m.screen==='exit-confirm'?320:494;
@@ -92,6 +92,9 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     control(s,box(left,y+107,inner,43),'游戏音效：'+(m.sound?'开':'关'),{type:'sound'});
     if(m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
     label(c,'微信小游戏 V'+WECHAT_GAME_VERSION,center,y+(m.canExportAds?213:170),12,secondary,500,'center');
+    if(m.modalBase==='play'){
+      control(s,box(center-95,footer-43,190,34),'退出挑战',{type:'home'});
+    }
     close();return;
   }
   if(m.screen==='rules'){
@@ -110,10 +113,11 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   switch(m.screen){
     case 'energy':{
       const n=e.energy;
+      s.picture?.(art('bolt'),box(center-24,y+132,48,48));
       label(c,n.enabled?'体力 '+n.value+' / '+n.maximum:'体力限制已关闭',center,y+65,19,green,700,'center');
       label(c,n.enabled?recoveryTime(n.remainingMs):'免费挑战',center,y+91,14,secondary,500,'center');
       centered('每次恢复 '+n.adAmount+' 点 · 今日已用 '+n.adUsed+' / '+n.adDailyLimit+' 次',y+117);
-      if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+142,13);
+      if(n.value===0)centered('免费关卡和已通关关卡仍可挑战。',y+193,13);
       pair(adLabel+'补充体力',n.enabled&&n.value<n.maximum&&n.adUsed<n.adDailyLimit?{type:'ad',scene:'energy'}:undefined,'关闭',{type:'back'});break;
     }
     case 'rewards':{

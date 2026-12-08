@@ -19,7 +19,7 @@ function action(s:Front,r:Rect,title:string,id:ViewAction,bg:string,fg:string,si
 function centered(c:Ctx,t:string,x:number,y:number,size:number,col:string,wt=600){label(c,t,x,y,size,col,wt,'center');}
 export function headerIcon(s:Front,r:Rect,kind:'book'|'settings'){
   surface(s.c,r,12,'#fffaf2','#b1ccb6',1,'#b3d6b7',2);
-  drawSymbol(s.c,kind,r.x+r.w/2,r.y+r.h/2,Math.min(25,r.h*.64));
+  s.picture(art(kind),box(r.x+5,r.y+4,r.w-10,r.h-8));
   s.target(r,{type:kind==='book'?'rules':'settings'});
 }
 export function energyBadge(s:Front,r:Rect,compact=false){

@@ -82,6 +82,8 @@ export class GameView {
     const {x,y}=this.frame;this.targets.push({...r,x:r.x+x,y:r.y+y,action});
   };
   scrollBy(distance:number){const list=this.current==='levels'?this.stageList:this.current==='album'?this.albumList:this.current==='rewards'?this.rewardList:null;return list?.scroll(distance)??false;}
+  private chapter='';
+  chooseChapter(id:string){this.chapter=id;this.locate=false;}
   locateCurrent(){this.locate=true;}
   resetEffects(){this.motion.reset();this.net.reset();this.revealAt=null;}
   releaseResources(){
@@ -154,14 +156,47 @@ export class GameView {
       surface(c,rect((this.w-width)/2,y,width,30),10,'#2d4e3e');label(c,msg,this.w/2,y+15,13,'#fffdf6',650,'center');}
     c.restore();return this.iris.overlay(c,v,now)||active;
   }
+  private chapters(m:ViewModel){
+    const {ctx:c,w,h}=this,catOf=(a:AnimalCard)=>a.categoryId||a.category||'domestic';
+    const current=m.cards.find(a=>a.unlocked&&!a.completed)??m.cards[m.cards.length-1];
+    const groups=[...new Set(m.cards.map(catOf))];
+    if(this.locate||!groups.includes(this.chapter)){this.chapter=catOf(current);this.locate=false;}
+    const cards=m.cards.filter(a=>catOf(a)===this.chapter);
+    const short:Record<string,string>={domestic:'家养',forest:'森林',grassland:'草原',ocean:'海洋',zoo:'动物园'};
+    const number=(a:AnimalCard)=>a.sortOrder??a.level.order;
+    const margin=10,inner=w-2*margin,head=46,bannerH=Math.min(134,h*.18);
+    this.button(rect(margin,4,48,35),'返回',{type:'back'},'#fff6d9',theme.ink);
+    label(c,'关卡选择',w/2,20,21,theme.ink,750,'center');
+    label(c,m.cards.filter(a=>a.completed).length+' / '+m.cards.length,w-13,20,13,theme.ink,650,'right');
+    surface(c,rect(margin,head,inner,bannerH),19,'#fff8e6','#f4d89e',2,'#9ebdc4',4);
+    const scene=this.chapter==='domestic'?'island':'scenes/'+this.chapter;
+    if(short[this.chapter])this.picture(art(scene),rect(w*.48,head+5,w*.46,bannerH-11));
+    label(c,'动物世界',23,head+bannerH*.23,13,'#547485',700);
+    label(c,cards[0].category||short[this.chapter]||this.chapter,23,head+bannerH*.49,18,theme.ink,750);
+    label(c,'第 '+number(cards[0])+'–'+number(cards[cards.length-1])+' 关 · '+cards.length+' 关',23,head+bannerH*.77,11,'#536878',550);
+    const tabs=head+bannerH+11,tabW=(inner-4*(groups.length-1))/groups.length;
+    groups.forEach((id,i)=>this.button(rect(margin+i*(tabW+4),tabs,tabW,33),short[id]??id,{type:'chapter',categoryId:id},id===this.chapter?'#ffcc64':'#fff5d8',theme.ink,12,'#d9b672'));
+    const gridTop=tabs+47,gap=6,side=Math.min((inner-gap*4)/5,(h-gridTop-52-gap*4)/5);
+    const x=(w-(side*5+gap*4))/2;
+    cards.forEach((a,i)=>{
+      const cell=rect(x+(i%5)*(side+gap),gridTop+Math.floor(i/5)*(side+gap),side,side);
+      const bg=a.completed?'#a8d985':a.unlocked?'#ffcc56':'#d8e3e9',edge=a.completed?'#699850':a.unlocked?'#bb862f':'#9daeb6';
+      surface(c,cell,10,bg,edge,1.5,edge,3);
+      label(c,String(number(a)),cell.x+side/2,cell.y+side*.43,Math.min(22,side*.36),theme.ink,750,'center');
+      label(c,a.completed?'已通关':a.unlocked?'可挑战':'未解锁',cell.x+side/2,cell.y+side*.77,Math.min(10,side*.20),'#405361',500,'center');
+      if(a.unlocked)this.target(cell,{type:'start',levelId:a.levelId});
+    });
+    this.button(rect(w/2-48,h-38,96,32),'定位当前关',{type:'locate'},'#fff6dd',theme.ink);
+  }
   private list(m:ViewModel){
+    if(m.screen==='levels'){this.chapters(m);return;}
     const c=this.ctx,{w,h}=this,album=m.screen==='album',list=album?this.albumList:this.stageList;
     const current=Math.max(0,m.cards.findIndex(x=>x.unlocked&&!x.completed)),done=m.cards.filter(x=>x.collected).length;
     const selected=m.categoryId||'',cats=album?albumCategories(m.cards):[];
     const cards=album&&cats.length?m.cards.filter(a=>!selected||(a.categoryId||a.category)===selected).sort((a,b)=>a.displayNumber-b.displayNumber):m.cards;
     frontHeader(this.front(m));
     surface(c,rect(12,62,w-24,h-64),22,'#fffdf4','#a4cfad',3);
-    drawSymbol(c,album?'paw':'map',w/2-(album?72:51),100,23);
+    this.picture(art('open-album'),rect(w/2-86,76,45,44));
     label(c,album?'我的动物图鉴':'关卡选择',w/2+13,100,23,'#478f68',700,'center');
     label(c,album?'已收集 '+done+' / '+m.cards.length+' 种规划动物':zooChapterReview?'任选关卡试玩，进度单独保存':'完成前一关，解锁下一只动物',w/2,133,13,'#6c8e76',400,'center');
     // Keep navigation reachable while the 34 rows scroll; neither button overlaps the card hit region.
@@ -213,7 +248,7 @@ export class GameView {
   private albumDialog(a:AnimalCard){
     const {ctx:c,w,h}=this, width=w-24,height=Math.min(h-18,606),x=12,y=(h-height)/2,mid=w/2;
     surface(c,rect(0,0,w,h),0,'rgba(22,42,32,.58)');
-    surface(c,rect(x,y,width,height),18,'#fff','#becdbd');
+    surface(c,rect(x,y,width,height),23,theme.cream,'#f4d79e',3,'#a58660',5);
     label(c,a.category||'图鉴 '+order(a.displayNumber),mid,y+34,13,'#56705b',650,'center');
     const side=Math.min(w*.64,height*.36,260),artY=y+48;
     this.picture(a.collected?a.portrait:a.silhouette,rect(mid-side/2,artY,side,side));
