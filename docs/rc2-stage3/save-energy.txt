@@ -1,0 +1,48 @@
+✔ reads existing V0.24.1 records without granting inventory or changing namespaces (12.3662ms)
+✔ restores complete save, retains prior data, leaves unrelated catalogs, scopes and settings untouched (5.9347ms)
+✔ partial legacy backups merge collection or migrate economy without resetting tutorial and audio (1.6681ms)
+✔ broken checksum, invalid receipt/state, newer version or historical backup never overwrite data (2.04ms)
+✔ corrupt records block startup; diagnostic exports original data and a previous checkpoint recovers (5.0374ms)
+✔ unfinished settings projection after storage failure is durably retried before next startup (2.9257ms)
+✔ concurrent progress or settings changes invalidate the pending confirmation; old tab cannot write after restore (4.1999ms)
+✔ active checkpoint carries the real frozen queue and can only be restored against the correct installed level (4.2497ms)
+✔ metadata migration preserves older data and detects a lost record or unsupported future storage version (1.0342ms)
+✔ damaged preferences and explicit invalid database null remain available for diagnostics (0.8041ms)
+✔ 设备诊断区分收费与重玩，已通关数量 5 (60.6427ms)
+✔ 设备诊断区分收费与重玩，已通关数量 6 (30.0867ms)
+✔ 空和不可读的设备存档返回明确说明 (0.2215ms)
+运营存档写入失败 wx-mxeaa3qe-9hvs9qpr8et-e [ 'checkpoint' ] quota
+✔ 微信运营：V1活动棋盘、撤销历史、库存迁移一次且源档保留 (18.9472ms)
+✔ 微信运营：当前挑战仅在有效退出时扣一次，离线恢复、上限和倒计时引用正式配置 (4.1891ms)
+✔ 微信运营：零体力拦截、前五关保护、免费重玩与关闭体力系统 (10.4396ms)
+✔ 历史七日周期领取记录跨重启与日期回拨保留，新版不提供签到奖励 (2.7373ms)
+✔ 微信运营：图鉴唯一动物计数，分分类按次领取，旧收藏保留 (1.6211ms)
+✔ 微信运营：四种道具和真实捕捉网像素，取消、无效操作、重复操作不扣库存 (13.9065ms)
+✔ 微信运营：救援转移两个真实槽，双区并行、像素归属及复活通关结算 (12.9996ms)
+✔ 微信运营：待救援重启、拒绝广告后放弃、同一会话唯一最终扣费 (7.1961ms)
+✔ 微信运营：广告完整观看后补充道具与体力，回调幂等，生产默认禁止模拟 (2.1638ms)
+✔ 微信运营：写入失败回滚棋盘及库存，主档损坏回退，双份损坏保留原件 (4.47ms)
+✔ 微信运营：已完整播放但奖励未提交时再启动只补发一次，未完成观看绝不补发 (1.0077ms)
+运营存档写入失败 wx-mxeaa3rj-11n5qa12lwge-l [ 'finish' ] 结算存档回读不符
+运营存档写入失败 wx-mxeaa3rj-11n5qa12lwge-l [ 'finish' ] 结算存档回读不符
+✔ 微信运营：新旧存档分键且支持超过单键容量的分块记录，中途中断不破坏可恢复代际 (21.0618ms)
+✔ 微信运营：体力广告第五次后限制、下一自然日恢复且不跨日期补领 (3.1922ms)
+✔ 微信运营：每个图鉴分类到25种可领徽章和四项道具，重启仍为已领取 (1.5775ms)
+✔ rescue is persisted independently of presentation and a restarted session settles once (5.5505ms)
+✔ paid terminal move and debit survive immediate close without any animation callback (4.1371ms)
+✔ a silently dropped or failed final save never publishes a false failure screen or double debit (3.3782ms)
+✔ 收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 false (2.7946ms)
+✔ 收费挑战结算后主档损坏，单键与分块均须保留已扣体力和唯一流水 true (20.2335ms)
+✔ 微信：三个优化关卡每一步的棋盘、队列、保留槽、像素归属和胜负与共享引擎一致 (179.1523ms)
+✔ 微信：五槽占满失败、重试以及退出后继续使用同一份稳定快照 (4.9478ms)
+✔ 微信：四种库存道具在成功使用后扣除，支持撤回、临时槽、随手拿及容量守恒捕捉网 (16.1149ms)
+✔ 微信：受损主档恢复备份，写入失败时不提交动作或重复消耗道具 (3.0304ms)
+✔ 微信：关卡版本升级丢弃过期断点，持续保留已获得的通关记录和收藏 (40.8365ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 374.644
