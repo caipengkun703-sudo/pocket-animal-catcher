@@ -28,6 +28,8 @@ put('runtime-sha256.json',runtime)
 levels=read(p/'generated/runtime-campaign.json');prot=read(old/'fingerprints.json');pr=read(out/'proofs/final-levels.json')
 assert len(levels)==pr['proofsPassed']==pr['capacityPass']==125 and pr['rows']==read(old/'proofs/final-levels.json')['rows']
 records=[];mapping=[];cats=Counter();assetkeys=set()
+converted=json.loads(subprocess.check_output(['node','--input-type=module','-e',
+    "import {convertedGallery} from './wechat-minigame/rc2-assets.mjs'; console.log(JSON.stringify(convertedGallery))"],encoding='utf8'))
 for i,(entry,a,r) in enumerate(zip(levels,prot['levels'],pr['rows'],strict=True),1):
     h=canonical(entry)
     assert h==a['after'] and r['fingerprint']==entry['fingerprint'] and r['proofSha256']==a['proof']
@@ -37,7 +39,9 @@ for i,(entry,a,r) in enumerate(zip(levels,prot['levels'],pr['rows'],strict=True)
     cats[entry['categoryId']]+=1
     item={k:entry[k] for k in ('animalId','name','categoryId','collection','silhouette')}
     for role in ('collection','silhouette'):
-        k=item[role];assert entry['animalId'] in k and k not in assetkeys and k in runtime;assetkeys.add(k)
+        logical=item[role];k=converted[logical]['output']+'.bin' if logical in converted else logical
+        item[role+'InstalledPath']=k
+        assert entry['animalId'] in k and k not in assetkeys and k in runtime;assetkeys.add(k)
         with Image.open(dist/k) as im:assert im.size==(512,512);im.load()
         item[role+'Sha256']=runtime[k]
     mapping.append(item)
