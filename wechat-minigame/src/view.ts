@@ -1,3 +1,4 @@
+import {victoryTitle,palePixel,paleEdges} from './polish-paint';
 import {Iris} from './iris';
 import {NativeActor} from './rc2-actor.mjs';
 import {art,theme,contain} from './rc2-theme';
@@ -56,10 +57,12 @@ export class GameView {
   private lastScene:ViewModel|null=null;
   private clubSeen=false;
   get transitioning(){return this.iris.active;}
+  private get homeOverlay(){return this.lastScene?.modalBase==='home'&&['settings','energy','rules','advert'].includes(this.lastScene.screen);}
   interruptTransition(){
     this.iris.reset();
-    if(this.current!=='home'){this.homeVisit.leave();this.actor.release('TRANSITION');}
+    if(this.current!=='home'&&!this.homeOverlay){this.homeVisit.leave();this.actor.release('TRANSITION');}
   }
+  resetHomeSelection(){this.homeVisit.leave();}
   pet(now:number){const ok=this.current==='home'&&this.homeVisit.tap(now);if(ok)this.actor.action('JUMP');return ok;}
   cycle(direction:number){return this.current==='home'&&this.homeVisit.cycle(direction);}
 
@@ -74,7 +77,7 @@ export class GameView {
   private queueInfo:ReturnType<typeof inspectQueue>|null=null;
   private originalBoard:{cells:number[];total:number}|null=null;
   private geometry:{w:number;h:number;slots:number;rescue:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
-  constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
+  constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue,lastCompletion?:boolean)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
     this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
   get regions():readonly HitRegion[]{return this.targets;}
@@ -90,7 +93,8 @@ export class GameView {
   private chapter='';
   chooseChapter(id:string){this.chapter=id;this.locate=false;}
   locateCurrent(){this.locate=true;}
-  resetEffects(){this.motion.reset();this.net.reset();this.revealAt=null;}
+  flyingPixels=false;
+  resetEffects(){this.flyingPixels=false;this.motion.reset();this.net.reset();this.revealAt=null;}
   releaseResources(){
     this.queueInfo=null;this.originalBoard=null;this.geometry=null;
     this.actor.release();this.texture.release();this.spheres.release();
@@ -297,6 +301,7 @@ export class GameView {
       const i=row*cols+col,color=grid[i];if(color<0)continue;
       const w=x[col+1]-x[col],h=y[row+1]-y[row];
       c.fillStyle=a.level.palette[color];c.fillRect(x[col],y[row],w,h);
+      if(palePixel(a.level.palette[color])){paleEdges(c,x[col],y[row],w,h);continue;}
       const edge=(exposed.has(i)?1:.35)/f.scale;
       c.strokeStyle=exposed.has(i)?'rgba(255,255,255,.52)':'rgba(23,29,29,.145)';c.lineWidth=edge;
       c.strokeRect?.(x[col]+edge/2,y[row]+edge/2,w-edge,h-edge);
@@ -306,6 +311,7 @@ export class GameView {
     const {ctx:c,w,h}=this,r=m.runtime;if(!r)return false;
     const immutable=m.immutableRuntime===true;
     const visual=this.motion.frame(r,now,immutable),rescued=visual.rescueSlots.some(Boolean)||(m.economy?.rescue.used??0)>0;
+    this.flyingPixels=visual.flights.length>0;
     const slots=visual.slots.length,rescue=rescued?visual.rescueSlots.length:0,geometry=this.geometry;
     const {width:cols,height:rows}=a.level.board;
     if(!geometry||geometry.cols!==cols||geometry.rows!==rows||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue){
@@ -414,7 +420,9 @@ export class GameView {
     const full=m.runtime?.slots.length&&m.runtime.slots.every(Boolean);
     const final=win&&!m.practice&&m.cards[m.cards.length-1]===a&&m.cards.every(card=>card.completed);
     this.picture(art(win?'ribbon':'heart'),rect(mid-(win?102:26),y+5,win?204:52,win?79:50));
-    label(c,final?'全部关卡完成！':win?'捕捉成功！':'下次一定行！',mid,y+(win?49:65),win?22:21,win?'#855015':'#8b4c49',800,'center');
+    if(win){const box=rect(mid-102,y+5,204,79),img=this.lookup(art('ribbon'));
+      victoryTitle(c,final?'全部关卡完成！':'捕捉成功！',img?contain(img,box):box);
+    }else label(c,'下次一定行！',mid,y+65,21,'#8b4c49',800,'center');
     if(m.practice){
       this.paragraph(win?'你已经掌握捕捉技巧，快去收集更多动物吧！':'再试一次，先选底部同色的球。',y+98,width-42,14);
       const by=y+height-62,gap=10,two=!win||m.practice.book;
@@ -428,7 +436,8 @@ export class GameView {
     }
     const last=m.cards[m.cards.length-1]===a;
     const allWon=win&&last&&m.cards.every(card=>card.completed);
-    this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':full?'捕捉槽位已满！':'当前没有可继续的捕捉操作。',y+96,width-42,14);
+    if(fresh&&!allWon)label(c,'已加入动物图鉴',mid,y+96,13,'#56675e',400,'center');
+    else this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':full?'捕捉槽位已满！':'当前没有可继续的捕捉操作。',y+96,width-42,14);
     let animating=false;
     if(win){
       const size=Math.min(175,w*.49,(height-230)*.74),artY=y+108;

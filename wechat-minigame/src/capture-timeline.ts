@@ -54,7 +54,7 @@ export class CaptureTimeline {
   private engineGrid: number[]|null=null;
   private engineRemaining=0;
   private projection: {grid:number[];from:number;until:number}|null=null;
-  constructor(private sound:(cue:CaptureCue)=>void=()=>{}) {}
+  constructor(private sound:(cue:CaptureCue,lastCompletion?:boolean)=>void=()=>{}) {}
   reset(){
     this.lanes.clear();this.flights.length=0;this.bumps.clear();this.cues.length=0;
     this.workers.forEach(w=>{w.length=0;});this.visible.length=0;this.tail=-Infinity;
@@ -71,9 +71,10 @@ export class CaptureTimeline {
   }
   private announce(now:number){
     const later:typeof this.cues=[],played=new Set<CaptureCue>();
+    const lastFull=this.cues.reduce((last,q)=>q.kind==='full'?Math.max(last,q.time):last,-Infinity);
     for(const cue of this.cues){
       if(cue.time>now)later.push(cue);
-      else if(now-cue.time<125&&!played.has(cue.kind)){played.add(cue.kind);this.sound(cue.kind);}
+      else if(now-cue.time<125&&!played.has(cue.kind)){played.add(cue.kind);this.sound(cue.kind,cue.kind==='full'&&lastFull<=now);}
     }
     this.cues=later;
   }

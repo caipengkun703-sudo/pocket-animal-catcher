@@ -66,7 +66,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     settings:'设置',rules:'玩法说明',energy:e?.energy.value===0?'体力不足':'补充体力',
     rewards:'图鉴分类收集奖励',rescue:'还有机会！',advert:m.economy?.simulatedAds?'测试广告':'激励视频', 'exit-confirm':'退出当前挑战？'
   };
-  const heights:Partial<Record<ViewModel['screen'],number>>={settings:(m.canExportAds?292:244)+(m.modalBase==='play'?42:0),rules:343,rewards:h-28,energy:280,rescue:300,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
+  const heights:Partial<Record<ViewModel['screen'],number>>={settings:(m.canExportAds?329:281)+(m.modalBase==='play'?42:0),rules:343,rewards:h-28,energy:280,rescue:300,advert:248,'exit-confirm':e?.rescue.chargeOnExit?158:136};
   const viewport=s.viewport??box(0,0,w,h);
   surface(c,viewport,0,'rgba(20,35,29,.80)');
   const natural=['settings','rules'].includes(m.screen)?342:m.screen==='rescue'?344:m.screen==='exit-confirm'?320:494;
@@ -92,20 +92,20 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
   };
   if(m.screen==='settings'){
     s.picture?.(art('settings'),box(center-21,y+9,42,42));
-    for(const [i,kind] of (['music','sound'] as const).entries()){
-      const on=kind==='music'?m.music!==false:m.sound,ry=y+78+i*37,r=box(left,ry,inner,34);
-      label(c,kind==='music'?'背景音乐':'游戏音效',left+8,ry+17,15,theme.ink,700);
+    for(const [i,kind] of (['music','sound','haptics'] as const).entries()){
+      const on=kind==='music'?m.music!==false:kind==='sound'?m.sound:m.haptics!==false,ry=y+78+i*37,r=box(left,ry,inner,34);
+      label(c,kind==='music'?'背景音乐':kind==='sound'?'游戏音效':'震动反馈',left+8,ry+17,15,theme.ink,700);
       const tx=left+inner-51;
       surface(c,box(tx,ry+6,44,23),12,on?'#72bb4e':'#a4adb3');
       surface(c,box(tx+(on?22:3),ry+8,19,19),10,'#fff8e4');
       s.target(r,{type:kind});
     }
-    if(playerDiagnostics&&m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
-    label(c,'微信小游戏 V'+WECHAT_GAME_VERSION,center,y+(m.canExportAds?213:170),12,secondary,500,'center');
+    if(playerDiagnostics&&m.canExportAds)control(s,box(center-80,y+194,160,36),'导出测试记录',{type:'export-ad-events'});
+    label(c,'微信小游戏 V'+WECHAT_GAME_VERSION,center,y+(m.canExportAds?250:207),12,secondary,500,'center');
     if(m.modalBase==='play'){
       control(s,box(center-95,footer-43,190,34),'退出挑战',{type:'home'});
     }
-    control(s,box(left,footer,inner,40),'完成',{type:'back'},true);return;
+    control(s,m.modalBase==='play'?box(center-95,footer,190,40):box(left,footer,inner,40),'完成',{type:'back'},true);return;
   }
   if(m.screen==='rules'){
     const lines=['三行四列：从每列最上方选择捕捉球。','按颜色捕捉：球的数字表示剩余容量。','同色像素从暴露的外层飞入对应的球。','五个槽位：未装满的球会留在槽中。','绑定球须双双露出，并有两个空槽。','捕捉完所有像素，即可收集对应动物。'];

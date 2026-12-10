@@ -91,7 +91,7 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
     if(scene)s.picture(scene,island);
     actor.render(c,a,animal,now,lookup);
     s.target(animal,{type:'pet'});
-    if(visit.collected>1)for(const dir of [-1,1] as const){
+    if(visit.choiceCount>1)for(const dir of [-1,1] as const){
       const r=box(dir<0?8:w-42,animal.y+animal.h*.50,34,38);
       webButton(c,r,dir<0?'‹':'›','#fff9e4','#43758a',24,'#7ba5b1',2,14);
       s.target(r,{type:'cycle-animal',direction:dir});

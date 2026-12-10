@@ -1,3 +1,4 @@
+import {HapticService} from './haptics';
 import {playerDiagnostics} from './player-diagnostics';
 import {stages} from './content';
 import type {ActionResult} from './session';
@@ -82,6 +83,7 @@ function startGame(host:WxPlatform) {
     }
     return update;
   }},adAdapter);
+  const haptic=new HapticService(host,storage,measureNow);
   const audio=new GameAudio(host);
   const animationTime=new PresentationClock();
   const practice=new CapturePractice(storage,analytics.event,makeReceiptId,()=>animationTime.now());
@@ -97,7 +99,7 @@ function startGame(host:WxPlatform) {
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;
   const cancelFrame=(id:number)=>typeof cancelAnimationFrame==='function'?cancelAnimationFrame(id):clearTimeout(id);
   const images=new GalleryImages(host,invalidate);
-  const view=new GameView(ctx,path=>images.get(path),cue=>audio.play(cue),
+  const view=new GameView(ctx,path=>images.get(path),(cue,lastCompletion)=>{audio.play(cue);if(cue==='full'&&screen==='play'&&(!lastCompletion||(practice.game??session).outcome!=='win'))haptic.event('BALL_COMPLETED');},
     (width,height)=>host.createOffscreenCanvas?.({type:'2d',width,height})??null,path=>images.status(path));
   let modalBase:NonNullable<ViewModel['modalBase']>='home',categoryId='',adReturn:NonNullable<ViewModel['adReturn']>='energy',exitTo:Screen='levels';
   let earnedTool:{tool:Tool;turn:{id:string;revision:number}}|null=null;
@@ -134,7 +136,7 @@ function startGame(host:WxPlatform) {
     }
     const board=practice.game??session;
     const gameClubShown=gameClub.sync(visible && screen==='home'&&!view.transitioning?gameClubWindowRect(display.view):null);
-    return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:playerDiagnostics&&(!!homeSample||(typeof __CLUB_AUDIO_CHECK__!=='undefined'&&__CLUB_AUDIO_CHECK__)||typeof host.setClipboardData==='function'),immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,toolEnabled,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    return {haptics:haptic.enabled,gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:playerDiagnostics&&(!!homeSample||(typeof __CLUB_AUDIO_CHECK__!=='undefined'&&__CLUB_AUDIO_CHECK__)||typeof host.setClipboardData==='function'),immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,toolEnabled,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>board.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn:practice.game&&practice.step===0?practice.recommended:hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
@@ -182,6 +184,7 @@ function startGame(host:WxPlatform) {
     const data=cached||model();
     const start=homeSample&&screen==='home'?measureNow():0;
     const wasTransitioning=view.transitioning;
+    haptic.setActive(visible&&!animationTime.paused&&(screen==='play'||screen==='win'));
     let animating=view.draw(data,display.view,now);
     if(view.transitioning)gameClub.sync(null);
     if(screen==='home')homeSample?.frame(start,measureNow());
@@ -190,10 +193,12 @@ function startGame(host:WxPlatform) {
     if(settling&&!animationTime.paused&&!view.effectsActive(now)){
       settling=false;
       screen=practice.game?(practice.game.outcome==='win'?'win':'lose'):session.outcome==='win'?'win':session.rescuePending?'rescue':'lose';
+      if(screen==='win')haptic.event('LEVEL_COMPLETED');else haptic.setActive(false);
       audio.play(screen==='win'?'win':'lose');
       if(screen==='win'&&!practice.game&&session.firstCatch)audio.play('unlock');
       animating=view.draw(model(),display.view,now);
     }
+    if(screen==='play')haptic.capture(view.flyingPixels);haptic.flush();
     images.endFrame();
     const scene=practice.game?undefined:screen==='energy'?'energy':screen==='rescue'?'revive':undefined;
     if(scene!==offer){
@@ -223,6 +228,7 @@ function startGame(host:WxPlatform) {
     clearTimeout(toastTimer);toastTimer=setTimeout(invalidate,2750);
   }
   function startPractice(origin:'first'|'book',retry=false){
+    haptic.newSession();audio.stopVictory();
     if(retry)practice.retry();else practice.start(origin);
     hintColumn=null;toast='';settling=false;modalBase='home';screen='play';view.resetEffects();
   }
@@ -240,9 +246,12 @@ function startGame(host:WxPlatform) {
       if(action.message.includes('体力不足')){modalBase=screen==='levels'?'levels':'home';screen='energy';}
       note(action.message);return;
     }
+    haptic.newSession();audio.stopVictory();
     hintColumn=null;selectedId=session.entry!.levelId;screen=session.rescuePending?'rescue':session.outcome==='lose'?'lose':'play';settling=false;toast='';view.resetEffects();
   }
   function leave(target:Screen){
+    haptic.setActive(false);haptic.newSession();audio.stopVictory();
+    if(target==='home')view.resetHomeSelection();
     session.home();modalBase='home';settling=false;view.resetEffects();toast='';screen=target;
   }
   function toolEnabled(tool:Tool):boolean {
@@ -262,6 +271,8 @@ function startGame(host:WxPlatform) {
     const result=turn?session.toolForTurn(tool,turn,free):session.tool(tool,free);
     if(!result.ok){note(result.message);return;}
     hintColumn=null;toast='';
+    if(tool==='undo'||tool==='net')haptic.discardPending();
+    if(tool!=='grab')haptic.event('PROP_USED');
     if(tool==='undo'||tool==='net')view.resetEffects();
     if(result.net)view.animateNet(result.net.pixels,result.net.color,now);
     view.animate(result.events,now);
@@ -287,6 +298,7 @@ function startGame(host:WxPlatform) {
     analytics.record('request',scene,requestId,challenge);
     const disabled=native?.adapter.unavailable?.(scene);
     if(disabled){analytics.record('unavailable',scene,requestId,challenge);note(disabled);invalidate();return;}
+    haptic.setActive(false);
     adScene=scene;adReturn=tool?'play':scene==='energy'?'energy':'rescue';adState='loading';adReady=false;
     if(adAdapter){animationTime.pause('advert');audio.setAdvertActive(true);}
     screen='advert';syncTracking();invalidate();
@@ -302,7 +314,7 @@ function startGame(host:WxPlatform) {
       analytics.record('error',scene,requestId,challenge,undefined,{errorKind:'transaction',errorPhase:'settlement'});
       screen=adReturn;note(error instanceof Error?error.message:'奖励保存失败，请重试');
     }
-    finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}useEarnedTool();syncTracking();invalidate();}
+    finally{if(adAdapter){animationTime.resume('advert');audio.setAdvertActive(false);}haptic.setActive(visible&&screen==='play');useEarnedTool();syncTracking();invalidate();}
   }
   function go(target:Screen){
     if(screen==='play'||screen==='settings'&&modalBase==='play'){
@@ -336,6 +348,7 @@ function startGame(host:WxPlatform) {
           host.setClipboardData?.({data:JSON.stringify(data),success:()=>feedback('测试记录已复制'),fail:()=>feedback('复制失败，请重试')});
         }).catch(()=>{note('导出失败，请重试');invalidate();});
         break;
+      case 'haptics':try{haptic.setEnabled(!haptic.enabled);}catch{note('震动设置保存失败，请重试。');}break;
       case 'music': {
         const enabled=!audio.musicEnabled;
         try{storage.set(MUSIC,enabled?'on':'off');audio.setMusicEnabled(enabled);}
@@ -419,6 +432,7 @@ function startGame(host:WxPlatform) {
         const board=practice.game??session;
         const before=board.runtime;
         if(!before||!view.hasRoom(before,action.column,action.row,animationTime.now()))return;
+        const usingGrab=!practice.game&&session.grabMode;
         const result=practice.game?practice.pick(action.column,action.row):session.pick(action.column,action.row);
         if(!result.ok){
           const ball=before.queue[action.column]?.[action.row];
@@ -434,6 +448,7 @@ function startGame(host:WxPlatform) {
         hintColumn=null;toast='';
         if(board.runtime)view.animatePick(before,board.runtime,result.events,animationTime.now());
         const paired=board.runtime&&before.queue.flat().length-board.runtime.queue.flat().length===2;
+        haptic.event(usingGrab?'PROP_USED':paired?'BOND_SELECTED':'BALL_SELECTED');
         audio.play(paired?'bond':'tap');
         if(result.message)note(result.message);
         if(board.outcome==='win'||board.outcome==='lose')settling=true;
@@ -480,14 +495,14 @@ function startGame(host:WxPlatform) {
   });
   host.onTouchCancel(()=>{touch=null;});
   host.onHide(()=>{
-    stopHomeMotion();
+    haptic.setActive(false);stopHomeMotion();
     gameClub.sync(null);
     images.hide();
     visible=false;view.interruptTransition();syncTracking();analytics.event('game_background');touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
     audio.hide(screen==='home');
   });
-  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show(screen==='home');useEarnedTool();});
+  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show(screen==='home');haptic.setActive(!ads.busy&&(screen==='play'||screen==='win'));useEarnedTool();});
   host.onMemoryWarning?.(()=>{view.interruptTransition();images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;view.interruptTransition();resize();});
   resize(false);redraw();syncTracking();

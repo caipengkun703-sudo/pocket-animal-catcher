@@ -1,6 +1,6 @@
 import type {Rect} from './view-model';
 export const theme={green:'#62c846',deepGreen:'#286e2d',sky:'#91d7fa',paleSky:'#d9f2ff',gold:'#ffd34d',orange:'#ff9238',violet:'#b99af0',cream:'#fff5d9',board:'#fff5e1',blue:'#347ea2',red:'#f56b7c',ink:'#34465c',disabled:'#e1eaf0'} as const;
-export const timing={enter:180,open:100,pixel:240,advance:150,complete:180,exit:200,transition:500,steal:3000} as const;
+export const timing={enter:120,open:70,pixel:180,advance:100,complete:100,exit:120,transition:500,steal:3000} as const;
 export const art=(name:string)=>'assets/rc2/'+name+'.webp';
 export function contrastInk(hex:string){
   const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);

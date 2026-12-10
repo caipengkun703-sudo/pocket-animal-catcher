@@ -10,6 +10,8 @@ const phrases=['今天也一起玩吧！','很高兴见到你！','你来啦！'
 export class HomeVisit {
   private cards?:AnimalCard[];
   private arrived=false;
+  private choices:AnimalCard[]=[];
+  get choiceCount(){return this.choices.length;}
   featured?:AnimalCard;
   collected=0;
   private started=-Infinity;
@@ -17,13 +19,16 @@ export class HomeVisit {
   constructor(private random= Math.random){}
   enter(cards:AnimalCard[]){
     if(this.arrived&&this.cards===cards)return;
+    const retained=this.arrived?this.featured?.animalId:undefined;
     this.cards=cards;this.arrived=true;
     const owned=cards.filter(a=>a.collected);
     this.collected=owned.length;
-    this.featured=owned.length?owned[Math.floor(this.random()*owned.length)]:(cards.find(a=>a.animalId==='animal-domestic-001')??(cards[0]?.categoryId==='zoo'?cards[0]:undefined));
+    const fox=cards.find(a=>a.animalId==='animal-forest-001');
+    this.choices=fox?[fox,...owned.filter(a=>a.animalId!==fox.animalId)]:owned;
+    this.featured=this.choices.find(a=>a.animalId===retained)??this.choices[0];
   }
   cycle(direction:number){
-    const owned=this.cards?.filter(a=>a.collected)??[];
+    const owned=this.choices;
     if(owned.length<2)return false;
     const at=owned.findIndex(a=>a.animalId===this.featured?.animalId);
     this.featured=owned[(at+direction+owned.length)%owned.length];return true;

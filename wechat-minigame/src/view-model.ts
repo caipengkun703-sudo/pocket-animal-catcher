@@ -56,6 +56,7 @@ export interface ViewModel {
   lastAnimalId?:string;
   hintColumn?:number|null;
   sound: boolean;
+  haptics?: boolean;
   music?: boolean;
   toast?: string;
 }
@@ -65,7 +66,7 @@ export type ViewAction =
   | {type:'rescue-exit';destination:'home'|'retry'}
   | {type:'cycle-animal';direction:1|-1}
   | {type:'pet'|'export-ad-events'|'practice-book'|'practice-skip'|'practice-formal'|'practice-home'}
-  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'sound' | 'settings' | 'music' | 'locate' | 'rules' | 'hint' | 'energy' | 'rewards' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
+  | { type: 'home' | 'levels' | 'album' | 'back' | 'resume' | 'retry' | 'next' | 'haptics' | 'sound' | 'settings' | 'music' | 'locate' | 'rules' | 'hint' | 'energy' | 'rewards' | 'abandon' | 'confirm-exit' | 'cancel-exit' | 'close-ad' | 'sim-complete' | 'sim-close' | 'sim-fail' }
   | { type: 'start'; levelId: string }
   | { type: 'detail'; animalId: string }
   | { type: 'ad'; scene:AdScene }

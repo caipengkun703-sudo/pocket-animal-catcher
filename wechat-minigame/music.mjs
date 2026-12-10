@@ -32,7 +32,13 @@ export async function playerAudioFiles(){
     if(hash(bytes)!==info.sha256)throw Error('音效资源不完整 '+name);
     const clip=await readFile(new URL(name+'.mp3',mixed)),levels=manifest[name];
     if(levels?.before.sha256!==info.sha256||levels.after.sha256!==hash(clip))throw Error('响度校准素材不匹配 '+name);
-    assets.set('assets/audio/sfx/'+name+'.mp3',clip);
+    if(name==='win'){
+      const source=new URL('./music/pixel-magic/',import.meta.url);
+      const run=await readFile(new URL('victory_pixel_magic_runtime.mp3',source));
+      const q=JSON.parse(await readFile(new URL('quality.json',source),'utf8'));
+      if(hash(run)!==q.sha256['victory_pixel_magic_runtime.mp3'])throw Error('像素魔法音效不完整');
+      assets.set('assets/audio/sfx/win.mp3',run);
+    }else assets.set('assets/audio/sfx/'+name+'.mp3',clip);
   }
   return assets;
 }

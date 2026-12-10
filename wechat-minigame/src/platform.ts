@@ -10,6 +10,7 @@ import type {GameClubHost} from './game-club';
 export interface WxPlatform extends VideoHost, GameClubHost {
   getAccountInfoSync?():{miniProgram?:{envVersion?:string}};
   setClipboardData?(options:{data:string;success?:()=>void;fail?:()=>void}):void;
+  vibrateShort?(options:{type:'light'|'medium';fail:()=>void}):void;
   createCanvas(): HTMLCanvasElement;
   createOffscreenCanvas?(options:{type:'2d';width:number;height:number}):HTMLCanvasElement;
   createImage(): HTMLImageElement;

@@ -143,7 +143,7 @@ test('微信首页双图标等大并列，局内和首页仅在独立设置弹�
     const baseActions=draw(base);
     assert.ok(baseActions.some(a=>a.type==='settings')&&baseActions.some(a=>a.type==='energy'));
     assert.ok(!baseActions.some(a=>a.type==='music'||a.type==='sound'));
-    assert.deepEqual(draw('settings',{modalBase:base,music:false,sound:true}),[{type:'music'},{type:'sound'},...(base==='play'?[{type:'home'}]:[]),{type:'back'}]);
+    assert.deepEqual(draw('settings',{modalBase:base,music:false,sound:true}),[{type:'music'},{type:'sound'},{type:'haptics'},...(base==='play'?[{type:'home'}]:[]),{type:'back'}]);
     assert.ok(labels.includes('背景音乐')&&labels.includes('游戏音效'));
     const close=region('back');assert.equal(close.x+close.w/2,vp.width/2);
   }

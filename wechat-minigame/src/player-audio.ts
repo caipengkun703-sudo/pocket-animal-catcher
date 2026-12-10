@@ -191,6 +191,7 @@ export class GameAudio {
   }
   setMusicEnabled(on:boolean){this.musicEnabled=on;if(on)this.syncMusic();else {this.stopResumeCheck();this.pauseMusic();}}
   setEnabled(on:boolean){this.enabled=on;if(!on)this.stopEffects();}
+  stopVictory(){for(const v of [...this.voices])if(v.busy&&v.path.endsWith('/win.mp3')){v.busy=false;try{v.player.stop?.();}catch{}this.discard(v);}}
   private discard(voice:Voice){
     const index=this.voices.indexOf(voice);
     if(index<0)return;
@@ -199,7 +200,7 @@ export class GameAudio {
   }
   private voiceFor(path:string,important:boolean):Voice|undefined {
     const now=this.now();
-    // The longest sound is under a second. A lost platform end callback must not drain the pool.
+    // The longest effect is under two seconds. A lost platform end callback must not drain the pool.
     for(const v of this.voices)if(v.busy&&now-v.started>2000){try{v.player.stop?.();}catch{}v.busy=false;}
     const warm=this.voices.find(v=>!v.busy&&v.path===path);
     if(warm){try{warm.player.seek?.(0);}catch{/* Some hosts rewind automatically. */}return warm;}

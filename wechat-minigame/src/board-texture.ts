@@ -1,3 +1,4 @@
+import {palePixel,paleEdges} from './polish-paint';
 import type {AnimalCard,Rect} from './view-model';
 import type {Ctx} from './paint';
 
@@ -45,6 +46,7 @@ export class BoardTexture {
         const x=this.xEdges[col],y=this.yEdges[row],w=this.xEdges[col+1]-x,h=this.yEdges[row+1]-y;
         if(color<0){c.clearRect(x,y,w,h);continue;}
         c.fillStyle=a.level.palette[color];c.fillRect(x,y,w,h);
+        if(palePixel(a.level.palette[color])){paleEdges(c,x,y,w,h);continue;}
         if(w>=4*dpr&&h>=4*dpr){
           const edge=Math.max(1,Math.round(Math.min(w,h)*.09));
           c.fillStyle='rgba(255,255,255,.34)';c.fillRect(x,y,w,edge);

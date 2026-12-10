@@ -17,11 +17,11 @@ test('每个已确认像素从真实位置起飞，两颗一批；数字只在�
     assert.ok(frame.flights.length<=2);
     assert.equal(frame.remaining,frame.grid.filter(c=>c>=0).length+frame.flights.length);
     if(i===100){assert.equal(frame.arrivals.length,1);assert.equal(frame.remaining,7);assert.deepEqual(frame.grid,before.grid);}
-    if(i===220){assert.equal(frame.flights.length,0);assert.equal(frame.slots[0].remaining,7);assert.ok(frame.slots[0].open>0&&frame.slots[0].open<1);}
-    if(i===400){assert.deepEqual(frame.flights.map(f=>f.pixel),[0,1]);assert.equal(frame.slots[0].open,1);}
-    if(i===520){assert.equal(frame.slots[0].remaining,5);assert.equal(frame.remaining,5);}
-    if(i===1500){assert.equal(frame.slots[0].remaining,0);assert.ok(frame.slots[0].alpha<1);assert.equal(frame.remaining,0);}
-    if(i===1620){assert.equal(frame.slots[0],null);assert.equal(frame.active,false);}
+    if(i===150){assert.equal(frame.flights.length,0);assert.equal(frame.slots[0].remaining,7);assert.ok(frame.slots[0].open>0&&frame.slots[0].open<1);}
+    if(i===280){assert.deepEqual(frame.flights.map(f=>f.pixel),[0,1]);assert.equal(frame.slots[0].open,1);}
+    if(i===370){assert.equal(frame.slots[0].remaining,5);assert.equal(frame.remaining,5);}
+    if(i===1040){assert.equal(frame.slots[0].remaining,0);assert.ok(frame.slots[0].alpha<1);assert.equal(frame.remaining,0);}
+    if(i===1130){assert.equal(frame.slots[0],null);assert.equal(frame.active,false);}
   }
   assert.equal(reached.size,7);assert.deepEqual(new Set(sound),new Set(['land','open','capture','hit','close','full']));
   assert.equal(JSON.stringify(after),old);
@@ -59,14 +59,14 @@ test('满槽触摸直接丢弃，双球只能在两个可见槽释放后重选',
   }
   const pair=[ball(31,1,1),ball(32,2,1)];
   const pickPair=at=>v.pick({...first,queue:[[pair[0]],[pair[1]],[],[]]},later,[...events(31,1,0,1,10),...events(32,2,1,1,11)],at);
-  for(const at of [20,30,100,519,899]){
+  for(const at of [20,30,100,369,589]){
     assert.equal(v.freeNormalSlots(later,at),0);
     assert.equal(pickPair(at),false);
   }
-  assert.equal(v.frame(later,899).arrivals.length,0);
-  assert.equal(v.frame(later,900).arrivals.length,0);
-  assert.equal(pickPair(900),true);
-  const arrivals=v.frame(later,920).arrivals;
+  assert.equal(v.frame(later,589).arrivals.length,0);
+  assert.equal(v.frame(later,590).arrivals.length,0);
+  assert.equal(pickPair(590),true);
+  const arrivals=v.frame(later,610).arrivals;
   assert.deepEqual(arrivals.map(a=>a.id),[31,32]);assert.equal(arrivals[0].t,arrivals[1].t);
   assert.equal(v.frame(later,2000).active,false);
 });
@@ -85,13 +85,13 @@ test('six-slot burst rejects repeated taps until each individual departing lane 
    assert.equal(v.pick(before,empty,events(i+1,0,0,1,i),i*15),true);
  }
  const extra={...empty,queue:[[ball(7,0,1)],[],[],[]]};
- for(const t of [90,100,519,899]){
+ for(const t of [90,100,369,589]){
    assert.equal(v.freeNormalSlots(empty,t),0);
    assert.equal(v.pick(extra,empty,[],t),false);
  }
- assert.equal(v.freeNormalSlots(empty,900),1);
- assert.equal(v.freeNormalSlots(empty,914),1);
- assert.equal(v.freeNormalSlots(empty,915),2);
+ assert.equal(v.freeNormalSlots(empty,590),1);
+ assert.equal(v.freeNormalSlots(empty,604),1);
+ assert.equal(v.freeNormalSlots(empty,605),2);
 });
 
 for(const count of [5,6])test('Stage4 / '+count+' occupied lanes reject 2000 rapid selections while draining',()=>{

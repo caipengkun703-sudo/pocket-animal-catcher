@@ -15,10 +15,10 @@ test('125 个正式动物只使用真实分类岛，小熊猫与普通动物园�
  assert.equal(registry.animals[levels.find(l=>l.name==='小熊猫').animalId],'forest');
  for(const path of Object.values(registry.islands)){const bytes=await readFile(root+'art/rc2/textures/'+path.split('/rc2/')[1]);assert.equal(bytes.toString('ascii',8,12),'WEBP');}
 });
-test('首页只在已拥有动物之间循环，退出后可重新抽取，默认小鸡不增加收藏',()=>{
+test('首页在默认赤狐及已拥有动物中循环，重新进入显示赤狐且不增加收藏',()=>{
  const v=new HomeVisit(()=>0);const cards=levels.map((l,i)=>({...l,collected:i===2||i===9}));
- v.enter(cards);assert.equal(v.collected,2);assert.equal(v.featured,cards[2]);assert.ok(v.cycle(-1));assert.equal(v.featured,cards[9]);v.cycle(1);assert.equal(v.featured,cards[2]);
- v.leave();v.enter(cards.map(a=>({...a,collected:false})));assert.equal(v.featured.animalId,'animal-domestic-001');assert.equal(v.collected,0);assert.equal(v.cycle(1),false);
+ v.enter(cards);assert.equal(v.collected,2);assert.equal(v.featured.animalId,'animal-forest-001');assert.ok(v.cycle(-1));assert.equal(v.featured,cards[9]);v.cycle(1);assert.equal(v.featured.animalId,'animal-forest-001');assert.ok(v.cycle(1));assert.equal(v.featured,cards[2]);
+ v.leave();v.enter(cards.map(a=>({...a,collected:false})));assert.equal(v.featured.animalId,'animal-forest-001');assert.equal(v.collected,0);assert.equal(v.cycle(1),false);
 });
 for(const [id,brand] of Object.entries(registry.brands))test('品牌角色 '+brand.key+' 用正式图层绘制，动画能安全中断',()=>{
  const buffers=[],screen=ctx(),requested=[];const actor=new NativeActor((width,height)=>{const c=ctx();const layer={width,height,getContext:()=>c};buffers.push(layer);return layer;});

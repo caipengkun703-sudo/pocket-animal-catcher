@@ -4,17 +4,17 @@ import {build} from 'esbuild';
 
 const {outputFiles}=await build({stdin:{contents:`export * from './wechat-minigame/src/home-scene';export * from './wechat-minigame/src/home-frame-sample';`,resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
 const {HomeVisit,homeLayout,HomeFrameSample}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
-const cards=[{animalId:'whale',collected:false},{animalId:'animal-domestic-001',collected:false},{animalId:'fox',collected:false}];
-test('没有正式收藏时展示完整小鸡，试玩和其他动物不计入进度',()=>{
-  const v=new HomeVisit();v.enter(cards);assert.equal(v.featured,cards[1]);assert.equal(v.collected,0);
+const cards=[{animalId:'whale',collected:false},{animalId:'animal-domestic-001',collected:false},{animalId:'animal-forest-001',collected:false}];
+test('没有正式收藏时展示品牌赤狐，试玩和其他动物不计入进度',()=>{
+  const v=new HomeVisit();v.enter(cards);assert.equal(v.featured,cards[2]);assert.equal(v.collected,0);
   v.enter([cards[0]]);assert.equal(v.featured,undefined);assert.equal(v.collected,0);
 });
-test('每次进入首页从当前正式收藏抽取一次，绘制及触摸不重新抽取',()=>{
+test('每次进入首页先显示品牌赤狐，绘制保留手选结果且不随机抽取',()=>{
   const items=cards.map((c,i)=>({...c,collected:i!==1}));let index=0;const v=new HomeVisit(()=>index++%2?.9:.1);
-  v.enter(items);assert.equal(v.featured.animalId,'whale');
+  v.enter(items);assert.equal(v.featured.animalId,'animal-forest-001');assert(v.cycle(1));assert.equal(v.featured.animalId,'whale');
   for(let i=0;i<100;i++)v.enter(items);
-  assert.equal(index,1);assert.equal(v.collected,2);
-  v.leave();v.enter(items);assert.equal(v.featured.animalId,'fox');
+  assert.equal(index,0);assert.equal(v.featured.animalId,'whale');assert.equal(v.collected,2);
+  v.leave();v.enter(items);assert.equal(v.featured.animalId,'animal-forest-001');
 });
 test('互动去重、气泡消失并在离开时清除',()=>{
   const v=new HomeVisit(()=>0);v.enter(cards);assert(v.tap(10));assert(!v.tap(20));

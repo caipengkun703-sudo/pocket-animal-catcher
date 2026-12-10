@@ -18,7 +18,7 @@ function canvas(){
       if(corners.length===4)surfaces.push({fill:this.fillStyle,left:corners[2][0],right:corners[0][0],top:corners[0][1],bottom:corners[1][1]});
     },
     stroke(){strokes.push({color:this.strokeStyle,width:this.lineWidth,points:[...points]});},lineTo(x,y){points.push([x,y]);},quadraticCurveTo(){},arc(){},scale(){},translate(){},
-    measureText:s=>({width:s.length*13}),fillText:s=>text.push(s),fillRect:(...r)=>rects.push(r),drawImage(image,x,y,w,h){images.push(image);imageBounds.push({x,y,w,h});}};
+    measureText:s=>({width:s.length*13}),fillText:s=>text.push(s),strokeRect(){},fillRect(...r){if(!String(this.fillStyle).startsWith('rgba('))rects.push(r)},drawImage(image,x,y,w,h){images.push(image);imageBounds.push({x,y,w,h});}};
   return {view:new GameView(ctx,path=>path),text,images,rects,strokes,surfaces,imageBounds};
 }
 const vp={width:390,height:844,top:90,bottom:34,left:0,right:0};
@@ -138,7 +138,7 @@ test('两个已选球飞入槽位并同时开合，在重玩时清除所有旧�
   const waiting={...model.runtime,queue:model.runtime.queue.map((c,i)=>i<2?c.slice(1):c),slots:[first,second,null,null,null]};
   view.animatePick(model.runtime,waiting,[],555);
   assert.equal(view.draw({...model,runtime:waiting},vp,585),true);
-  assert.equal(view.draw({...model,runtime:waiting},vp,725),true); // The 180 ms landing is still active.
+  assert.equal(view.draw({...model,runtime:waiting},vp,665),true); // The 120 ms landing is still active.
   assert.equal(view.draw({...model,runtime:waiting},vp,740),false);
   view.animatePick(model.runtime,waiting,[{pixel:32,color:first.c,slot:0,remaining:0,ballId:first.id}],900);
   view.resetEffects();assert.equal(view.draw({...model,runtime:waiting},vp,901),false);
