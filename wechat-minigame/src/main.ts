@@ -1,3 +1,4 @@
+import {playerDiagnostics} from './player-diagnostics';
 import {stages} from './content';
 import type {ActionResult} from './session';
 import {OperationsSession} from './operations-session';
@@ -133,7 +134,7 @@ function startGame(host:WxPlatform) {
     }
     const board=practice.game??session;
     const gameClubShown=gameClub.sync(visible && screen==='home'&&!view.transitioning?gameClubWindowRect(display.view):null);
-    return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:!!homeSample||(typeof __CLUB_AUDIO_CHECK__!=='undefined'&&__CLUB_AUDIO_CHECK__)||typeof host.setClipboardData==='function',immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,toolEnabled,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
+    return {gameClubShown,practice:practice.game?{card:practiceCard,step:practice.step,book:practice.origin==='book',resumeOther:!!session.resumeLevelId&&session.resumeLevelId!==stages[0].levelId}:undefined,canExportAds:playerDiagnostics&&(!!homeSample||(typeof __CLUB_AUDIO_CHECK__!=='undefined'&&__CLUB_AUDIO_CHECK__)||typeof host.setClipboardData==='function'),immutableRuntime:true,visibleBondPolicy:usesVisibleBonds(session.entry?.level.rules.bondPolicy),economy:practice.game?undefined:cachedEconomy,modalBase,categoryId,adState,adReady,adScene,adReturn,toolEnabled,screen,selectedId,runtime:board.runtime,inventory:stats.inventory,firstCatch:session.firstCatch,
       canSelect:(column,row)=>board.canSelect(column,row),grabMode:session.grabMode,resumable:session.resumable,resumeLevelId:session.resumeLevelId,sound:audio.enabled,
       lastAnimalId:stats.collected[stats.collected.length-1],hintColumn:practice.game&&practice.step===0?practice.recommended:hintColumn,music:audio.musicEnabled,toast:Date.now()<toastUntil?toast:'',cards};
   }
@@ -322,6 +323,7 @@ function startGame(host:WxPlatform) {
         break;
       }
       case 'export-ad-events':
+        if(!playerDiagnostics)break;
         if(homeSample){host.showModal?.({title:'首页真机绘制采样',content:homeSample.report(),showCancel:false});break;}
         if(typeof __CLUB_AUDIO_CHECK__!=='undefined' && __CLUB_AUDIO_CHECK__){
           host.showModal?.({title:'游戏圈声音诊断',content:audioCheckText(audio.clubAudioReport(),audio.musicEnabled,audio.enabled),showCancel:false});break;

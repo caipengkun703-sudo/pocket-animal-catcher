@@ -1,3 +1,4 @@
+import {playerDiagnostics} from './player-diagnostics';
 import {art,theme,panelAction} from './rc2-theme';
 import {slotRing} from './web-paint';
 import {WECHAT_GAME_VERSION} from './version';
@@ -99,7 +100,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       surface(c,box(tx+(on?22:3),ry+8,19,19),10,'#fff8e4');
       s.target(r,{type:kind});
     }
-    if(m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
+    if(playerDiagnostics&&m.canExportAds)control(s,box(center-80,y+157,160,36),'导出测试记录',{type:'export-ad-events'});
     label(c,'微信小游戏 V'+WECHAT_GAME_VERSION,center,y+(m.canExportAds?213:170),12,secondary,500,'center');
     if(m.modalBase==='play'){
       control(s,box(center-95,footer-43,190,34),'退出挑战',{type:'home'});
