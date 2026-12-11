@@ -102,7 +102,7 @@ function startGame(host:WxPlatform) {
   });
   let display=readDisplay(host);
   const realRanking=typeof __FRIEND_RANK_MODE__!=='undefined'&&__FRIEND_RANK_MODE__!=='off'&&rankingChannelAllowed(__FRIEND_RANK_MODE__,host)
-    ?new FriendRankingPage(host,storage,()=>formalScore(session.stats.collected,stages),stages.length,invalidate):null;
+    ?new FriendRankingPage(host,storage,()=>formalScore(session.stats.collected,stages),stages.length,invalidate,__FRIEND_RANK_MODE__==='review'):null;
   const ranking=realRanking??(typeof __FRIEND_RANK_PROBE__!=='undefined'&&__FRIEND_RANK_PROBE__
     ?new RankingProbe(host as RankProbeHost,()=>formalScore(session.stats.collected,stages),invalidate):null);
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;

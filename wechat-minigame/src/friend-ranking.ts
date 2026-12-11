@@ -4,7 +4,7 @@ import type {RankingState} from './ranking-view';
 type Domain=ReturnType<NonNullable<RankProbeHost['getOpenDataContext']>>;
 type StatusChange={isConnected:boolean};
 export interface FriendRankHost extends RankProbeHost {
-  getAccountInfoSync?():{miniProgram?:{envVersion?:string}};
+  getAccountInfoSync?():{miniProgram?:{envVersion?:string;appId?:string;version?:string}};
   getNetworkType?(o:{success:(r:{networkType:string})=>void;fail:(e:unknown)=>void}):void;
   onNetworkStatusChange?(cb:(event:StatusChange)=>void):void;
   offNetworkStatusChange?(cb:(event:StatusChange)=>void):void;
@@ -59,9 +59,26 @@ export class FriendRanking {
   private size={width:0,height:0,dpr:1};
   private frameKey='';
   private busy=false;
+  private trace:string[]=[];
+  private note(line:string){
+    if(!this.diagnostic)return;
+    this.trace.push(new Date().toISOString().slice(11,23)+' UTC '+line);
+    if(this.trace.length>48)this.trace.shift();
+  }
+  diagnosticText(){
+    const account=this.host.getAccountInfoSync?.()?.miniProgram;
+    const info=this.host.getAppBaseInfo?.()??this.host.getSystemInfoSync?.();
+    const platform=this.host.getDeviceInfo?.()?.platform??this.host.getSystemInfoSync?.()?.platform;
+    return ['RANK-1026-R1',account?.appId,account?.envVersion,'版本 '+(account?.version||'未提供'),
+      '微信 '+((info as {version?:string})?.version||'未知')+' SDK '+(info?.SDKVersion||'未知')+' '+(platform||'未知'),
+      ...this.trace].filter(Boolean).join('\n');
+  }
+  showDomainDiagnostics(){
+    if(this.needsSharedCanvasFrames&&this.diagnostic)this.emit('diagnostics');
+  }
   private requestedHere=false;
   private lastRefresh=-Infinity;
-  constructor(private host:FriendRankHost,private storage:LocalStore,private score:()=>number,private invalidate:()=>void,private now:()=>number=Date.now){
+  constructor(private host:FriendRankHost,private storage:LocalStore,private score:()=>number,private invalidate:()=>void,private now:()=>number=Date.now,private diagnostic=false){
     try{
       const saved=JSON.parse(storage.get(STORE)||'null');
       this.opted=saved?.participating===true;
@@ -90,7 +107,7 @@ export class FriendRanking {
     else if(this.opened)this.renderState('idle');
   };
   private emit(type:string,values:object={}){
-    this.context?.postMessage({channel:'friend-ranking-v1',type,...values});
+    this.context?.postMessage({channel:'friend-ranking-v1',type,...(this.diagnostic&&(type==='show'||type==='sync')?{reviewDiagnostics:true}:{}),...values});
   }
   private disconnect(){
     ++this.serial;this.busy=false;this.lastScore=undefined;this.frameKey='';
@@ -156,31 +173,44 @@ export class FriendRanking {
     const live=()=>ticket===this.serial&&this.foreground&&(this.opted||this.opened);
     if(this.opened)this.renderState('loading');
     const host=this.host;
+    this.note(prompt?'主动参与或重试':'被动复核');
+    const checked=async <T>(method:string,run:(o:{success:(r:T)=>void;fail:(e:unknown)=>void})=>void)=>{
+      this.note(method+(method==='authorize'?' '+SCOPE:'')+' 调用');
+      const value=await api<T>(method,run);
+      const status=value as {needAuthorization?:boolean;authSetting?:Record<string,boolean>};
+      const detail=method==='getPrivacySetting'?' needAuthorization='+status.needAuthorization:
+        method==='getSetting'?' '+SCOPE+'='+String(status.authSetting?.[SCOPE]):'';
+      this.note(method+' success'+detail);
+      return value;
+    };
     try{
       if(!host.getPrivacySetting||!host.getSetting||!host.getOpenDataContext)throw new RankingError('unavailable','当前微信缺少排行榜所需接口。');
       if(host.getNetworkType){
-        const net=await api<{networkType:string}>('getNetworkType',o=>host.getNetworkType!(o));
+        const net=await checked<{networkType:string}>('getNetworkType',o=>host.getNetworkType!(o));
         if(!live())return;
         this.online=net.networkType!=='none';
       }
       if(!this.online)throw new RankingError('network','网络连接异常，请稍后重试。');
-      const privacy=await api<{needAuthorization:boolean}>('getPrivacySetting',o=>host.getPrivacySetting!(o));
+      const privacy=await checked<{needAuthorization:boolean}>('getPrivacySetting',o=>host.getPrivacySetting!(o));
       if(!live())return;
       if(typeof privacy.needAuthorization!=='boolean')throw new RankingError('unavailable','微信未返回隐私授权状态。');
       if(privacy.needAuthorization){
         if(!prompt)throw new RankingError('denied','请先阅读并同意本游戏隐私保护指引。');
         if(!host.requirePrivacyAuthorize)throw new RankingError('unavailable','当前微信无法打开隐私保护指引。');
-        await api('requirePrivacyAuthorize',o=>host.requirePrivacyAuthorize!(o));
+        await checked('requirePrivacyAuthorize',o=>host.requirePrivacyAuthorize!(o));
         if(!live())return;
+        const confirmed=await checked<{needAuthorization:boolean}>('getPrivacySetting',o=>host.getPrivacySetting!(o));
+        if(!live())return;
+        if(confirmed.needAuthorization!==false)throw new RankingError('denied','微信尚未确认隐私协议同意，请稍后重试。');
       }
-      const setting=await api<{authSetting:Record<string,boolean>}>('getSetting',o=>host.getSetting!(o));
+      const setting=await checked<{authSetting:Record<string,boolean>}>('getSetting',o=>host.getSetting!(o));
       if(!live())return;
       if(!setting.authSetting)throw new RankingError('unavailable','微信未返回朋友关系权限状态。');
       if(setting.authSetting[SCOPE]===false)throw new RankingError('denied','微信朋友关系授权已关闭。可在小游戏设置中修改后重试。');
       if(setting.authSetting[SCOPE]!==true){
         if(!prompt)throw new RankingError('denied','请授权微信朋友关系后查看好友榜。');
         if(!host.authorize)throw new RankingError('unavailable','当前微信缺少朋友关系授权接口。');
-        await api('authorize',o=>host.authorize!({...o,scope:SCOPE}));
+        await checked('authorize',o=>host.authorize!({...o,scope:SCOPE}));
         if(!live())return;
       }
       const context=this.context??host.getOpenDataContext();
@@ -196,10 +226,12 @@ export class FriendRanking {
       }else if(this.lastScore!==count){
         this.emit('sync',{localCount:count,requestId});
       }
+      this.note('已下发本机收藏 '+count+'；托管读写回调见开放域诊断');
       this.lastScore=count;
     }catch(error){
       if(!live())return;
       const e=error instanceof RankingError?error:failure('好友排行榜',error);
+      this.note(e.message+'；本次未下发成绩');
       this.disconnect();this.renderState(e.state,e.message);
     }finally{
       if(ticket===this.serial)this.busy=false;

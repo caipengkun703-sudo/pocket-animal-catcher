@@ -79,16 +79,28 @@ function ordered(records) {
   return { list, invalid };
 }
 
+let reviewDiagnostics=false;
+let displayDiagnostics=false;
+let operations=[];
+function record(method,status){
+  if(!reviewDiagnostics)return;
+  operations.push(method+' '+status);
+  if(operations.length>16)operations.shift();
+  if(displayDiagnostics)paint();
+}
 function native(method, params) {
+  record(method,'调用');
   return new Promise((resolve, reject) => {
     if (typeof wx[method] !== 'function') return reject(Error('当前基础库缺少 ' + method));
     wx[method](Object.assign({}, params, {
-      success: resolve,
+      success(value){record(method,'success');resolve(value);},
       fail(e) {
         const codes = [];
         if (e && e.errno !== undefined) codes.push('errno=' + e.errno);
         if (e && e.errCode !== undefined) codes.push('errCode=' + e.errCode);
-        reject(Error([method, ...codes, e && (e.errMsg || e.message) || '调用失败'].join(' ')));
+        const detail=[...codes,e && (e.errMsg || e.message) || '调用失败'].join(' ');
+        record(method,detail);
+        reject(Error(method+' '+detail));
       },
     }));
   });
@@ -125,7 +137,10 @@ function mergeScore(local, current) {
     if (!current()) return null;
     const best = stored(before.KVDataList);
     const target = desiredScore;
-    if (best !== undefined && best >= target) return best;
+    if (best !== undefined && best >= target) {
+      record('setUserCloudStorage','跳过（托管成绩已达标）');
+      return best;
+    }
     await writeScore(target);
     return target;
   });
@@ -354,7 +369,11 @@ function paint() {
   if (state === 'ready' && totalInvalid && !rows.length) {
     message('部分成绩格式异常，请稍后刷新。', g.margin + 4, g.listTop + 12, w - 2 * g.margin - 8, g.footerTop - 4);
   }
-  footer(w, g);
+  if(displayDiagnostics && reviewDiagnostics){
+    ctx.fillStyle=colors.panel;
+    ctx.fillRect(0,0,w,h);
+    message(operations.join(' / ') || '尚无开放域调用',8,24,w-16,h-8);
+  }else footer(w, g);
   ctx.restore();
 }
 
@@ -366,7 +385,7 @@ function failure(error) {
   else if (/network|timeout|超时|disconnect|offline/i.test(detail)) reason = '网络连接异常，请稍后重试。';
   else if (/setUserCloudStorage|getUserCloudStorage/i.test(detail)) reason = '成绩同步失败，请稍后重试。';
   else reason = '好友成绩读取失败，请稍后刷新。';
-  return reason + ' ' + detail;
+  return probe || reviewDiagnostics ? reason + ' ' + detail : reason;
 }
 
 function clearPage() {
@@ -418,7 +437,7 @@ async function read(local, diagnostic) {
         }
       } catch (error) {
         if (current()) {
-          identityError = String(error && error.message || 'getUserInfo 未完成');
+          identityError = probe || reviewDiagnostics ? String(error && error.message || 'getUserInfo 未完成') : '暂时无法识别本人的排名';
           paint();
         }
       }
@@ -461,7 +480,15 @@ wx.onMessage(msg => {
   const formal = msg.channel === CHANNEL;
   if (msg.channel && !formal) return;
   if (formal) {
+    if(msg.type==='show'||msg.type==='sync'){
+      reviewDiagnostics=msg.reviewDiagnostics===true;
+      displayDiagnostics=false;
+      if(msg.type==='show')operations=[];
+    }
     switch (msg.type) {
+      case 'diagnostics':
+        if(visible && reviewDiagnostics){displayDiagnostics=!displayDiagnostics;paint();}
+        break;
       case 'show':
         if (validScore(msg.localCount)) { resize(msg); void read(msg.localCount, false); }
         break;

@@ -37,7 +37,7 @@ function harness({data=[],own='self',cloud=0,overrides={},dpr=2,w=340,h=440}={})
   vm.runInContext(code,context);
   const send=(type,props)=>handler({channel:'friend-ranking-v1',type,...props});
   return {labels,clips,colors,images,paints,calls,scales,canvas,timers,media,sdk,send,
-    show:n=>send('show',{width:canvas.width,height:canvas.height,dpr,localCount:n,requestId:'qa'}),
+    show:n=>send('show',{width:canvas.width,height:canvas.height,dpr,localCount:n,requestId:'qa',reviewDiagnostics:true}),
     texts:()=>labels.map(x=>x.t),
     expire(){for(const t of [...timers]){timers.delete(t);t.fn();}},
   };
@@ -137,4 +137,13 @@ test('malformed input cannot submit; revoked page erases portraits and friend li
   x.show(7);await tick();assert.ok(x.texts().includes('已授权的好友'));
   x.send('suspend');assert.deepEqual(x.texts(),[]);
   x.send('scroll',{dy:20});await tick();assert.deepEqual(x.texts(),[]);
+});
+
+test('public view omits native permission errors, review view exposes only operation outcomes',async()=>{
+  const x=harness({overrides:{getFriendCloudStorage:o=>o.fail({errno:1026,errMsg:'please go to mp to announce your privacy usage'})}});
+  x.send('show',{localCount:19,dpr:1,width:340,height:440});await tick();
+  assert.doesNotMatch(x.texts().join(''),/1026|getFriendCloudStorage/);
+  x.show(19);await tick();x.send('diagnostics',{});
+  const text=x.texts().join('');
+  assert.match(text,/setUserCloudStorage.*跳过/);assert.match(text,/getFriendCloudStorage.*1026/);
 });

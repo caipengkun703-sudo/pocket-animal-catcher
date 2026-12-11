@@ -21,7 +21,7 @@ function fixture(options={}){
     getOpenDataContext(){calls.push('domain');return context;},...options.host
   };
   const storage={get:k=>store.get(k),set:(k,v)=>store.set(k,v)};
-  const page=new FriendRanking(host,storage,()=>model.score,()=>{},()=>123);
+  const page=new FriendRanking(host,storage,()=>model.score,()=>{},()=>123,options.diagnostic??false);
   page.resize(298,410,2);
   return {page,host,store,model,messages,calls,events,canvas};
 }
@@ -42,7 +42,7 @@ test('first launch and opening show a local prompt without a relationship call; 
   const f=fixture();
   f.page.observe(2);f.page.open();await tick();assert.deepEqual(f.calls,[]);
   f.page.participate();f.page.participate();await tick();
-  assert.deepEqual(f.calls,['network','privacy','privacy-prompt','scope','scope-prompt','domain']);
+  assert.deepEqual(f.calls,['network','privacy','privacy-prompt','privacy','scope','scope-prompt','domain']);
   assert.deepEqual(f.messages,[{channel:'friend-ranking-v1',type:'show',width:596,height:820,dpr:2,localCount:2,requestId:'3f-1'}]);
   assert.equal(f.canvas.width,596);assert.equal(f.page.sharedCanvas,f.canvas);
   assert.deepEqual(JSON.parse(f.store.get(KEY)),{participating:true,desired:2});
@@ -111,4 +111,22 @@ test('rejection, unsupported SDK, offline and platform errors produce distinct r
     assert.ok(f.page.message.includes(text));assert.equal(f.messages.length,0);assert.ok(!f.store.size);
     f.page.close();assert.equal(f.page.opened,false);
   }
+});
+
+test('R1: 1026 stops before cloud and an explicit retry reads both grants anew',async()=>{
+  const f=fixture({count:19,diagnostic:true,model:{privacy:false}});
+  const msg='authorize:fail please go to mp to announce your privacy usage';
+  f.host.authorize=o=>{assert.deepEqual(Object.keys(o).sort(),['fail','scope','success']);assert.equal(o.scope,SCOPE);o.fail({errno:1026,errMsg:msg});};
+  f.page.open();f.page.participate();await tick();
+  assert.deepEqual(f.messages,[]);assert.equal(f.store.size,0);
+  assert.match(f.page.diagnosticText(),/authorize errno=1026 authorize:fail please go to mp/);
+  f.model.authorized=true;f.page.participate();await tick();
+  assert.deepEqual(f.calls,['network','privacy','scope','network','privacy','scope','domain']);
+  assert.equal(f.messages[0].localCount,19);
+});
+test('R1: privacy callback success with outstanding consent cannot request friend scope',async()=>{
+  const f=fixture({host:{requirePrivacyAuthorize:o=>o.success({})}});
+  f.page.open();f.page.participate();await tick();
+  assert.deepEqual(f.calls,['network','privacy','privacy']);assert.equal(f.page.state,'denied');
+  assert.equal(f.messages.length,0);
 });
