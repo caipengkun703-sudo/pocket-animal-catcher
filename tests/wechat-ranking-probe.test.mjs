@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {createRequire} from 'node:module';
 import {build} from 'esbuild';
 import {importTypeScript} from '../scripts/v0300/difficulty-audit-save.mjs';
 
@@ -15,7 +16,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const key='animal_collection_count_v1';
 function surface(){
   const text=[];
-  const ctx={save(){},restore(){},scale(){},clearRect(){text.length=0;},fillRect(){},strokeRect(){},drawImage(){},fillText(t){text.push(t);},measureText(t){return {width:[...t].length*7};}};
+  const ctx={save(){},restore(){},scale(){},clearRect(){text.length=0;},fillRect(){},strokeRect(){},drawImage(){},beginPath(){},moveTo(){},arc(){},arcTo(){},closePath(){},fill(){},rect(){},clip(){},fillText(t){text.push(t);},measureText(t){return {width:[...t].length*7};}};
   return {ctx,text,canvas:{width:320,height:480,getContext(){return ctx;}}};
 }
 function app(overrides={},Probe=RankingProbe){
@@ -43,14 +44,15 @@ function domain(state={},overrides={}){
     getFriendCloudStorage(o){calls.push('friends');o.success({data:cloud.friends??[]});},
     ...overrides
   };
-  vm.runInNewContext(openSource,{wx},{filename:'ranking-open-data/index.js'});
+  const require=createRequire(new URL('../wechat-minigame/ranking-open-data/index.js',import.meta.url));
+  vm.runInNewContext(openSource,{wx,require,setTimeout,clearTimeout},{filename:'ranking-open-data/index.js'});
   return {...s,calls,send:m=>onMessage(m),cloud,wx};
 }
 const kv=value=>[{key,value:String(value)}];
 const row=(id,name,n)=>({openid:id,nickname:name,KVDataList:kv(n)});
 test('current AppID gate remains closed even with every authorization and cloud API available',async()=>{
   const settings=JSON.parse(await readFile(new URL('../wechat-minigame/ranking-release.json',import.meta.url)));
-  assert.deepEqual(settings,{friendRankingPlatformApproved:false});
+  assert.deepEqual(settings,{networkProfile:'networked',friendRankingReviewEnabled:true,friendRankingPlatformApproved:false});
   const a=app({},ClosedProbe);
   a.ui.act('open');a.draw();a.ui.act('read');a.ui.act('read');await tick();
   a.ui.visibility(false);a.ui.visibility(true);await tick();a.draw();

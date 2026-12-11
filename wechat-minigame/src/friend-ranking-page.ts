@@ -1,0 +1,60 @@
+import {FriendRanking,type FriendRankHost} from './friend-ranking';
+import {drawRankingEntry,drawRankingPage,rankingHomeEntry,rankingPageLayout} from './ranking-view';
+import {showRankingShare} from './ranking-share';
+import type {Rect,Viewport} from './view-model';
+
+type Host=FriendRankHost&Parameters<typeof showRankingShare>[0];
+type Target='open'|'back'|'read'|'share'|'scroll'|'panel';
+const contains=(box:Rect,x:number,y:number)=>x>=box.x&&x<=box.x+box.w&&y>=box.y&&y<=box.y+box.h;
+
+export class FriendRankingPage {
+  private view?:Viewport;
+  private dpr=1;
+  private shareNotice='';
+  private service:FriendRanking;
+  constructor(private host:Host,storage:ConstructorParameters<typeof FriendRanking>[1],private score:()=>number,private total:number,private invalidate:()=>void){
+    this.service=new FriendRanking(host,storage,score,invalidate);
+  }
+  get opened(){return this.service.opened;}
+  get needsSharedCanvasFrames(){return this.service.needsSharedCanvasFrames;}
+  visibility(visible:boolean){this.service.visibility(visible);}
+  observe(value:number){this.service.observe(value);}
+  scroll(dy:number){this.service.scroll(dy);this.invalidate();}
+  draw(ctx:CanvasRenderingContext2D,v:Viewport,dpr:number){
+    this.view=v;this.dpr=dpr;
+    if(!this.opened){drawRankingEntry(ctx,v);return;}
+    const content=rankingPageLayout(v).content;
+    this.service.resize(content.w,content.h,dpr);
+    try{
+      drawRankingPage(ctx,v,{
+        state:this.service.state,message:this.shareNotice||this.service.message,
+        score:this.score(),total:this.total,sharedCanvas:this.service.sharedCanvas,
+        canShare:typeof this.host.shareAppMessage==='function',canRetry:this.service.state!=='loading'
+      });
+    }catch(e){
+      if(!this.service.sharedCanvas)throw e;
+      this.service.canvasFailed(e);
+    }
+  }
+  hit(x:number,y:number):Target|null {
+    const v=this.view;
+    if(!v)return null;
+    if(!this.opened)return contains(rankingHomeEntry(v),x,y)?'open':null;
+    const l=rankingPageLayout(v);
+    if(contains(l.back,x,y))return 'back';
+    if(contains(l.invite,x,y)&&typeof this.host.shareAppMessage==='function')return 'share';
+    if(contains(l.retry,x,y)&&this.service.state!=='loading')return 'read';
+    if(this.service.state==='shared'&&contains(l.scrollRegion,x,y))return 'scroll';
+    return 'panel';
+  }
+  act(target:string){
+    this.shareNotice='';
+    if(target==='open'&&this.view){
+      const content=rankingPageLayout(this.view).content;
+      this.service.resize(content.w,content.h,this.dpr);this.service.open();
+    }else if(target==='back'){this.service.close();}
+    else if(target==='read'){this.service.participate();}
+    else if(target==='share'&&this.opened&&!showRankingShare(this.host,this.score(),this.total))this.shareNotice='微信分享暂不可用，请稍后再试。';
+    this.invalidate();
+  }
+}

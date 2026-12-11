@@ -17,7 +17,7 @@ export interface RankProbeHost {
 const scope='scope.WxFriendInteraction';
 declare const __FRIEND_DATA_APPROVED__:boolean;
 const platformApproved=typeof __FRIEND_DATA_APPROVED__!=='undefined'&&__FRIEND_DATA_APPROVED__;
-const platformBlock='此小游戏当前为单机模式，已承诺不处理个人信息。好友关系及成绩同步已关闭，需完成平台准入后再验证。';
+const platformBlock='此页保留单机模式下的离线检查。好友成绩联调仅在专用联网验收构建中开放。';
 const inside=(r:Rect,x:number,y:number)=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;
 export function formalScore(owned:readonly string[],catalog:readonly {animalId:string}[]) {
   const ids=new Set(catalog.map(a=>a.animalId));
@@ -138,7 +138,7 @@ export class RankingProbe {
     if(inside(this.consent,x,y))return 'read';
     return 'panel';
   }
-  act(target:ProbeAction){
+  act(target:string){
     if(target==='open'){
       this.opened=true;this.note='';this.status='ready';
       if(platformApproved)try{

@@ -6,12 +6,13 @@ import {spawnSync} from 'node:child_process';
 import {verifyCandidateReceipt} from './verify-preview.mjs';
 
 const friendRankingProbe=process.argv.includes('--friend-ranking-probe');
-const root=fileURLToPath(new URL('./',import.meta.url)), test=process.argv.includes('--test-ads'),clubAudioCheck=process.argv.includes('--club-audio'),homePerf=process.argv.includes('--home-perf'),zooStage2=process.argv.includes('--zoo-stage2-review'),dist=join(root,friendRankingProbe?'dist-ranking-probe':zooStage2?'dist-zoo-stage2-review':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':test?'dist-test':'dist');
+const friendRankingReview=process.argv.includes('--friend-ranking-review');
+const root=fileURLToPath(new URL('./',import.meta.url)), test=process.argv.includes('--test-ads'),clubAudioCheck=process.argv.includes('--club-audio'),homePerf=process.argv.includes('--home-perf'),zooStage2=process.argv.includes('--zoo-stage2-review'),dist=join(root,friendRankingReview?'dist-friend-ranking-review':friendRankingProbe?'dist-ranking-probe':zooStage2?'dist-zoo-stage2-review':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':test?'dist-test':'dist');
 const config=JSON.parse(await readFile(join(dist,'project.config.json'),'utf8'));
 if (config.compileType!=='game'||!/^wx[0-9a-f]{16}$/.test(config.appid??'')) throw Error('请填写本地小游戏 AppID 并重新构建。');
 if(process.platform!=='win32') throw Error('此预览命令适用于 Windows 微信开发者工具。');
 const cli=process.argv.slice(2).find(arg=>!arg.startsWith('--'))||process.env.WECHAT_DEVTOOLS_CLI;
-const folder=join(root,friendRankingProbe?'preview-ranking-probe-local':zooStage2?'preview-zoo-stage2-local':homePerf?'preview-home-perf-local':clubAudioCheck?'preview-club-audio-local':test?'preview-test-local':'preview-local');
+const folder=join(root,friendRankingReview?'preview-friend-ranking-local':friendRankingProbe?'preview-ranking-probe-local':zooStage2?'preview-zoo-stage2-local':homePerf?'preview-home-perf-local':clubAudioCheck?'preview-club-audio-local':test?'preview-test-local':'preview-local');
 await mkdir(folder,{recursive:true});
 const work=await mkdtemp(join(folder,'issued-'));
 const raw=join(work,'qr'),info=join(work,'info.json');

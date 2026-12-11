@@ -1,5 +1,8 @@
 import {HapticService} from './haptics';
 import {RankingProbe,formalScore,type RankProbeHost} from './ranking-probe';
+import {FriendRankingPage} from './friend-ranking-page';
+import {rankingChannelAllowed} from './friend-ranking';
+declare const __FRIEND_RANK_MODE__:'off'|'review'|'release';
 declare const __FRIEND_RANK_PROBE__:boolean;
 import {playerDiagnostics} from './player-diagnostics';
 import {stages} from './content';
@@ -98,8 +101,10 @@ function startGame(host:WxPlatform) {
     if(screen==='home'){audio.leaveForGameClub();analytics.event('game_club_tap');}
   });
   let display=readDisplay(host);
-  const ranking=typeof __FRIEND_RANK_PROBE__!=='undefined'&&__FRIEND_RANK_PROBE__
-    ?new RankingProbe(host as RankProbeHost,()=>formalScore(session.stats.collected,stages),invalidate):null;
+  const realRanking=typeof __FRIEND_RANK_MODE__!=='undefined'&&__FRIEND_RANK_MODE__!=='off'&&rankingChannelAllowed(__FRIEND_RANK_MODE__,host)
+    ?new FriendRankingPage(host,storage,()=>formalScore(session.stats.collected,stages),stages.length,invalidate):null;
+  const ranking=realRanking??(typeof __FRIEND_RANK_PROBE__!=='undefined'&&__FRIEND_RANK_PROBE__
+    ?new RankingProbe(host as RankProbeHost,()=>formalScore(session.stats.collected,stages),invalidate):null);
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;
   const cancelFrame=(id:number)=>typeof cancelAnimationFrame==='function'?cancelAnimationFrame(id):clearTimeout(id);
   const images=new GalleryImages(host,invalidate);
@@ -128,6 +133,7 @@ function startGame(host:WxPlatform) {
       cards=stages.map((stage,i)=>({...stage,portrait:stage.collection,description:stage.caption,
         unlocked:zooReview||i===0||completed.has(stage.levelId)||completed.has(stages[i-1].levelId),
         completed:completed.has(stage.levelId),collected:collected.has(stage.animalId)}));
+      if(realRanking&&stats.collected!==lastCollected)realRanking.observe(formalScore(stats.collected,stages));
       lastCompleted=stats.completed;lastCollected=stats.collected;
     }
     const second=Math.floor(Date.now()/1000);
@@ -475,7 +481,7 @@ function startGame(host:WxPlatform) {
   }
   let touch:{id:number;x:number;y:number;lastY:number;key:string;dragged:boolean}|null=null;
   let rankingFrame:ReturnType<typeof setTimeout>|undefined;
-  let rankingTouch:{id:number;target:NonNullable<ReturnType<RankingProbe['hit']>>}|undefined;
+  let rankingTouch:{id:number;target:string;y:number;lastY:number;dragged:boolean}|undefined;
   host.onTouchStart((event:Touches)=>{
     rankingTouch=undefined;
     if(!visible||view.transitioning||event.touches.length!==1){touch=null;return;}
@@ -484,11 +490,19 @@ function startGame(host:WxPlatform) {
     const point=event.touches[0];
     if(ranking&&screen==='home'){
       const target=ranking.hit(point.clientX,point.clientY);
-      if(target){touch=null;rankingTouch={id:point.identifier,target};return;}
+      if(target){touch=null;rankingTouch={id:point.identifier,target,y:point.clientY,lastY:point.clientY,dragged:false};return;}
     }
     touch={id:point.identifier,x:point.clientX,y:point.clientY,lastY:point.clientY,key:JSON.stringify(hit(point.clientX,point.clientY)),dragged:false};
   });
   host.onTouchMove?.(event=>{
+    if(realRanking?.opened&&rankingTouch){
+      const gesture=rankingTouch,point=event.touches[0];
+      if(event.touches.length!==1||point.identifier!==gesture.id){rankingTouch=undefined;return;}
+      if(!gesture.dragged&&Math.abs(gesture.y-point.clientY)<6)return;
+      gesture.dragged=true;
+      if(gesture.target==='scroll')realRanking.scroll(gesture.lastY-point.clientY);
+      gesture.lastY=point.clientY;return;
+    }
     if(!touch||event.touches.length!==1)return;
     const point=event.touches[0];
     if(point.identifier!==touch.id||!(screen==='levels'||screen==='album'||screen==='rewards'))return;
@@ -501,7 +515,7 @@ function startGame(host:WxPlatform) {
     if(ranking&&rankingTouch){
       const start=rankingTouch;rankingTouch=undefined;
       const point=Array.from(event.changedTouches).find(t=>t.identifier===start.id);
-      if(visible&&screen==='home'&&!view.transitioning&&!event.touches.length&&point&&ranking.hit(point.clientX,point.clientY)===start.target){
+      if(!start.dragged&&visible&&screen==='home'&&!view.transitioning&&!event.touches.length&&point&&ranking.hit(point.clientX,point.clientY)===start.target){
         ranking.act(start.target);
         if(!ranking.opened){clearTimeout(rankingFrame);rankingFrame=undefined;homeModel=undefined;}
       }
