@@ -32,8 +32,8 @@ function trackCanvas(){
     }
     ctx.arc=function(x,y,r,...more){lastArc=displayPoint(x,y,r);return arc(x,y,r,...more);};
     ctx.fill=function(...args){
-      if(lastArc&&(ctx.fillStyle==='#e9b339'||ctx.fillStyle==='#fffdf1')){
-        currentFrame().rings.push({...lastArc,rescue:ctx.fillStyle==='#e9b339',alpha:ctx.globalAlpha});
+      if(lastArc&&(['#e9b339','#e5b331','#fffdf1'].includes(ctx.fillStyle))){
+        currentFrame().rings.push({...lastArc,rescue:ctx.fillStyle==='#e9b339',tool:ctx.fillStyle==='#e5b331',alpha:ctx.globalAlpha});
       }
       return fill(...args);
     };
@@ -46,7 +46,7 @@ function trackCanvas(){
 }
 
 const [buildKind,base,directory,output]=process.argv.slice(2);
-assert(['rc2','r1'].includes(buildKind)&&['5','6'].includes(base),'Expected rc2|r1, 5|6, dist and output paths');
+assert(['rc2','r1','r2'].includes(buildKind)&&['5','6'].includes(base),'Expected rc2|r1|r2, 5|6, dist and output paths');
 const n=Number(base), name=n===5?'7-6-5':'8-7-6', out=resolve(output,buildKind,name);
 await mkdir(out,{recursive:true});
 const widths=n===5?[7,6,5]:[8,7,6];
@@ -99,11 +99,27 @@ try{
     const rings=frame.rings.filter(r=>Math.abs(r.y-y)<1);
     const metrics=rowMetrics(rings);
     assert.equal(metrics.count,expected);assert(rings.every(r=>Math.abs(r.alpha-1)<.01));
-    if(buildKind==='r1'){
+    if(buildKind!=='rc2'){
       assert(metrics.pitchRange<.05,'non-uniform pitch in '+expected+' stable ring centers');
       assert(Math.abs(metrics.midpoint-195)<.05,'row not centered on 390px screen');
       assert(metrics.minClearance>0);
       assert(Math.max(...metrics.radii)-Math.min(...metrics.radii)<.05);
+    }
+    if(buildKind==='r2'){
+      assert.equal(rings.filter(r=>!r.rescue&&!r.tool).length,5);
+      assert.equal(rings.filter(r=>r.tool).length,n-5);
+      assert.equal(rings.filter(r=>r.rescue).length,expected-n);
+      if(n===6){
+        const toolRing=rings.find(r=>r.tool);
+        assert.equal(toolRing.x,metrics.centers[5]);
+        const occupant=report.states.at(-1).normal[5];
+        if(occupant)assert(frame.digits.some(p=>Math.abs(p.x-toolRing.x)<1&&Math.abs(p.y-y)<20&&p.text===String(occupant.remaining)));
+      }
+      const labels=await h.labels();
+      assert(labels.some(l=>/\d+%/.test(l.t)),'missing capture percentage');
+      assert(!labels.some(l=>l.x>250 && Math.abs(l.y-y)<65 && /^\d+\s*\/\s*[56]$/.test(l.t)),'obsolete slot counter');
+      metrics.toolGold=rings.filter(r=>r.tool).length;
+      metrics.rescueGold=rings.filter(r=>r.rescue).length;
     }
     const balls=report.states.at(-1).rescue;
     const gold=rings.filter(r=>r.rescue);
@@ -129,7 +145,7 @@ try{
     }
     return {rescueIds:[49,16],firstCompleted:n===5?49:16,lastCompleted:n===5?16:49,normalSlots:n};
   }
-  if(buildKind==='r1')await h.movie(name,play);else await play();
+  if(buildKind!=='rc2')await h.movie(name,play);else await play();
   const frames=await h.page.evaluate(y=>rowTrace.frames.map(f=>({step:f.step,ms:f.ms,rings:f.rings.filter(r=>Math.abs(r.y-y)<1)})).filter(f=>f.rings.some(r=>!r.rescue)),y);
   report.frames=frames;
   report.layoutMoves=[];
@@ -138,7 +154,7 @@ try{
     const others=frames.filter(f=>f.step===to.step&&f.rings.length===to.count);
     const xs=others.map(f=>f.rings[0].x);
     const moving=others.filter(f=>Math.abs(f.rings[0].x-from.centers[0])>.1&&Math.abs(f.rings[0].x-to.centers[0])>.1);
-    if(buildKind==='r1'){
+    if(buildKind!=='rc2'){
       assert(moving.length>=2,'missing intermediate slot coordinates');
       assert(xs.every((x,i)=>!i||x>=xs[i-1]-.05),'ordinary slot reverses direction');
       for(const f of others)assert(rowMetrics(f.rings).minClearance>-.05,'overlapping visible rings');

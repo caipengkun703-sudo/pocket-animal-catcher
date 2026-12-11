@@ -30,12 +30,13 @@ const timing:Partial<Record<Cue,[string,number]>> = {
 };
 const peakPerCue=10**(mix.normalization.ceilingDbTP/20);
 const completionPeak=10**(mix.normalization.completionCeilingDbTP/20);
-interface Voice {volume:number;peak:number;player:LocalPlayer;path:string;busy:boolean;playing:boolean;started:number}
+interface Voice {volume:number;peak:number;player:LocalPlayer;path:string;busy:boolean;playing:boolean;started:number;event?:SoundEvent}
 export class GameAudio {
   enabled=true;
   musicEnabled=true;
   private hidden=false;
   private interrupted=false;
+  private interruptedDuringOverlay=false;
   private advert=false;
   private checkAdReturn=false;
   private clubVisit:'away'|'returned'|null=null;
@@ -44,7 +45,7 @@ export class GameAudio {
   private clubTrace?:{since:number;events:AudioTrace[]};
   clubAudioReport(){return this.clubTrace?.events.slice()??[];}
   private stopResumeCheck(){clearTimeout(this.resumeTimer);this.resumeTimer=undefined;}
-  private checkResume(attempt=0,previousTime=this.music?.currentTime){
+  private checkResume(scope:'overlay'|'challenge'='overlay',attempt=0,previousTime=this.music?.currentTime){
     this.stopResumeCheck();
     if(!this.allowed || !this.musicEnabled || attempt>=4)return;
     this.resumeTimer=setTimeout(()=>{
@@ -57,9 +58,12 @@ export class GameAudio {
         if(this.clubVisit==='returned')this.clubVisit=null;
         return;
       }
-      if(attempt===1)this.replaceClubPlayers();
+      if(attempt===1){
+        if(scope==='challenge')this.releaseMusic();
+        else this.replaceClubPlayers();
+      }
       this.requestedAt=-Infinity;this.musicPlaying=false;
-      this.syncMusic();this.checkResume(attempt+1,time);
+      this.syncMusic();this.checkResume(scope,attempt+1);
     },[320,680,1100,1600][attempt]);
   }
   private unlocked=false;
@@ -90,13 +94,14 @@ export class GameAudio {
     this.configureSession();
     try {
       host.onAudioInterruptionBegin?.(()=>{
-        this.stopResumeCheck();this.record('interruption-begin');this.interrupted=true;this.pauseAll();
+        this.stopResumeCheck();this.record('interruption-begin');this.interrupted=true;
+        this.interruptedDuringOverlay=this.hidden||this.advert;this.pauseAll();
         // Some hosts deliver the native panel's interruption after foregrounding.
         // Give hide/end a chance to arrive before retrying this specific return.
         if(this.clubVisit==='returned' && !this.hidden && !this.advert)
           this.resumeTimer=setTimeout(()=>{if(this.clubVisit==='returned'&&!this.hidden&&!this.advert)this.restoreClubAudio();},700);
       });
-      host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;
+      host.onAudioInterruptionEnd?.(()=>{this.record('interruption-end');this.interrupted=false;this.interruptedDuringOverlay=false;
         if(this.clubVisit==='away'&&!this.hidden)this.restoreClubAudio();
         this.resumeAfterOverlay();});
     } catch(error){this.warn('session',error);}
@@ -162,17 +167,20 @@ export class GameAudio {
     this.syncMusic();
   }
   private restoreClubAudio(){
-    this.clubVisit='returned';this.interrupted=false;
+    this.clubVisit='returned';this.interrupted=false;this.interruptedDuringOverlay=false;
     this.replaceClubPlayers();this.record('club-return');
     this.syncMusic();this.checkResume();
   }
-  private replaceClubPlayers(){
+  private releaseMusic(){
     const oldMusic=this.music;
     this.music=undefined;this.musicPlaying=false;this.requestedAt=-Infinity;
     if(oldMusic){
       try{const time=oldMusic.currentTime;if(time && Number.isFinite(time))this.musicPosition=time;}catch{}
       try{oldMusic.destroy();}catch{}
     }
+  }
+  private replaceClubPlayers(){
+    this.releaseMusic();
     for(const voice of [...this.voices])this.discard(voice);
     this.last.clear();this.configureSession();
   }
@@ -187,15 +195,31 @@ export class GameAudio {
       this.clubVisit=null;this.interrupted=false;
       if(!this.musicPlaying || this.music?.paused===true)this.requestedAt=-Infinity;
     }
+    // A canvas gesture after a completed hide or native video confirms the player
+    // has returned. An interruption that began in active gameplay still awaits its end.
+    if(this.interrupted&&this.interruptedDuringOverlay&&!this.advert){
+      this.interrupted=false;this.interruptedDuringOverlay=false;
+      this.record('foreground-touch-after-interruption');this.configureSession();
+      this.resumeAfterOverlay();
+    }
     this.syncMusic();
   }
   setMusicEnabled(on:boolean){this.musicEnabled=on;if(on)this.syncMusic();else {this.stopResumeCheck();this.pauseMusic();}}
   setEnabled(on:boolean){this.enabled=on;if(!on)this.stopEffects();}
   stopVictory(){for(const v of [...this.voices])if(v.busy&&v.path.endsWith('/win.mp3')){v.busy=false;try{v.player.stop?.();}catch{}this.discard(v);}}
+  beginChallenge(){
+    // Keep the navigation click that initiated entry. Other effects and their
+    // outstanding decoder callbacks belong to the previous challenge.
+    for(const v of [...this.voices])if(!(v.busy&&v.event==='click'))this.discard(v);
+    this.last.clear();
+    this.syncMusic();
+    this.checkResume('challenge');
+  }
   private discard(voice:Voice){
     const index=this.voices.indexOf(voice);
     if(index<0)return;
     this.voices.splice(index,1);
+    voice.busy=false;voice.playing=false;
     try{voice.player.destroy();}catch{}
   }
   private voiceFor(path:string,important:boolean):Voice|undefined {
@@ -214,14 +238,14 @@ export class GameAudio {
     const p=this.create();if(!p)return;
     const v:Voice={player:p,path,volume:0,peak:peakPerCue,busy:false,playing:false,started:now};
     const ended=()=>{v.busy=false;v.playing=false;};
-    p.onPlay?.(()=>{this.record('onPlay',path);v.playing=true;if(!v.busy||!this.enabled||!this.allowed){try{p.stop?.();}catch{}}});
+    p.onPlay?.(()=>{if(!this.voices.includes(v))return;this.record('onPlay',path);v.playing=true;if(!v.busy||!this.enabled||!this.allowed){try{p.stop?.();}catch{}}});
     p.onCanplay?.(()=>{
       if(v.busy&&!v.playing&&this.enabled&&this.allowed&&this.now()-v.started<400){
         try{p.play();}catch(error){ended();this.warn(path,error);}
       }
     });
     p.onEnded?.(ended);p.onStop?.(ended);
-    p.onError?.(error=>{this.discard(v);this.warn(path,error);});
+    p.onError?.(error=>{if(this.voices.includes(v)){this.discard(v);this.warn(path,error);}});
     p.loop=false;p.volume=0;
     this.voices.push(v);
     try{p.src=path;}catch(error){this.discard(v);this.warn(path,error);return;}
@@ -246,7 +270,7 @@ export class GameAudio {
       const scale=Math.min(1,mix.effectPeakBudget/predicted);
       if(scale<1)for(const voice of active){voice.volume*=scale;voice.player.volume=voice.volume;}
       v.volume=desired*scale;v.player.volume=v.volume;
-      v.busy=true;v.playing=false;v.started=now;
+      v.busy=true;v.playing=false;v.started=now;v.event=event;
       if(group)this.last.set(group[0],now);
       this.record('request',path);v.player.play();
     } catch(error){this.warn(path,error);}
@@ -261,7 +285,7 @@ export class GameAudio {
     if(this.advert===active)return;
     this.advert=active;
     this.checkAdReturn=!active;
-    if(active){this.stopResumeCheck();this.pauseAll();}
+    if(active){if(this.interrupted)this.interruptedDuringOverlay=true;this.stopResumeCheck();this.pauseAll();}
     else this.resumeAfterOverlay();
   }
   private resumeAfterOverlay(){
@@ -274,7 +298,9 @@ export class GameAudio {
   private pauseAll(){this.pauseMusic();this.stopEffects();}
   hide(home=false){
     if(home&&!this.clubTrace)this.clubTrace={since:this.now(),events:[]};
-    this.stopResumeCheck();this.record('hide');this.hidden=true;this.pauseAll();
+    this.stopResumeCheck();this.record('hide');this.hidden=true;
+    if(this.interrupted)this.interruptedDuringOverlay=true;
+    this.pauseAll();
   }
   show(home=false){
     const wasHidden=this.hidden;

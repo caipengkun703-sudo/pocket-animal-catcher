@@ -1,6 +1,7 @@
 import {contrastInk} from './rc2-theme';
 import {circle,label,roundPath,type Ctx} from './paint';
 import type {Rect} from './view-model';
+import type {SlotKind} from './web-layout';
 
 type Fill=string|CanvasGradient;
 const dark='#354039';
@@ -37,11 +38,18 @@ export function webBall(c:Ctx,x:number,y:number,r:number,color:string,n:number,s
   circle(c,0,cy,rr,'#354039');circle(c,0,cy,Math.max(1,rr-2.9),color);
   label(c,String(n),0,cy+.6,Math.min(15,r*.68),contrastInk(color),900,'center');c.restore();
 }
-export function slotRing(c:Ctx,x:number,y:number,r:number,bonus=false){
+const slotColors:Record<SlotKind,string>={normal:'#fffdf1',extra:'#e5b331',rescue:'#e9b339'};
+export function slotRing(c:Ctx,x:number,y:number,r:number,kind:SlotKind){
   c.save();c.shadowColor='rgba(54,95,110,.20)';c.shadowBlur=r*.13;c.shadowOffsetY=r*.11;
-  circle(c,x,y,r,bonus?'#e9b339':'#fffdf1');c.restore();
-  if(bonus)circle(c,x,y,r*.934,'#fff6d7');
+  circle(c,x,y,r,slotColors[kind]);c.restore();
+  if(kind==='extra')circle(c,x,y,r*.90,'#ffe49a');
+  else if(kind==='rescue')circle(c,x,y,r*.934,'#fff6d7');
   circle(c,x,y,r*.84,vertical(c,y-r,2*r,'#91bdce','#dfedf0') as string);
+}
+// Painted after the shell so the outer rim also reads during its opening and completion pulse.
+export function occupiedBonusRim(c:Ctx,x:number,y:number,r:number,kind:'extra'|'rescue'){
+  c.save();c.lineWidth=r*.10;c.strokeStyle=slotColors[kind];
+  c.beginPath();c.arc(x,y,r-c.lineWidth/2,0,Math.PI*2);c.stroke();c.restore();
 }
 export function webButton(c:Ctx,r:Rect,text:string,bg:string,fg:string,size=15,shadow?:string,depth=4,radius=12,border?:string){
   const glossy=!!shadow && depth>0 && /^#[0-9a-f]{6}$/i.test(bg);

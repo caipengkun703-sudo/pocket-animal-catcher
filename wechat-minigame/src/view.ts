@@ -14,7 +14,7 @@ import {CaptureTimeline,drawCaptureMotion,type CaptureCue} from './capture-timel
 import {NetMotion} from './net-motion';
 import {albumCategories,economyPanel,PanelScroll} from './economy-panels';
 import {circle,label,roundPath,star,type Ctx} from './paint';
-import {surface,webBall,webButton,slotRing,vertical} from './web-paint';
+import {surface,webBall,webButton,slotRing,occupiedBonusRim,vertical} from './web-paint';
 import {HomeVisit} from './home-scene';
 import {homeImages,homeScreen,frontHeader,headerIcon,energyBadge,stageTitle} from './web-front';
 import type {AnimalCard,FlightEvent,HitRegion,Rect,Screen,Tool,ViewAction,ViewModel,Viewport} from './view-model';
@@ -339,21 +339,21 @@ export class GameView {
     surface(c,bar,4,'#c4e5ed');if(percent>0)surface(c,{...bar,w:bar.w*captured/total},4,'#69c447');
     label(c,percent+'%',inner+innerWidth,g.field.y+2,12,theme.ink,750,'right');
     surface(c,g.boardRim,12,theme.board,'#d8f1f3',3,'#70adbf',3);this.pixelBoard(a,grid,g.board,immutable);
-    const occupied=visual.slots.filter(Boolean).length;
-    label(c,occupied+' / '+visual.slots.length,w-inner,g.zone.y-3,9,theme.blue,650,'right');
-    const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots,rescue=false)=>spots.forEach(p=>{
+    const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots)=>spots.forEach(p=>{
+      const rescue=p.kind==='rescue';
       const ring=rescue?visual.rescueRings[p.slot]:1;
       if(!ring)return;
       c.save();
       c.globalAlpha*=ring;
-      slotRing(c,p.x,p.y,g.slotRadius*ring,rescue);
+      slotRing(c,p.x,p.y,g.slotRadius*ring,p.kind);
       c.restore();
       const ball=balls[p.slot];if(!ball?.visible)return;
       c.save();
       if(rescue)c.globalAlpha*=ball.alpha;
       webBall(c,p.x,p.y+ball.dy,g.slotRadius*ball.scale,a.level.palette[ball.color],ball.remaining,{open:ball.open,impact:ball.impact});c.restore();
+      if(p.kind!=='normal')occupiedBonusRim(c,p.x,p.y,g.slotRadius,p.kind);
     });
-    drawSlots(g.slots,visual.slots);drawSlots(g.rescueSlots,visual.rescueSlots,true);
+    drawSlots(g.slots,visual.slots);drawSlots(g.rescueSlots,visual.rescueSlots);
     if(m.practice){
       surface(c,g.toolPanel,13,'#fff9e9','#dfd5aa');
       const at=center(g.toolPanel),text=guide[m.practice.step];

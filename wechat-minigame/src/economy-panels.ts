@@ -153,7 +153,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
     case 'rescue':{
       const r=e.rescue;
       const slots=m.runtime?.slots??[],full=slots.length>0&&slots.every(Boolean);
-      slotRing(c,center-36,y+123,23,true);slotRing(c,center+36,y+123,23,true);
+      slotRing(c,center-36,y+123,23,'rescue');slotRing(c,center+36,y+123,23,'rescue');
       centered(full?'捕捉槽位已满！':r.reason||'当前没有可继续的捕捉操作。',y+163);
       centered('观看视频，解锁2个救援槽位，继续挑战！',y+188,13);
       control(s,videoBox(footer-35-panelAction.gap-panelAction.depth,35),'▷ 看视频继续捕捉',r.available?{type:'ad',scene:'revive'}:undefined,true);

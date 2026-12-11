@@ -228,7 +228,7 @@ function startGame(host:WxPlatform) {
     clearTimeout(toastTimer);toastTimer=setTimeout(invalidate,2750);
   }
   function startPractice(origin:'first'|'book',retry=false){
-    haptic.newSession();audio.stopVictory();
+    haptic.newSession();audio.beginChallenge();
     if(retry)practice.retry();else practice.start(origin);
     hintColumn=null;toast='';settling=false;modalBase='home';screen='play';view.resetEffects();
   }
@@ -246,7 +246,7 @@ function startGame(host:WxPlatform) {
       if(action.message.includes('体力不足')){modalBase=screen==='levels'?'levels':'home';screen='energy';}
       note(action.message);return;
     }
-    haptic.newSession();audio.stopVictory();
+    haptic.newSession();audio.beginChallenge();
     hintColumn=null;selectedId=session.entry!.levelId;screen=session.rescuePending?'rescue':session.outcome==='lose'?'lose':'play';settling=false;toast='';view.resetEffects();
   }
   function leave(target:Screen){
