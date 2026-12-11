@@ -76,7 +76,7 @@ export class GameView {
   private readonly spheres:BallAtlas;
   private queueInfo:ReturnType<typeof inspectQueue>|null=null;
   private originalBoard:{cells:number[];total:number}|null=null;
-  private geometry:{w:number;h:number;slots:number;rescue:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
+  private geometry:{w:number;h:number;slots:number;rescue:number;rescueSpread:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue,lastCompletion?:boolean)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
     this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
@@ -106,9 +106,13 @@ export class GameView {
   }
   freeSlots(state:Runtime,now:number){return this.motion.freeNormalSlots(state,now);}
   netBusy(now:number){return this.net.active(now);}
-  animateNet(pixels:readonly number[],color:number,now:number){this.net.begin(pixels,color,now);}
+  animateNet(pixels:readonly number[],color:number,now:number,before:Runtime,after:Runtime,events:readonly FlightEvent[]){
+    this.motion.reset(true);
+    this.net.begin(pixels,color,now);
+    this.motion.netRescue(before,after,events,this.net.resolvedAt);
+  }
   animatePick(before:Runtime,after:Runtime,events:readonly FlightEvent[],now:number){this.motion.pick(before,after,events,now);}
-  animate(events:readonly FlightEvent[],now:number){this.motion.enqueue(events,Math.max(now,this.net.resolvedAt));}
+  animate(events:readonly FlightEvent[],now:number){this.motion.enqueue(events,now,this.net.resolvedAt);}
   private picture=(path:string,area:Rect)=>{
     const img=this.lookup(path);
     if(!img){
@@ -310,12 +314,13 @@ export class GameView {
   private battle(m:ViewModel,a:AnimalCard,now:number){
     const {ctx:c,w,h}=this,r=m.runtime;if(!r)return false;
     const immutable=m.immutableRuntime===true;
-    const visual=this.motion.frame(r,now,immutable),rescued=visual.rescueSlots.some(Boolean)||(m.economy?.rescue.used??0)>0;
+    const visual=this.motion.frame(r,now,immutable);
     this.flyingPixels=visual.flights.length>0;
-    const slots=visual.slots.length,rescue=rescued?visual.rescueSlots.length:0,geometry=this.geometry;
+    const {rescueSpread}=visual;
+    const slots=visual.slots.length,rescue=rescueSpread>0?visual.rescueSlots.length:0,geometry=this.geometry;
     const {width:cols,height:rows}=a.level.board;
-    if(!geometry||geometry.cols!==cols||geometry.rows!==rows||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue){
-      this.geometry={w,h,slots,rescue,cols,rows,layout:webBattleLayout(w,h,slots,rescue,cols,rows)};
+    if(!geometry||geometry.cols!==cols||geometry.rows!==rows||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue||geometry.rescueSpread!==rescueSpread){
+      this.geometry={w,h,slots,rescue,rescueSpread,cols,rows,layout:webBattleLayout(w,h,slots,rescue,cols,rows,rescueSpread)};
     }
     const g=this.geometry!.layout;
     const cells=a.level.board.cells;
@@ -336,9 +341,16 @@ export class GameView {
     const occupied=visual.slots.filter(Boolean).length;
     label(c,occupied+' / '+visual.slots.length,w-inner,g.zone.y-3,9,theme.blue,650,'right');
     const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots,rescue=false)=>spots.forEach((p,i)=>{
-      slotRing(c,p.x,p.y,g.slotRadius,rescue);
+      const ring=rescue?visual.rescueRings[i]:1;
+      if(!ring)return;
+      c.save();
+      c.globalAlpha*=ring;
+      slotRing(c,p.x,p.y,g.slotRadius*ring,rescue);
+      c.restore();
       const ball=balls[i];if(!ball?.visible)return;
-      c.save();webBall(c,p.x,p.y+ball.dy,g.slotRadius*ball.scale,a.level.palette[ball.color],ball.remaining,{open:ball.open,impact:ball.impact});c.restore();
+      c.save();
+      if(rescue)c.globalAlpha*=ball.alpha;
+      webBall(c,p.x,p.y+ball.dy,g.slotRadius*ball.scale,a.level.palette[ball.color],ball.remaining,{open:ball.open,impact:ball.impact});c.restore();
     });
     drawSlots(g.slots,visual.slots);drawSlots(g.rescueSlots,visual.rescueSlots,true);
     if(m.practice){
@@ -411,7 +423,9 @@ export class GameView {
     for(const p of [points[0],points[points.length-1]])circle(c,p.x,p.y,2.4,'#fff3cf','#805321');
   }
   private result(m:ViewModel,a:AnimalCard,now:number){
-    const {ctx:c,w,h}=this;this.battle(m,a,now);this.targets=[];
+    const {ctx:c,w,h}=this;
+    const battleAnimating=this.battle(m,a,now);
+    this.targets=[];
     surface(c,rect(0,0,w,h),0,'rgba(20,36,29,.80)');
     const win=m.screen==='win',fresh=win&&m.firstCatch,width=Math.min(350,w*.92),height=win&&!m.practice?Math.min(485,h-22):win?264:216;
     const x=(w-width)/2,mid=w/2;
@@ -432,13 +446,13 @@ export class GameView {
       if(two)this.button(rect(x+19+bw+gap,by,bw,44),win?'返回首页':'跳过试玩',{type:win?'practice-home':'practice-skip'});
       if(win){this.revealAt??=now;const t=Math.min(1,(now-this.revealAt)/580);
         if(t<1){for(const side of [-1,1])star(c,mid+side*(34+12*t),y+33-9*t,5*Math.sin(Math.PI*t),'#e6af3c');return true;}}
-      return false;
+      return battleAnimating;
     }
     const last=m.cards[m.cards.length-1]===a;
     const allWon=win&&last&&m.cards.every(card=>card.completed);
     if(fresh&&!allWon)label(c,'已加入动物图鉴',mid,y+96,13,'#56675e',400,'center');
     else this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':full?'捕捉槽位已满！':'当前没有可继续的捕捉操作。',y+96,width-42,14);
-    let animating=false;
+    let animating=battleAnimating;
     if(win){
       const size=Math.min(175,w*.49,(height-230)*.74),artY=y+108;
       if(fresh&&this.lookup(a.portrait)&&this.revealAt===null)this.revealAt=now;

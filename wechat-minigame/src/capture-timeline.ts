@@ -3,6 +3,7 @@ import type {Ball} from '../../packages/core/index.js';
 import type {FlightEvent, Rect} from './view-model';
 
 export const MOTION = {land:timing.enter, fly:timing.pixel, shell:timing.open, depart:timing.exit, shift:timing.advance, pulse:timing.complete, pool:12, perBall:2} as const;
+export const RESCUE_RING_FADE_MS = 180;
 export type CaptureCue = 'land'|'open'|'capture'|'hit'|'close'|'full';
 type Zone = 'normal'|'rescue';
 type Event = FlightEvent & {zone?:Zone};
@@ -10,7 +11,7 @@ type State = {grid:number[];slots:(Ball|null)[];rescueSlots?:(Ball|null)[];queue
 type Origin = {column:number;row:number};
 type Point = {x:number;y:number};
 type Lane = {id:number;color:number;zone:Zone;slot:number;capacity:number;start:number;land:number;
-  origin?:Origin;depart:number;lastHit:number;bursts:{from:number;until:number}[]};
+  origin?:Origin;depart:number;lastHit:number;netHit?:number;bursts:{from:number;until:number}[]};
 type Flight = {event:Event;lane:Lane;start:number;end:number};
 type BallVisual = {id:number;color:number;remaining:number;open:number;scale:number;alpha:number;visible:boolean;dy:number;impact:number};
 type FlyingBall = {id:number;color:number;capacity:number;zone:Zone;slot:number;origin:Origin;t:number};
@@ -37,6 +38,7 @@ const flightEase=easing(.4,.05,.7,1), exitEase=easing(0,0,.58,1), shellEase=easi
 
 export interface MotionFrame {
   grid:number[];remaining:number;engineRemaining:number;slots:(BallVisual|null)[];rescueSlots:(BallVisual|null)[];
+  rescueRings:number[];rescueRingAnimating:boolean;rescueSpread:number;rescueLayoutAnimating:boolean;
   flights:Airborne[];arrivals:FlyingBall[];active:boolean;queueOffset:(column:number,row:number)=>number;
 }
 
@@ -47,6 +49,12 @@ export class CaptureTimeline {
   private cues:{time:number;kind:CaptureCue;ball?:number}[]=[];
   private bumps=new Map<number,{row:number;at:number}>();
   private tail=-Infinity;
+  // Each entry is the time when the existing shell finishes departing.
+  // These decorative effects schedule redraws independently of the gameplay tail.
+  private rescueDepartures=new Map<number,number>();
+  private lastRingEnd=-Infinity;
+  private rowProgress=0;
+  private lastRowFrame=-Infinity;
   // Each visible particle borrows one of twelve records; queued events have no canvas objects.
   private pool:Airborne[]=Array.from({length:MOTION.pool},()=>({pixel:0,color:0,ballId:0,slot:0,zone:'normal',t:0}));
   private visible:Airborne[]=[];
@@ -55,10 +63,19 @@ export class CaptureTimeline {
   private engineRemaining=0;
   private projection: {grid:number[];from:number;until:number}|null=null;
   constructor(private sound:(cue:CaptureCue,lastCompletion?:boolean)=>void=()=>{}) {}
-  reset(){
-    this.lanes.clear();this.flights.length=0;this.bumps.clear();this.cues.length=0;
+  reset(keepRescueDecoration=false){
+    if(keepRescueDecoration){
+      // Another legal net can start while an earlier net's rescue shell
+      // is still retiring. Its final frames belong to the existing ring.
+      for(const [id,lane] of this.lanes)if(lane.netHit===undefined)this.lanes.delete(id);
+    }else this.lanes.clear();
+    this.flights.length=0;this.bumps.clear();this.cues.length=0;
     this.workers.forEach(w=>{w.length=0;});this.visible.length=0;this.tail=-Infinity;
     this.engineGrid=null;this.projection=null;
+    if(!keepRescueDecoration){
+      this.rescueDepartures.clear();this.lastRingEnd=-Infinity;
+      this.rowProgress=0;this.lastRowFrame=-Infinity;
+    }
   }
   active(now:number){return now<this.tail;}
   freeNormalSlots(state:State,now:number){
@@ -135,7 +152,52 @@ export class CaptureTimeline {
     this.schedule(events,now);
     return true;
   }
-  enqueue(events:readonly Event[],now:number){this.advance(now);this.schedule(events,now);}
+  enqueue(events:readonly Event[],now:number,notBefore=now){
+    this.advance(now);
+    this.schedule(events,Math.max(now,notBefore));
+  }
+
+  private retireRescueRing(slot:number,depart:number){
+    this.rescueDepartures.set(slot,depart);
+    this.lastRingEnd=Math.max(this.lastRingEnd,depart+RESCUE_RING_FADE_MS);
+    this.rowProgress=1;
+  }
+
+  // The net can spend a rescue ball's remaining capacity directly, without
+  // generating an absorption event for it. Use the committed snapshots here.
+  netRescue(before:State,after:State,events:readonly Event[],resolvedAt:number){
+    before.rescueSlots?.forEach((ball,slot)=>{
+      if(!ball || after.rescueSlots?.[slot] || events.some(e=>e.ballId===ball.id&&e.remaining===0))return;
+      const lane=this.adopt(ball,slot,'rescue');
+      lane.netHit=resolvedAt;
+      lane.depart=resolvedAt+MOTION.pulse+MOTION.depart;
+      this.retireRescueRing(slot,lane.depart);
+    });
+  }
+
+  private rescueDecoration(balls:(BallVisual|null)[],now:number){
+    let rescueRingAnimating=false;
+    const rescueRings=balls.map((ball,slot)=>{
+      if(ball)return 1;
+      const depart=this.rescueDepartures.get(slot);
+      if(depart===undefined)return 0;
+      const t=clip((now-depart)/RESCUE_RING_FADE_MS);
+      if(t>=1){this.rescueDepartures.delete(slot);return 0;}
+      rescueRingAnimating=true;
+      return 1-t*t*(3-2*t);
+    });
+    const visible=rescueRings.some(amount=>amount>0);
+    if(visible)this.rowProgress=1;
+    else if(this.rowProgress>0){
+      // Wait for in-flight balls and pixels before moving ordinary slot anchors.
+      // A new pick during recentering freezes the current anchors for that turn.
+      const start=Math.max(this.lastRowFrame,this.lastRingEnd,this.tail);
+      this.rowProgress=Math.max(0,this.rowProgress-Math.max(0,now-start)/RESCUE_RING_FADE_MS);
+    }
+    this.lastRowFrame=now;
+    const p=this.rowProgress;
+    return {rescueRings,rescueRingAnimating,rescueSpread:p*p*(3-2*p),rescueLayoutAnimating:!visible&&p>0};
+  }
 
   private reserve(at:number,event:Event,lane:Lane):Flight{
     // Search each of the twelve workers for a contiguous hole. A long lane's
@@ -193,6 +255,7 @@ export class CaptureTimeline {
       else r.lane.bursts.push({from:r.first,until:r.end});
       if(r.list[r.list.length-1].remaining===0){
         r.lane.depart=r.end+MOTION.pulse+MOTION.depart;this.cues.push({time:r.end,kind:'full'});
+        if(r.lane.zone==='rescue')this.retireRescueRing(r.lane.slot,r.lane.depart);
       }
       this.cues.push({time:r.end,kind:'close',ball:r.lane.id});
       this.tail=Math.max(this.tail,Number.isFinite(r.lane.depart)?r.lane.depart:r.end+MOTION.shell);
@@ -234,17 +297,20 @@ export class CaptureTimeline {
     for(const lane of this.lanes.values()){
       if(now<lane.start)continue;
       const outgoing=Number.isFinite(lane.depart)?clip((now-lane.depart+MOTION.depart)/MOTION.depart):0;
-      const pulse=clip(1-(now-lane.lastHit)/MOTION.pulse);
+      const netFinished=lane.netHit!==undefined && now>=lane.netHit;
+      const pulse=clip(1-(now-(netFinished?lane.netHit!:lane.lastHit))/MOTION.pulse);
       lane.bursts=lane.bursts.filter(b=>b.until+MOTION.shell>now);
       const opening=lane.bursts.reduce((amount,b)=>Math.max(amount,
         Math.min(shellEase((now-b.from)/MOTION.shell),1-shellEase((now-b.until)/MOTION.shell))),0);
-      const ball:BallVisual={id:lane.id,color:lane.color,remaining:lane.capacity,visible:now>=lane.land,
+      const ball:BallVisual={id:lane.id,color:lane.color,remaining:netFinished?0:lane.capacity,visible:now>=lane.land,
         open:opening,scale:1-.14*outgoing,alpha:1-outgoing,dy:-4*outgoing,impact:pulse};
       (lane.zone==='normal'?slots:rescueSlots)[lane.slot]=ball;
       if(lane.origin&&now<lane.land)arrivals.push({id:lane.id,color:lane.color,capacity:lane.capacity,
         zone:lane.zone,slot:lane.slot,origin:lane.origin,t:clip((now-lane.start)/MOTION.land)});
     }
-    return {grid:cells,remaining,engineRemaining:this.engineRemaining,slots,rescueSlots,arrivals,flights:this.visible,active:this.active(now),
+    const decoration=this.rescueDecoration(rescueSlots,now);
+    return {grid:cells,remaining,engineRemaining:this.engineRemaining,slots,rescueSlots,...decoration,arrivals,flights:this.visible,
+      active:this.active(now)||now<this.lastRingEnd||decoration.rescueLayoutAnimating,
       queueOffset:(col,row)=>{
         const bump=this.bumps.get(col);if(!bump||row!==bump.row)return 0;
         const t=exitEase((now-bump.at)/MOTION.shift);

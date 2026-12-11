@@ -124,10 +124,10 @@ test('网效果逐次遮显已确认的源像素，可取消且不触碰实际�
   assert.ok(!net.active(2300));assert.equal(net.pending(grid,2300),grid);
   net.reset();assert.ok(!net.active(1000));assert.deepEqual(grid,[-1,-1,1,-1]);
 });
-test('救援完成后仍展示两个可见救援槽，和解锁进度使用各自的独立数据',()=>{
+test('已使用救援且真实槽位均已清空时，只展示普通槽位',()=>{
   const {draw,labels,view}=mounted();
   draw('play',{economy:{...economy,rescue:{...economy.rescue,used:1}}});
-  assert.equal(view.geometry.layout.rescueSlots.length,2);assert.ok(!labels.some(t=>t.includes('等待')));
+  assert.equal(view.geometry.layout.rescueSlots.length,0);assert.ok(!labels.some(t=>t.includes('等待')));
 });
 
 test('微信首页双图标等大并列，局内和首页仅在独立设置弹窗内提供音频开关',()=>{

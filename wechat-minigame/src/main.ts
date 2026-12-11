@@ -267,14 +267,15 @@ function startGame(host:WxPlatform) {
       return;
     }
     const now=animationTime.now();
-    const free=view.freeSlots(session.runtime,now);
+    const before=session.runtime;
+    const free=view.freeSlots(before,now);
     const result=turn?session.toolForTurn(tool,turn,free):session.tool(tool,free);
     if(!result.ok){note(result.message);return;}
     hintColumn=null;toast='';
     if(tool==='undo'||tool==='net')haptic.discardPending();
     if(tool!=='grab')haptic.event('PROP_USED');
-    if(tool==='undo'||tool==='net')view.resetEffects();
-    if(result.net)view.animateNet(result.net.pixels,result.net.color,now);
+    if(tool==='undo')view.resetEffects();
+    if(result.net)view.animateNet(result.net.pixels,result.net.color,now,before,session.runtime,result.events);
     view.animate(result.events,now);
     audio.play('tool');
     if(result.message)note(result.message);
