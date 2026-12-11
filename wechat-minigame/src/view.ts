@@ -76,7 +76,7 @@ export class GameView {
   private readonly spheres:BallAtlas;
   private queueInfo:ReturnType<typeof inspectQueue>|null=null;
   private originalBoard:{cells:number[];total:number}|null=null;
-  private geometry:{w:number;h:number;slots:number;rescue:number;rescueSpread:number;cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
+  private geometry:{w:number;h:number;slots:number;rescueWidths:number[];cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue,lastCompletion?:boolean)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
     this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
@@ -316,11 +316,12 @@ export class GameView {
     const immutable=m.immutableRuntime===true;
     const visual=this.motion.frame(r,now,immutable);
     this.flyingPixels=visual.flights.length>0;
-    const {rescueSpread}=visual;
-    const slots=visual.slots.length,rescue=rescueSpread>0?visual.rescueSlots.length:0,geometry=this.geometry;
+    const {rescueWidths}=visual;
+    const slots=visual.slots.length,geometry=this.geometry;
     const {width:cols,height:rows}=a.level.board;
-    if(!geometry||geometry.cols!==cols||geometry.rows!==rows||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||geometry.rescue!==rescue||geometry.rescueSpread!==rescueSpread){
-      this.geometry={w,h,slots,rescue,rescueSpread,cols,rows,layout:webBattleLayout(w,h,slots,rescue,cols,rows,rescueSpread)};
+    if(!geometry||geometry.cols!==cols||geometry.rows!==rows||geometry.w!==w||geometry.h!==h||geometry.slots!==slots||
+      geometry.rescueWidths.length!==rescueWidths.length||rescueWidths.some((v,i)=>v!==geometry.rescueWidths[i])){
+      this.geometry={w,h,slots,rescueWidths,cols,rows,layout:webBattleLayout(w,h,slots,rescueWidths,cols,rows)};
     }
     const g=this.geometry!.layout;
     const cells=a.level.board.cells;
@@ -340,14 +341,14 @@ export class GameView {
     surface(c,g.boardRim,12,theme.board,'#d8f1f3',3,'#70adbf',3);this.pixelBoard(a,grid,g.board,immutable);
     const occupied=visual.slots.filter(Boolean).length;
     label(c,occupied+' / '+visual.slots.length,w-inner,g.zone.y-3,9,theme.blue,650,'right');
-    const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots,rescue=false)=>spots.forEach((p,i)=>{
-      const ring=rescue?visual.rescueRings[i]:1;
+    const drawSlots=(spots:typeof g.slots,balls:typeof visual.slots,rescue=false)=>spots.forEach(p=>{
+      const ring=rescue?visual.rescueRings[p.slot]:1;
       if(!ring)return;
       c.save();
       c.globalAlpha*=ring;
       slotRing(c,p.x,p.y,g.slotRadius*ring,rescue);
       c.restore();
-      const ball=balls[i];if(!ball?.visible)return;
+      const ball=balls[p.slot];if(!ball?.visible)return;
       c.save();
       if(rescue)c.globalAlpha*=ball.alpha;
       webBall(c,p.x,p.y+ball.dy,g.slotRadius*ball.scale,a.level.palette[ball.color],ball.remaining,{open:ball.open,impact:ball.impact});c.restore();

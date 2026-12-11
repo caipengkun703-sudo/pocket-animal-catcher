@@ -4,6 +4,7 @@ import type {FlightEvent, Rect} from './view-model';
 
 export const MOTION = {land:timing.enter, fly:timing.pixel, shell:timing.open, depart:timing.exit, shift:timing.advance, pulse:timing.complete, pool:12, perBall:2} as const;
 export const RESCUE_RING_FADE_MS = 180;
+export const RESCUE_REFLOW_MS = 160;
 export type CaptureCue = 'land'|'open'|'capture'|'hit'|'close'|'full';
 type Zone = 'normal'|'rescue';
 type Event = FlightEvent & {zone?:Zone};
@@ -16,10 +17,11 @@ type Flight = {event:Event;lane:Lane;start:number;end:number};
 type BallVisual = {id:number;color:number;remaining:number;open:number;scale:number;alpha:number;visible:boolean;dy:number;impact:number};
 type FlyingBall = {id:number;color:number;capacity:number;zone:Zone;slot:number;origin:Origin;t:number};
 type Airborne = {pixel:number;color:number;ballId:number;slot:number;zone:Zone;t:number};
-export type MotionGeometry = {board:Rect;width:number;height:number;queue:Rect[][];slots:Point[];rescueSlots?:Point[];ballRadius:number};
+export type MotionGeometry = {board:Rect;width:number;height:number;queue:Rect[][];slots:Point[];rescueSlots?:(Point & {slot:number})[];ballRadius:number};
 type BallPainter = (ctx:CanvasRenderingContext2D,x:number,y:number,r:number,color:string,n:number,opts?:{open?:number;impact?:number})=>void;
 
 const clip=(x:number)=>Math.max(0,Math.min(1,x));
+const smoothstep=(t:number)=>t*t*(3-2*t);
 const center=(r:Rect)=>({x:r.x+r.w/2,y:r.y+r.h/2});
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 
@@ -38,7 +40,7 @@ const flightEase=easing(.4,.05,.7,1), exitEase=easing(0,0,.58,1), shellEase=easi
 
 export interface MotionFrame {
   grid:number[];remaining:number;engineRemaining:number;slots:(BallVisual|null)[];rescueSlots:(BallVisual|null)[];
-  rescueRings:number[];rescueRingAnimating:boolean;rescueSpread:number;rescueLayoutAnimating:boolean;
+  rescueRings:number[];rescueRingAnimating:boolean;rescueWidths:number[];
   flights:Airborne[];arrivals:FlyingBall[];active:boolean;queueOffset:(column:number,row:number)=>number;
 }
 
@@ -53,8 +55,6 @@ export class CaptureTimeline {
   // These decorative effects schedule redraws independently of the gameplay tail.
   private rescueDepartures=new Map<number,number>();
   private lastRingEnd=-Infinity;
-  private rowProgress=0;
-  private lastRowFrame=-Infinity;
   // Each visible particle borrows one of twelve records; queued events have no canvas objects.
   private pool:Airborne[]=Array.from({length:MOTION.pool},()=>({pixel:0,color:0,ballId:0,slot:0,zone:'normal',t:0}));
   private visible:Airborne[]=[];
@@ -74,7 +74,6 @@ export class CaptureTimeline {
     this.engineGrid=null;this.projection=null;
     if(!keepRescueDecoration){
       this.rescueDepartures.clear();this.lastRingEnd=-Infinity;
-      this.rowProgress=0;this.lastRowFrame=-Infinity;
     }
   }
   active(now:number){return now<this.tail;}
@@ -160,7 +159,6 @@ export class CaptureTimeline {
   private retireRescueRing(slot:number,depart:number){
     this.rescueDepartures.set(slot,depart);
     this.lastRingEnd=Math.max(this.lastRingEnd,depart+RESCUE_RING_FADE_MS);
-    this.rowProgress=1;
   }
 
   // The net can spend a rescue ball's remaining capacity directly, without
@@ -177,26 +175,22 @@ export class CaptureTimeline {
 
   private rescueDecoration(balls:(BallVisual|null)[],now:number){
     let rescueRingAnimating=false;
+    // Indexed by business slot. A disappearing ring owns its whole column
+    // through the last painted frame; only then do the other slots move.
+    const rescueWidths:number[]=[];
     const rescueRings=balls.map((ball,slot)=>{
-      if(ball)return 1;
+      if(ball){rescueWidths[slot]=1;return 1;}
       const depart=this.rescueDepartures.get(slot);
-      if(depart===undefined)return 0;
-      const t=clip((now-depart)/RESCUE_RING_FADE_MS);
-      if(t>=1){this.rescueDepartures.delete(slot);return 0;}
-      rescueRingAnimating=true;
-      return 1-t*t*(3-2*t);
+      if(depart===undefined){rescueWidths[slot]=0;return 0;}
+      const elapsed=now-depart;
+      const fade=clip(elapsed/RESCUE_RING_FADE_MS);
+      const reflow=clip((elapsed-RESCUE_RING_FADE_MS)/RESCUE_REFLOW_MS);
+      rescueWidths[slot]=1-smoothstep(reflow);
+      if(reflow===1)this.rescueDepartures.delete(slot);
+      if(fade<1)rescueRingAnimating=true;
+      return 1-smoothstep(fade);
     });
-    const visible=rescueRings.some(amount=>amount>0);
-    if(visible)this.rowProgress=1;
-    else if(this.rowProgress>0){
-      // Wait for in-flight balls and pixels before moving ordinary slot anchors.
-      // A new pick during recentering freezes the current anchors for that turn.
-      const start=Math.max(this.lastRowFrame,this.lastRingEnd,this.tail);
-      this.rowProgress=Math.max(0,this.rowProgress-Math.max(0,now-start)/RESCUE_RING_FADE_MS);
-    }
-    this.lastRowFrame=now;
-    const p=this.rowProgress;
-    return {rescueRings,rescueRingAnimating,rescueSpread:p*p*(3-2*p),rescueLayoutAnimating:!visible&&p>0};
+    return {rescueRings,rescueRingAnimating,rescueWidths};
   }
 
   private reserve(at:number,event:Event,lane:Lane):Flight{
@@ -310,7 +304,7 @@ export class CaptureTimeline {
     }
     const decoration=this.rescueDecoration(rescueSlots,now);
     return {grid:cells,remaining,engineRemaining:this.engineRemaining,slots,rescueSlots,...decoration,arrivals,flights:this.visible,
-      active:this.active(now)||now<this.lastRingEnd||decoration.rescueLayoutAnimating,
+      active:this.active(now)||now<this.lastRingEnd+RESCUE_REFLOW_MS,
       queueOffset:(col,row)=>{
         const bump=this.bumps.get(col);if(!bump||row!==bump.row)return 0;
         const t=exitEase((now-bump.at)/MOTION.shift);
@@ -326,7 +320,7 @@ export function pixelPosition(origin:Point,target:Point,id:number,t:number){
   return {x:lerp(origin.x,target.x,t),y:lerp(origin.y,target.y,t),scale:lerp(1,.52,t),alpha:1};
 }
 export function drawCaptureMotion(ctx:CanvasRenderingContext2D,f:MotionFrame,g:MotionGeometry,palette:readonly string[],webBall:BallPainter){
-  const dest=(z:Zone,i:number)=>(z==='normal'?g.slots:g.rescueSlots)?.[i];
+  const dest=(zone:Zone,slot:number)=>zone==='normal'?g.slots[slot]:g.rescueSlots?.find(anchor=>anchor.slot===slot);
   const w=g.board.w/g.width,h=g.board.h/g.height;
   ctx.save();
   for(const p of f.flights){

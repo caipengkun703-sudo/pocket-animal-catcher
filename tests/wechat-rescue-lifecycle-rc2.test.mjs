@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {card,viewport,board,mount,withSlots} from './helpers/rescue-canvas.mjs';
 import {importTypeScript} from '../scripts/v0300/difficulty-audit-save.mjs';
 import {DEFAULT_CONFIG} from '../packages/economy/config.mjs';
 import {createAdService} from '../packages/economy/ad-service.mjs';
@@ -8,20 +8,11 @@ import {runtimeFor, runtimeOutcome} from '../packages/runtime-rescue/index.mjs';
 
 const {CaptureTimeline,MOTION}=await importTypeScript('wechat-minigame/src/capture-timeline.ts');
 const {PresentationClock}=await importTypeScript('wechat-minigame/src/presentation-clock.ts');
-const {GameView}=await importTypeScript('wechat-minigame/src/view.ts');
 const {OperationsSession}=await importTypeScript('wechat-minigame/src/operations-session.ts');
-const level=JSON.parse(readFileSync(new URL('../examples/v0236-acceptance/loss.json',import.meta.url),'utf8'));
-const card={levelId:'rc2-rescue-test',animalId:'animal-domestic-001',version:1,
-  level:{...level,id:'rc2-rescue-test',order:1},name:'小鸡',category:'家养',categoryId:'domestic',
-  displayNumber:1,unlocked:true,completed:false,collected:false};
-const viewport={width:390,height:844,top:88,bottom:34,left:0,right:0,pixelRatio:2};
 const ringDuration=180;
 const release=MOTION.fly+MOTION.pulse+MOTION.depart;
 const first={id:21,c:1,n:1},second={id:32,c:2,n:1};
 const stock=()=>new Map();
-function board(rescueSlots,extra={}) {
-  return {grid:[-1,-1,-1,2],queue:[[],[],[],[]],slots:Array(5).fill(null),rescueSlots,...extra};
-}
 function hit(ball,slot,pixel,zone='rescue'){
   return {ballId:ball.id,color:ball.c,remaining:0,pixel,slot,zone};
 }
@@ -171,45 +162,6 @@ test('RC2 · 捕捉网清空真实救援球，撤回及重启后可独立恢复�
   assert.deepEqual(new CaptureTimeline().frame(reopened.runtime,0).rescueRings,[0,1]);
 });
 
-// Read only the outer circle of each physical slot from the real Canvas drawing calls.
-function recordingCanvas(){
-  const paints=[],stack=[];
-  let path=null;
-  const c={canvas:{width:780,height:1688},globalAlpha:1,fillStyle:'',
-    originX:0,originY:0,sx:1,sy:1,measureText:t=>({width:t.length*10}),
-    save(){stack.push([this.originX,this.originY,this.sx,this.sy,this.globalAlpha,this.fillStyle]);},
-    restore(){[this.originX,this.originY,this.sx,this.sy,this.globalAlpha,this.fillStyle]=stack.pop();},
-    translate(x,y){this.originX+=x*this.sx;this.originY+=y*this.sy;},
-    scale(x,y){this.sx*=x;this.sy*=y;},
-    beginPath(){path=null;},
-    arc(x,y,r){path={x:this.originX+x*this.sx,y:this.originY+y*this.sy,r:r*this.sx};},
-    fill(){if(path&&['#e9b339','#fffdf1','#fff3cf'].includes(this.fillStyle))paints.push({...path,color:this.fillStyle,alpha:this.globalAlpha});}
-  };
-  const ctx=new Proxy(c,{get(o,k){
-    if(k in o)return o[k];
-    if(k==='createLinearGradient'||k==='createRadialGradient')return undefined;
-    return ()=>{};
-  }});
-  return {ctx,paints};
-}
-function mount(screenSize=viewport){
-  const {ctx,paints}=recordingCanvas(),view=new GameView(ctx,()=>null);
-  const model={screen:'play',cards:[card],selectedId:card.levelId,economy:{rescue:{used:1}},
-    inventory:{undo:1,net:1,extra:1,grab:1},grabMode:false,sound:true,music:true};
-  function draw(state,now,screen='play'){
-    paints.length=0;
-    const redraw=view.draw({...model,runtime:state,screen},screenSize,now);
-    return {redraw,rings:paints.filter(p=>p.color==='#e9b339'),
-      normal:paints.filter(p=>p.color==='#fffdf1'),links:paints.filter(p=>p.color==='#fff3cf'),
-      picks:view.regions.filter(r=>r.action.type==='pick').map(r=>({...r})),
-      board:view.geometry.layout.board,queue:view.geometry.layout.queue};
-  }
-  return {view,draw};
-}
-function withSlots(count,balls){
-  const queue=[[{id:90,c:0,n:1,bond:91}],[{id:91,c:2,n:1,bond:90}],[],[]];
-  return board(balls,{grid:card.level.board.cells.slice(),slots:Array(count).fill(null),queue});
-}
 test('RC2 · 两张网间最后5ms仍绘制第一只退场救援球，第二张网不会提前清除它的环',()=>{
   const {view}=mount();
   const original=withSlots(5,[first,second]),afterFirst=withSlots(5,[null,second]);
@@ -256,7 +208,9 @@ test('RC2 · 真实绘制仅在对应索引画金色环，左环淡出不会让�
   assert(left.r>0&&left.r<before.rings[0].r && left.alpha>0 && left.alpha<1);
   assert.deepEqual(right,before.rings[1]);
   const done=draw(b,release+ringDuration+1);
-  assert.deepEqual(done.rings,[right]);
+  assert.equal(done.rings.length,1);
+  assert(Math.abs(done.rings[0].x-right.x)<.02,'first reflow frame starts from the surviving physical slot');
+  assert.equal(done.rings[0].y,right.y);
   assert.deepEqual(done.picks,before.picks);assert.deepEqual(done.links,before.links);
   for(const hitbox of done.picks)assert.deepEqual(view.hit(hitbox.x+hitbox.w/2,hitbox.y+hitbox.h/2),hitbox.action);
   assert.equal(view.hit(right.x,right.y),null);
