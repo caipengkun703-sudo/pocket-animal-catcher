@@ -93,7 +93,8 @@ async function read(token,local){
     if(typeof wx.getUserInfo==='function'){
       wx.getUserInfo({openIdList:['selfOpenId'],lang:'zh_CN',success:res=>{
         if(!live())return;
-        ownId=res.data?.[0]?.openId||'';paint();
+        const self=Array.isArray(res.data)&&res.data[0];
+        ownId=self&&self.openId||'';paint();
       }});
     }
   }catch(e){
