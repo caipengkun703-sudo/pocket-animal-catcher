@@ -1,4 +1,6 @@
 import {HapticService} from './haptics';
+import {RankingProbe,formalScore,type RankProbeHost} from './ranking-probe';
+declare const __FRIEND_RANK_PROBE__:boolean;
 import {playerDiagnostics} from './player-diagnostics';
 import {stages} from './content';
 import type {ActionResult} from './session';
@@ -96,6 +98,8 @@ function startGame(host:WxPlatform) {
     if(screen==='home'){audio.leaveForGameClub();analytics.event('game_club_tap');}
   });
   let display=readDisplay(host);
+  const ranking=typeof __FRIEND_RANK_PROBE__!=='undefined'&&__FRIEND_RANK_PROBE__
+    ?new RankingProbe(host as RankProbeHost,()=>formalScore(session.stats.collected,stages),invalidate):null;
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;
   const cancelFrame=(id:number)=>typeof cancelAnimationFrame==='function'?cancelAnimationFrame(id):clearTimeout(id);
   const images=new GalleryImages(host,invalidate);
@@ -177,6 +181,12 @@ function startGame(host:WxPlatform) {
   }
   function redraw(onlyMotion=false){
     if(!visible)return;
+    if(ranking?.opened){
+      stopHomeMotion();gameClub.sync(null);ranking.draw(ctx!,display.view,display.dpr);
+      // Only the open data domain knows when it has drawn. Blit its pixels while visible.
+      if(ranking.needsSharedCanvasFrames&&!rankingFrame)rankingFrame=setTimeout(()=>{rankingFrame=undefined;invalidate();},100);
+      return;
+    }
     const now=animationTime.now();
     // The engine has committed the turn. Present its final flight and exit before opening the result.
     images.beginFrame();
@@ -186,6 +196,7 @@ function startGame(host:WxPlatform) {
     const wasTransitioning=view.transitioning;
     haptic.setActive(visible&&!animationTime.paused&&(screen==='play'||screen==='win'));
     let animating=view.draw(data,display.view,now);
+    if(ranking&&screen==='home'&&!view.transitioning)ranking.draw(ctx!,display.view,display.dpr);
     if(view.transitioning)gameClub.sync(null);
     if(screen==='home')homeSample?.frame(start,measureNow());
     if(screen==='home'){homeModel=view.transitioning||wasTransitioning?undefined:data;scheduleHomeMotion();}else stopHomeMotion();
@@ -463,11 +474,18 @@ function startGame(host:WxPlatform) {
     return view.hit(x,y);
   }
   let touch:{id:number;x:number;y:number;lastY:number;key:string;dragged:boolean}|null=null;
+  let rankingFrame:ReturnType<typeof setTimeout>|undefined;
+  let rankingTouch:{id:number;target:NonNullable<ReturnType<RankingProbe['hit']>>}|undefined;
   host.onTouchStart((event:Touches)=>{
+    rankingTouch=undefined;
     if(!visible||view.transitioning||event.touches.length!==1){touch=null;return;}
     audio.unlock();
     images.retryVisible();
     const point=event.touches[0];
+    if(ranking&&screen==='home'){
+      const target=ranking.hit(point.clientX,point.clientY);
+      if(target){touch=null;rankingTouch={id:point.identifier,target};return;}
+    }
     touch={id:point.identifier,x:point.clientX,y:point.clientY,lastY:point.clientY,key:JSON.stringify(hit(point.clientX,point.clientY)),dragged:false};
   });
   host.onTouchMove?.(event=>{
@@ -480,6 +498,15 @@ function startGame(host:WxPlatform) {
     touch.lastY=point.clientY;
   });
   host.onTouchEnd(event=>{
+    if(ranking&&rankingTouch){
+      const start=rankingTouch;rankingTouch=undefined;
+      const point=Array.from(event.changedTouches).find(t=>t.identifier===start.id);
+      if(visible&&screen==='home'&&!view.transitioning&&!event.touches.length&&point&&ranking.hit(point.clientX,point.clientY)===start.target){
+        ranking.act(start.target);
+        if(!ranking.opened){clearTimeout(rankingFrame);rankingFrame=undefined;homeModel=undefined;}
+      }
+      return;
+    }
     const down=touch;touch=null;
     if(visible&&down?.dragged&&frameId!==null){cancelFrame(frameId);frameId=null;redraw();}
     if(!visible||!down||down.dragged||event.touches.length)return;
@@ -494,8 +521,9 @@ function startGame(host:WxPlatform) {
     audio.unlock();
     handle(action);
   });
-  host.onTouchCancel(()=>{touch=null;});
+  host.onTouchCancel(()=>{touch=null;rankingTouch=undefined;});
   host.onHide(()=>{
+    rankingTouch=undefined;clearTimeout(rankingFrame);rankingFrame=undefined;ranking?.visibility(false);
     haptic.setActive(false);stopHomeMotion();
     gameClub.sync(null);
     images.hide();
@@ -503,7 +531,7 @@ function startGame(host:WxPlatform) {
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
     audio.hide(screen==='home');
   });
-  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();audio.show(screen==='home');haptic.setActive(!ads.busy&&(screen==='play'||screen==='win'));useEarnedTool();});
+  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();ranking?.visibility(true);audio.show(screen==='home');haptic.setActive(!ads.busy&&(screen==='play'||screen==='win'));useEarnedTool();});
   host.onMemoryWarning?.(()=>{view.interruptTransition();images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;view.interruptTransition();resize();});
   resize(false);redraw();syncTracking();
