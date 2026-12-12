@@ -50,9 +50,9 @@ function domain(state={},overrides={}){
 }
 const kv=value=>[{key,value:String(value)}];
 const row=(id,name,n)=>({openid:id,nickname:name,KVDataList:kv(n)});
-test('current AppID gate remains closed even with every authorization and cloud API available',async()=>{
+test('production uses the networked leaderboard while the old verification probe remains disabled',async()=>{
   const settings=JSON.parse(await readFile(new URL('../wechat-minigame/ranking-release.json',import.meta.url)));
-  assert.deepEqual(settings,{networkProfile:'networked',friendRankingReviewEnabled:true,friendRankingPlatformApproved:false});
+  assert.deepEqual(settings,{networkProfile:'networked',friendRankingReviewEnabled:true,friendRankingEnabled:true});
   const a=app({},ClosedProbe);
   a.ui.act('open');a.draw();a.ui.act('read');a.ui.act('read');await tick();
   a.ui.visibility(false);a.ui.visibility(true);await tick();a.draw();

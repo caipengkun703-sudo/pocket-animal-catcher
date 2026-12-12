@@ -11,7 +11,8 @@ const report = {environment:'Windows Chrome, offline, official-channel game.js; 
 function watchSocial() {
   localStorage.setItem('animal-catcher.wechat.friend-ranking.v1',JSON.stringify({participating:true,desired:7}));
   window.socialCalls = [];
-  for (const method of ['getPrivacySetting','requirePrivacyAuthorize','authorize','getOpenDataContext','getFriendCloudStorage','getUserCloudStorage','setUserCloudStorage','shareAppMessage']) {
+  wx.getNetworkType = o => o.success({networkType:'none'});
+  for (const method of ['getSetting','getPrivacySetting','requirePrivacyAuthorize','authorize','getOpenDataContext','getFriendCloudStorage','getUserCloudStorage','setUserCloudStorage','shareAppMessage']) {
     wx[method] = () => { window.socialCalls.push(method); throw Error('Unexpected '+method); };
   }
 }
@@ -20,7 +21,9 @@ let host;
 try {
   host = await openHost(browser,{directory,output,report,beforeGame:watchSocial});
   await host.label('开始捕捉');
-  assert(!((await host.labels()).some(r=>r.t==='排行榜')));
+  await host.tap('排行榜');
+  await host.label('网络连接异常');
+  await host.tap('返回');
   await host.tap('开始捕捉');
   await host.label('捕捉进度');
   const current = await host.session();
@@ -36,5 +39,5 @@ try {
 } finally {
   await host?.close();
   await browser.close();
-  await writeFile(join(output,'disabled-offline.json'),JSON.stringify(report,null,2));
+  await writeFile(join(output,'release-offline.json'),JSON.stringify(report,null,2));
 }

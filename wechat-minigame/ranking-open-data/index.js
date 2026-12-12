@@ -83,7 +83,7 @@ let reviewDiagnostics=false;
 let displayDiagnostics=false;
 let operations=[];
 function record(method,status){
-  if(!reviewDiagnostics)return;
+  if((typeof __RANK_RELEASE__ !== 'undefined' && __RANK_RELEASE__) || !reviewDiagnostics)return;
   operations.push(method+' '+status);
   if(operations.length>16)operations.shift();
   if(displayDiagnostics)paint();
@@ -359,7 +359,7 @@ function paint() {
   ctx.scale(scale, scale);
   ctx.fillStyle = colors.panel;
   ctx.fillRect(0, 0, w, h);
-  if (probe) text('微信开放数据域', 4, 10, '10px sans-serif', colors.muted);
+  if ((typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__) && probe) text('微信开放数据域', 4, 10, '10px sans-serif', colors.muted);
   if (state === 'ready' && rows.length) {
     podium(w, g);
     drawRows(w, g);
@@ -369,7 +369,7 @@ function paint() {
   if (state === 'ready' && totalInvalid && !rows.length) {
     message('部分成绩格式异常，请稍后刷新。', g.margin + 4, g.listTop + 12, w - 2 * g.margin - 8, g.footerTop - 4);
   }
-  if(displayDiagnostics && reviewDiagnostics){
+  if((typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__) && displayDiagnostics && reviewDiagnostics){
     ctx.fillStyle=colors.panel;
     ctx.fillRect(0,0,w,h);
     message(operations.join(' / ') || '尚无开放域调用',8,24,w-16,h-8);
@@ -385,7 +385,7 @@ function failure(error) {
   else if (/network|timeout|超时|disconnect|offline/i.test(detail)) reason = '网络连接异常，请稍后重试。';
   else if (/setUserCloudStorage|getUserCloudStorage/i.test(detail)) reason = '成绩同步失败，请稍后重试。';
   else reason = '好友成绩读取失败，请稍后刷新。';
-  return probe || reviewDiagnostics ? reason + ' ' + detail : reason;
+  return (typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__) && (probe || reviewDiagnostics) ? reason + ' ' + detail : reason;
 }
 
 function clearPage() {
@@ -437,7 +437,7 @@ async function read(local, diagnostic) {
         }
       } catch (error) {
         if (current()) {
-          identityError = probe || reviewDiagnostics ? String(error && error.message || 'getUserInfo 未完成') : '暂时无法识别本人的排名';
+          identityError = (typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__) && (probe || reviewDiagnostics) ? String(error && error.message || 'getUserInfo 未完成') : '暂时无法识别本人的排名';
           paint();
         }
       }
@@ -480,15 +480,17 @@ wx.onMessage(msg => {
   const formal = msg.channel === CHANNEL;
   if (msg.channel && !formal) return;
   if (formal) {
-    if(msg.type==='show'||msg.type==='sync'){
+    if((typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__) && (msg.type==='show'||msg.type==='sync')){
       reviewDiagnostics=msg.reviewDiagnostics===true;
       displayDiagnostics=false;
       if(msg.type==='show')operations=[];
     }
+    if ((typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__) && msg.type==='diagnostics' && visible && reviewDiagnostics) {
+      displayDiagnostics=!displayDiagnostics;
+      paint();
+      return;
+    }
     switch (msg.type) {
-      case 'diagnostics':
-        if(visible && reviewDiagnostics){displayDiagnostics=!displayDiagnostics;paint();}
-        break;
       case 'show':
         if (validScore(msg.localCount)) { resize(msg); void read(msg.localCount, false); }
         break;
@@ -510,7 +512,7 @@ wx.onMessage(msg => {
         stop();
         break;
     }
-  } else {
+  } else if ((typeof __RANK_RELEASE__ === 'undefined' || !__RANK_RELEASE__)) {
     // The isolated Stage1 harness still exercises its original protocol.
     if (msg.type === 'hide') stop();
     else if (msg.type === 'size') { resize(msg); paint(); }

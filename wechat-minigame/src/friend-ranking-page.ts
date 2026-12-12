@@ -3,6 +3,7 @@ import {drawRankingEntry,drawRankingPage,rankingHomeEntry,rankingPageLayout} fro
 import {showRankingShare} from './ranking-share';
 import type {Rect,Viewport} from './view-model';
 
+declare const __RANK_RELEASE__:boolean;
 type Host=FriendRankHost&Parameters<typeof showRankingShare>[0];
 type Target='diagnostics'|'open'|'back'|'read'|'share'|'scroll'|'panel';
 const contains=(box:Rect,x:number,y:number)=>x>=box.x&&x<=box.x+box.w&&y>=box.y&&y<=box.y+box.h;
@@ -27,7 +28,7 @@ export class FriendRankingPage {
     this.service.resize(content.w,content.h,dpr);
     try{
       drawRankingPage(ctx,v,{
-        state:this.service.state,diagnostic:this.diagnostic,message:this.shareNotice||(this.service.message.match(/errno=1026|please go to mp/i)?'微信暂未确认本游戏的隐私声明。':this.service.message.match(/errno=|errCode=|:fail/i)?'授权或同步未完成，可稍后重试。':this.service.message),
+        state:this.service.state,diagnostic:this.diagnostic,message:this.shareNotice||(typeof __RANK_RELEASE__!=='undefined'&&__RANK_RELEASE__?'':this.service.message.match(/errno=1026|please go to mp/i)?'微信暂未确认本游戏的隐私声明。':this.service.message.match(/errno=|errCode=|:fail/i)?'授权或同步未完成，可稍后重试。':this.service.message),
         score:this.score(),total:this.total,sharedCanvas:this.service.sharedCanvas,
         canShare:typeof this.host.shareAppMessage==='function',canRetry:this.service.state!=='loading'
       });
@@ -41,7 +42,7 @@ export class FriendRankingPage {
     if(!v)return null;
     if(!this.opened)return contains(rankingHomeEntry(v),x,y)?'open':null;
     const l=rankingPageLayout(v);
-    if(this.diagnostic&&x>=l.back.x+l.back.w&&x<l.retry.x&&y>=l.back.y&&y<l.panel.y)return 'diagnostics';
+    if((typeof __RANK_RELEASE__==='undefined'||!__RANK_RELEASE__)&&this.diagnostic&&x>=l.back.x+l.back.w&&x<l.retry.x&&y>=l.back.y&&y<l.panel.y)return 'diagnostics';
     if(contains(l.back,x,y))return 'back';
     if(contains(l.invite,x,y)&&typeof this.host.shareAppMessage==='function')return 'share';
     if(contains(l.retry,x,y)&&this.service.state!=='loading')return 'read';
@@ -50,7 +51,7 @@ export class FriendRankingPage {
   }
   act(target:string){
     this.shareNotice='';
-    if(target==='diagnostics'&&this.diagnostic){
+    if((typeof __RANK_RELEASE__==='undefined'||!__RANK_RELEASE__)&&target==='diagnostics'&&this.diagnostic){
       this.service.showDomainDiagnostics();
       const data=this.service.diagnosticText();
       const native=this.host as Host&{showModal?:(o:{title:string;content:string;confirmText:string;cancelText:string;success:(r:{confirm:boolean})=>void})=>void;setClipboardData?:(o:{data:string})=>void};

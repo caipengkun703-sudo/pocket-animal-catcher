@@ -6,7 +6,7 @@ import {mkdir,readFile,rename,rm,rmdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {dirname,join,relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {build} from 'vite';
+import {build,transformWithEsbuild} from 'vite';
 import {canonical} from '../packages/analysis/index.mjs';
 import {assertLevel} from '../packages/visible-bonds/protocol.mjs';
 import {verifyProof} from '../packages/operations/model.mjs';
@@ -198,7 +198,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   // This gate can change only in a reviewed source revision after the platform preconditions are met.
   const policy=await readJson(join(project,'ranking-release.json'));
   const reviewAllowed=friendRankingReview&&policy.networkProfile==='networked'&&policy.friendRankingReviewEnabled===true;
-  const releaseAllowed=!testChannels.length&&policy.networkProfile==='networked'&&policy.friendRankingPlatformApproved===true;
+  const releaseAllowed=!testChannels.length&&policy.networkProfile==='networked'&&policy.friendRankingEnabled===true;
   const rankingMode=reviewAllowed?'review':releaseAllowed?'release':'off';
   if(friendRankingEnabled)Object.assign(config,{projectname:'pocket-animal-friend-ranking-probe',description:'口袋动物捕捉 V1.1.0 · 好友关系链技术验证'});
   if(friendRankingReview)Object.assign(config,{projectname:'pocket-animal-friend-ranking-review',description:'口袋动物捕捉 V1.1.0 · 好友榜验收'});
@@ -209,7 +209,7 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   const units = commercial ? await productionAdUnits() : {};
   const compiled = await build({
     resolve:{alias:zooReview?[{find:'../generated/runtime-campaign.json',replacement:join(project,'generated',sampleCatalog)}]:[]},
-    define:{__FRIEND_RANK_MODE__:JSON.stringify(rankingMode),__FRIEND_DATA_APPROVED__:'false',__FRIEND_RANK_PROBE__:JSON.stringify(friendRankingEnabled),__ZOO_STAGE2_REVIEW__:JSON.stringify(zooStage2Review),__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(commercial || process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
+    define:{__RANK_RELEASE__:JSON.stringify(releaseAllowed),__FRIEND_RANK_MODE__:JSON.stringify(rankingMode),__FRIEND_DATA_APPROVED__:'false',__FRIEND_RANK_PROBE__:JSON.stringify(friendRankingEnabled),__ZOO_STAGE2_REVIEW__:JSON.stringify(zooStage2Review),__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(commercial || process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
     build:{target:'es2018',write:false,sourcemap:false,minify:'esbuild',
       commonjsOptions:{include:[/node_modules/,/ranking-open-data[\\/]geometry\.js$/]},
       lib:{entry:join(project,'src/main.ts'),formats:['iife'],name:'AnimalCatcher'},
@@ -234,7 +234,13 @@ export async function buildWechat({prepareOnly=false,devAds=false,clubAudioCheck
   if(rankingMode!=='off'){
     game.openDataContext='ranking-open-data';
     for(const file of ['index.js','geometry.js']){
-      files.set('ranking-open-data/'+file,await readFile(join(project,'ranking-open-data',file)));
+      const source=await readFile(join(project,'ranking-open-data',file),'utf8');
+      const code=releaseAllowed && file==='index.js'
+        ?(await transformWithEsbuild(source,file,{
+          target:'es2018',format:'iife',treeShaking:true,define:{__RANK_RELEASE__:'true'},minify:true,charset:'utf8',sourcemap:false,
+        })).code
+        :source;
+      files.set('ranking-open-data/'+file,Buffer.from(code));
     }
     files.set('assets/social/share-card.jpg',await readFile(join(project,'art/ranking/share-card.jpg')));
   }else{

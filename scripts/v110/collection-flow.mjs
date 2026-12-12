@@ -8,7 +8,7 @@ import {importTypeScript} from '../v0300/difficulty-audit-save.mjs';
 
 const [dir,proofs,destination]=process.argv.slice(2);
 const dist=resolve(dir),out=resolve(destination);
-const report={environment:'Windows Chrome, actual compiled review game.js and open-data files. WeChat SDK and cloud KV are isolated local fixtures, no real account or network.',errors:[],touches:[],steps:{}};
+const report={environment:'Windows Chrome, compiled game.js and open-data files. WeChat SDK and cloud KV are isolated local fixtures, no real account or network.',errors:[],touches:[],steps:{}};
 const levels=JSON.parse(await readFile('wechat-minigame/generated/runtime-campaign.json')).map(openStage);
 const data=JSON.parse(await readFile(proofs)),level=levels[0],proof=data.rows[0];
 assert(level.levelId===proof.levelId&&proof.proofPassed);
@@ -38,7 +38,7 @@ function sdk(initial,domain,geometry){
     write(k,v);
     if(k===MAIN)record('write-save');
   };
-  wx.getAccountInfoSync=()=>({miniProgram:{envVersion:'develop'}});
+  wx.getAccountInfoSync=()=>({miniProgram:{envVersion:'release'}});
   wx.getNetworkType=o=>o.success({networkType:'wifi'});
   wx.getPrivacySetting=o=>o.success({needAuthorization:false});
   wx.getSetting=o=>o.success({authSetting:{'scope.WxFriendInteraction':true}});

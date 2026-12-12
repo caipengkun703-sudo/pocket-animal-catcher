@@ -1,6 +1,8 @@
 import type {RankProbeHost} from './ranking-probe';
 import type {RankingState} from './ranking-view';
 
+declare const __RANK_RELEASE__:boolean;
+const releaseBuild=typeof __RANK_RELEASE__!=='undefined' && __RANK_RELEASE__;
 type Domain=ReturnType<NonNullable<RankProbeHost['getOpenDataContext']>>;
 type StatusChange={isConnected:boolean};
 export interface FriendRankHost extends RankProbeHost {
@@ -61,11 +63,12 @@ export class FriendRanking {
   private busy=false;
   private trace:string[]=[];
   private note(line:string){
-    if(!this.diagnostic)return;
+    if(releaseBuild||!this.diagnostic)return;
     this.trace.push(new Date().toISOString().slice(11,23)+' UTC '+line);
     if(this.trace.length>48)this.trace.shift();
   }
   diagnosticText(){
+    if(releaseBuild)return '';
     const account=this.host.getAccountInfoSync?.()?.miniProgram;
     const info=this.host.getAppBaseInfo?.()??this.host.getSystemInfoSync?.();
     const platform=this.host.getDeviceInfo?.()?.platform??this.host.getSystemInfoSync?.()?.platform;
@@ -74,7 +77,7 @@ export class FriendRanking {
       ...this.trace].filter(Boolean).join('\n');
   }
   showDomainDiagnostics(){
-    if(this.needsSharedCanvasFrames&&this.diagnostic)this.emit('diagnostics');
+    if(!releaseBuild&&this.needsSharedCanvasFrames&&this.diagnostic)this.emit('diagnostics');
   }
   private requestedHere=false;
   private lastRefresh=-Infinity;
@@ -88,7 +91,9 @@ export class FriendRanking {
   get sharedCanvas(){return this.state==='shared'?this.context?.canvas:undefined;}
   get needsSharedCanvasFrames(){return this.opened&&this.foreground&&!!this.sharedCanvas;}
   private renderState(state:RankingState,text=''){
-    this.state=state;this.message=text;
+    this.state=state;
+    // Production uses localized status text. Native errors can contain raw SDK details.
+    this.message=releaseBuild?'':text;
     if(this.opened&&this.foreground)this.invalidate();
   }
   private saveDesired(){
@@ -107,7 +112,7 @@ export class FriendRanking {
     else if(this.opened)this.renderState('idle');
   };
   private emit(type:string,values:object={}){
-    this.context?.postMessage({channel:'friend-ranking-v1',type,...(this.diagnostic&&(type==='show'||type==='sync')?{reviewDiagnostics:true}:{}),...values});
+    this.context?.postMessage({channel:'friend-ranking-v1',type,...(!releaseBuild&&this.diagnostic&&(type==='show'||type==='sync')?{reviewDiagnostics:true}:{}),...values});
   }
   private disconnect(){
     ++this.serial;this.busy=false;this.lastScore=undefined;this.frameKey='';
@@ -173,14 +178,15 @@ export class FriendRanking {
     const live=()=>ticket===this.serial&&this.foreground&&(this.opted||this.opened);
     if(this.opened)this.renderState('loading');
     const host=this.host;
-    this.note(prompt?'主动参与或重试':'被动复核');
+    if(!releaseBuild)this.note(prompt?'主动参与或重试':'被动复核');
     const checked=async <T>(method:string,run:(o:{success:(r:T)=>void;fail:(e:unknown)=>void})=>void)=>{
-      this.note(method+(method==='authorize'?' '+SCOPE:'')+' 调用');
+      if(!releaseBuild)this.note(method+(method==='authorize'?' '+SCOPE:'')+' 调用');
       const value=await api<T>(method,run);
+      if(releaseBuild)return value;
       const status=value as {needAuthorization?:boolean;authSetting?:Record<string,boolean>};
       const detail=method==='getPrivacySetting'?' needAuthorization='+status.needAuthorization:
         method==='getSetting'?' '+SCOPE+'='+String(status.authSetting?.[SCOPE]):'';
-      this.note(method+' success'+detail);
+      if(!releaseBuild)this.note(method+' success'+detail);
       return value;
     };
     try{
@@ -226,12 +232,12 @@ export class FriendRanking {
       }else if(this.lastScore!==count){
         this.emit('sync',{localCount:count,requestId});
       }
-      this.note('已下发本机收藏 '+count+'；托管读写回调见开放域诊断');
+      if(!releaseBuild)this.note('已下发本机收藏 '+count+'；托管读写回调见开放域诊断');
       this.lastScore=count;
     }catch(error){
       if(!live())return;
       const e=error instanceof RankingError?error:failure('好友排行榜',error);
-      this.note(e.message+'；本次未下发成绩');
+      if(!releaseBuild)this.note(e.message+'；本次未下发成绩');
       this.disconnect();this.renderState(e.state,e.message);
     }finally{
       if(ticket===this.serial)this.busy=false;

@@ -32,12 +32,20 @@ assert.deepEqual(await read('assets/ui/game-club-home.png'),await readFile(new U
 const textures=await rc2Textures();
 for(const [path,data] of textures)assert.deepEqual(await read(path),data);
 const physical=p=>convertedGallery[p]?convertedGallery[p].output+".bin":p;
-const expected=[...textures.keys(),'game.js','game.json','project.config.json','assets/ui/game-club-home.png',...[...images.keys()].map(physical),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
+const social=['ranking-open-data/index.js','ranking-open-data/geometry.js','assets/social/share-card.jpg'];
+assert.equal(game.openDataContext,'ranking-open-data');
+assert.deepEqual(await read(social[2]),await readFile(new URL('./art/ranking/share-card.jpg',import.meta.url)));
+const domain=(await read(social[0])).toString('utf8');
+for (const api of ['getUserCloudStorage','setUserCloudStorage','getFriendCloudStorage','getSharedCanvas']) assert.ok(domain.includes(api));
+assert.doesNotMatch(domain,/reviewDiagnostics|尚无开放域调用|\.type===["']read["']|postMessage\(/);
+const expected=[...social,...textures.keys(),'game.js','game.json','project.config.json','assets/ui/game-club-home.png',...[...images.keys()].map(physical),...music.keys(),...packages.map(n=>n+'/game.js')].sort();
 assert.deepEqual(actual,expected,'构建目录必须只含已登记的玩家文件');
 const script=(await read('game.js')).toString('utf8');
 assert.doesNotMatch(script,/\b(?:validateSolution|solveLevel|referenceSolution)\s*:\s*(?:function|[a-zA-Z_$][\w$]*[,}])/);
 assert.doesNotMatch(script,/\bwx\.(?:request|connectSocket|uploadFile|downloadFile)\s*\(/);
 assert.doesNotMatch(script,/跳过教学|重新体验教学|animal-catcher-tutorial-v1|T05 绑定/,'正式小游戏不得载入历史教学');
+for (const feature of ['scope.WxFriendInteraction','getOpenDataContext','shareAppMessage','getPrivacySetting','requirePrivacyAuthorize']) assert.ok(script.includes(feature));
+assert.doesNotMatch(script,/RANK-1026|查看诊断|排行榜诊断|reviewDiagnostics|getFriendCloudStorage|setUserCloudStorage|please go to mp/);
 const productionUnits = await productionAdUnits();
 for (const id of new Set(Object.values(productionUnits))) assert.ok(script.includes(id),'正式包缺少配置的激励视频广告位');
 assert.ok(script.includes('createRewardedVideoAd'));
@@ -69,7 +77,7 @@ const report={
   audioMedia:Object.fromEntries([...music].map(([path,b])=>[path,b.length])),
   audioNote:'The original web MP3 is shared by home and battle; 17 local sound clips render all 13 web cues, including tone variants.',
   subpackages:Object.fromEntries([...groups].filter(([name])=>name!=='main')),
-  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-07',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
+  limits:{source:'https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html',retrieved:'2026-12-12',mainMiB:4,totalMiB:30,ordinarySubpackageLimit:null,independentMiB:4},
   levels:entries.map(({levelId,animalId,version,level,sortOrder,fingerprint})=>({order:sortOrder??level.order,levelId,animalId,version,fingerprint}))
 };
 console.log(JSON.stringify(report,null,2));

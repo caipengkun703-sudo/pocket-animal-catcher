@@ -66,6 +66,7 @@ def main():
     ap = argparse.ArgumentParser()
     for name in ('baseline', 'runtime_hashes', 'proofs', 'output'):
         ap.add_argument(name, type=Path)
+    ap.add_argument('--release', action='store_true')
     args = ap.parse_args()
     baseline, hashes, proof = map(read, (args.baseline, args.runtime_hashes, args.proofs))
     runtime = Path('wechat-minigame')
@@ -84,8 +85,9 @@ def main():
         assert sha(Path(f)) == digest, f
     assert read(runtime / 'ad-units.production.json') == baseline['awards']
     data = {}
-    for mode, name in [('default', 'dist'), ('review', 'dist-friend-ranking-review')]:
-        files, record = check_build(runtime / name, baseline, review=(mode == 'review'))
+    builds = [('release', 'dist')] if args.release else [('default', 'dist'), ('review', 'dist-friend-ranking-review')]
+    for mode, name in builds:
+        files, record = check_build(runtime / name, baseline, review=(mode in ('review', 'release')))
         for f, digest in hashes.items():
             if f not in ('game.json', 'game.js', 'project.config.json'):
                 assert files.get(f) == digest, (mode, f)

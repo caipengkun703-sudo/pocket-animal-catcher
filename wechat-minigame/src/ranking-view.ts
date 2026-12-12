@@ -6,6 +6,7 @@ import {circle,label,line,plate,roundPath,type Ctx} from './paint';
 import {surface,vertical,webButton} from './web-paint';
 import type {Rect,Viewport} from './view-model';
 
+declare const __RANK_RELEASE__:boolean;
 export type RankingState='idle'|'loading'|'shared'|'denied'|'network'|'unavailable'|'error';
 export interface RankingViewState {
   diagnostic?:boolean;state:RankingState;message?:string;score:number;total:number;
@@ -90,8 +91,8 @@ export function drawRankingPage(c:Ctx,v:Viewport,data:RankingViewState){
   try{
     c.fillStyle=vertical(c,0,v.height,'#a3ddef','#eff9e9');c.fillRect(0,0,v.width,v.height);
     webButton(c,back,'返回','#fff8e9','#43677a',14,'#78a3af',2,11,'#a8bfb6');
-    label(c,'好友排行榜',panel.x+panel.w/2,back.y+(data.diagnostic?12:18),Math.min(24,panel.w*.066),ink,800,'center');
-    if(data.diagnostic)label(c,'查看诊断',panel.x+panel.w/2,back.y+32,12,green,500,'center');
+    label(c,'好友排行榜',panel.x+panel.w/2,back.y+((typeof __RANK_RELEASE__==='undefined'||!__RANK_RELEASE__)&&data.diagnostic?12:18),Math.min(24,panel.w*.066),ink,800,'center');
+    if((typeof __RANK_RELEASE__==='undefined'||!__RANK_RELEASE__)&&data.diagnostic)label(c,'查看诊断',panel.x+panel.w/2,back.y+32,12,green,500,'center');
     if(data.canRetry){
       const retryLabel=data.state==='idle'?'参与上榜':data.state==='shared'?'刷新':'重试';
       webButton(c,retry,retryLabel,data.state==='idle'?'#ffd775':'#fff8e9',ink,14,'#8ea792',2,11,'#b0b99f');
