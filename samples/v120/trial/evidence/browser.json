@@ -1,0 +1,994 @@
+{
+  "runtime": "Chrome headless, local file, offline. Windows browser mobile viewport simulation only. No phone or WeChat runtime.",
+  "browser": "158.0.8127.108",
+  "os": "win32 x64",
+  "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+  "hash": "66b84f697148a6179da7c3ce573f66f4cc89d37c37d539d47e52bb416994b4b5",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 2,
+  "procedure": "Only public column button clicks from official proof, at least 105ms between legal inputs; physical five-slot gate honored, no timer acceleration. Simulated phone geometry. Time from first pick through the last departure. No human timing claims.",
+  "performance": "Average rAF cadence during the replay, animation-only requestAnimationFrame intervals and synchronous game paint submissions. Air counts refer to different simultaneously flying ball targets. JS heap from Chrome DevTools Performance, forced GC before and after; excludes native/GPU allocations.",
+  "mobileWechat": "待 iOS / Android 真机确认",
+  "samples": {
+    "S01": {
+      "runtime": "Chrome headless, local file, offline. Windows browser mobile viewport simulation only. No phone or WeChat runtime.",
+      "browser": "158.0.8127.108",
+      "os": "win32 x64",
+      "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+      "hash": "ed43a8e4c6a6c17b331e4fc87db9d8a40d2868afcc28b172caaa5ecb2c0d57cd",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "procedure": "Only public column button clicks from official proof, at least 105ms between legal inputs; physical five-slot gate honored, no timer acceleration. Simulated phone geometry. Time from first pick through the last departure. No human timing claims.",
+      "performance": "Average rAF cadence during the replay, animation-only requestAnimationFrame intervals and synchronous game paint submissions. Air counts refer to different simultaneously flying ball targets. JS heap from Chrome DevTools Performance, forced GC before and after; excludes native/GPU allocations.",
+      "mobileWechat": "待 iOS / Android 真机确认",
+      "fingerprint": "b893052db952c59e1bdfc147768880001dfefc69096281f54383b8db4e872a06",
+      "identitySha256": "23b043094708031f90dae75a17495ba2d203fdf24c19dbf123020bccfeec8433",
+      "geometry": {
+        "w": 356,
+        "h": 626,
+        "dpr": 2,
+        "board": {
+          "x": 20.5,
+          "y": 89,
+          "w": 315,
+          "h": 198
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 9
+      },
+      "pixels": 466,
+      "ballCount": 41,
+      "solverMs": 32.307500000000005,
+      "initMs": [
+        0.3,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.3
+      ],
+      "initMedianMs": 0.4,
+      "outcome": "win",
+      "steps": 41,
+      "left": 0,
+      "percent": "100%",
+      "elapsedMs": 35411,
+      "rafIntervals": 5067,
+      "rafHz": 143.07,
+      "activeRafCount": 5051,
+      "activeP95Ms": 7,
+      "submittedPaintP95Ms": 0.5,
+      "parallelRafCount": 1815,
+      "parallelP95Ms": 7,
+      "maxSimultaneousTargets": 4,
+      "parallelPaintCount": 1830,
+      "framesWithFullSlots": 4819,
+      "peakPageHeapApprox": 8415091,
+      "jsHeap": {
+        "before": 4044440,
+        "settled": 5892116,
+        "collected": 3840940,
+        "delta": -203500
+      },
+      "checkedAgainstProof": true,
+      "measuredBeforeFinalBundle": true
+    },
+    "S02": {
+      "runtime": "Chrome headless, local file, offline. Windows browser mobile viewport simulation only. No phone or WeChat runtime.",
+      "browser": "158.0.8127.108",
+      "os": "win32 x64",
+      "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+      "hash": "ed43a8e4c6a6c17b331e4fc87db9d8a40d2868afcc28b172caaa5ecb2c0d57cd",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "procedure": "Only public column button clicks from official proof, at least 105ms between legal inputs; physical five-slot gate honored, no timer acceleration. Simulated phone geometry. Time from first pick through the last departure. No human timing claims.",
+      "performance": "Average rAF cadence during the replay, animation-only requestAnimationFrame intervals and synchronous game paint submissions. Air counts refer to different simultaneously flying ball targets. JS heap from Chrome DevTools Performance, forced GC before and after; excludes native/GPU allocations.",
+      "mobileWechat": "待 iOS / Android 真机确认",
+      "fingerprint": "c91c60647bc174de68a2c62e4d6c042c2ff879105ffcac4a0e1d176ae0ed5427",
+      "identitySha256": "05dc593e59fa58c40a88f37079614e8638d4a972a87f802e0d18c2cea3d9f843",
+      "geometry": {
+        "w": 356,
+        "h": 626,
+        "dpr": 2,
+        "board": {
+          "x": 15.5,
+          "y": 41,
+          "w": 325.5,
+          "h": 294
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 10.5
+      },
+      "pixels": 557,
+      "ballCount": 49,
+      "solverMs": 19.094700000000003,
+      "initMs": [
+        0.3,
+        0.2,
+        0.3,
+        0.4,
+        0.3,
+        0.2,
+        0.4
+      ],
+      "initMedianMs": 0.3,
+      "outcome": "win",
+      "steps": 48,
+      "left": 0,
+      "percent": "100%",
+      "elapsedMs": 38325,
+      "rafIntervals": 5518,
+      "rafHz": 143.98,
+      "activeRafCount": 5500,
+      "activeP95Ms": 7,
+      "submittedPaintP95Ms": 0.3,
+      "parallelRafCount": 1923,
+      "parallelP95Ms": 7,
+      "maxSimultaneousTargets": 5,
+      "parallelPaintCount": 1946,
+      "framesWithFullSlots": 5242,
+      "peakPageHeapApprox": 8632089,
+      "jsHeap": {
+        "before": 3817720,
+        "settled": 6196916,
+        "collected": 3534036,
+        "delta": -283684
+      },
+      "checkedAgainstProof": true,
+      "measuredBeforeFinalBundle": true
+    },
+    "S03": {
+      "runtime": "Chrome headless, local file, offline. Windows browser mobile viewport simulation only. No phone or WeChat runtime.",
+      "browser": "158.0.8127.108",
+      "os": "win32 x64",
+      "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+      "hash": "74c71d065da69fb54118ed7f3c0420ab9f3904e12939616e53516703f5b9dd73",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "procedure": "Only public column button clicks from official proof, at least 105ms between legal inputs; physical five-slot gate honored, no timer acceleration. Simulated phone geometry. Time from first pick through the last departure. No human timing claims.",
+      "performance": "Average rAF cadence during the replay, animation-only requestAnimationFrame intervals and synchronous game paint submissions. Air counts refer to different simultaneously flying ball targets. JS heap from Chrome DevTools Performance, forced GC before and after; excludes native/GPU allocations.",
+      "mobileWechat": "待 iOS / Android 真机确认",
+      "fingerprint": "b19a69b1ea332802a65ed5e759c4c964bc4334d3fe110009b8d3e981a538ef16",
+      "identitySha256": "74c71d065da69fb54118ed7f3c0420ab9f3904e12939616e53516703f5b9dd73",
+      "geometry": {
+        "w": 356,
+        "h": 626,
+        "dpr": 2,
+        "board": {
+          "x": 20.5,
+          "y": 100.5,
+          "w": 315,
+          "h": 175
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 7
+      },
+      "pixels": 684,
+      "ballCount": 60,
+      "solverMs": 34.94500000000001,
+      "initMs": [
+        0.7,
+        0.8,
+        0.6,
+        0.4,
+        0.6,
+        0.6,
+        0.5
+      ],
+      "initMedianMs": 0.6,
+      "outcome": "win",
+      "steps": 58,
+      "left": 0,
+      "percent": "100%",
+      "elapsedMs": 56427,
+      "rafIntervals": 8097,
+      "rafHz": 143.48,
+      "activeRafCount": 8067,
+      "activeP95Ms": 7,
+      "submittedPaintP95Ms": 0.4,
+      "parallelRafCount": 1925,
+      "parallelP95Ms": 7,
+      "maxSimultaneousTargets": 4,
+      "parallelPaintCount": 1941,
+      "framesWithFullSlots": 7655,
+      "peakPageHeapApprox": 8674466,
+      "jsHeap": {
+        "before": 3507612,
+        "settled": 3591560,
+        "collected": 3470696,
+        "delta": -36916
+      },
+      "checkedAgainstProof": true,
+      "measuredBeforeFinalBundle": true
+    },
+    "S04": {
+      "fingerprint": "2cf66a4fe8df66dea841dd49bfa86a5e245a3fe8fabd7f2146c2173d658135c3",
+      "identitySha256": "b45fd8d584ae0d4d31516dadf922f2d16979a0206a7282f9683f8f86c397d3d6",
+      "geometry": {
+        "w": 356,
+        "h": 626,
+        "dpr": 2,
+        "board": {
+          "x": 12.5,
+          "y": 26.5,
+          "w": 331.5,
+          "h": 323
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 8.5
+      },
+      "pixels": 828,
+      "ballCount": 72,
+      "solverMs": 54.5934,
+      "initMs": [
+        0.5,
+        0.5,
+        0.6,
+        0.5,
+        0.4,
+        0.4,
+        0.7
+      ],
+      "initMedianMs": 0.5,
+      "outcome": "win",
+      "steps": 69,
+      "left": 0,
+      "percent": "100%",
+      "elapsedMs": 57048,
+      "rafIntervals": 8195,
+      "rafHz": 143.64,
+      "activeRafCount": 8166,
+      "activeP95Ms": 7,
+      "submittedPaintP95Ms": 0.3,
+      "parallelRafCount": 2932,
+      "parallelP95Ms": 7,
+      "maxSimultaneousTargets": 5,
+      "parallelPaintCount": 2961,
+      "framesWithFullSlots": 7543,
+      "peakPageHeapApprox": 11530367,
+      "jsHeap": {
+        "before": 5612552,
+        "settled": 11802276,
+        "collected": 5511780,
+        "delta": -100772
+      },
+      "checkedAgainstProof": true
+    },
+    "S05": {
+      "fingerprint": "232d685128d4ed92b7dd46df4654830d48dd32d04fbe503d056900a1909ea4e3",
+      "identitySha256": "434a561a6cbf4936c8700001ebe8514513314606c915b61914512f76bbac2dfc",
+      "geometry": {
+        "w": 356,
+        "h": 626,
+        "dpr": 2,
+        "board": {
+          "x": 22,
+          "y": 83,
+          "w": 312,
+          "h": 210
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 6
+      },
+      "pixels": 976,
+      "ballCount": 84,
+      "solverMs": 39.203100000000006,
+      "initMs": [
+        0.4,
+        0.4,
+        0.4,
+        0.5,
+        0.4,
+        0.3,
+        0.5
+      ],
+      "initMedianMs": 0.4,
+      "outcome": "win",
+      "steps": 80,
+      "left": 0,
+      "percent": "100%",
+      "elapsedMs": 59277,
+      "rafIntervals": 8535,
+      "rafHz": 143.98,
+      "activeRafCount": 8509,
+      "activeP95Ms": 7,
+      "submittedPaintP95Ms": 0.3,
+      "parallelRafCount": 3751,
+      "parallelP95Ms": 7,
+      "maxSimultaneousTargets": 5,
+      "parallelPaintCount": 3790,
+      "framesWithFullSlots": 7968,
+      "peakPageHeapApprox": 12771324,
+      "jsHeap": {
+        "before": 5485728,
+        "settled": 9816144,
+        "collected": 5183712,
+        "delta": -302016
+      },
+      "checkedAgainstProof": true
+    }
+  },
+  "ui": [
+    {
+      "width": 360,
+      "height": 640,
+      "id": "S01",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 326,
+        "h": 440,
+        "dpr": 1,
+        "board": {
+          "x": 23,
+          "y": 36,
+          "w": 280,
+          "h": 176
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 8
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "id": "S02",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 326,
+        "h": 440,
+        "dpr": 1,
+        "board": {
+          "x": 39,
+          "y": 12,
+          "w": 248,
+          "h": 224
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 8
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "id": "S03",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 326,
+        "h": 440,
+        "dpr": 1,
+        "board": {
+          "x": 28,
+          "y": 49,
+          "w": 270,
+          "h": 150
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 6
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "id": "S04",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 326,
+        "h": 440,
+        "dpr": 1,
+        "board": {
+          "x": 66,
+          "y": 29,
+          "w": 195,
+          "h": 190
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 5
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "id": "S05",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 326,
+        "h": 440,
+        "dpr": 1,
+        "board": {
+          "x": 33,
+          "y": 37,
+          "w": 260,
+          "h": 175
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 5
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "id": "S01",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 341,
+        "h": 465,
+        "dpr": 1,
+        "board": {
+          "x": 13,
+          "y": 33,
+          "w": 315,
+          "h": 198
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 9
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "id": "S02",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 341,
+        "h": 465,
+        "dpr": 1,
+        "board": {
+          "x": 47,
+          "y": 20,
+          "w": 248,
+          "h": 224
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 8
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "id": "S03",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 341,
+        "h": 465,
+        "dpr": 1,
+        "board": {
+          "x": 13,
+          "y": 45,
+          "w": 315,
+          "h": 175
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 7
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "id": "S04",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 341,
+        "h": 465,
+        "dpr": 1,
+        "board": {
+          "x": 54,
+          "y": 18,
+          "w": 234,
+          "h": 228
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 6
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "id": "S05",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 341,
+        "h": 465,
+        "dpr": 1,
+        "board": {
+          "x": 15,
+          "y": 27,
+          "w": 312,
+          "h": 210
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 6
+      }
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "id": "S01",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 359,
+        "h": 633,
+        "dpr": 1,
+        "board": {
+          "x": 22,
+          "y": 91,
+          "w": 315,
+          "h": 198
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 9
+      }
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "id": "S02",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 359,
+        "h": 633,
+        "dpr": 1,
+        "board": {
+          "x": 25,
+          "y": 50,
+          "w": 310,
+          "h": 280
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 10
+      }
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "id": "S03",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 359,
+        "h": 633,
+        "dpr": 1,
+        "board": {
+          "x": 22,
+          "y": 103,
+          "w": 315,
+          "h": 175
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 7
+      }
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "id": "S04",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 359,
+        "h": 633,
+        "dpr": 1,
+        "board": {
+          "x": 24,
+          "y": 38,
+          "w": 312,
+          "h": 304
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 8
+      }
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "id": "S05",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 359,
+        "h": 633,
+        "dpr": 1,
+        "board": {
+          "x": 24,
+          "y": 85,
+          "w": 312,
+          "h": 210
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 6
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "S01",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 396,
+        "h": 708,
+        "dpr": 1,
+        "board": {
+          "x": 23,
+          "y": 106,
+          "w": 350,
+          "h": 220
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 10
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "S02",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 396,
+        "h": 708,
+        "dpr": 1,
+        "board": {
+          "x": 12,
+          "y": 48,
+          "w": 372,
+          "h": 336
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 12
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "S03",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 396,
+        "h": 708,
+        "dpr": 1,
+        "board": {
+          "x": 18,
+          "y": 116,
+          "w": 360,
+          "h": 200
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 8
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "S04",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 396,
+        "h": 708,
+        "dpr": 1,
+        "board": {
+          "x": 23,
+          "y": 45,
+          "w": 351,
+          "h": 342
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 9
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "S05",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 396,
+        "h": 708,
+        "dpr": 1,
+        "board": {
+          "x": 16,
+          "y": 94,
+          "w": 364,
+          "h": 245
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 7
+      }
+    },
+    {
+      "width": 820,
+      "height": 900,
+      "id": "S01",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 669,
+        "dpr": 1,
+        "board": {
+          "x": 12,
+          "y": 65,
+          "w": 420,
+          "h": 264
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 12
+      }
+    },
+    {
+      "width": 820,
+      "height": 900,
+      "id": "S02",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 669,
+        "dpr": 1,
+        "board": {
+          "x": 21,
+          "y": 15,
+          "w": 403,
+          "h": 364
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 13
+      }
+    },
+    {
+      "width": 820,
+      "height": 900,
+      "id": "S03",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 669,
+        "dpr": 1,
+        "board": {
+          "x": 20,
+          "y": 85,
+          "w": 405,
+          "h": 225
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 9
+      }
+    },
+    {
+      "width": 820,
+      "height": 900,
+      "id": "S04",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 669,
+        "dpr": 1,
+        "board": {
+          "x": 47,
+          "y": 26,
+          "w": 351,
+          "h": 342
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 9
+      }
+    },
+    {
+      "width": 820,
+      "height": 900,
+      "id": "S05",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 669,
+        "dpr": 1,
+        "board": {
+          "x": 14,
+          "y": 57,
+          "w": 416,
+          "h": 280
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 8
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "S01",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 550,
+        "dpr": 1,
+        "board": {
+          "x": 12,
+          "y": 27,
+          "w": 420,
+          "h": 264
+        },
+        "width": 35,
+        "height": 22,
+        "unit": 12
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "S02",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 550,
+        "dpr": 1,
+        "board": {
+          "x": 67,
+          "y": 19,
+          "w": 310,
+          "h": 280
+        },
+        "width": 31,
+        "height": 28,
+        "unit": 10
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "S03",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 550,
+        "dpr": 1,
+        "board": {
+          "x": 20,
+          "y": 46,
+          "w": 405,
+          "h": 225
+        },
+        "width": 45,
+        "height": 25,
+        "unit": 9
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "S04",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 550,
+        "dpr": 1,
+        "board": {
+          "x": 86,
+          "y": 26,
+          "w": 273,
+          "h": 266
+        },
+        "width": 39,
+        "height": 38,
+        "unit": 7
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "id": "S05",
+      "bodyFits": true,
+      "headerClear": true,
+      "canvasVisible": true,
+      "art": {
+        "w": 444,
+        "h": 550,
+        "dpr": 1,
+        "board": {
+          "x": 14,
+          "y": 19,
+          "w": 416,
+          "h": 280
+        },
+        "width": 52,
+        "height": 35,
+        "unit": 8
+      }
+    }
+  ],
+  "calls": [],
+  "errors": [],
+  "passed": true
+}

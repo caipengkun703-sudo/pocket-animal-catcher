@@ -1,0 +1,170 @@
+// Run after a queue is selected, e.g. node samples/v120/analysis/verify.mjs S01 0 0.
+// A and B are independent of queue search; each group executes 1000 runs per policy.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {writeFileSync} from 'node:fs';
+import {base,parse,save,folder} from './search.mjs';
+import {canActivateDiagonal} from '../../../packages/visible-bonds/index.mjs';
+import {assertLevel} from '../../../packages/visible-bonds/protocol.mjs';
+import {context,replayPath,simulateTrial,transition,STRATEGIES,analyzeLevel} from '../../../packages/analysis/index.mjs';
+import {importAsDraft,pixelStats,queueNeedsUpdate} from '../../../packages/editor-model/index.js';
+import {createProof,verifyProof} from '../../../packages/operations/model.mjs';
+import {scoreV2} from '../../../packages/difficulty-v2/score.mjs';
+import {simulateLookahead} from '../../../packages/difficulty-v2/metrics.mjs';
+import {acyclic,pathMetrics,reference} from '../../../scripts/v0300/stage2-levels-common.mjs';
+
+// The native lookahead API emits only two witness paths. For telemetry only,
+// add a passive observer at its per-trial reporting site in a private module
+// instance. No change to rank, state, horizon, RNG, solver or score functions.
+async function tracedMetrics(id){
+ const src=readFileSync('packages/difficulty-v2/metrics.mjs','utf8');
+ const site='policiesSeen.add(path);';assert.equal(src.split(site).length,2);
+ // Hold a larger local memo table on the three big grids. Only retention
+ // is different; confirm agreement with the original API on an audit prefix.
+ const source=id<'S03'?src:src.replace('grouped, 1800','grouped, 12000').replace('best, 32000','best, 108000');
+ const code=source.replace("'../analysis/index.mjs'","'"+new URL('../../../packages/analysis/index.mjs',import.meta.url).href+"'")
+   .replace(site,site+' optionsObserver.push(path);')+'\nexport const optionsObserver=[];\n';
+ return import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+}
+function bonds(level,frames){
+ const activations=[],selected=[],seen=new Set();
+ const ctx=context(level);
+ for(const {step,state:qState,selected:balls,column} of frames){
+   const pos=new Map(qState.q.flatMap((q,column)=>q.map((b,row)=>[b.id,{column,row,b}])));
+   for(const [id,a] of pos){
+     if(!a.b.bond || a.b.bond<id||seen.has(id))continue;
+     const b=pos.get(a.b.bond);assert.equal(b.b.bond,id);
+     assert(canActivateDiagonal(a,b));
+     seen.add(id);activations.push({step,ids:[id,b.b.id],positions:[[a.column,a.row],[b.column,b.row]]});
+   }
+   if(balls.length===2){
+     const old=frames[step-1].state;assert(old.ss.length<=3);
+     const cols=ctx.rules.topPairColumns(old,column,5);assert.equal(cols.length,2);
+     for(const c of cols)assert.equal(ctx.rules.topPairColumns({...old,ss:[...Array(4)].map(()=>({c:0,n:1}))},c,5),null);
+     selected.push({step,columns:cols,ids:balls.map(b=>b.id),freeBefore:5-old.ss.length});
+   }
+ }
+ assert.equal(activations.length,level.queue.flat().filter(b=>b.bond).length/2);
+ assert.equal(selected.length,activations.length);
+ return {activations,selected};
+}
+function traversal(level){
+ const ctx=context(level),cache=new WeakMap();
+ const step=(ctx,state,column)=>{
+  let children=cache.get(state);if(!children)cache.set(state,children=[]);
+  return children[column]??=transition(ctx,state,column);
+ };
+ return {ctx,initial:ctx.initial,step};
+}
+function inspect(trace,path){
+ let state=trace.initial,pressure=0,status='play',remaining=trace.ctx.total,pairs=0;
+ for(const col of path){
+   assert.equal(status,'play');
+   const next=trace.step(trace.ctx,state,Number(col));
+   status=next.status;state=next.state;
+   pressure+=state.ss.length;
+   pairs+=Number(next.selected.length===2);
+   remaining-=next.removed;
+ }
+ assert.notEqual(status,'play');
+ assert.equal(remaining,state.a.reduce((s,c)=>s+(c>=0),0));
+ const failure=status==='win'?'none':state.ss.length===5?'full':state.ss.length===4?'pairNeedsTwoSlots':'noLegalMove';
+ return {path,steps:path.length,pressure,pairs,remaining,failure};
+}
+function summarize(strategy,rows){
+ const totals={runs:rows.length,wins:0,steps:0,remaining:0,pressure:0,pairs:0,full:0,pairNeedsTwoSlots:0,noLegalMove:0};
+ for(const row of rows){
+   totals[row.failure==='none'?'wins':row.failure]++;
+   for(const f of ['steps','remaining','pressure','pairs'])totals[f]+=row[f];
+ }
+ const {runs,wins,steps,remaining,pressure,pairs,full,pairNeedsTwoSlots,noLegalMove}=totals;
+ return {strategy,runs,wins,winRate:wins/runs,averageSteps:steps/runs,averageRemaining:remaining/runs,
+   averagePressure:pressure/(5*steps),averagePairs:pairs/runs,failures:{full,pairNeedsTwoSlots,noLegalMove},totals};
+}
+function simulate(level,proof,analysis,group,seed,traced){
+ const start=performance.now(),runs=1000;
+ const traces=[],policies=[];
+ for(const [k,strategy] of STRATEGIES.entries()){
+   let tree=traversal(level);
+   const rows=[];
+   for(let t=0;t<runs;t++){
+    if(t%100===0)tree=traversal(level);
+    const trialSeed=(seed+Math.imul(t+1,2654435761)+Math.imul(k+1,2246822519))>>>0;
+    const trial=simulateTrial(tree.ctx,strategy,trialSeed,undefined,tree);
+    const row=inspect(tree,trial.path.join(''));
+    assert.equal(trial.status,row.failure==='none'?'win':'lose');
+    rows.push({...row,seed:trialSeed});
+   }
+   traces.push(rows);policies.push(summarize(strategy,rows));
+ }
+ const {optionsObserver,measureEvidence}=traced;
+ optionsObserver.length=0;
+ const original=simulateLookahead(level,{seed,runs:16,depth:3});
+ const probe=traced.simulateLookahead(level,{seed,runs:16,depth:3});
+ for(const key of Object.keys(original))if(!['cacheHits','simulatedEdges'].includes(key))assert.deepEqual(original[key],probe[key]);
+ optionsObserver.length=0;
+ const evidence=measureEvidence(level,proof,analysis,policies.slice(),{seed,runs,depth:3});
+ assert.equal(optionsObserver.length,runs);
+ let tree=traversal(level);
+ const rows=optionsObserver.map((path,t)=>{
+   if(t%100===0)tree=traversal(level);
+   return {...inspect(tree,path),seed:(seed+Math.imul(t+1,2654435761))>>>0};
+ });
+ traces.push(rows);
+ const lookahead=summarize('lookahead',rows);
+ assert.equal(lookahead.wins,evidence.lookahead.wins);
+ assert.equal(lookahead.averageSteps,evidence.lookahead.meanSteps);
+ assert(Math.abs(lookahead.averageRemaining/tree.ctx.total+evidence.lookahead.meanProgress-1)<1e-8);
+ policies.push(lookahead);
+ const result={id:level.id,fingerprint:proof.fingerprint,group,seed,policies,scoreV2:scoreV2(evidence),evidence,
+   elapsedSeconds:(performance.now()-start)/1000,trialLog:level.id+'-'+group+'.json.gz'};
+ const raw=gzipSync(JSON.stringify({id:level.id,fingerprint:proof.fingerprint,group,seed,strategies:[...STRATEGIES,'lookahead'],traces}));
+ writeFileSync(folder+'/analysis/'+result.trialLog,raw);
+ result.traceSha256=createHash('sha256').update(raw).digest('hex');
+ save('analysis/'+level.id+'-'+group,result);
+ console.log(level.id,group,policies.map(p=>p.wins),result.scoreV2.value,result.elapsedSeconds);
+ return {result,traces};
+}
+async function verify(id,offset,index){
+ const selected=parse('analysis/'+id+'-candidates-'+offset),choice=selected.results[index];
+ const {level,j,target}=base(id);
+ level.queue=choice.queue;assertLevel(level);assert(acyclic(level.queue));
+ const metrics=pixelStats(level);assert(metrics.balanced);
+ const draft=importAsDraft(level,Array.from({length:125},(_,i)=>i+1));
+ assert(!queueNeedsUpdate(draft));assert.deepEqual(draft.level.queue,level.queue);assert.deepEqual(draft.level.board,level.board);
+ const ctx=context(level),start=performance.now(),solution=ctx.rules.solveLevel(ctx.initial,{total:ctx.total,budget:50000,capacity:5}),solverMs=performance.now()-start;
+ assert(solution.verified);assert.deepEqual(solution.path,choice.path);
+ const proof=await createProof(level,solution.path);
+ assert(await verifyProof({level,proof}));
+ const {frames}=replayPath(level,proof.path);
+ const trace=bonds(level,frames);
+ assert.equal(frames.at(-1).remainingPixels,0);assert.equal(frames.at(-1).status,'win');
+ assert(frames.every(f=>f.pressure.allocationOccupancy<=5));
+ let analysis;
+ for(const branchBudget of [1000,5000,50000]){
+   analysis=await analyzeLevel(level,{branchBudget,totalBudget:2000000,runs:10,seed:20261214},{path:proof.path});
+   if(analysis.branches.coverage===1)break;
+ }
+ const m=pathMetrics(analysis,frames);
+ const stats={id,name:level.name,target,score:analysis.score.value,fingerprint:proof.fingerprint,steps:m.steps,peak:analysis.pressure.allocationPeak,
+   balls:metrics.balls,pairs:m.pairedSteps,uniqueCount:m.uniqueCount,uniqueRatio:m.uniqueRatio,highRatio:m.fourSteps/m.steps,solverMs,
+   solverBudget:50000,visited:solution.visits,solverStatus:solution.status,pixels:metrics.total,colors:metrics.colors,capacity:metrics.capacity,
+   pressure:analysis.pressure,branches:analysis.branches,metrics:m,scoring:analysis.score,reference:reference([50,55,60,70,70][j]),
+   freeSlotSteps:frames.filter(f=>f.pressure.required&&f.pressure.after<f.pressure.allocationOccupancy).length,
+   pixelsPerStep:metrics.total/m.steps,alternativeWins:analysis.branches.solvableOperations-m.steps,
+   maxColorRun:Math.max(...level.queue.map(col=>col.reduce(({last,run,max},b)=>({last:b.c,run:b.c===last?run+1:1,max:Math.max(max,b.c===last?run+1:1)}),{run:0,max:0}).max)),
+   selection:{offset,index,seed:selected.seed,editor:selected.editor,stats:selected.counters},
+   importedWithEditor:true};
+ console.log(id,stats.score,stats.steps,stats.balls,m,solverMs);
+ save('data/'+id,level);
+ save('data/'+id+'.proof',{...proof,frames,bonds:trace,ad:false,rescue:false,steps:m.steps,remainingPixels:0,peak:stats.peak});
+ save('analysis/'+id+'-branches',{fingerprint:proof.fingerprint,decisions:analysis.decisions,budget:analysis.budget});
+ const traced=await tracedMetrics(id),runs=['A','B'].map((g,k)=>simulate(level,proof,analysis,g,([0x4b6ade61,0xde056c0f][k]+(j+1)*65537)>>>0,traced));
+ stats.groups=runs.map(({result:r})=>({seed:r.seed,group:r.group,policies:r.policies,scoreV2:r.scoreV2.value,traceSha256:r.traceSha256,elapsedSeconds:r.elapsedSeconds}));
+ stats.policies=[...STRATEGIES,'lookahead'].map((k,i)=>summarize(k,runs.flatMap(g=>g.traces[i])));
+ assert.equal(stats.policies.reduce((s,p)=>s+p.runs,0),8000);
+ save('data/'+id+'.stats',stats);
+}
+await verify(process.argv[2],Number(process.argv[3]||0),Number(process.argv[4]||0));
