@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>口袋动物捕捉 · 关卡手册</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<main>
+<header>
+<img id="logo" alt="口袋动物捕捉">
+<nav class="tabs"><button id="list"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>新增关卡</button><button id="line"><svg viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 4 6-8"/></svg>难度曲线</button></nav>
+<button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v11m-5-4 5 5 5-5M4 15v5h16v-5"/></svg>导出备注</button>
+</header>
+<section class="top">
+<div><h1 id="headline"></h1><p id="intro"></p></div>
+<div id="find"><div id="searchbar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="查找关号或动物名称" autocomplete="off" aria-label="查找关号或动物名称"><button id="go">定位</button></div><div id="results" hidden></div></div>
+</section>
+<section id="gallery">
+<nav id="categories" aria-label="选择分类"></nav>
+<div id="hero">
+<div id="show">
+<button id="prev" aria-label="上一关"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<img class="subject" alt="">
+<button id="next" aria-label="下一关"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<div id="intro-card">
+<div id="kicker"></div>
+<div class="title"><h2 id="animal"></h2><span id="tag"></span></div>
+<div id="colors"></div>
+<dl id="stats"></dl>
+<div class="actions"><a id="start">开始捕捉 <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><button id="see">查看难度</button></div>
+</div>
+</div>
+<div id="picks"></div>
+</section>
+<section id="plot" hidden>
+<div class="chart-title"><div id="legend"></div><button id="scope"></button></div>
+<div id="window"><div id="graph"></div></div>
+<div id="focus"></div>
+</section>
+<footer><b id="count"></b><span>仅保存本机验收备注，试玩不计入正式进度及排行榜。</span></footer>
+<p id="status" role="status"></p>
+</main>
+<script type="application/json" id="pack">/* DATA */</script>
+<script>/* BUNDLE */</script>
+</body>
+</html>

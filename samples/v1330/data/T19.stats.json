@@ -1,0 +1,555 @@
+{
+  "id": "T19",
+  "order": 194,
+  "name": "海胆",
+  "category": "ocean",
+  "animalId": "animal-ocean-029",
+  "levelId": "expansion-ocean-029",
+  "sample": false,
+  "target": 4,
+  "categoryOrder": 29,
+  "kind": "new",
+  "score": 42,
+  "fingerprint": "ea5b397f7d34e5a995153ac286f79f7c46f0c749b54697550d6c35e40a11544e",
+  "steps": 59,
+  "peak": 5,
+  "balls": 62,
+  "pairs": 3,
+  "uniqueCount": 22,
+  "uniqueRatio": 0.4074074074074074,
+  "highRatio": 0.288135593220339,
+  "solverMs": 88.2912,
+  "solverBudget": 50000,
+  "visited": 226,
+  "solverStatus": "solved",
+  "pixels": 714,
+  "colors": [
+    224,
+    330,
+    130,
+    13,
+    9,
+    8
+  ],
+  "capacity": [
+    224,
+    330,
+    130,
+    13,
+    9,
+    8
+  ],
+  "pressure": {
+    "steps": 59,
+    "averageOccupancy": 0.5152542372881356,
+    "peakOccupancy": 0.8,
+    "highPressureSteps": 17,
+    "highPressureRatio": 0.288135593220339,
+    "longestHighPressureRun": 3,
+    "highPressureIntervals": [
+      {
+        "start": 13,
+        "end": 13,
+        "length": 1
+      },
+      {
+        "start": 18,
+        "end": 18,
+        "length": 1
+      },
+      {
+        "start": 20,
+        "end": 20,
+        "length": 1
+      },
+      {
+        "start": 22,
+        "end": 24,
+        "length": 3
+      },
+      {
+        "start": 29,
+        "end": 29,
+        "length": 1
+      },
+      {
+        "start": 34,
+        "end": 34,
+        "length": 1
+      },
+      {
+        "start": 36,
+        "end": 36,
+        "length": 1
+      },
+      {
+        "start": 38,
+        "end": 40,
+        "length": 3
+      },
+      {
+        "start": 44,
+        "end": 45,
+        "length": 2
+      },
+      {
+        "start": 48,
+        "end": 50,
+        "length": 3
+      }
+    ],
+    "doubleSlotChoices": 3,
+    "doubleSlotLoad": 0.03728813559322034,
+    "allocationPeak": 5,
+    "instantaneousPeak": null
+  },
+  "branches": {
+    "legalOperations": 191,
+    "knownOperations": 191,
+    "solvableOperations": 116,
+    "wrongOperations": 75,
+    "unknownOperations": 0,
+    "coverage": 1,
+    "provenWrongRatio": 0.39267015706806285,
+    "wrongRatioLower": 0.39267015706806285,
+    "wrongRatioUpper": 0.39267015706806285,
+    "uniqueCorrectNodes": 22,
+    "decisionStates": 59,
+    "uncertainStates": 0
+  },
+  "metrics": {
+    "steps": 59,
+    "choiceNodes": 54,
+    "uniqueCount": 22,
+    "uniqueRatio": 0.4074074074074074,
+    "choices": 1.9661016949152543,
+    "longestUnique": 4,
+    "coverage": 1,
+    "unknown": 0,
+    "threeSteps": 20,
+    "fourSteps": 17,
+    "highRun": 3,
+    "pairedSteps": 3
+  },
+  "scoring": {
+    "version": "1.0.0",
+    "value": 42,
+    "rating": "普通",
+    "confidence": "完整覆盖",
+    "coverage": 1,
+    "range": [
+      42,
+      43
+    ],
+    "components": [
+      {
+        "key": "pressure",
+        "weight": 30,
+        "normalized": 0.5552542372881356,
+        "points": 16.65762711864407,
+        "explanation": "0.5×平均稳定占用率 + 0.3×稳定峰值占用率 + 0.2×稳定占用≥4的步骤比例"
+      },
+      {
+        "key": "risk",
+        "weight": 30,
+        "normalized": 0.39267015706806285,
+        "points": 11.780104712041886,
+        "explanation": "已证明错误操作数 ÷ 已判定操作数；未知单列，并给出最乐观/悲观区间"
+      },
+      {
+        "key": "decisions",
+        "weight": 20,
+        "normalized": 0.3728813559322034,
+        "points": 7.4576271186440675,
+        "explanation": "至少两个合法操作且唯一正确的节点数 ÷ 通关步数；单一可选操作不计关键决策"
+      },
+      {
+        "key": "binding",
+        "weight": 10,
+        "normalized": 0.03728813559322034,
+        "points": 0.3728813559322034,
+        "explanation": "Σ[本步双槽选取 × (操作前占用+2)/5] ÷ 通关步数"
+      },
+      {
+        "key": "length",
+        "weight": 10,
+        "normalized": 0.59,
+        "points": 5.8999999999999995,
+        "explanation": "min(通关步数/100, 1)"
+      }
+    ],
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "freeSlotSteps": 40,
+  "pixelsPerStep": 12.101694915254237,
+  "alternativeWins": 57,
+  "maxColorRun": 4,
+  "importedWithEditor": true,
+  "groups": [
+    {
+      "seed": 601926922,
+      "group": "A",
+      "policies": [
+        {
+          "strategy": "random",
+          "runs": 1000,
+          "wins": 2,
+          "winRate": 0.002,
+          "averageSteps": 17.689,
+          "averageRemaining": 535.777,
+          "averagePressure": 0.42480637684436656,
+          "averagePairs": 1.334,
+          "averageActivations": 1.602,
+          "failures": {
+            "full": 998,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 2,
+            "steps": 17689,
+            "remaining": 535777,
+            "pressure": 37572,
+            "pairs": 1334,
+            "activations": 1602,
+            "full": 998,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        },
+        {
+          "strategy": "release-slots",
+          "runs": 1000,
+          "wins": 226,
+          "winRate": 0.226,
+          "averageSteps": 49.702,
+          "averageRemaining": 147.269,
+          "averagePressure": 0.20238622188241923,
+          "averagePairs": 1.812,
+          "averageActivations": 1.875,
+          "failures": {
+            "full": 774,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 226,
+            "steps": 49702,
+            "remaining": 147269,
+            "pressure": 50295,
+            "pairs": 1812,
+            "activations": 1875,
+            "full": 774,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        },
+        {
+          "strategy": "remove-pixels",
+          "runs": 1000,
+          "wins": 98,
+          "winRate": 0.098,
+          "averageSteps": 49.856,
+          "averageRemaining": 144.21,
+          "averagePressure": 0.20203385750962774,
+          "averagePairs": 2.065,
+          "averageActivations": 2.093,
+          "failures": {
+            "full": 902,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 98,
+            "steps": 49856,
+            "remaining": 144210,
+            "pressure": 50363,
+            "pairs": 2065,
+            "activations": 2093,
+            "full": 902,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        },
+        {
+          "strategy": "lookahead",
+          "runs": 1000,
+          "wins": 306,
+          "winRate": 0.306,
+          "averageSteps": 53.896,
+          "averageRemaining": 94.436,
+          "averagePressure": 0.23299688288555737,
+          "averagePairs": 1.875,
+          "averageActivations": 1.892,
+          "failures": {
+            "full": 694,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 306,
+            "steps": 53896,
+            "remaining": 94436,
+            "pressure": 62788,
+            "pairs": 1875,
+            "activations": 1892,
+            "full": 694,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        }
+      ],
+      "scoreV2": 41,
+      "traceSha256": "1e0a06bfb93bbeea4f4af77ad79090a73447037eef7ed89622966ad8ba608075",
+      "elapsedSeconds": 14.729240299999999
+    },
+    {
+      "seed": 3388584124,
+      "group": "B",
+      "policies": [
+        {
+          "strategy": "random",
+          "runs": 1000,
+          "wins": 0,
+          "winRate": 0,
+          "averageSteps": 17.47,
+          "averageRemaining": 538.335,
+          "averagePressure": 0.42604464796794506,
+          "averagePairs": 1.352,
+          "averageActivations": 1.626,
+          "failures": {
+            "full": 1000,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 0,
+            "steps": 17470,
+            "remaining": 538335,
+            "pressure": 37215,
+            "pairs": 1352,
+            "activations": 1626,
+            "full": 1000,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        },
+        {
+          "strategy": "release-slots",
+          "runs": 1000,
+          "wins": 233,
+          "winRate": 0.233,
+          "averageSteps": 50.178,
+          "averageRemaining": 141.532,
+          "averagePressure": 0.200350751325282,
+          "averagePairs": 1.814,
+          "averageActivations": 1.872,
+          "failures": {
+            "full": 767,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 233,
+            "steps": 50178,
+            "remaining": 141532,
+            "pressure": 50266,
+            "pairs": 1814,
+            "activations": 1872,
+            "full": 767,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        },
+        {
+          "strategy": "remove-pixels",
+          "runs": 1000,
+          "wins": 84,
+          "winRate": 0.084,
+          "averageSteps": 49.825,
+          "averageRemaining": 144.965,
+          "averagePressure": 0.20248068238835926,
+          "averagePairs": 2.061,
+          "averageActivations": 2.1,
+          "failures": {
+            "full": 916,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 84,
+            "steps": 49825,
+            "remaining": 144965,
+            "pressure": 50443,
+            "pairs": 2061,
+            "activations": 2100,
+            "full": 916,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        },
+        {
+          "strategy": "lookahead",
+          "runs": 1000,
+          "wins": 318,
+          "winRate": 0.318,
+          "averageSteps": 53.891,
+          "averageRemaining": 94.018,
+          "averagePressure": 0.23272902711027815,
+          "averagePairs": 1.897,
+          "averageActivations": 1.919,
+          "failures": {
+            "full": 682,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          },
+          "totals": {
+            "runs": 1000,
+            "wins": 318,
+            "steps": 53891,
+            "remaining": 94018,
+            "pressure": 62710,
+            "pairs": 1897,
+            "activations": 1919,
+            "full": 682,
+            "pairNeedsTwoSlots": 0,
+            "noLegalMove": 0
+          }
+        }
+      ],
+      "scoreV2": 41,
+      "traceSha256": "8dc459a5024bd734a969e0e4dfc878c877f21d309f0f2dcdac6771c25af4c56d",
+      "elapsedSeconds": 13.0632744
+    }
+  ],
+  "policies": [
+    {
+      "strategy": "random",
+      "runs": 2000,
+      "wins": 2,
+      "winRate": 0.001,
+      "averageSteps": 17.5795,
+      "averageRemaining": 537.056,
+      "averagePressure": 0.42542165590602693,
+      "averagePairs": 1.343,
+      "averageActivations": 1.614,
+      "failures": {
+        "full": 1998,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      },
+      "totals": {
+        "runs": 2000,
+        "wins": 2,
+        "steps": 35159,
+        "remaining": 1074112,
+        "pressure": 74787,
+        "pairs": 2686,
+        "activations": 3228,
+        "full": 1998,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      }
+    },
+    {
+      "strategy": "release-slots",
+      "runs": 2000,
+      "wins": 459,
+      "winRate": 0.2295,
+      "averageSteps": 49.94,
+      "averageRemaining": 144.4005,
+      "averagePressure": 0.20136363636363636,
+      "averagePairs": 1.813,
+      "averageActivations": 1.8735,
+      "failures": {
+        "full": 1541,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      },
+      "totals": {
+        "runs": 2000,
+        "wins": 459,
+        "steps": 99880,
+        "remaining": 288801,
+        "pressure": 100561,
+        "pairs": 3626,
+        "activations": 3747,
+        "full": 1541,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      }
+    },
+    {
+      "strategy": "remove-pixels",
+      "runs": 2000,
+      "wins": 182,
+      "winRate": 0.091,
+      "averageSteps": 49.8405,
+      "averageRemaining": 144.5875,
+      "averagePressure": 0.2022572004694977,
+      "averagePairs": 2.063,
+      "averageActivations": 2.0965,
+      "failures": {
+        "full": 1818,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      },
+      "totals": {
+        "runs": 2000,
+        "wins": 182,
+        "steps": 99681,
+        "remaining": 289175,
+        "pressure": 100806,
+        "pairs": 4126,
+        "activations": 4193,
+        "full": 1818,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      }
+    },
+    {
+      "strategy": "lookahead",
+      "runs": 2000,
+      "wins": 624,
+      "winRate": 0.312,
+      "averageSteps": 53.8935,
+      "averageRemaining": 94.227,
+      "averagePressure": 0.2328629612105356,
+      "averagePairs": 1.886,
+      "averageActivations": 1.9055,
+      "failures": {
+        "full": 1376,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      },
+      "totals": {
+        "runs": 2000,
+        "wins": 624,
+        "steps": 107787,
+        "remaining": 188454,
+        "pressure": 125498,
+        "pairs": 3772,
+        "activations": 3811,
+        "full": 1376,
+        "pairNeedsTwoSlots": 0,
+        "noLegalMove": 0
+      }
+    }
+  ],
+  "V1": 42,
+  "V2": 41,
+  "label": "挑战"
+}

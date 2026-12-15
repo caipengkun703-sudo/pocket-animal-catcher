@@ -1,0 +1,87 @@
+{
+  "levels": 35,
+  "split": [
+    7,
+    7,
+    14,
+    7
+  ],
+  "actualRuns": 280000,
+  "groups": 70,
+  "checks": [
+    "protocol",
+    "art id+matrix+palette",
+    "six-color conservation",
+    "native 5-slot proof replay",
+    "witnessed diagonal activations",
+    "branch decisions",
+    "group SHA-256",
+    "trial totals",
+    "all trial seeds unique",
+    "V1 score from native replay",
+    "V2 score from saved evidence",
+    "candidate source SHA-256 + proof fingerprint",
+    "distinct animal + level IDs",
+    "group seed assignment",
+    "per-category quota 1/1/2/1",
+    "opening and path corroboration"
+  ],
+  "mismatches": [],
+  "byCategory": {
+    "domestic": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "forest": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "grassland": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "ocean": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "zoo": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "prehistoric": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "insect": [
+      1,
+      1,
+      2,
+      1
+    ]
+  },
+  "riskBestUnder5": [],
+  "unknownChoices": 0,
+  "maxUnique": 5,
+  "maxHigh": 5,
+  "paths": {
+    "twoTotal": 393,
+    "twoSafe": 390,
+    "twoUnknown": 0,
+    "minTwoPct": 87.5,
+    "minAlternativePct": 43.18,
+    "totalAlternatives": 5242,
+    "totalRecoverable": 3831
+  }
+}
