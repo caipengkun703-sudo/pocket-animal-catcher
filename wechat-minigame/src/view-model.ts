@@ -12,6 +12,8 @@ export interface AnimalCard {
   description: string;
   displayNumber: number;
   sortOrder?: number;
+  categoryOrder?: number;
+  V2?: number;
   /** Packaged resource paths, relative to game.js. */
   portrait: string;
   silhouette: string;

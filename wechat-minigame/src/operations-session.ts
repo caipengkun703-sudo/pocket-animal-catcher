@@ -7,11 +7,12 @@ import {runtimeFor,runtimeOutcome,planRescue,type RuntimeState,type CaptureEvent
 import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type GameEntry,type SaveStorage,type PlayerStats,type Tool} from './session';
 import {trialHistory} from './trial-report';
 import {SaveJournal,type OperationsSave} from './operations-save';
+import {contentJournal,importContentSave} from './content-save';
 import type {EconomyPresentation} from './view-model';
 
 type Settled=OperationsSave['settlements'][string];
 interface CatalogAnimal {animalId:string;categoryId:string;category:string;name:string;displayNumber:number;caption:string}
-interface Options {catalogAnimals?:readonly CatalogAnimal[];reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:AdReceipt)=>void;onAdRecovery?:(phase:'closed'|'rewarded',ad:AdReceipt,challenge:Settled|undefined)=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
+interface Options {content210?:boolean;legacyFingerprints?:Record<string,string>;catalogAnimals?:readonly CatalogAnimal[];reviewAnimals?:readonly (GameEntry&{name:string;caption:string;displayNumber:number})[];onRescueSettlement?:(s:Settled,ad:AdReceipt)=>void;onAdRecovery?:(phase:'closed'|'rewarded',ad:AdReceipt,challenge:Settled|undefined)=>void;config?:EconomyConfig;now?:()=>number;makeId?:()=>string}
 const defaultId=()=> 'wx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+(++serial).toString(36);
 let serial=0;
 const message=(e:unknown)=>e instanceof Error?e.message:String(e);
@@ -19,11 +20,17 @@ type Action=Record<string,unknown>;
 function initial(config:EconomyConfig,now:number):OperationsSave {
   return {version:2,player:emptyPlayer(),economy:newEconomy(config,now),settlements:{},reviveAds:{},legacyCompleted:[],legacyCollected:[]};
 }
-function readLegacy(entries:readonly GameEntry[],storage:SaveStorage) {
+function readLegacy(entries:readonly GameEntry[],storage:SaveStorage,preserve=false) {
   let unreadable=false;
   const read=(key:string)=>{try{return storage.get(key);}catch{unreadable=true;return undefined;}};
   const primary=read(SAVE_KEY),backup=read(SAVE_KEY+'.previous');
-  for(const raw of [primary,backup])if(raw){try{return {save:parseSave(raw,entries),recovered:raw!==primary};}catch{/* Use last valid v1. */}}
+  if(unreadable&&preserve)throw Error('旧存档读取失败');
+  for(const raw of [primary,backup])if(raw){
+    let save;
+    try{save=parseSave(raw,entries);}catch{continue;}
+    if(preserve&&!save.active&&JSON.parse(raw).active)throw Error('旧棋盘需要原版继续');
+    return {save,recovered:raw!==primary};
+  }
   if(primary||backup||unreadable)throw Error('旧存档及备份无法读取，原数据已保留。');
 }
 
@@ -36,6 +43,9 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   private readonly makeId:()=>string;
   private readonly library:Library;
   private readonly review:boolean;
+  private readonly content210:boolean;
+  private readonly legacyFingerprints:Record<string,string>;
+  private unlocked=new Set<string>();
   private readonly journal:SaveJournal;
   private readonly onRescueSettlement:Options['onRescueSettlement'];
   private data:OperationsSave;
@@ -47,7 +57,10 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     this.config=assertConfig(structuredClone(options.config??{...DEFAULT_CONFIG,simulatedAds:false}));
 
     this.now=options.now??Date.now;this.makeId=options.makeId??defaultId;
-    this.journal=new SaveJournal(storage);this.onRescueSettlement=options.onRescueSettlement;
+    this.content210=options.content210===true;
+    this.legacyFingerprints=options.legacyFingerprints??{};
+    this.journal=this.content210?contentJournal(storage):new SaveJournal(storage);
+    this.onRescueSettlement=options.onRescueSettlement;
     this.library=emptyLibrary();
     this.review=!!options.reviewAnimals;
     if(options.reviewAnimals){
@@ -70,9 +83,18 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     this.data=initial(this.config,this.now());
     this.playerStats={completed:[],collected:[],inventory:this.economy.inventory};
     try{
-      const saved=this.journal.read();
-      if(saved)this.data=saved;
-      else this.migrate(storage);
+      if(this.content210){
+        const {save,recovered}=importContentSave(storage,this.journal,this.entries,this.legacyFingerprints,()=>{
+          this.migrate(storage);
+          return this.data;
+        });
+        this.data=save;
+        if(recovered)this.notice='已从上一份有效运营存档恢复进度。';
+      }else{
+        const saved=this.journal.read();
+        if(saved)this.data=saved;
+        else this.migrate(storage);
+      }
       const interrupted=Object.values(this.economy.ads).filter(ad=>ad.state==='loading'||ad.state==='playing');
       const recovered=this.apply([...interrupted.map(ad=>({type:'ad-state',id:ad.id,state:'closed'})),{type:'read'}]);
       if(options.onAdRecovery){
@@ -92,12 +114,13 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
       }
       if(this.journal.recovered)this.notice='已从上一份有效运营存档恢复进度。';
     }catch(e){
-      this.blocked=true;this.notice=message(e);
+      this.blocked=true;
+      this.notice=this.content210?'进度暂不可用，已保留存档。请重启重试，勿清除数据。':message(e);
     }
     this.syncStats();
   }
   private migrate(storage:SaveStorage){
-    const legacy=readLegacy(this.entries,storage);
+    const legacy=readLegacy(this.entries,storage,this.content210);
     if(!legacy)return;
     const {stats,active}=legacy.save,now=this.now(),when=new Date(now).toISOString();
     this.data.economy=newEconomy(this.config,now,stats.inventory);
@@ -123,11 +146,16 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     }
     if(legacy.recovered)this.notice='已从旧版备份恢复进度。';
   }
-  override isUnlocked(id:string){return this.review?this.entries.some(e=>e.levelId===id):super.isUnlocked(id);}
+  get recoveryRequired(){return this.blocked;}
+  override isUnlocked(id:string){
+    if(this.review)return this.entries.some(e=>e.levelId===id);
+    return this.content210?!this.blocked&&this.unlocked.has(id):super.isUnlocked(id);
+  }
   private context(player=this.data.player,challenge?:ChallengeRecord){
     let library=this.library;
-    // A review update may land mid-game. Settle that run against the board it began on.
-    if(this.review && challenge){
+    // The old V2 active board is verified at load. Pin just this settlement,
+    // never the next challenge, and retain the normal access checks.
+    if((this.review||this.content210) && challenge){
       const current=library.entries.find(e=>e.levelId===challenge.levelId);
       if(current && current.enabled && !current.archived && current.animalId===challenge.animalId &&
           challenge.level.id===current.levelId && challenge.version<current.version){
@@ -141,11 +169,22 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     const next=this.data.player;
     const completed=[...Object.keys(next.completed),...this.data.legacyCompleted],collected=[...Object.keys(next.unlocked),...this.data.legacyCollected];
     const before=this.playerStats;
+    if(this.content210&&(!this.unlocked.size||before.completed.length!==completed.length||
+      completed.some((id,i)=>id!==before.completed[i]))){
+      // Match the reducer's levelAccess, including non-contiguous historical replays.
+      this.unlocked.clear();
+      let prefix=true;
+      for(const entry of this.entries){
+        const done=Object.prototype.hasOwnProperty.call(next.completed,entry.levelId);
+        if(done||prefix)this.unlocked.add(entry.levelId);
+        prefix=prefix&&done;
+      }
+    }
     this.playerStats={inventory:this.economy.inventory,
       completed:completed.length===before.completed.length&&completed.every((v,i)=>v===before.completed[i])?before.completed:completed,
       collected:collected.length===before.collected.length&&collected.every((v,i)=>v===before.collected[i])?before.collected:collected};
   }
-  get hasFormalProgress(){return this.resumable||this.stats.completed.length>0||this.stats.collected.length>0||Object.keys(this.data.settlements).length>0;}
+  get hasFormalProgress(){return (this.content210&&this.blocked)||this.resumable||this.stats.completed.length>0||this.stats.collected.length>0||Object.keys(this.data.settlements).length>0;}
   testHistory(since:number){return trialHistory(this.data,since);}
   get economy(){return this.data.economy;}
   get challenge():ChallengeRecord|null {const id=this.economy.activeSessionId;return id?this.economy.sessions[id]:null;}
@@ -229,7 +268,10 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
   private openBoard(){
     const v=this.challenge,entry=this.entries.find(e=>e.levelId===v?.levelId);
     if(!v||!entry)return rejected('没有进行中的挑战。');
-    this.show({...entry,level:v.level,version:v.version},v.runtime,runtimeFor(v.level));return accepted();
+    if(this.content210&&this.blocked)return rejected(this.notice);
+    const stage={...entry,level:v.level,version:v.version};
+    if(this.content210&&v.version<entry.version)stage.fingerprint=this.legacyFingerprints[v.levelId];
+    this.show(stage,v.runtime,runtimeFor(v.level));return accepted();
   }
   override resume(){return this.openBoard();}
   protected override openNew(entry:T){

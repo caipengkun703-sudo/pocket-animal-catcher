@@ -14,7 +14,7 @@ export class FriendRankingPage {
   private shareNotice='';
   private service:FriendRanking;
   constructor(private host:Host,storage:ConstructorParameters<typeof FriendRanking>[1],private score:()=>number,private total:number,private invalidate:()=>void,private diagnostic=false){
-    this.service=new FriendRanking(host,storage,score,invalidate,Date.now,diagnostic);
+    this.service=new FriendRanking(host,storage,score,invalidate,Date.now,diagnostic,total);
   }
   get opened(){return this.service.opened;}
   get needsSharedCanvasFrames(){return this.service.needsSharedCanvasFrames;}

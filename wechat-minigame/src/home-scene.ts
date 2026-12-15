@@ -24,7 +24,9 @@ export class HomeVisit {
     const owned=cards.filter(a=>a.collected);
     this.collected=owned.length;
     const fox=cards.find(a=>a.animalId==='animal-forest-001');
-    this.choices=fox?[fox,...owned.filter(a=>a.animalId!==fox.animalId)]:owned;
+    // Keep the full collection count. The content-only build has no new portrait or island assets.
+    const available=owned.filter(a=>a.portrait!=='');
+    this.choices=fox?[fox,...available.filter(a=>a.animalId!==fox.animalId)]:available;
     this.featured=this.choices.find(a=>a.animalId===retained)??this.choices[0];
   }
   cycle(direction:number){

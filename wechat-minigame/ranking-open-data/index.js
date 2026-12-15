@@ -2,6 +2,10 @@
 'use strict';
 const { boardGeometry } = require('./geometry.js');
 const KEY = 'animal_collection_count_v1';
+const EXTENDED_KEY = 'animal_collection_count_v2';
+const LEGACY_TOTAL = 125;
+const EXPANDED_TOTAL = 210;
+const keysFor = total => total === EXPANDED_TOTAL ? [KEY, EXTENDED_KEY] : [KEY];
 const CHANNEL = 'friend-ranking-v1';
 const TIMEOUT = 8000;
 const AVATAR_LIMIT = 40;
@@ -21,7 +25,9 @@ let syncGeneration = 0;
 let backgroundJob = 0;
 let localScore = 0;
 let confirmedScore = null;
-let desiredScore = 0;
+const desiredScores = new Map();
+const observedScores = new Map();
+let catalogTotal = LEGACY_TOTAL;
 let ownId = '';
 let ownRow;
 let identityError = '';
@@ -37,28 +43,36 @@ let paintTicket = 0;
 let paintQueued = false;
 const avatars = new Map();
 
-function validScore(n) {
-  return Number.isInteger(n) && n >= 0 && n <= 125;
+function validScore(n, limit = LEGACY_TOTAL) {
+  return Number.isInteger(n) && n >= 0 && n <= limit;
 }
 
-function stored(kvs) {
-  if (!Array.isArray(kvs)) throw Error('微信返回了无效的托管数据');
-  const entries = kvs.filter(item => item && item.key === KEY);
+function field(kvs, key) {
+  const entries = kvs.filter(item => item && item.key === key);
   if (!entries.length) return undefined;
   const value = entries[0].value;
-  if (entries.length !== 1 || typeof value !== 'string' || !/^(0|[1-9][0-9]{0,2})$/.test(value) || !validScore(Number(value))) {
+  if (entries.length !== 1 || typeof value !== 'string' || !/^(0|[1-9][0-9]{0,2})$/.test(value) || !validScore(Number(value), key === KEY ? LEGACY_TOTAL : EXPANDED_TOTAL)) {
     throw Error('已有成绩格式无效，已保留原成绩');
   }
   return Number(value);
 }
 
-function ordered(records) {
+function stored(kvs, total) {
+  if (!Array.isArray(kvs)) throw Error('微信返回了无效的托管数据');
+  const legacy = field(kvs, KEY);
+  if (total !== EXPANDED_TOTAL) return legacy;
+  const expanded = field(kvs, EXTENDED_KEY);
+  if (expanded === undefined) return legacy;
+  return legacy === undefined ? expanded : Math.max(legacy, expanded);
+}
+
+function ordered(records, total) {
   if (!Array.isArray(records)) throw Error('微信未返回好友成绩列表');
   const unique = new Map();
   let invalid = 0;
   for (const player of records) {
     try {
-      const value = stored(player.KVDataList);
+      const value = stored(player.KVDataList, total);
       if (value === undefined) continue;
       if (typeof player.openid !== 'string' || !player.openid) {
         invalid++;
@@ -120,28 +134,35 @@ function call(method, params) {
 // A timed-out write can still land at WeChat. Keep the native operation locked until
 // its own callback settles, so a later higher score isn't overwritten by a late write.
 function writeScore(score) {
-  const operation = native('setUserCloudStorage', { KVDataList: [{ key: KEY, value: String(score) }] });
+  // Preserve the last score readable by V1.1.0. Never send a fabricated, capped score.
+  const key = score > LEGACY_TOTAL ? EXTENDED_KEY : KEY;
+  const operation = native('setUserCloudStorage', { KVDataList: [{ key, value: String(score) }] });
   pendingNativeWrite = operation;
   const release = () => { if (pendingNativeWrite === operation) pendingNativeWrite = null; };
   operation.then(release, release);
   return deadline(operation, 'setUserCloudStorage');
 }
 
-function mergeScore(local, current) {
-  desiredScore = Math.max(desiredScore, local);
+function mergeScore(local, total, current) {
+  desiredScores.set(total, Math.max(desiredScores.get(total) || 0, local));
   const job = ownQueue.then(async () => {
     if (!current()) return null;
     if (pendingNativeWrite) await deadline(pendingNativeWrite, 'setUserCloudStorage');
     if (!current()) return null;
-    const before = await call('getUserCloudStorage', { keyList: [KEY] });
+    const before = await call('getUserCloudStorage', { keyList: keysFor(total) });
     if (!current()) return null;
-    const best = stored(before.KVDataList);
-    const target = desiredScore;
-    if (best !== undefined && best >= target) {
+    const best = stored(before.KVDataList, total);
+    const target = desiredScores.get(total);
+    // An older response must not demote a high score already seen in this session.
+    // A high-water mark can suppress a write, never create a score to upload.
+    const highest = Math.max(best === undefined ? -1 : best, observedScores.has(total) ? observedScores.get(total) : -1);
+    observedScores.set(total, highest);
+    if (highest >= target) {
       record('setUserCloudStorage','跳过（托管成绩已达标）');
-      return best;
+      return highest;
     }
     await writeScore(target);
+    if (current()) observedScores.set(total, target);
     return target;
   });
   ownQueue = job.catch(() => {});
@@ -342,7 +363,7 @@ function footer(w, g) {
   const y = g.footerTop + g.footerHeight / 2 + (extra ? -3 : 4);
   roundBox(g.margin, g.footerTop, w - 2 * g.margin, Math.max(1, g.footerHeight - 2), 10, colors.active);
   text('我的排名：' + rank, g.margin + 8, y, 'bold 13px sans-serif');
-  text('已捕捉 ' + localScore + '/125', w - g.margin - 8, y, '13px sans-serif', colors.muted, 'right');
+  text('已捕捉 ' + localScore + '/' + catalogTotal, w - g.margin - 8, y, '13px sans-serif', colors.muted, 'right');
   if (extra) {
     ctx.font = '10px sans-serif';
     text(fit(identityError, w - 2 * g.margin - 16), g.margin + 8, y + 14, ctx.font, colors.muted);
@@ -404,23 +425,24 @@ function clearPage() {
   notice = '';
 }
 
-async function read(local, diagnostic) {
+async function read(local, diagnostic, total = LEGACY_TOTAL) {
   clearPage();
   const ticket = page;
   const current = () => visible && page === ticket;
   localScore = local;
+  catalogTotal = total;
   visible = true;
   probe = diagnostic;
   state = 'loading';
   notice = '正在同步成绩，读取好友排行榜…';
   paint();
   try {
-    const best = await mergeScore(local, current);
+    const best = await mergeScore(local, total, current);
     if (!current()) return;
     confirmedScore = best;
-    const response = await call('getFriendCloudStorage', { keyList: [KEY] });
+    const response = await call('getFriendCloudStorage', { keyList: keysFor(total) });
     if (!current()) return;
-    const result = ordered(response.data);
+    const result = ordered(response.data, total);
     rows = result.list;
     totalInvalid = result.invalid;
     state = 'ready';
@@ -450,12 +472,12 @@ async function read(local, diagnostic) {
   }
 }
 
-function sync(local) {
+function sync(local, total) {
   const authorization = syncGeneration;
   const ticket = ++backgroundJob;
   // The main domain retains the latest pending local score and retries only on
   // the next authorized connectivity / foreground / ranking-entry signal.
-  mergeScore(local, () => syncGeneration === authorization && backgroundJob === ticket).catch(() => {});
+  mergeScore(local, total, () => syncGeneration === authorization && backgroundJob === ticket).catch(() => {});
 }
 
 function resize(msg) {
@@ -470,7 +492,8 @@ function stop() {
   visible = false;
   syncGeneration++;
   backgroundJob++;
-  desiredScore = 0;
+  desiredScores.clear();
+  observedScores.clear();
   clearPage();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
@@ -490,12 +513,14 @@ wx.onMessage(msg => {
       paint();
       return;
     }
+    const total = msg.catalogTotal === undefined ? LEGACY_TOTAL : msg.catalogTotal;
+    if ((msg.type === 'show' || msg.type === 'sync') && total !== LEGACY_TOTAL && total !== EXPANDED_TOTAL) return;
     switch (msg.type) {
       case 'show':
-        if (validScore(msg.localCount)) { resize(msg); void read(msg.localCount, false); }
+        if (validScore(msg.localCount, total)) { resize(msg); void read(msg.localCount, false, total); }
         break;
       case 'sync':
-        if (validScore(msg.localCount)) sync(msg.localCount);
+        if (validScore(msg.localCount, total)) sync(msg.localCount, total);
         break;
       case 'resize':
         resize(msg); paint();

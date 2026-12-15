@@ -51,6 +51,9 @@ export class FriendRanking {
   message='';
   private opted=false;
   private desired=0;
+  private historical=0;
+  private preference:Record<string,unknown>={};
+  private readonly limit:125|210;
   private lastScore:number|undefined;
   private serial=0;
   private request=0;
@@ -81,11 +84,18 @@ export class FriendRanking {
   }
   private requestedHere=false;
   private lastRefresh=-Infinity;
-  constructor(private host:FriendRankHost,private storage:LocalStore,private score:()=>number,private invalidate:()=>void,private now:()=>number=Date.now,private diagnostic=false){
+  constructor(private host:FriendRankHost,private storage:LocalStore,private score:()=>number,private invalidate:()=>void,private now:()=>number=Date.now,private diagnostic=false,total=125){
+    this.limit=total===210?210:125;
     try{
       const saved=JSON.parse(storage.get(STORE)||'null');
+      if(saved&&typeof saved==='object'&&!Array.isArray(saved))this.preference=saved;
       this.opted=saved?.participating===true;
-      if(this.opted)this.desired=Number.isInteger(saved.desired)?saved.desired:this.score();
+      if(this.opted){
+        // A pending count is never evidence of an unlock or permission to upload that count.
+        const valid=Number.isInteger(saved.desired)&&saved.desired>=0&&saved.desired<=210;
+        if(valid)this.historical=saved.desired;
+        this.desired=valid&&saved.desired<=this.limit?saved.desired:this.score();
+      }
     }catch{/* An unavailable social preference never affects the game store. */}
   }
   get sharedCanvas(){return this.state==='shared'?this.context?.canvas:undefined;}
@@ -98,7 +108,10 @@ export class FriendRanking {
   }
   private saveDesired(){
     if(!this.opted)return;
-    try{this.storage.set(STORE,JSON.stringify({participating:true,desired:this.desired}));}catch{/* Recover the desired count from durable official collections next time. */}
+    try{
+      this.historical=Math.max(this.historical,this.desired);
+      this.storage.set(STORE,JSON.stringify({...this.preference,participating:true,desired:this.historical}));
+    }catch{/* Recover the desired count from durable official collections next time. */}
   }
   private watchNetwork(){
     if(this.listening||!this.host.onNetworkStatusChange)return;
@@ -112,7 +125,8 @@ export class FriendRanking {
     else if(this.opened)this.renderState('idle');
   };
   private emit(type:string,values:object={}){
-    this.context?.postMessage({channel:'friend-ranking-v1',type,...(!releaseBuild&&this.diagnostic&&(type==='show'||type==='sync')?{reviewDiagnostics:true}:{}),...values});
+    const catalog=this.limit===210&&(type==='show'||type==='sync')?{catalogTotal:this.limit}:{};
+    this.context?.postMessage({channel:'friend-ranking-v1',type,...catalog,...(!releaseBuild&&this.diagnostic&&(type==='show'||type==='sync')?{reviewDiagnostics:true}:{}),...values});
   }
   private disconnect(){
     ++this.serial;this.busy=false;this.lastScore=undefined;this.frameKey='';
@@ -138,7 +152,7 @@ export class FriendRanking {
     if(this.opted||this.opened&&this.requestedHere)void this.connect(false);else if(this.opened)this.renderState('idle');
   }
   observe(score:number){
-    if(!Number.isInteger(score)||score<0||score>125||!this.opted)return;
+    if(!Number.isInteger(score)||score<0||score>this.limit||!this.opted)return;
     const change=score!==this.desired;
     this.desired=score;if(change)this.saveDesired();
     if(!this.foreground||!this.online||this.busy||score===this.lastScore)return;
@@ -223,7 +237,7 @@ export class FriendRanking {
       if(!context?.canvas||typeof context.postMessage!=='function')throw new RankingError('unavailable','微信未提供开放数据域画布。');
       this.context=context;
       const count=this.score();
-      if(!Number.isInteger(count)||count<0||count>125)throw new RankingError('error','本机收藏数据暂时无法读取。');
+      if(!Number.isInteger(count)||count<0||count>this.limit)throw new RankingError('error','本机收藏数据暂时无法读取。');
       if(!this.opted||this.desired!==count){this.opted=true;this.desired=count;this.saveDesired();}
       const requestId=this.now().toString(36)+'-'+(++this.request);
       if(this.opened){

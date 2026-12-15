@@ -6,6 +6,12 @@ declare const __FRIEND_RANK_MODE__:'off'|'review'|'release';
 declare const __FRIEND_RANK_PROBE__:boolean;
 import {playerDiagnostics} from './player-diagnostics';
 import {stages} from './content';
+import {chooseStage,type Review} from './stage51-review';
+declare const __STAGE51_LOCAL__:boolean;
+declare const __LEGACY_LEVEL_DIGESTS__:Record<string,string>;
+const local210=typeof __STAGE51_LOCAL__!=='undefined'&&__STAGE51_LOCAL__;
+// Select the journal and resumable board by the validated catalog, independent of the review launcher.
+const content210=stages.length===210;
 import type {ActionResult} from './session';
 import {OperationsSession} from './operations-session';
 import {DEFAULT_CONFIG, TOOLS} from '../../packages/economy/config.mjs';
@@ -40,11 +46,11 @@ import {audioCheckText} from './club-audio-check';
 const SOUND='animal-catcher.wechat.preferences.sound.v1';
 const MUSIC='animal-catcher.wechat.preferences.music.v1';
 
-function startGame(host:WxPlatform) {
+function startGame(host:WxPlatform,review?:Review) {
   ensureRuntimeCompatibility();
-  host.onShareAppMessage?.(()=>({title:'口袋动物捕捉'}));
+  if(!review)host.onShareAppMessage?.(()=>({title:'口袋动物捕捉'}));
   // wx makes the first created canvas the screen. All textures use createImage.
-  const canvas=host.createCanvas();
+  const canvas=review?.canvas??host.createCanvas();
   const ctx=canvas.getContext('2d');
   if (!ctx) throw Error('设备无法建立 Canvas 2D 画布。');
   const homeSample=typeof __HOME_PERF__!=='undefined'&&__HOME_PERF__?new HomeFrameSample():null;
@@ -52,7 +58,7 @@ function startGame(host:WxPlatform) {
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const reviewPrefix=typeof __ZOO_STAGE2_REVIEW__!=='undefined'&&__ZOO_STAGE2_REVIEW__?'zoo-stage2-review:':'zoo-stage1-art2:';
-  const storage=wxStorage(host,zooReview?reviewPrefix:development?'test-0262:':'');
+  const storage=review?.storage??wxStorage(host,zooReview?reviewPrefix:development?'test-0262:':'');
   const units=typeof __WECHAT_AD_UNITS__==='undefined'?{}:__WECHAT_AD_UNITS__;
   const adContext=wechatAdContext(host,development,units);
   const analytics=videoAnalytics(storage,development,makeReceiptId,WECHAT_GAME_VERSION,adContext);
@@ -60,7 +66,9 @@ function startGame(host:WxPlatform) {
   host.onError?.(()=>analytics.event('client_error',{kind:'script'}));
   host.onUnhandledRejection?.(()=>analytics.event('client_error',{kind:'promise'}));
   const time=trialClock(storage);
-  const session=new OperationsSession(stages,storage,{catalogAnimals:stages,reviewAnimals:zooReview?stages:undefined,
+  const session=new OperationsSession(stages,storage,{catalogAnimals:stages,
+    content210,legacyFingerprints:content210?__LEGACY_LEVEL_DIGESTS__:undefined,
+    reviewAnimals:zooReview?stages:undefined,
     onAdRecovery:(phase,receipt,challenge)=>{
       analytics.record(phase,receipt.scene,receipt.id,challenge,receipt.provider,{adUnitId:receipt.adUnitId,environment:receipt.environment??'unknown'});
     },
@@ -69,9 +77,13 @@ function startGame(host:WxPlatform) {
     },
     config:{...DEFAULT_CONFIG,energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}
   });
+  if(content210 && session.recoveryRequired){
+    host.showModal?.({title:'进度已保护',content:session.notice||'无法安全读取存档，原记录已保留，请重新打开。',showCancel:false});
+    return;
+  }
   let adState:AdState='loading',adReady=false,adScene:AdScene='energy';
   const simulator=development?new TestVideo((state,ready)=>{adState=state;adReady=ready;invalidate();}):null;
-  const native=development?null:wechatVideo(host,units,
+  const native=development||review?null:wechatVideo(host,units,
     (scene,id)=>analytics.record('loaded',scene,id,session.challenge),
     (scene,id,detail)=>analytics.record('error',scene,id,session.challenge,'platform',{errorKind:detail.kind,errorPhase:detail.phase,errorCode:detail.code}));
   const adAdapter=simulator??native?.adapter??null;
@@ -97,7 +109,7 @@ function startGame(host:WxPlatform) {
   let screen:Screen='home',selectedId=stages[0].levelId;
   let toast=session.notice??'',toastUntil=Date.now()+4000;
   let visible=true,settling=false,frameId:number|null=null,toastTimer:ReturnType<typeof setTimeout>|undefined;
-  const gameClub=new HomeGameClub(host,()=>{
+  const gameClub=new HomeGameClub(review?{}:host,()=>{
     if(screen==='home'){audio.leaveForGameClub();analytics.event('game_club_tap');}
   });
   let display=readDisplay(host);
@@ -115,6 +127,7 @@ function startGame(host:WxPlatform) {
   let cachedEconomy:EconomyPresentation|undefined,cachedLedger:unknown,tick=-1;
   let countdown:ReturnType<typeof setTimeout>|undefined;
   let hintColumn:number|null=null;
+  let pinnedId:string|undefined;
   let cards:AnimalCard[]=[],lastCompleted:string[]|null=null,lastCollected:string[]|null=null;
   let appliedWidth=0,appliedHeight=0;
   function resize(schedule=true){
@@ -128,10 +141,12 @@ function startGame(host:WxPlatform) {
   }
   function model():ViewModel {
     const stats=session.stats;
-    if(stats.completed!==lastCompleted||stats.collected!==lastCollected){
+    const pinned=content210&&session.entry&&session.entry.version!==stages.find(s=>s.levelId===session.entry!.levelId)?.version?session.entry:null;
+    if(stats.completed!==lastCompleted||stats.collected!==lastCollected||pinnedId!==pinned?.levelId){
+      pinnedId=pinned?.levelId;
       const completed=new Set(stats.completed),collected=new Set(stats.collected);
-      cards=stages.map((stage,i)=>({...stage,portrait:stage.collection,description:stage.caption,
-        unlocked:zooReview||i===0||completed.has(stage.levelId)||completed.has(stages[i-1].levelId),
+      cards=stages.map((stage,i)=>({...stage,...(pinned?.levelId===stage.levelId?{level:pinned.level}:{}),portrait:stage.collection,description:stage.caption,
+        unlocked:content210?session.isUnlocked(stage.levelId):zooReview||i===0||completed.has(stage.levelId)||completed.has(stages[i-1].levelId),
         completed:completed.has(stage.levelId),collected:collected.has(stage.animalId)}));
       if(realRanking&&stats.collected!==lastCollected)realRanking.observe(formalScore(stats.collected,stages));
       lastCompleted=stats.completed;lastCollected=stats.collected;
@@ -548,9 +563,13 @@ function startGame(host:WxPlatform) {
   host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();ranking?.visibility(true);audio.show(screen==='home');haptic.setActive(!ads.busy&&(screen==='play'||screen==='win'));useEarnedTool();});
   host.onMemoryWarning?.(()=>{view.interruptTransition();images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;view.interruptTransition();resize();});
+  if(review?.direct)enter(session.start(review.direct));
   resize(false);redraw();syncTracking();
 }
-try{startGame(wx);}catch(error){
+try{
+  if(local210){ensureRuntimeCompatibility();chooseStage(wx,stages,review=>startGame(wx,review));}
+  else startGame(wx);
+}catch(error){
   if(typeof __WECHAT_DEV_ADS__!=='undefined'&&__WECHAT_DEV_ADS__)console.error('口袋动物捕捉启动失败',error);
   wx.showModal?.({title:'启动失败',content:'请重新打开小游戏。',showCancel:false});
 }

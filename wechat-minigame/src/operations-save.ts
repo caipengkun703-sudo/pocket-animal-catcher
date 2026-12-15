@@ -5,6 +5,8 @@ import {checkSnapshot,type SaveStorage} from './session';
 export const OPERATIONS_KEY='animal-catcher.wechat.player.v2';
 type Summary=Omit<ChallengeRecord,'runtime'|'history'|'level'>;
 export interface OperationsSave {
+  // This field exists only in the separate V1.2.0 journal. Older saves stay byte-for-byte intact.
+  source210?:string;
   version:2;player:Player;economy:Economy;settlements:Record<string,Summary>;reviveAds:Record<string,AdReceipt>;
   legacyCompleted:string[];legacyCollected:string[];
 }
@@ -54,27 +56,29 @@ export class SaveJournal {
   private good?:string;
   private previous?:string;
   recovered=false;
-  constructor(private storage:SaveStorage){}
+  constructor(private storage:SaveStorage,private readonly strictRead=false){}
   read():OperationsSave|undefined {
     let unreadable=false;
     const readSlot=(key:string)=>{
-      try{return this.storage.get(key);}catch{unreadable=true;return undefined;}
+      try{return this.storage.get(key);}catch(error){if(this.strictRead)throw error;unreadable=true;return undefined;}
     };
     // A wrong-typed key or a failed host read must not mask the other valid generation.
     const primary=readSlot(OPERATIONS_KEY),backup=readSlot(OPERATIONS_KEY+'.previous');
     this.previous=backup;
     for(const raw of [primary,backup]){
       if(!raw)continue;
+      let readError=false;
       try{
         const p=pointer(raw);
         let data=raw;
         if(p){const chunks=[];for(let i=0;i<p.count;i++){
-          const chunk=this.storage.get(OPERATIONS_KEY+'.'+p.bank+'.'+i);
+          let chunk;
+          try{chunk=this.storage.get(OPERATIONS_KEY+'.'+p.bank+'.'+i);}catch(error){readError=true;throw error;}
           if(chunk===undefined)throw Error('存档分块缺失');chunks.push(chunk);
         }data=chunks.join('');if(data.length!==p.length)throw Error('存档分块不完整');}
         const save=validate(JSON.parse(data));this.good=raw;this.recovered=raw!==primary;
         return save;
-      }catch{/* Try the other complete generation without overwriting it. */}
+      }catch(error){if(readError&&this.strictRead)throw error;/* Try the other complete generation without overwriting it. */}
     }
     if(primary||backup||unreadable)throw Error('运营存档及备份无法读取，已保留原数据，请先恢复备份。');
   }
