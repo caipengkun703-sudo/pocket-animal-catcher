@@ -9,7 +9,7 @@ import {importTypeScript} from '../scripts/v0300/difficulty-audit-save.mjs';
 const {formalScore}=await importTypeScript('wechat-minigame/src/ranking-probe.ts');
 const {FriendRanking}=await importTypeScript('wechat-minigame/src/friend-ranking.ts');
 const {FriendRankingPage}=await importTypeScript('wechat-minigame/src/friend-ranking-page.ts');
-const source=new URL('../wechat-minigame/ranking-open-data/index.js',import.meta.url);
+const source=new URL('./fixtures/ranking-r1/index.js',import.meta.url);
 const code=await readFile(source,'utf8');
 const legacy='animal_collection_count_v1',expanded='animal_collection_count_v2';
 const stateKey='animal-catcher.wechat.friend-ranking.v1';

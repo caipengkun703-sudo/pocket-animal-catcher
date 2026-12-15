@@ -11,7 +11,7 @@ const {RankingProbe:ClosedProbe,formalScore}=await importTypeScript(entry);
 // Exercise the future authorized path exclusively inside this Node fixture.
 const lab=await build({entryPoints:[entry],bundle:true,platform:'node',format:'esm',write:false,define:{__FRIEND_DATA_APPROVED__:'true'}});
 const {RankingProbe}=await import('data:text/javascript;base64,'+Buffer.from(lab.outputFiles[0].contents).toString('base64'));
-const openSource=await readFile(new URL('../wechat-minigame/ranking-open-data/index.js',import.meta.url),'utf8');
+const openSource=await readFile(new URL('./fixtures/ranking-r1/index.js',import.meta.url),'utf8');
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const key='animal_collection_count_v1';
 function surface(){
@@ -44,7 +44,7 @@ function domain(state={},overrides={}){
     getFriendCloudStorage(o){calls.push('friends');o.success({data:cloud.friends??[]});},
     ...overrides
   };
-  const require=createRequire(new URL('../wechat-minigame/ranking-open-data/index.js',import.meta.url));
+  const require=createRequire(new URL('./fixtures/ranking-r1/index.js',import.meta.url));
   vm.runInNewContext(openSource,{wx,require,setTimeout,clearTimeout},{filename:'ranking-open-data/index.js'});
   return {...s,calls,send:m=>onMessage(m),cloud,wx};
 }

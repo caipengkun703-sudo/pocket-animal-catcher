@@ -83,9 +83,10 @@ export class GameAudio {
     if(this.trace.length===80)this.trace.shift();
     this.trace.push({ms:this.now()-this.traceSince,event,file,code});
   }
-  constructor(private readonly host:NativeAudioHost, private readonly now:()=>number=Date.now){
+  constructor(private readonly host:NativeAudioHost, private readonly now:()=>number=Date.now,
+    readPreference:(key:string)=>unknown=key=>host.getStorageSync?.(key)){
     try{
-      if(host.getStorageSync?.('animal-catcher.wechat.diagnostics.audio.v1')==='on'){
+      if(readPreference('animal-catcher.wechat.diagnostics.audio.v1')==='on'){
         this.trace=[];this.traceSince=this.now();
         const scope=typeof GameGlobal==='undefined'?globalThis as Record<string,unknown>:GameGlobal;
         scope.__animalCatcherAudioTrace=this.trace;this.record('init');

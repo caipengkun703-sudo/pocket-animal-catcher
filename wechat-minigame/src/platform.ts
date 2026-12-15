@@ -2,7 +2,7 @@ import type {Viewport} from './view-model';
 import type {LocalMusicPlayer} from './audio';
 
 interface Area { left:number; top:number; right:number; bottom:number }
-interface WindowInfo { SDKVersion?:string; windowWidth:number; windowHeight:number; pixelRatio:number; safeArea?: Area }
+interface WindowInfo { platform?:string; SDKVersion?:string; windowWidth:number; windowHeight:number; pixelRatio:number; safeArea?: Area }
 export interface TouchPoint {identifier:number;clientX:number;clientY:number}
 export interface Touches {touches:TouchPoint[];changedTouches:TouchPoint[]}
 import type {VideoHost} from './wechat-video';
@@ -16,6 +16,7 @@ export interface WxPlatform extends VideoHost, GameClubHost {
   createImage(): HTMLImageElement;
   getFileSystemManager?():{readFile(options:{filePath:string;encoding:'base64';success:(res:{data:string})=>void;fail:()=>void}):void};
   getWindowInfo?(): WindowInfo;
+  getDeviceInfo?():{platform?:string};
   getSystemInfoSync?(): WindowInfo;
   getMenuButtonBoundingClientRect?(): Area;
   getStorageSync(key:string): unknown;
@@ -69,6 +70,27 @@ export function readDisplay(host:WxPlatform) {
   try {capsuleBottom=host.getMenuButtonBoundingClientRect?.().bottom??0;}catch {/* Legacy host. */}
   const insets:Viewport={width,height,left:Math.max(0,safe?.left??0),right:Math.max(0,width-(safe?.right??width)),bottom:Math.max(0,height-(safe?.bottom??height)),top:Math.max(safe?.top??0,capsuleBottom>0&&capsuleBottom<height/3?capsuleBottom+4:0)};
   return {view:insets,dpr:Math.min(3,Math.max(1,info.pixelRatio||1))};
+}
+
+export type LaunchEnvironment='develop'|'trial'|'release'|'unverified';
+
+// Choose once at launch. Never switch a live session's journal when WeChat
+// enters the foreground or a transient metadata error clears.
+export function firstLaunchEnvironment(host:WxPlatform):LaunchEnvironment {
+  try {
+    const platform=host.getDeviceInfo?.()?.platform??host.getSystemInfoSync?.()?.platform;
+    if(platform==='devtools')return 'develop';
+    const env=host.getAccountInfoSync?.()?.miniProgram?.envVersion;
+    if(env==='develop'||env==='trial')return env;
+    if(env==='release' && platform && ['ios','android','ohos','ohos_pc','windows','mac'].includes(platform))return env;
+  }catch{/* Unknown metadata must never select a production save. */}
+  return 'unverified';
+}
+
+// Wrap the whole existing storage adapter, including recovery banks, settings
+// and ranking consent. No fallback reads from any unprefixed test database.
+export function firstLaunchStorage(host:WxPlatform,env:LaunchEnvironment) {
+  return wxStorage(host,'pocket.animals.launch.'+env+':');
 }
 
 export function wxStorage(host:WxPlatform,prefix='') {

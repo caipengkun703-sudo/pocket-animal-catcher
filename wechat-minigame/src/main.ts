@@ -30,7 +30,7 @@ import {GalleryImages} from './gallery-images';
 import {gameClubWindowRect,HomeGameClub} from './game-club';
 import {GameAudio} from './player-audio';
 import {PresentationClock} from './presentation-clock';
-import {ensureRuntimeCompatibility, readDisplay, wxStorage, type Touches, type WxPlatform} from './platform';
+import {ensureRuntimeCompatibility, readDisplay, wxStorage, firstLaunchEnvironment, firstLaunchStorage, type Touches, type WxPlatform} from './platform';
 import {usesVisibleBonds} from '../../packages/visible-bonds/index.mjs';
 import type {ViewAction, ViewModel, Screen, AnimalCard} from './view-model';
 
@@ -58,7 +58,9 @@ function startGame(host:WxPlatform,review?:Review) {
   const development=typeof __WECHAT_DEV_ADS__!=='undefined' && __WECHAT_DEV_ADS__;
   const enabled=typeof __WECHAT_ENERGY__==='undefined'?DEFAULT_CONFIG.energy.enabled:__WECHAT_ENERGY__;
   const reviewPrefix=typeof __ZOO_STAGE2_REVIEW__!=='undefined'&&__ZOO_STAGE2_REVIEW__?'zoo-stage2-review:':'zoo-stage1-art2:';
-  const storage=review?.storage??wxStorage(host,zooReview?reviewPrefix:development?'test-0262:':'');
+  const launchEnv=content210&&!review?(playerDiagnostics?'develop':firstLaunchEnvironment(host)):undefined;
+  const storage=review?.storage??(launchEnv?firstLaunchStorage(host,launchEnv):
+    wxStorage(host,zooReview?reviewPrefix:development?'test-0262:':''));
   const units=typeof __WECHAT_AD_UNITS__==='undefined'?{}:__WECHAT_AD_UNITS__;
   const adContext=wechatAdContext(host,development,units);
   const analytics=videoAnalytics(storage,development,makeReceiptId,WECHAT_GAME_VERSION,adContext);
@@ -101,7 +103,7 @@ function startGame(host:WxPlatform,review?:Review) {
     return update;
   }},adAdapter);
   const haptic=new HapticService(host,storage,measureNow);
-  const audio=new GameAudio(host);
+  const audio=new GameAudio(host,Date.now,content210?storage.get:undefined);
   const animationTime=new PresentationClock();
   const practice=new CapturePractice(storage,analytics.event,makeReceiptId,()=>animationTime.now());
   try { audio.setEnabled(storage.get(SOUND)!=='off'); } catch { audio.setEnabled(true); }
@@ -113,8 +115,8 @@ function startGame(host:WxPlatform,review?:Review) {
     if(screen==='home'){audio.leaveForGameClub();analytics.event('game_club_tap');}
   });
   let display=readDisplay(host);
-  const realRanking=typeof __FRIEND_RANK_MODE__!=='undefined'&&__FRIEND_RANK_MODE__!=='off'&&rankingChannelAllowed(__FRIEND_RANK_MODE__,host)
-    ?new FriendRankingPage(host,storage,()=>formalScore(session.stats.collected,stages),stages.length,invalidate,__FRIEND_RANK_MODE__==='review'):null;
+  const realRanking=typeof __FRIEND_RANK_MODE__!=='undefined'&&__FRIEND_RANK_MODE__!=='off'&&launchEnv&&launchEnv!=='unverified'&&rankingChannelAllowed(__FRIEND_RANK_MODE__,host)
+    ?new FriendRankingPage(host,storage,()=>formalScore(session.stats.collected,stages),stages.length,invalidate,false,launchEnv):null;
   const ranking=realRanking??(typeof __FRIEND_RANK_PROBE__!=='undefined'&&__FRIEND_RANK_PROBE__
     ?new RankingProbe(host as RankProbeHost,()=>formalScore(session.stats.collected,stages),invalidate):null);
   const requestFrame=(cb:()=>void):number=> typeof requestAnimationFrame==='function'?requestAnimationFrame(cb):setTimeout(cb,16) as unknown as number;

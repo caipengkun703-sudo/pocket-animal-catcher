@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';
 
-const source=new URL('../wechat-minigame/ranking-open-data/index.js',import.meta.url);
+const source=new URL('./fixtures/ranking-r1/index.js',import.meta.url);
 const code=await readFile(source,'utf8'), require=createRequire(source);
 const {boardGeometry}=require('./geometry.js');
 const KEY='animal_collection_count_v1';

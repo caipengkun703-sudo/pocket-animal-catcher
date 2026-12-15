@@ -13,8 +13,8 @@ export class FriendRankingPage {
   private dpr=1;
   private shareNotice='';
   private service:FriendRanking;
-  constructor(private host:Host,storage:ConstructorParameters<typeof FriendRanking>[1],private score:()=>number,private total:number,private invalidate:()=>void,private diagnostic=false){
-    this.service=new FriendRanking(host,storage,score,invalidate,Date.now,diagnostic,total);
+  constructor(private host:Host,storage:ConstructorParameters<typeof FriendRanking>[1],private score:()=>number,private total:number,private invalidate:()=>void,private diagnostic=false,launchEnv?:'develop'|'trial'|'release'){
+    this.service=new FriendRanking(host,storage,score,invalidate,Date.now,diagnostic,total,launchEnv);
   }
   get opened(){return this.service.opened;}
   get needsSharedCanvasFrames(){return this.service.needsSharedCanvasFrames;}
@@ -30,7 +30,7 @@ export class FriendRankingPage {
       drawRankingPage(ctx,v,{
         state:this.service.state,diagnostic:this.diagnostic,message:this.shareNotice||(typeof __RANK_RELEASE__!=='undefined'&&__RANK_RELEASE__?'':this.service.message.match(/errno=1026|please go to mp/i)?'微信暂未确认本游戏的隐私声明。':this.service.message.match(/errno=|errCode=|:fail/i)?'授权或同步未完成，可稍后重试。':this.service.message),
         score:this.score(),total:this.total,sharedCanvas:this.service.sharedCanvas,
-        canShare:typeof this.host.shareAppMessage==='function',canRetry:this.service.state!=='loading'
+        canShare:typeof this.host.shareAppMessage==='function',canRetry:this.service.state!=='loading'&&this.service.state!=='shared'
       });
     }catch(e){
       if(!this.service.sharedCanvas)throw e;
@@ -45,7 +45,7 @@ export class FriendRankingPage {
     if((typeof __RANK_RELEASE__==='undefined'||!__RANK_RELEASE__)&&this.diagnostic&&x>=l.back.x+l.back.w&&x<l.retry.x&&y>=l.back.y&&y<l.panel.y)return 'diagnostics';
     if(contains(l.back,x,y))return 'back';
     if(contains(l.invite,x,y)&&typeof this.host.shareAppMessage==='function')return 'share';
-    if(contains(l.retry,x,y)&&this.service.state!=='loading')return 'read';
+    if(contains(l.retry,x,y)&&this.service.state!=='loading'&&this.service.state!=='shared')return 'read';
     if(this.service.state==='shared'&&contains(l.scrollRegion,x,y))return 'scroll';
     return 'panel';
   }

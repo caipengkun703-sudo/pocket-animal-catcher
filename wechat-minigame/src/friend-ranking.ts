@@ -84,7 +84,7 @@ export class FriendRanking {
   }
   private requestedHere=false;
   private lastRefresh=-Infinity;
-  constructor(private host:FriendRankHost,private storage:LocalStore,private score:()=>number,private invalidate:()=>void,private now:()=>number=Date.now,private diagnostic=false,total=125){
+  constructor(private host:FriendRankHost,private storage:LocalStore,private score:()=>number,private invalidate:()=>void,private now:()=>number=Date.now,private diagnostic=false,total=125,private launchEnv?:'develop'|'trial'|'release'){
     this.limit=total===210?210:125;
     try{
       const saved=JSON.parse(storage.get(STORE)||'null');
@@ -115,7 +115,7 @@ export class FriendRanking {
   }
   private watchNetwork(){
     if(this.listening||!this.host.onNetworkStatusChange)return;
-    try{this.host.onNetworkStatusChange(this.onNetwork);this.listening=true;}catch{/* A manual refresh still checks connectivity. */}
+    try{this.host.onNetworkStatusChange(this.onNetwork);this.listening=true;}catch{/* Opening the board checks connectivity. */}
   }
   private onNetwork=(event:StatusChange)=>{
     if(!this.foreground||this.online===event.isConnected)return;
@@ -125,7 +125,7 @@ export class FriendRanking {
     else if(this.opened)this.renderState('idle');
   };
   private emit(type:string,values:object={}){
-    const catalog=this.limit===210&&(type==='show'||type==='sync')?{catalogTotal:this.limit}:{};
+    const catalog=this.limit===210&&(type==='show'||type==='sync')?{catalogTotal:this.limit,...(this.launchEnv?{launchEnv:this.launchEnv}:{})}:{};
     this.context?.postMessage({channel:'friend-ranking-v1',type,...catalog,...(!releaseBuild&&this.diagnostic&&(type==='show'||type==='sync')?{reviewDiagnostics:true}:{}),...values});
   }
   private disconnect(){

@@ -9,7 +9,8 @@ import {setImmediate} from 'node:timers/promises'
 export const K1='animal_collection_count_v1', K2='animal_collection_count_v2'
 export const scope='scope.WxFriendInteraction'
 export const pref='animal-catcher.wechat.friend-ranking.v1'
-export const source=new URL('../../../wechat-minigame/ranking-open-data/index.js',import.meta.url)
+// Pinned history for tests through R1 only. R2 passes its own source explicitly.
+export const source=new URL('../../../tests/fixtures/ranking-r1/index.js',import.meta.url)
 export const current=readFileSync(source,'utf8')
 export const tick=()=>setImmediate()
 export const pairs=(fields,keys)=>Array.from(keys).filter(key=>fields.has(key)).map(key=>({key,value:String(fields.get(key))}))

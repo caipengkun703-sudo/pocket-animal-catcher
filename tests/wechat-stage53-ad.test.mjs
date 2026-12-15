@@ -306,9 +306,14 @@ function launch(t,scene){
     get:(o,key)=>key in o?o[key]:key==='createLinearGradient'||key==='createRadialGradient'?undefined:()=>{}
   });
   ctx.canvas={getContext:()=>ctx};
+  // Reuse the same simulated fixture inside the new isolated trial bank.
+  const prefix='pocket.animals.launch.trial:';
+  const scoped=k=>{assert(k.startsWith(prefix),k);return k.slice(prefix.length);};
   const wx={...host,
+    getAccountInfoSync:()=>({miniProgram:{envVersion:'trial'}}),
+    getDeviceInfo:()=>({platform:'ios'}),
     getWindowInfo:()=>({windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{left:0,top:88,right:390,bottom:810}}),
-    getStorageSync:k=>store.get(k),setStorageSync:(k,v)=>store.set(k,v),removeStorageSync:k=>store.delete(k),
+    getStorageSync:k=>store.get(scoped(k)),setStorageSync:(k,v)=>store.set(scoped(k),v),removeStorageSync:k=>store.delete(scoped(k)),
     createCanvas:()=>ctx.canvas,createImage:()=>({width:512,height:512,set src(path){queueMicrotask(()=>this.onload?.());}}),
     loadSubpackage:({success})=>queueMicrotask(success),
     onTouchStart(fn){this.down=fn;},onTouchEnd(fn){this.up=fn;},onTouchCancel(){},
