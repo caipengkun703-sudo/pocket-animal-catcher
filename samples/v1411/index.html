@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>口袋动物捕捉 · 我的动物</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="data.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<main>
+  <section id="device" aria-label="动物图鉴手机预览">
+    <div id="atlas">
+      <header><a class="btn" href="review.html">总览</a><h1>我的动物</h1><strong id="total" aria-label="总收藏进度"></strong></header>
+      <section class="summary">
+        <img src="art/ui/open-album.webp" alt="">
+        <div><h2 id="group"></h2><div id="progress"></div><div class="track"><i></i></div></div>
+      </section>
+      <nav aria-label="动物分类">
+        <button data-dir="-1" aria-label="上一个分类">‹</button><div id="tabs"></div><button data-dir="1" aria-label="下一个分类">›</button>
+      </nav>
+      <div id="cards" tabindex="0" aria-label="本类动物卡片"></div>
+      <button id="more" aria-controls="panel">样例与浮岛<span>预览设置</span></button>
+    </div>
+    <div id="layer" hidden role="dialog" aria-modal="true" aria-labelledby="title"></div>
+  </section>
+  <aside id="panel" aria-label="验收预览控制">
+    <div class="inner">
+      <button class="close" id="shut" aria-label="关闭预览设置">×</button>
+      <div class="overline">口袋动物捕捉　/　V1.2.0 · Stage 4.1</div>
+      <h2>图鉴美术预览</h2>
+      <p>滑动标签栏后点选分类，或用两侧箭头切换。点卡片查看详情。收藏进度仅作演示，刷新后重置。</p>
+      <h3>四组样例 <small>待人工验收</small></h3>
+      <div class="shortcuts"></div>
+      <h3>分类浮岛 <small>静态场景</small></h3>
+      <div class="scenes"></div>
+      <h3>预览进度</h3>
+      <div id="modes">
+        <button data-mode="empty">全部未解锁</button><button data-mode="demo">演示进度</button><button data-mode="full">全部解锁</button>
+      </div>
+      <p class="footnote">标有「占位」的 76 张卡片暂用关卡像素画。<br>已验收的 130 组原画和剪影保持原样。</p>
+      <a class="overview" href="review.html">查看新旧原画与像素对照　›</a>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

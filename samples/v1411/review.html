@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>四组图鉴与两座浮岛 · 口袋动物捕捉</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:calc(24px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) calc(32px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));background:linear-gradient(163deg,#b3e8ff,#effbed 65%,#fff3d9);font:15px/1.5 system-ui,'Microsoft YaHei',sans-serif;color:#244b58}
+main{max-width:1070px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+a{text-decoration:none;color:inherit}
+a:focus-visible{outline:3px solid #197283}
+#board{padding:22px 26px;background:#fffdf6;border-radius:25px;box-shadow:0 3px 0 #42635424}
+header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:20px}
+header div span{display:block;color:#477668;font-weight:700;font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+h1{font-size:clamp(21px,3vw,30px);line-height:1.25}
+header a{padding:10px 17px;white-space:nowrap;border:1px solid #477e46;color:white;background:linear-gradient(#68ad69,#49935c);box-shadow:0 3px #357751;border-radius:14px;font-weight:bold}
+#compare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.column{min-width:0;border-radius:19px;background:linear-gradient(#fff0d0,#fff8e5 60%,#e2f2f3);padding:12px 10px 14px;text-align:center}
+.column:nth-child(n+3){background:linear-gradient(#e3f4ec,#eff9ee 60%,#e2f2f3)}
+img{display:block;width:100%;object-fit:contain}
+.column h2{font-size:20px;margin-bottom:3px;line-height:1.45}
+.column h2 span{font-size:14px;color:#61787c;margin-right:6px}
+.note{color:#85591f;background:#ffe2a6;font-weight:700;display:inline-block;padding:2px 11px;font-size:12px;border-radius:9px}
+.column>a{display:block}
+.figure{height:215px;padding:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+figure{background:#ffffff9e;border-radius:12px;padding:6px 6px 8px}
+.duo img{height:92px}
+.pixel{image-rendering:pixelated}
+figcaption{font-size:13px;color:#335763;font-weight:600;padding-top:4px}
+.reference{margin-top:12px;border-top:1px solid #c4dedc;padding-top:10px}
+.reference img{height:135px;margin:5px 0}
+.reference small{color:#357259;font-weight:650;font-size:12px}
+.reference b{font-size:15px}
+#lands{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#e2f6fd;border-radius:25px;margin:24px 0;padding:14px}
+#lands a{background:url(art/ui/sky.webp) center 16%/100% auto;border-radius:15px;padding:20px;text-align:center}
+#lands h2{display:inline-block;border-radius:20px;background:#fff7df;padding:6px 18px;font-size:18px}
+#lands img{padding:12px 0 4px}
+footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+footer a{background:white;border-radius:12px;padding:10px 18px;color:#296058;font-weight:700}
+a:hover{color:#128776}
+header a:hover{color:white;filter:brightness(1.05)}
+@media(max-width:800px){
+#compare{grid-template-columns:1fr 1fr}
+#board{padding:13px 9px}
+header div span{font-size:11px;letter-spacing:0}
+header a{padding:9px 11px;font-size:13px}
+.column{padding:9px 5px}
+.column h2{font-size:clamp(13px,3.9vw,19px)}
+.column h2 span{font-size:12px;margin-right:3px}
+.figure{height:clamp(116px,38vw,210px)}
+figure{padding:4px 3px}
+figcaption{font-size:11px}
+.duo img{height:clamp(48px,16vw,95px)}
+.reference img{height:104px}
+#lands{grid-template-columns:1fr;padding:8px}
+#lands a{padding:10px}
+}
+</style>
+</head>
+<body><main>
+<section id="board">
+<header><div><span>口袋动物捕捉　·　V1.2.0　/　STAGE 4.1</span><h1>图鉴新旧画风对照</h1></div><a href="index.html">打开图鉴　›</a></header>
+<div id="compare"></div>
+</section>
+<div id="lands"></div>
+<footer><a href="index.html">浏览七类图鉴</a><a href="gallery/to-create-76.csv" download>下载 76 种待制作清单</a><a href="REPORT.md">交付说明</a></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const {animals,scenes}=window.GALLERY
+const pic=(src,cls='',name='')=>'<img alt="'+name+'" class="'+cls+'" src="'+src+'">'
+const ref=[130,51,151,170]
+document.getElementById('compare').innerHTML=animals.filter(a=>a.status==='pending_review').map((a,i)=>{
+ const r=animals.find(v=>v.n===ref[i])
+ return '<article class="column"><a href="index.html?animal='+a.n+'"><h2><span>'+a.n+'</span>'+a.name+'</h2><div class="note">样例待验收</div>'+pic(a.hd,'figure',a.name)+'</a>'+
+ '<div class="duo"><a href="'+a.shadow+'"><figure>'+pic(a.shadow,'',a.name+'剪影')+'<figcaption>未解锁剪影</figcaption></figure></a><a href="'+a.pixel+'"><figure>'+pic(a.pixel,'pixel',a.name+'像素画')+'<figcaption>关卡像素画</figcaption></figure></a></div>'+
+ '<a class="reference" href="index.html?animal='+r.n+'"><small>已验收参照</small>'+pic(r.hd,'',r.name)+'<b>'+r.n+' · '+r.name+'</b></a></article>'
+}).join('')
+document.getElementById('lands').innerHTML=scenes.map(s=>'<a href="index.html?scene='+s.id+'"><h2>'+s.name+'</h2>'+pic(s.url,'',s.name)+'</a>').join('')
+</script></body>
+</html>
