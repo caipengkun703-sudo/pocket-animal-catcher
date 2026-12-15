@@ -1,0 +1,1583 @@
+{
+  "actualRuns": 112000,
+  "pairedSeeds": 56000,
+  "levels": [
+    {
+      "id": "N16",
+      "order": 144,
+      "name": "沧龙",
+      "changes": [
+        [
+          3,
+          7,
+          11
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 30,
+        "V2": 38,
+        "label": "困难",
+        "steps": 66,
+        "peak": 5,
+        "balls": 68,
+        "pairs": 2,
+        "meanPressure": 0.38181818181818183,
+        "uniqueRun": 4,
+        "highRun": 2,
+        "uniqueCount": 16,
+        "uniqueRatio": 0.25,
+        "branches": {
+          "legalOperations": 211,
+          "knownOperations": 211,
+          "solvableOperations": 175,
+          "wrongOperations": 36,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.17061611374407584,
+          "wrongRatioLower": 0.17061611374407584,
+          "wrongRatioUpper": 0.17061611374407584,
+          "uniqueCorrectNodes": 16,
+          "decisionStates": 66,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 46,
+        "fingerprint": "b55d01ec234d0c43e141b435447e226c0a8c814f5370737e8aa38eafa9a49623",
+        "fileSha256": "a4b190496174ac63922665691ae68e31c1e1f3277dca380919fccd16cd94eec6",
+        "wins": [
+          19,
+          0,
+          0,
+          65
+        ],
+        "rates": [
+          0.95,
+          0,
+          0,
+          3.25
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 590261336,
+            "scoreV2": 38,
+            "traceSha256": "e2539d8a911357d43cf4d1cad56d16b144cbc977a91ce1b90a5f05ff2dedf5af"
+          },
+          {
+            "group": "B",
+            "seed": 3376918538,
+            "scoreV2": 38,
+            "traceSha256": "518ebe8fe0040093b7f439b7e5278ac09f390ead20c465ab36fd586536621ba2"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 27,
+        "V2": 32.5,
+        "label": "困难",
+        "steps": 66,
+        "peak": 5,
+        "balls": 68,
+        "pairs": 2,
+        "meanPressure": 0.37575757575757573,
+        "uniqueRun": 3,
+        "highRun": 1,
+        "uniqueCount": 11,
+        "uniqueRatio": 0.171875,
+        "branches": {
+          "legalOperations": 211,
+          "knownOperations": 211,
+          "solvableOperations": 187,
+          "wrongOperations": 24,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.11374407582938388,
+          "wrongRatioLower": 0.11374407582938388,
+          "wrongRatioUpper": 0.11374407582938388,
+          "uniqueCorrectNodes": 11,
+          "decisionStates": 66,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 47,
+        "fingerprint": "597723632e0c023864b47950e23f7dec7cdeb6085e7f68c4c19c2ec92d045eb5",
+        "fileSha256": "4f5bcec875f7e0b4d7415673a75065c8b7fcd76b2ca74e696596978663d11431",
+        "wins": [
+          36,
+          13,
+          0,
+          174
+        ],
+        "rates": [
+          1.8,
+          0.65,
+          0,
+          8.7
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 590261336,
+            "scoreV2": 33,
+            "traceSha256": "a3a079151e8b7cb84591f8ae58caef265d7276220e6c97adde9bc0b90be8a81a"
+          },
+          {
+            "group": "B",
+            "seed": 3376918538,
+            "scoreV2": 32,
+            "traceSha256": "7a4084ea79d6bfacba4abc002c93f1ef120efc928f13f0eb6ec1321e7687f696"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 68,
+          "color": 0,
+          "capacity": 12,
+          "from": [
+            3,
+            7
+          ],
+          "to": [
+            3,
+            11
+          ]
+        },
+        {
+          "id": 45,
+          "color": 3,
+          "capacity": 12,
+          "from": [
+            3,
+            11
+          ],
+          "to": [
+            3,
+            7
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          2,
+          5
+        ],
+        [
+          17,
+          63
+        ]
+      ],
+      "proposalLinks": [
+        [
+          2,
+          5
+        ],
+        [
+          17,
+          63
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 17,
+          "winOnlyOriginal": 2,
+          "winOnlyProposal": 19,
+          "bothLose": 1962,
+          "runs": 2000,
+          "changePercentagePoints": 0.85
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 13,
+          "bothLose": 1987,
+          "runs": 2000,
+          "changePercentagePoints": 0.65
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 0,
+          "bothLose": 2000,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 26,
+          "winOnlyOriginal": 39,
+          "winOnlyProposal": 148,
+          "bothLose": 1787,
+          "runs": 2000,
+          "changePercentagePoints": 5.45
+        }
+      ]
+    },
+    {
+      "id": "N17",
+      "order": 145,
+      "name": "蛇颈龙",
+      "changes": [
+        [
+          1,
+          5,
+          8
+        ],
+        [
+          4,
+          6,
+          9
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 33,
+        "V2": 44,
+        "label": "挑战",
+        "steps": 52,
+        "peak": 5,
+        "balls": 55,
+        "pairs": 3,
+        "meanPressure": 0.4846153846153846,
+        "uniqueRun": 4,
+        "highRun": 3,
+        "uniqueCount": 15,
+        "uniqueRatio": 0.3333333333333333,
+        "branches": {
+          "legalOperations": 121,
+          "knownOperations": 121,
+          "solvableOperations": 95,
+          "wrongOperations": 26,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.21487603305785125,
+          "wrongRatioLower": 0.21487603305785125,
+          "wrongRatioUpper": 0.21487603305785125,
+          "uniqueCorrectNodes": 15,
+          "decisionStates": 52,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 35,
+        "fingerprint": "e778198bdf94d59f0cc87c5658e0c688a3de462a1a8d86bd375cda92023a9061",
+        "fileSha256": "7304913aa0474dcaf2213228b8e1aef6c0a90f6991c7f82692a64c66da232b79",
+        "wins": [
+          2,
+          88,
+          9,
+          0
+        ],
+        "rates": [
+          0.1,
+          4.4,
+          0.45,
+          0
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 590326873,
+            "scoreV2": 44,
+            "traceSha256": "72b4e90c9f85621a8606739b3fe3e93cfc2f0bf6737a2c168d9f0dfcfc9c78a8"
+          },
+          {
+            "group": "B",
+            "seed": 3376984075,
+            "scoreV2": 44,
+            "traceSha256": "a6869991f7f3cb25a93d3565cc629f92d597ed26997c5d6d8df16c710884cb0b"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 34,
+        "V2": 41,
+        "label": "挑战",
+        "steps": 52,
+        "peak": 5,
+        "balls": 55,
+        "pairs": 3,
+        "meanPressure": 0.5307692307692308,
+        "uniqueRun": 3,
+        "highRun": 2,
+        "uniqueCount": 13,
+        "uniqueRatio": 0.2826086956521739,
+        "branches": {
+          "legalOperations": 130,
+          "knownOperations": 130,
+          "solvableOperations": 100,
+          "wrongOperations": 30,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.23076923076923078,
+          "wrongRatioLower": 0.23076923076923078,
+          "wrongRatioUpper": 0.23076923076923078,
+          "uniqueCorrectNodes": 13,
+          "decisionStates": 52,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 35,
+        "fingerprint": "0b2889f1cb34167113ec95e98a4c9cc193cf38f8a4efab588e062ddbe571c78b",
+        "fileSha256": "26f8f3abe7ed0dc262c4f2a21b54cdebf4c673e08e4ccd2ab6a70c96a2fe917d",
+        "wins": [
+          0,
+          28,
+          3,
+          97
+        ],
+        "rates": [
+          0,
+          1.4,
+          0.15,
+          4.85
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 590326873,
+            "scoreV2": 41,
+            "traceSha256": "9ac735fcd8905d25dd3c1bcb487d42397cd9b885db038b6718bf1236dea152d3"
+          },
+          {
+            "group": "B",
+            "seed": 3376984075,
+            "scoreV2": 41,
+            "traceSha256": "6feb3d902a156e56ed709522285c82828ec4393a75436badd7ad0e5aaa1cc5e2"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 18,
+          "color": 2,
+          "capacity": 11,
+          "from": [
+            1,
+            5
+          ],
+          "to": [
+            1,
+            8
+          ]
+        },
+        {
+          "id": 28,
+          "color": 3,
+          "capacity": 11,
+          "from": [
+            1,
+            8
+          ],
+          "to": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": 20,
+          "color": 2,
+          "capacity": 11,
+          "from": [
+            4,
+            6
+          ],
+          "to": [
+            4,
+            9
+          ]
+        },
+        {
+          "id": 52,
+          "color": 4,
+          "capacity": 10,
+          "from": [
+            4,
+            9
+          ],
+          "to": [
+            4,
+            6
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          5,
+          32
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          21,
+          24
+        ]
+      ],
+      "proposalLinks": [
+        [
+          5,
+          32
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          21,
+          24
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 0,
+          "winOnlyOriginal": 2,
+          "winOnlyProposal": 0,
+          "bothLose": 1998,
+          "runs": 2000,
+          "changePercentagePoints": -0.1
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 16,
+          "winOnlyOriginal": 72,
+          "winOnlyProposal": 12,
+          "bothLose": 1900,
+          "runs": 2000,
+          "changePercentagePoints": -3
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 2,
+          "winOnlyOriginal": 7,
+          "winOnlyProposal": 1,
+          "bothLose": 1990,
+          "runs": 2000,
+          "changePercentagePoints": -0.3
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 97,
+          "bothLose": 1903,
+          "runs": 2000,
+          "changePercentagePoints": 4.85
+        }
+      ]
+    },
+    {
+      "id": "N30",
+      "order": 159,
+      "name": "蚂蚁",
+      "changes": [
+        [
+          3,
+          5,
+          9
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 34,
+        "V2": 43.5,
+        "label": "挑战",
+        "steps": 79,
+        "peak": 5,
+        "balls": 81,
+        "pairs": 2,
+        "meanPressure": 0.39746835443037976,
+        "uniqueRun": 6,
+        "highRun": 4,
+        "uniqueCount": 17,
+        "uniqueRatio": 0.288135593220339,
+        "branches": {
+          "legalOperations": 224,
+          "knownOperations": 224,
+          "solvableOperations": 167,
+          "wrongOperations": 57,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.2544642857142857,
+          "wrongRatioLower": 0.2544642857142857,
+          "wrongRatioUpper": 0.2544642857142857,
+          "uniqueCorrectNodes": 17,
+          "decisionStates": 79,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 64,
+        "fingerprint": "47cb925a08bf1bcc779ed5309e3f1d37b1f5ce9b35368058380f051151c1c06d",
+        "fileSha256": "ccd752337ef79591fd969ac9fe35abbdb9d182060bee1d20add610e2d3d5b735",
+        "wins": [
+          0,
+          1,
+          2,
+          35
+        ],
+        "rates": [
+          0,
+          0.05,
+          0.1,
+          1.75
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 591178854,
+            "scoreV2": 44,
+            "traceSha256": "fed07d0240dc359798ac6a3860b8117021a3f459318d7f42f5394262be4fd788"
+          },
+          {
+            "group": "B",
+            "seed": 3377836056,
+            "scoreV2": 43,
+            "traceSha256": "a494180bcb26bdcfc2fcda540c3a2d295fc42a9a61315a6dbeaea7d3841d28b9"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 33,
+        "V2": 41,
+        "label": "挑战",
+        "steps": 79,
+        "peak": 5,
+        "balls": 81,
+        "pairs": 2,
+        "meanPressure": 0.3924050632911392,
+        "uniqueRun": 5,
+        "highRun": 4,
+        "uniqueCount": 16,
+        "uniqueRatio": 0.2711864406779661,
+        "branches": {
+          "legalOperations": 223,
+          "knownOperations": 223,
+          "solvableOperations": 172,
+          "wrongOperations": 51,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.22869955156950672,
+          "wrongRatioLower": 0.22869955156950672,
+          "wrongRatioUpper": 0.22869955156950672,
+          "uniqueCorrectNodes": 16,
+          "decisionStates": 79,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 65,
+        "fingerprint": "853865bee590b6800ddbf78519bfcbbae9bb34cbeef9c6f99beee4e6805b12b7",
+        "fileSha256": "e0f590aad847030e3d539416bcd82ce6187e613ec533cd847e103f3915141ceb",
+        "wins": [
+          0,
+          0,
+          14,
+          86
+        ],
+        "rates": [
+          0,
+          0,
+          0.7,
+          4.3
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 591178854,
+            "scoreV2": 41,
+            "traceSha256": "c38547a58ddf2aef70e3bc0949511d040a199bf7a08e57527cc15a4b0d408eb4"
+          },
+          {
+            "group": "B",
+            "seed": 3377836056,
+            "scoreV2": 41,
+            "traceSha256": "61bae1aea47995c3d780a4253865a6654c7bd3b717c92d6a729fc4740a7abd2f"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 39,
+          "color": 4,
+          "capacity": 9,
+          "from": [
+            3,
+            5
+          ],
+          "to": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": 37,
+          "color": 2,
+          "capacity": 11,
+          "from": [
+            3,
+            9
+          ],
+          "to": [
+            3,
+            5
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          6,
+          21
+        ],
+        [
+          36,
+          53
+        ]
+      ],
+      "proposalLinks": [
+        [
+          6,
+          21
+        ],
+        [
+          36,
+          53
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 0,
+          "bothLose": 2000,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 0,
+          "winOnlyOriginal": 1,
+          "winOnlyProposal": 0,
+          "bothLose": 1999,
+          "runs": 2000,
+          "changePercentagePoints": -0.05
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 0,
+          "winOnlyOriginal": 2,
+          "winOnlyProposal": 14,
+          "bothLose": 1984,
+          "runs": 2000,
+          "changePercentagePoints": 0.6
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 6,
+          "winOnlyOriginal": 29,
+          "winOnlyProposal": 80,
+          "bothLose": 1885,
+          "runs": 2000,
+          "changePercentagePoints": 2.55
+        }
+      ]
+    },
+    {
+      "id": "N34",
+      "order": 163,
+      "name": "蚕蛾",
+      "changes": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 29,
+        "V2": 39,
+        "label": "困难",
+        "steps": 62,
+        "peak": 5,
+        "balls": 65,
+        "pairs": 3,
+        "meanPressure": 0.31290322580645163,
+        "uniqueRun": 4,
+        "highRun": 2,
+        "uniqueCount": 13,
+        "uniqueRatio": 0.23636363636363636,
+        "branches": {
+          "legalOperations": 161,
+          "knownOperations": 161,
+          "solvableOperations": 133,
+          "wrongOperations": 28,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.17391304347826086,
+          "wrongRatioLower": 0.17391304347826086,
+          "wrongRatioUpper": 0.17391304347826086,
+          "uniqueCorrectNodes": 13,
+          "decisionStates": 62,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 42,
+        "fingerprint": "0bf67759fcececdc9e96939171e2abc43e1a72eed8fec1d67ffe32a21a9a0208",
+        "fileSha256": "9b295bc994eeeb36100d8ec21b1f69886f2312d36730a7b719fc113f72fb8090",
+        "wins": [
+          0,
+          1,
+          0,
+          52
+        ],
+        "rates": [
+          0,
+          0.05,
+          0,
+          2.6
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 591441002,
+            "scoreV2": 39,
+            "traceSha256": "d960d5c103156989ff1f302f2dfd4eb1111c006596f437a3cb823d1882586335"
+          },
+          {
+            "group": "B",
+            "seed": 3378098204,
+            "scoreV2": 39,
+            "traceSha256": "5bb4fbcd77a30cfc687deeecd032f3be7fc21a41d6fc81eed53872f3cee3a932"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 25,
+        "V2": 32,
+        "label": "困难",
+        "steps": 62,
+        "peak": 5,
+        "balls": 65,
+        "pairs": 3,
+        "meanPressure": 0.3032258064516129,
+        "uniqueRun": 3,
+        "highRun": 2,
+        "uniqueCount": 9,
+        "uniqueRatio": 0.16363636363636364,
+        "branches": {
+          "legalOperations": 161,
+          "knownOperations": 161,
+          "solvableOperations": 145,
+          "wrongOperations": 16,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.09937888198757763,
+          "wrongRatioLower": 0.09937888198757763,
+          "wrongRatioUpper": 0.09937888198757763,
+          "uniqueCorrectNodes": 9,
+          "decisionStates": 62,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 43,
+        "fingerprint": "83ca969cc73ed1a7b2c07e696f92e204e20abdd42856b0b5a741526b5efe33fe",
+        "fileSha256": "9d61583bbee83f0428fa2333259c92b21b916ce43edbcd5b8c4cb519a9059d96",
+        "wins": [
+          0,
+          1,
+          3,
+          265
+        ],
+        "rates": [
+          0,
+          0.05,
+          0.15,
+          13.25
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 591441002,
+            "scoreV2": 32,
+            "traceSha256": "75d2bc7676a0bed32ddfd5bf11762d873aac878c45a95e1c6f8e700b004d44ab"
+          },
+          {
+            "group": "B",
+            "seed": 3378098204,
+            "scoreV2": 32,
+            "traceSha256": "3ac52b6aed62a830853be395fbde7c779c0152be941630f0d868c8f2f33cdd18"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 38,
+          "color": 3,
+          "capacity": 12,
+          "from": [
+            1,
+            6
+          ],
+          "to": [
+            1,
+            7
+          ]
+        },
+        {
+          "id": 20,
+          "color": 1,
+          "capacity": 11,
+          "from": [
+            1,
+            7
+          ],
+          "to": [
+            1,
+            6
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          26,
+          50
+        ]
+      ],
+      "proposalLinks": [
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          26,
+          50
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 0,
+          "bothLose": 2000,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 0,
+          "winOnlyOriginal": 1,
+          "winOnlyProposal": 1,
+          "bothLose": 1998,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 3,
+          "bothLose": 1997,
+          "runs": 2000,
+          "changePercentagePoints": 0.15
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 32,
+          "winOnlyOriginal": 20,
+          "winOnlyProposal": 233,
+          "bothLose": 1715,
+          "runs": 2000,
+          "changePercentagePoints": 10.65
+        }
+      ]
+    },
+    {
+      "id": "N35",
+      "order": 164,
+      "name": "天牛",
+      "changes": [
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 34,
+        "V2": 42.5,
+        "label": "挑战",
+        "steps": 67,
+        "peak": 5,
+        "balls": 70,
+        "pairs": 3,
+        "meanPressure": 0.4298507462686567,
+        "uniqueRun": 5,
+        "highRun": 3,
+        "uniqueCount": 17,
+        "uniqueRatio": 0.2698412698412698,
+        "branches": {
+          "legalOperations": 212,
+          "knownOperations": 212,
+          "solvableOperations": 163,
+          "wrongOperations": 49,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.23113207547169812,
+          "wrongRatioLower": 0.23113207547169812,
+          "wrongRatioUpper": 0.23113207547169812,
+          "uniqueCorrectNodes": 17,
+          "decisionStates": 67,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 43,
+        "fingerprint": "9ec8c3e4aacd2d16a5a515db8e82724c1319fa590079e4b9fd7c277b581b27b1",
+        "fileSha256": "89b41277837f784e1774459f2086ed7cbe160ce8589b2233a4a1d1eca3c57ed8",
+        "wins": [
+          4,
+          23,
+          2,
+          44
+        ],
+        "rates": [
+          0.2,
+          1.15,
+          0.1,
+          2.2
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 591506539,
+            "scoreV2": 43,
+            "traceSha256": "7870846fa44fa76604af7b303db428e46075051f246d99779f91791ba3bd3f24"
+          },
+          {
+            "group": "B",
+            "seed": 3378163741,
+            "scoreV2": 42,
+            "traceSha256": "21ab0196f82e64fdb56a61803d652df8d96712bcff34688baf3f3ee7cd8225e7"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 34,
+        "V2": 42,
+        "label": "挑战",
+        "steps": 67,
+        "peak": 5,
+        "balls": 70,
+        "pairs": 3,
+        "meanPressure": 0.42388059701492536,
+        "uniqueRun": 3,
+        "highRun": 3,
+        "uniqueCount": 16,
+        "uniqueRatio": 0.25396825396825395,
+        "branches": {
+          "legalOperations": 212,
+          "knownOperations": 212,
+          "solvableOperations": 162,
+          "wrongOperations": 50,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.2358490566037736,
+          "wrongRatioLower": 0.2358490566037736,
+          "wrongRatioUpper": 0.2358490566037736,
+          "uniqueCorrectNodes": 16,
+          "decisionStates": 67,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 45,
+        "fingerprint": "a85741462eb197837871d38420726c5bbb9f9365ad0a5e525832ba77399d0eab",
+        "fileSha256": "fe492d8190e611200ff85642aa47322ef98ee0e648fc0e23a56c48130c4bf0b9",
+        "wins": [
+          2,
+          27,
+          2,
+          53
+        ],
+        "rates": [
+          0.1,
+          1.35,
+          0.1,
+          2.65
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 591506539,
+            "scoreV2": 42,
+            "traceSha256": "8395c111e67ed0852aaaa279aea3a68f5f520c123482ed5f3e1254e8352af4dc"
+          },
+          {
+            "group": "B",
+            "seed": 3378163741,
+            "scoreV2": 42,
+            "traceSha256": "00e4532c53d1818856fdb32eacec3f8d1219c21b30a7d279ac9cb8fb8422302b"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 14,
+          "color": 1,
+          "capacity": 11,
+          "from": [
+            4,
+            5
+          ],
+          "to": [
+            4,
+            6
+          ]
+        },
+        {
+          "id": 68,
+          "color": 0,
+          "capacity": 12,
+          "from": [
+            4,
+            6
+          ],
+          "to": [
+            4,
+            5
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          66
+        ],
+        [
+          60,
+          65
+        ]
+      ],
+      "proposalLinks": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          66
+        ],
+        [
+          60,
+          65
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 2,
+          "winOnlyOriginal": 2,
+          "winOnlyProposal": 0,
+          "bothLose": 1996,
+          "runs": 2000,
+          "changePercentagePoints": -0.1
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 10,
+          "winOnlyOriginal": 13,
+          "winOnlyProposal": 17,
+          "bothLose": 1960,
+          "runs": 2000,
+          "changePercentagePoints": 0.2
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 0,
+          "winOnlyOriginal": 2,
+          "winOnlyProposal": 2,
+          "bothLose": 1996,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 30,
+          "winOnlyOriginal": 14,
+          "winOnlyProposal": 23,
+          "bothLose": 1933,
+          "runs": 2000,
+          "changePercentagePoints": 0.45
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "order": 132,
+      "name": "棘龙",
+      "changes": [
+        [
+          4,
+          5,
+          8
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 38,
+        "V2": 44,
+        "label": "挑战",
+        "steps": 65,
+        "peak": 5,
+        "balls": 68,
+        "pairs": 3,
+        "meanPressure": 0.40923076923076923,
+        "uniqueRun": 5,
+        "highRun": 4,
+        "uniqueCount": 22,
+        "uniqueRatio": 0.3492063492063492,
+        "branches": {
+          "legalOperations": 206,
+          "knownOperations": 206,
+          "solvableOperations": 140,
+          "wrongOperations": 66,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.32038834951456313,
+          "wrongRatioLower": 0.32038834951456313,
+          "wrongRatioUpper": 0.32038834951456313,
+          "uniqueCorrectNodes": 22,
+          "decisionStates": 65,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 52,
+        "fingerprint": "d4ef10af30620d104379316481d836dd4f8220f4ad06d3e8a506f0544585c065",
+        "fileSha256": "2282bed246cde6d7152e1344fba0c73b3701e106d1843b0cd11730e4042eef2d",
+        "wins": [
+          2,
+          0,
+          0,
+          75
+        ],
+        "rates": [
+          0.1,
+          0,
+          0,
+          3.75
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 589474892,
+            "scoreV2": 44,
+            "traceSha256": "36c8ea5481f47b70d3d2490c7d18b40283bc41f615d00ac023ed50884b35a45c"
+          },
+          {
+            "group": "B",
+            "seed": 3376132094,
+            "scoreV2": 44,
+            "traceSha256": "ac753504c65e7179ee44b8d023225d6e31fe9239b75e8bc35b7d8ae4ee896bcb"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 37,
+        "V2": 42,
+        "label": "挑战",
+        "steps": 65,
+        "peak": 5,
+        "balls": 68,
+        "pairs": 3,
+        "meanPressure": 0.40307692307692305,
+        "uniqueRun": 5,
+        "highRun": 4,
+        "uniqueCount": 21,
+        "uniqueRatio": 0.3333333333333333,
+        "branches": {
+          "legalOperations": 206,
+          "knownOperations": 206,
+          "solvableOperations": 141,
+          "wrongOperations": 65,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.3155339805825243,
+          "wrongRatioLower": 0.3155339805825243,
+          "wrongRatioUpper": 0.3155339805825243,
+          "uniqueCorrectNodes": 21,
+          "decisionStates": 65,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 51,
+        "fingerprint": "d067f478bd16d0f320845f26ae4b9492b9330b648bf0eff1765b26a13358418f",
+        "fileSha256": "53adc700e3550e64711a8ccab7902eaf915e0f01c6ecbd77460c9bcea5bfb69e",
+        "wins": [
+          1,
+          0,
+          0,
+          154
+        ],
+        "rates": [
+          0.05,
+          0,
+          0,
+          7.7
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 589474892,
+            "scoreV2": 42,
+            "traceSha256": "a50e6aea6e0c8dd5266126f0e58b628b8a5754eaea39013b80bcc97715a07b42"
+          },
+          {
+            "group": "B",
+            "seed": 3376132094,
+            "scoreV2": 42,
+            "traceSha256": "1c6108683f2ac8a57070d02d4f7fb3354ee395c33a51f5549d31c947d013e13d"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 20,
+          "color": 3,
+          "capacity": 10,
+          "from": [
+            4,
+            5
+          ],
+          "to": [
+            4,
+            8
+          ]
+        },
+        {
+          "id": 32,
+          "color": 2,
+          "capacity": 12,
+          "from": [
+            4,
+            8
+          ],
+          "to": [
+            4,
+            5
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          4,
+          7
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          43,
+          46
+        ]
+      ],
+      "proposalLinks": [
+        [
+          4,
+          7
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          43,
+          46
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 1,
+          "winOnlyOriginal": 1,
+          "winOnlyProposal": 0,
+          "bothLose": 1998,
+          "runs": 2000,
+          "changePercentagePoints": -0.05
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 0,
+          "bothLose": 2000,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 0,
+          "winOnlyOriginal": 0,
+          "winOnlyProposal": 0,
+          "bothLose": 2000,
+          "runs": 2000,
+          "changePercentagePoints": 0
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 14,
+          "winOnlyOriginal": 61,
+          "winOnlyProposal": 140,
+          "bothLose": 1785,
+          "runs": 2000,
+          "changePercentagePoints": 3.95
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "order": 135,
+      "name": "异特龙",
+      "changes": [
+        [
+          3,
+          4,
+          6
+        ]
+      ],
+      "sameSeeds": 8000,
+      "original": {
+        "comparisonSide": "original",
+        "V1": 25,
+        "V2": 32,
+        "label": "困难",
+        "steps": 57,
+        "peak": 5,
+        "balls": 59,
+        "pairs": 2,
+        "meanPressure": 0.3368421052631579,
+        "uniqueRun": 4,
+        "highRun": 3,
+        "uniqueCount": 9,
+        "uniqueRatio": 0.17647058823529413,
+        "branches": {
+          "legalOperations": 166,
+          "knownOperations": 166,
+          "solvableOperations": 148,
+          "wrongOperations": 18,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.10843373493975904,
+          "wrongRatioLower": 0.10843373493975904,
+          "wrongRatioUpper": 0.10843373493975904,
+          "uniqueCorrectNodes": 9,
+          "decisionStates": 57,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 46,
+        "fingerprint": "de350be6619142415fac81c6cb315cd5bc2fcc64efe138d672453560245cd16e",
+        "fileSha256": "894d589c7d6698e3b8d050f871a45c6681994d1330c546fa628731ae5f55c57b",
+        "wins": [
+          7,
+          90,
+          5,
+          55
+        ],
+        "rates": [
+          0.35,
+          4.5,
+          0.25,
+          2.75
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 589671503,
+            "scoreV2": 32,
+            "traceSha256": "5153df482e900b5822b67490e99eb787e17d2b357c32a5cefc0437b02dd1c5cd"
+          },
+          {
+            "group": "B",
+            "seed": 3376328705,
+            "scoreV2": 32,
+            "traceSha256": "1823432cbc150184e66f8f15a633276c52470fd91ce46a2b528e2d1f743386c8"
+          }
+        ]
+      },
+      "proposal": {
+        "comparisonSide": "proposal",
+        "V1": 24,
+        "V2": 31,
+        "label": "困难",
+        "steps": 57,
+        "peak": 5,
+        "balls": 59,
+        "pairs": 2,
+        "meanPressure": 0.34035087719298246,
+        "uniqueRun": 3,
+        "highRun": 3,
+        "uniqueCount": 7,
+        "uniqueRatio": 0.14,
+        "branches": {
+          "legalOperations": 166,
+          "knownOperations": 166,
+          "solvableOperations": 151,
+          "wrongOperations": 15,
+          "unknownOperations": 0,
+          "coverage": 1,
+          "provenWrongRatio": 0.09036144578313253,
+          "wrongRatioLower": 0.09036144578313253,
+          "wrongRatioUpper": 0.09036144578313253,
+          "uniqueCorrectNodes": 7,
+          "decisionStates": 57,
+          "uncertainStates": 0
+        },
+        "freeSlotSteps": 45,
+        "fingerprint": "bb6d110c4309ed4cc6b5f885b5e393228f5e52785df71c61d6619fde765fbc0b",
+        "fileSha256": "a5d253004207d6516ce0fd4ee5b5a653adfd70277a784ec0e0050057a867e238",
+        "wins": [
+          9,
+          87,
+          8,
+          84
+        ],
+        "rates": [
+          0.45,
+          4.35,
+          0.4,
+          4.2
+        ],
+        "groups": [
+          {
+            "group": "A",
+            "seed": 589671503,
+            "scoreV2": 31,
+            "traceSha256": "ed5ba769930d0c6fadac3b59e918bc050840c4ea88f86bdfd3a04ab2adab2d1f"
+          },
+          {
+            "group": "B",
+            "seed": 3376328705,
+            "scoreV2": 31,
+            "traceSha256": "591314ed7e3f7b45d8c7ce054016b192c1602c96cf26a06f44f29985c1e32f82"
+          }
+        ]
+      },
+      "movedPositions1Based": [
+        {
+          "id": 7,
+          "color": 1,
+          "capacity": 12,
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            3,
+            6
+          ]
+        },
+        {
+          "id": 38,
+          "color": 2,
+          "capacity": 12,
+          "from": [
+            3,
+            6
+          ],
+          "to": [
+            3,
+            4
+          ]
+        }
+      ],
+      "originalLinks": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "proposalLinks": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "byStrategy": [
+        {
+          "strategy": "random",
+          "bothWin": 6,
+          "winOnlyOriginal": 1,
+          "winOnlyProposal": 3,
+          "bothLose": 1990,
+          "runs": 2000,
+          "changePercentagePoints": 0.1
+        },
+        {
+          "strategy": "release-slots",
+          "bothWin": 40,
+          "winOnlyOriginal": 50,
+          "winOnlyProposal": 47,
+          "bothLose": 1863,
+          "runs": 2000,
+          "changePercentagePoints": -0.15
+        },
+        {
+          "strategy": "remove-pixels",
+          "bothWin": 2,
+          "winOnlyOriginal": 3,
+          "winOnlyProposal": 6,
+          "bothLose": 1989,
+          "runs": 2000,
+          "changePercentagePoints": 0.15
+        },
+        {
+          "strategy": "lookahead",
+          "bothWin": 32,
+          "winOnlyOriginal": 23,
+          "winOnlyProposal": 52,
+          "bothLose": 1893,
+          "runs": 2000,
+          "changePercentagePoints": 1.45
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "N30",
+      "fingerprint": "523fa414ea830e9ec267e15f133aa5ae2ea8c37e4286e856701d69470b4d3b3e",
+      "V2": 40,
+      "archive": "screened/N30-523fa414ea",
+      "runs": 8000
+    }
+  ]
+}

@@ -1,0 +1,8009 @@
+{
+ "id": "N07",
+ "side": "proposal",
+ "summary": {
+  "id": "N07",
+  "name": "异特龙",
+  "order": 135,
+  "levelId": "expansion-prehistoric-010",
+  "fingerprint": "bb6d110c4309ed4cc6b5f885b5e393228f5e52785df71c61d6619fde765fbc0b",
+  "steps": 57,
+  "openingLegal": 3,
+  "openingSafe": 3,
+  "firstActivation": 0,
+  "firstPair": 2,
+  "pairs": 2,
+  "tightPairs": 0,
+  "minFreeBeforePair": 4,
+  "readyTurns": 2,
+  "blockedTurns": 0,
+  "safeReserveTurns": 2,
+  "releaseSteps": 45,
+  "releaseChoices": 45,
+  "highRun": 3,
+  "highStart": 29,
+  "highSteps": 7,
+  "uniqueRun": 3,
+  "uniqueStart": 30,
+  "uniqueCount": 7,
+  "forced": 7,
+  "alternatives": 109,
+  "recoverable": 94,
+  "unknown": 0,
+  "recoverPct": 86.24,
+  "twoTotal": 9,
+  "twoSafe": 9,
+  "twoUnknown": 0,
+  "twoPct": 100,
+  "twoOffTotal": 6,
+  "twoOffSafe": 6,
+  "twoOffUnknown": 0,
+  "firstFiveLegal": 18,
+  "firstFiveSafe": 18,
+  "firstFiveReleases": 4,
+  "firstFiveHigh": 0,
+  "firstFiveUnique": 0,
+  "deceptivelyGreedy": 0,
+  "unsafeReserve": 0
+ },
+ "swaps": [
+  [
+   {
+    "c": 3,
+    "row": 4,
+    "ball": {
+     "id": 38,
+     "c": 2,
+     "n": 12
+    },
+    "visible": 22,
+    "picked": 31,
+    "released": 31
+   },
+   {
+    "c": 3,
+    "row": 6,
+    "ball": {
+     "id": 7,
+     "c": 1,
+     "n": 12
+    },
+    "visible": 31,
+    "picked": 33,
+    "released": 35
+   }
+  ]
+ ],
+ "parts": [
+  {
+   "from": 1,
+   "to": 19,
+   "unique": 0,
+   "release": 17,
+   "high": 0,
+   "alt": 51,
+   "choices": 51
+  },
+  {
+   "from": 20,
+   "to": 38,
+   "unique": 6,
+   "release": 13,
+   "high": 5,
+   "alt": 24,
+   "choices": 38
+  },
+  {
+   "from": 39,
+   "to": 57,
+   "unique": 1,
+   "release": 15,
+   "high": 2,
+   "alt": 19,
+   "choices": 20
+  }
+ ],
+ "misleading": [],
+ "lure": [],
+ "steps": [
+  {
+   "step": 1,
+   "column": 1,
+   "top": [
+    63,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [
+     [
+      48,
+      2,
+      11,
+      0
+     ],
+     [
+      20,
+      0,
+      12,
+      2
+     ],
+     [
+      12,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0,
+      12,
+      20
+     ],
+     [
+      39,
+      0,
+      12,
+      0
+     ],
+     [
+      27,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#48 色2×11",
+   "freed": "",
+   "before": 0,
+   "after": 1,
+   "removed": 0,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "48",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       48,
+       2,
+       11
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "column": 1,
+   "top": [
+    63,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [
+     [
+      20,
+      0,
+      12,
+      2
+     ],
+     [
+      12,
+      2,
+      12,
+      0
+     ],
+     [
+      40,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0,
+      12,
+      20
+     ],
+     [
+      39,
+      0,
+      12,
+      0
+     ],
+     [
+      27,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     48,
+     2,
+     11
+    ]
+   ],
+   "entered": "#20 色0×12、#2 色0×12",
+   "freed": "#20 色0×12、#2 色0×12",
+   "before": 1,
+   "after": 1,
+   "removed": 27,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "2+20",
+     "columns": [
+      1,
+      2
+     ],
+     "balls": [
+      [
+       20,
+       0,
+       12
+      ],
+      [
+       2,
+       0,
+       12
+      ]
+     ],
+     "cue": 24,
+     "canWin": true,
+     "maxRemoved": 27
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "column": 2,
+   "top": [
+    40,
+    48,
+    0,
+    7,
+    0,
+    0
+   ],
+   "view": [
+    [
+     [
+      12,
+      2,
+      12,
+      0
+     ],
+     [
+      40,
+      1,
+      12,
+      0
+     ],
+     [
+      1,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      39,
+      0,
+      12,
+      0
+     ],
+     [
+      27,
+      1,
+      12,
+      0
+     ],
+     [
+      5,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     48,
+     2,
+     8
+    ]
+   ],
+   "entered": "#39 色0×12",
+   "freed": "#48 色2×8、#39 色0×12",
+   "before": 1,
+   "after": 0,
+   "removed": 20,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "12",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       12,
+       2,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "39",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       39,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 20
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 20
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 20
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "column": 2,
+   "top": [
+    29,
+    50,
+    0,
+    25,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      12,
+      2,
+      12,
+      0
+     ],
+     [
+      40,
+      1,
+      12,
+      0
+     ],
+     [
+      1,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      27,
+      1,
+      12,
+      0
+     ],
+     [
+      5,
+      1,
+      12,
+      0
+     ],
+     [
+      31,
+      0,
+      10,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#27 色1×12",
+   "freed": "#27 色1×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "12",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       12,
+       2,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "27",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       27,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "column": 1,
+   "top": [
+    31,
+    38,
+    22,
+    25,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      12,
+      2,
+      12,
+      0
+     ],
+     [
+      40,
+      1,
+      12,
+      0
+     ],
+     [
+      1,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      5,
+      1,
+      12,
+      0
+     ],
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#12 色2×12",
+   "freed": "#12 色2×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "12",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       12,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "5",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       5,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "column": 1,
+   "top": [
+    31,
+    39,
+    10,
+    25,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      40,
+      1,
+      12,
+      0
+     ],
+     [
+      1,
+      0,
+      12,
+      5
+     ],
+     [
+      14,
+      3,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      5,
+      1,
+      12,
+      1
+     ],
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#40 色1×12",
+   "freed": "#40 色1×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "40",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       40,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "column": 1,
+   "top": [
+    39,
+    27,
+    14,
+    25,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      1,
+      0,
+      12,
+      5
+     ],
+     [
+      14,
+      3,
+      12,
+      0
+     ],
+     [
+      13,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      5,
+      1,
+      12,
+      1
+     ],
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#1 色0×12、#5 色1×12",
+   "freed": "#1 色0×12、#5 色1×12",
+   "before": 0,
+   "after": 0,
+   "removed": 24,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "1+5",
+     "columns": [
+      1,
+      2
+     ],
+     "balls": [
+      [
+       1,
+       0,
+       12
+      ],
+      [
+       5,
+       1,
+       12
+      ]
+     ],
+     "cue": 24,
+     "canWin": true,
+     "maxRemoved": 24
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "column": 1,
+   "top": [
+    27,
+    19,
+    25,
+    28,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      14,
+      3,
+      12,
+      0
+     ],
+     [
+      13,
+      2,
+      12,
+      0
+     ],
+     [
+      29,
+      3,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#14 色3×12",
+   "freed": "#14 色3×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "14",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       14,
+       3,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "column": 1,
+   "top": [
+    37,
+    20,
+    28,
+    16,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      13,
+      2,
+      12,
+      0
+     ],
+     [
+      29,
+      3,
+      12,
+      0
+     ],
+     [
+      54,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#13 色2×12",
+   "freed": "#13 色2×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "13",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       13,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "column": 1,
+   "top": [
+    39,
+    24,
+    16,
+    17,
+    0,
+    3
+   ],
+   "view": [
+    [
+     [
+      29,
+      3,
+      12,
+      0
+     ],
+     [
+      54,
+      1,
+      12,
+      0
+     ],
+     [
+      55,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#29 色3×12",
+   "freed": "#29 色3×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "29",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       29,
+       3,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "column": 1,
+   "top": [
+    39,
+    28,
+    18,
+    5,
+    5,
+    3
+   ],
+   "view": [
+    [
+     [
+      54,
+      1,
+      12,
+      0
+     ],
+     [
+      55,
+      2,
+      12,
+      0
+     ],
+     [
+      41,
+      0,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#54 色1×12",
+   "freed": "#54 色1×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "54",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       54,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "column": 1,
+   "top": [
+    43,
+    16,
+    35,
+    7,
+    5,
+    3
+   ],
+   "view": [
+    [
+     [
+      55,
+      2,
+      12,
+      0
+     ],
+     [
+      41,
+      0,
+      11,
+      0
+     ],
+     [
+      50,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#55 色2×12",
+   "freed": "#55 色2×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "55",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       55,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "column": 1,
+   "top": [
+    43,
+    16,
+    23,
+    13,
+    5,
+    3
+   ],
+   "view": [
+    [
+     [
+      41,
+      0,
+      11,
+      0
+     ],
+     [
+      50,
+      1,
+      12,
+      0
+     ],
+     [
+      34,
+      0,
+      10,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#41 色0×11",
+   "freed": "#41 色0×11",
+   "before": 0,
+   "after": 0,
+   "removed": 11,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "41",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       41,
+       0,
+       11
+      ]
+     ],
+     "cue": 11,
+     "canWin": true,
+     "maxRemoved": 11
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "column": 1,
+   "top": [
+    32,
+    28,
+    23,
+    16,
+    5,
+    3
+   ],
+   "view": [
+    [
+     [
+      50,
+      1,
+      12,
+      0
+     ],
+     [
+      34,
+      0,
+      10,
+      0
+     ],
+     [
+      37,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#50 色1×12",
+   "freed": "#50 色1×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "50",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       50,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "column": 1,
+   "top": [
+    32,
+    16,
+    31,
+    22,
+    5,
+    3
+   ],
+   "view": [
+    [
+     [
+      34,
+      0,
+      10,
+      0
+     ],
+     [
+      37,
+      1,
+      12,
+      0
+     ],
+     [
+      45,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#34 色0×10",
+   "freed": "#34 色0×10",
+   "before": 0,
+   "after": 0,
+   "removed": 10,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "34",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       34,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "column": 1,
+   "top": [
+    22,
+    18,
+    35,
+    22,
+    5,
+    6
+   ],
+   "view": [
+    [
+     [
+      37,
+      1,
+      12,
+      0
+     ],
+     [
+      45,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#37 色1×12",
+   "freed": "#37 色1×12",
+   "before": 0,
+   "after": 0,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "37",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       37,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "column": 1,
+   "top": [
+    23,
+    6,
+    38,
+    22,
+    5,
+    6
+   ],
+   "view": [
+    [
+     [
+      45,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#45 色3×1",
+   "freed": "#45 色3×1",
+   "before": 0,
+   "after": 0,
+   "removed": 1,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "45",
+     "columns": [
+      1
+     ],
+     "balls": [
+      [
+       45,
+       3,
+       1
+      ]
+     ],
+     "cue": 1,
+     "canWin": true,
+     "maxRemoved": 1
+    },
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 6,
+     "canWin": true,
+     "maxRemoved": 6
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 6,
+     "canWin": true,
+     "maxRemoved": 6
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "column": 2,
+   "top": [
+    23,
+    6,
+    38,
+    21,
+    5,
+    6
+   ],
+   "view": [
+    [],
+    [
+     [
+      31,
+      0,
+      10,
+      0
+     ],
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#31 色0×10",
+   "freed": "#31 色0×10",
+   "before": 0,
+   "after": 0,
+   "removed": 10,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "31",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       31,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 6,
+     "canWin": true,
+     "maxRemoved": 6
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 6,
+     "canWin": true,
+     "maxRemoved": 6
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "column": 2,
+   "top": [
+    13,
+    9,
+    42,
+    21,
+    5,
+    6
+   ],
+   "view": [
+    [],
+    [
+     [
+      22,
+      4,
+      11,
+      0
+     ],
+     [
+      26,
+      2,
+      12,
+      0
+     ],
+     [
+      30,
+      5,
+      9,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [],
+   "entered": "#22 色4×11",
+   "freed": "",
+   "before": 0,
+   "after": 1,
+   "removed": 5,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "22",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       22,
+       4,
+       11
+      ]
+     ],
+     "cue": 5,
+     "canWin": true,
+     "maxRemoved": 5
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 9,
+     "canWin": true,
+     "maxRemoved": 9
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 9,
+     "canWin": true,
+     "maxRemoved": 9
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "column": 2,
+   "top": [
+    26,
+    9,
+    42,
+    21,
+    0,
+    6
+   ],
+   "view": [
+    [],
+    [
+     [
+      26,
+      2,
+      12,
+      0
+     ],
+     [
+      30,
+      5,
+      9,
+      0
+     ],
+     [
+      57,
+      0,
+      10,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ]
+   ],
+   "entered": "#26 色2×12",
+   "freed": "#26 色2×12",
+   "before": 1,
+   "after": 1,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "26",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       26,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 9,
+     "canWin": true,
+     "maxRemoved": 9
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 9,
+     "canWin": true,
+     "maxRemoved": 9
+    }
+   ]
+  },
+  {
+   "step": 21,
+   "column": 3,
+   "top": [
+    26,
+    17,
+    30,
+    26,
+    0,
+    6
+   ],
+   "view": [
+    [],
+    [
+     [
+      30,
+      5,
+      9,
+      0
+     ],
+     [
+      57,
+      0,
+      10,
+      0
+     ],
+     [
+      58,
+      4,
+      7,
+      0
+     ]
+    ],
+    [
+     [
+      21,
+      1,
+      12,
+      0
+     ],
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ]
+   ],
+   "entered": "#21 色1×12",
+   "freed": "#21 色1×12",
+   "before": 1,
+   "after": 1,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "30",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       30,
+       5,
+       9
+      ]
+     ],
+     "cue": 6,
+     "canWin": true,
+     "maxRemoved": 6
+    },
+    {
+     "key": "21",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       21,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 22,
+   "column": 2,
+   "top": [
+    27,
+    5,
+    32,
+    26,
+    0,
+    10
+   ],
+   "view": [
+    [],
+    [
+     [
+      30,
+      5,
+      9,
+      0
+     ],
+     [
+      57,
+      0,
+      10,
+      0
+     ],
+     [
+      58,
+      4,
+      7,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ]
+   ],
+   "entered": "#30 色5×9",
+   "freed": "#30 色5×9",
+   "before": 1,
+   "after": 1,
+   "removed": 9,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "30",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       30,
+       5,
+       9
+      ]
+     ],
+     "cue": 9,
+     "canWin": true,
+     "maxRemoved": 9
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 5,
+     "canWin": true,
+     "maxRemoved": 5
+    }
+   ]
+  },
+  {
+   "step": 23,
+   "column": 2,
+   "top": [
+    29,
+    12,
+    32,
+    26,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      57,
+      0,
+      10,
+      0
+     ],
+     [
+      58,
+      4,
+      7,
+      0
+     ],
+     [
+      17,
+      3,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ]
+   ],
+   "entered": "#57 色0×10",
+   "freed": "#57 色0×10",
+   "before": 1,
+   "after": 1,
+   "removed": 10,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "57",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       57,
+       0,
+       10
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 10
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 24,
+   "column": 4,
+   "top": [
+    19,
+    12,
+    34,
+    29,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      58,
+      4,
+      7,
+      0
+     ],
+     [
+      17,
+      3,
+      12,
+      0
+     ],
+     [
+      47,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      1,
+      12,
+      0
+     ],
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ]
+   ],
+   "entered": "#4 色1×12",
+   "freed": "#4 色1×12",
+   "before": 1,
+   "after": 1,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "58",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       58,
+       4,
+       7
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "4",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       4,
+       1,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 25,
+   "column": 2,
+   "top": [
+    22,
+    0,
+    38,
+    29,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      58,
+      4,
+      7,
+      0
+     ],
+     [
+      17,
+      3,
+      12,
+      0
+     ],
+     [
+      47,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ]
+   ],
+   "entered": "#58 色4×7",
+   "freed": "",
+   "before": 1,
+   "after": 2,
+   "removed": 0,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "58",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       58,
+       4,
+       7
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 26,
+   "column": 2,
+   "top": [
+    22,
+    0,
+    38,
+    29,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      17,
+      3,
+      12,
+      0
+     ],
+     [
+      47,
+      1,
+      12,
+      0
+     ],
+     [
+      33,
+      3,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     6
+    ],
+    [
+     58,
+     4,
+     7
+    ]
+   ],
+   "entered": "#17 色3×12",
+   "freed": "#17 色3×12",
+   "before": 2,
+   "after": 2,
+   "removed": 14,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "17",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       17,
+       3,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 14
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 27,
+   "column": 2,
+   "top": [
+    24,
+    4,
+    43,
+    17,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      47,
+      1,
+      12,
+      0
+     ],
+     [
+      33,
+      3,
+      12,
+      0
+     ],
+     [
+      49,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     4
+    ],
+    [
+     58,
+     4,
+     7
+    ]
+   ],
+   "entered": "#47 色1×12",
+   "freed": "",
+   "before": 2,
+   "after": 3,
+   "removed": 4,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "47",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       47,
+       1,
+       12
+      ]
+     ],
+     "cue": 4,
+     "canWin": true,
+     "maxRemoved": 4
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 4,
+     "canWin": true,
+     "maxRemoved": 4
+    }
+   ]
+  },
+  {
+   "step": 28,
+   "column": 2,
+   "top": [
+    24,
+    0,
+    46,
+    17,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      33,
+      3,
+      12,
+      0
+     ],
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     4
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     47,
+     1,
+     8
+    ]
+   ],
+   "entered": "#33 色3×12",
+   "freed": "#33 色3×12",
+   "before": 3,
+   "after": 3,
+   "removed": 15,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "33",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       33,
+       3,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 15
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 29,
+   "column": 3,
+   "top": [
+    33,
+    0,
+    53,
+    5,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      43,
+      4,
+      12,
+      0
+     ],
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     1
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     47,
+     1,
+     8
+    ]
+   ],
+   "entered": "#43 色4×12",
+   "freed": "",
+   "before": 3,
+   "after": 4,
+   "removed": 0,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "43",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       43,
+       4,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 30,
+   "column": 3,
+   "top": [
+    33,
+    0,
+    53,
+    5,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      24,
+      0,
+      12,
+      0
+     ],
+     [
+      38,
+      2,
+      12,
+      0
+     ],
+     [
+      11,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     1
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     47,
+     1,
+     8
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#24 色0×12",
+   "freed": "#24 色0×12",
+   "before": 4,
+   "after": 4,
+   "removed": 12,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "24",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       24,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 31,
+   "column": 3,
+   "top": [
+    21,
+    0,
+    55,
+    8,
+    0,
+    1
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      38,
+      2,
+      12,
+      0
+     ],
+     [
+      11,
+      2,
+      12,
+      0
+     ],
+     [
+      7,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     1
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     47,
+     1,
+     8
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#38 色2×12",
+   "freed": "#38 色2×12",
+   "before": 4,
+   "after": 4,
+   "removed": 14,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "38",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       38,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 14
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 32,
+   "column": 3,
+   "top": [
+    21,
+    0,
+    45,
+    8,
+    0,
+    3
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      11,
+      2,
+      12,
+      0
+     ],
+     [
+      7,
+      1,
+      12,
+      0
+     ],
+     [
+      3,
+      3,
+      7,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     1
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     47,
+     1,
+     6
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#11 色2×12",
+   "freed": "#47 色1×6、#11 色2×12",
+   "before": 4,
+   "after": 3,
+   "removed": 18,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "11",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       11,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 18
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 33,
+   "column": 3,
+   "top": [
+    24,
+    2,
+    33,
+    14,
+    0,
+    5
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      7,
+      1,
+      12,
+      0
+     ],
+     [
+      3,
+      3,
+      7,
+      0
+     ],
+     [
+      18,
+      2,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     1
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#7 色1×12",
+   "freed": "",
+   "before": 3,
+   "after": 4,
+   "removed": 2,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 2,
+     "canWin": false,
+     "maxRemoved": 2
+    },
+    {
+     "key": "7",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       7,
+       1,
+       12
+      ]
+     ],
+     "cue": 2,
+     "canWin": true,
+     "maxRemoved": 2
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 2,
+     "canWin": true,
+     "maxRemoved": 2
+    }
+   ]
+  },
+  {
+   "step": 34,
+   "column": 3,
+   "top": [
+    24,
+    0,
+    34,
+    14,
+    0,
+    5
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      3,
+      3,
+      7,
+      0
+     ],
+     [
+      18,
+      2,
+      12,
+      0
+     ],
+     [
+      35,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     22,
+     4,
+     1
+    ],
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     7,
+     1,
+     10
+    ]
+   ],
+   "entered": "#3 色3×7",
+   "freed": "#22 色4×1、#3 色3×7",
+   "before": 4,
+   "after": 3,
+   "removed": 8,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "3",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       3,
+       3,
+       7
+      ]
+     ],
+     "cue": 7,
+     "canWin": true,
+     "maxRemoved": 8
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 35,
+   "column": 3,
+   "top": [
+    31,
+    0,
+    34,
+    7,
+    0,
+    5
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      18,
+      2,
+      12,
+      0
+     ],
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     7,
+     1,
+     10
+    ]
+   ],
+   "entered": "#18 色2×12",
+   "freed": "#7 色1×10、#18 色2×12",
+   "before": 3,
+   "after": 2,
+   "removed": 22,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "18",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       18,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 22
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 36,
+   "column": 2,
+   "top": [
+    31,
+    2,
+    24,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      49,
+      1,
+      12,
+      0
+     ],
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#49 色1×12",
+   "freed": "",
+   "before": 2,
+   "after": 3,
+   "removed": 2,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "49",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       49,
+       1,
+       12
+      ]
+     ],
+     "cue": 2,
+     "canWin": true,
+     "maxRemoved": 2
+    },
+    {
+     "key": "35",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       35,
+       1,
+       12
+      ]
+     ],
+     "cue": 2,
+     "canWin": true,
+     "maxRemoved": 2
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 2,
+     "canWin": true,
+     "maxRemoved": 2
+    }
+   ]
+  },
+  {
+   "step": 37,
+   "column": 4,
+   "top": [
+    31,
+    0,
+    25,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      8,
+      1,
+      12,
+      0
+     ],
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     49,
+     1,
+     10
+    ]
+   ],
+   "entered": "#8 色1×12",
+   "freed": "",
+   "before": 3,
+   "after": 4,
+   "removed": 0,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "35",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       35,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "8",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       8,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 38,
+   "column": 4,
+   "top": [
+    31,
+    0,
+    25,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      32,
+      2,
+      12,
+      0
+     ],
+     [
+      25,
+      2,
+      12,
+      0
+     ],
+     [
+      15,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     49,
+     1,
+     10
+    ],
+    [
+     8,
+     1,
+     12
+    ]
+   ],
+   "entered": "#32 色2×12",
+   "freed": "#49 色1×10、#32 色2×12",
+   "before": 4,
+   "after": 3,
+   "removed": 28,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "35",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       35,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": false,
+     "maxRemoved": 0
+    },
+    {
+     "key": "32",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       32,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 28
+    }
+   ]
+  },
+  {
+   "step": 39,
+   "column": 4,
+   "top": [
+    32,
+    0,
+    24,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      25,
+      2,
+      12,
+      0
+     ],
+     [
+      15,
+      2,
+      12,
+      0
+     ],
+     [
+      23,
+      0,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     8,
+     1,
+     6
+    ]
+   ],
+   "entered": "#25 色2×12",
+   "freed": "#8 色1×6、#25 色2×12",
+   "before": 3,
+   "after": 2,
+   "removed": 18,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "35",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       35,
+       1,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "25",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       25,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 18
+    }
+   ]
+  },
+  {
+   "step": 40,
+   "column": 4,
+   "top": [
+    40,
+    1,
+    15,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      15,
+      2,
+      12,
+      0
+     ],
+     [
+      23,
+      0,
+      12,
+      0
+     ],
+     [
+      28,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#15 色2×12",
+   "freed": "#15 色2×12",
+   "before": 2,
+   "after": 2,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "35",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       35,
+       1,
+       12
+      ]
+     ],
+     "cue": 1,
+     "canWin": true,
+     "maxRemoved": 1
+    },
+    {
+     "key": "15",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       15,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 41,
+   "column": 3,
+   "top": [
+    44,
+    10,
+    3,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      35,
+      1,
+      12,
+      0
+     ],
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ]
+    ],
+    [
+     [
+      23,
+      0,
+      12,
+      0
+     ],
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     58,
+     4,
+     7
+    ],
+    [
+     43,
+     4,
+     12
+    ]
+   ],
+   "entered": "#35 色1×12",
+   "freed": "#58 色4×7",
+   "before": 2,
+   "after": 2,
+   "removed": 17,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "35",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       35,
+       1,
+       12
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 17
+    },
+    {
+     "key": "23",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       23,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 42,
+   "column": 4,
+   "top": [
+    46,
+    0,
+    5,
+    8,
+    0,
+    8
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ],
+     [
+      16,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      23,
+      0,
+      12,
+      0
+     ],
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     35,
+     1,
+     2
+    ]
+   ],
+   "entered": "#23 色0×12",
+   "freed": "#23 色0×12",
+   "before": 2,
+   "after": 2,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "19",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       19,
+       3,
+       12
+      ]
+     ],
+     "cue": 8,
+     "canWin": true,
+     "maxRemoved": 8
+    },
+    {
+     "key": "23",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       23,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 43,
+   "column": 3,
+   "top": [
+    34,
+    0,
+    5,
+    11,
+    0,
+    11
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      19,
+      3,
+      12,
+      0
+     ],
+     [
+      42,
+      2,
+      11,
+      0
+     ],
+     [
+      16,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     35,
+     1,
+     2
+    ]
+   ],
+   "entered": "#19 色3×12",
+   "freed": "#35 色1×2",
+   "before": 2,
+   "after": 2,
+   "removed": 13,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "19",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       19,
+       3,
+       12
+      ]
+     ],
+     "cue": 11,
+     "canWin": true,
+     "maxRemoved": 13
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 5,
+     "canWin": true,
+     "maxRemoved": 5
+    }
+   ]
+  },
+  {
+   "step": 44,
+   "column": 3,
+   "top": [
+    37,
+    1,
+    12,
+    0,
+    0,
+    11
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      42,
+      2,
+      11,
+      0
+     ],
+     [
+      16,
+      0,
+      12,
+      0
+     ],
+     [
+      51,
+      1,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     19,
+     3,
+     1
+    ]
+   ],
+   "entered": "#42 色2×11",
+   "freed": "#42 色2×11",
+   "before": 2,
+   "after": 2,
+   "removed": 11,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "42",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       42,
+       2,
+       11
+      ]
+     ],
+     "cue": 11,
+     "canWin": true,
+     "maxRemoved": 11
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 45,
+   "column": 3,
+   "top": [
+    46,
+    7,
+    1,
+    0,
+    0,
+    11
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      16,
+      0,
+      12,
+      0
+     ],
+     [
+      51,
+      1,
+      12,
+      0
+     ],
+     [
+      53,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     19,
+     3,
+     1
+    ]
+   ],
+   "entered": "#16 色0×12",
+   "freed": "#16 色0×12",
+   "before": 2,
+   "after": 2,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "16",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       16,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 1,
+     "canWin": true,
+     "maxRemoved": 1
+    }
+   ]
+  },
+  {
+   "step": 46,
+   "column": 2,
+   "top": [
+    34,
+    7,
+    4,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [
+     [
+      46,
+      4,
+      6,
+      0
+     ]
+    ],
+    [
+     [
+      51,
+      1,
+      12,
+      0
+     ],
+     [
+      53,
+      0,
+      12,
+      0
+     ],
+     [
+      59,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     19,
+     3,
+     1
+    ]
+   ],
+   "entered": "#46 色4×6",
+   "freed": "",
+   "before": 2,
+   "after": 3,
+   "removed": 0,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "46",
+     "columns": [
+      2
+     ],
+     "balls": [
+      [
+       46,
+       4,
+       6
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    },
+    {
+     "key": "51",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       51,
+       1,
+       12
+      ]
+     ],
+     "cue": 7,
+     "canWin": true,
+     "maxRemoved": 7
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 4,
+     "canWin": true,
+     "maxRemoved": 4
+    }
+   ]
+  },
+  {
+   "step": 47,
+   "column": 3,
+   "top": [
+    34,
+    7,
+    4,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [],
+    [
+     [
+      51,
+      1,
+      12,
+      0
+     ],
+     [
+      53,
+      0,
+      12,
+      0
+     ],
+     [
+      59,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ]
+   ],
+   "entered": "#51 色1×12",
+   "freed": "",
+   "before": 3,
+   "after": 4,
+   "removed": 7,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "51",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       51,
+       1,
+       12
+      ]
+     ],
+     "cue": 7,
+     "canWin": true,
+     "maxRemoved": 7
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 4,
+     "canWin": true,
+     "maxRemoved": 4
+    }
+   ]
+  },
+  {
+   "step": 48,
+   "column": 3,
+   "top": [
+    34,
+    0,
+    9,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [],
+    [
+     [
+      53,
+      0,
+      12,
+      0
+     ],
+     [
+      59,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     12
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ],
+    [
+     51,
+     1,
+     5
+    ]
+   ],
+   "entered": "#53 色0×12",
+   "freed": "#53 色0×12",
+   "before": 4,
+   "after": 4,
+   "removed": 16,
+   "unique": true,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "53",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       53,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 16
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 9,
+     "canWin": false,
+     "maxRemoved": 15
+    }
+   ]
+  },
+  {
+   "step": 49,
+   "column": 4,
+   "top": [
+    23,
+    0,
+    14,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [],
+    [
+     [
+      59,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      28,
+      2,
+      12,
+      0
+     ],
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     9
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ],
+    [
+     51,
+     1,
+     4
+    ]
+   ],
+   "entered": "#28 色2×12",
+   "freed": "#51 色1×4、#28 色2×12",
+   "before": 4,
+   "after": 3,
+   "removed": 16,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "59",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       59,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "28",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       28,
+       2,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 16
+    }
+   ]
+  },
+  {
+   "step": 50,
+   "column": 3,
+   "top": [
+    30,
+    0,
+    4,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [],
+    [
+     [
+      59,
+      0,
+      12,
+      0
+     ]
+    ],
+    [
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ],
+     [
+      9,
+      0,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     9
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ]
+   ],
+   "entered": "#59 色0×12",
+   "freed": "#59 色0×12",
+   "before": 3,
+   "after": 3,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "59",
+     "columns": [
+      3
+     ],
+     "balls": [
+      [
+       59,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    },
+    {
+     "key": "6",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       6,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 51,
+   "column": 4,
+   "top": [
+    18,
+    0,
+    6,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      6,
+      0,
+      12,
+      0
+     ],
+     [
+      36,
+      5,
+      12,
+      0
+     ],
+     [
+      9,
+      0,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     9
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ]
+   ],
+   "entered": "#6 色0×12",
+   "freed": "#6 色0×12",
+   "before": 3,
+   "after": 3,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "6",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       6,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 52,
+   "column": 4,
+   "top": [
+    6,
+    0,
+    9,
+    0,
+    0,
+    12
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      36,
+      5,
+      12,
+      0
+     ],
+     [
+      9,
+      0,
+      12,
+      0
+     ],
+     [
+      44,
+      0,
+      8,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     9
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ]
+   ],
+   "entered": "#36 色5×12",
+   "freed": "#36 色5×12",
+   "before": 3,
+   "after": 3,
+   "removed": 12,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "36",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       36,
+       5,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 12
+    }
+   ]
+  },
+  {
+   "step": 53,
+   "column": 4,
+   "top": [
+    16,
+    4,
+    10,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      9,
+      0,
+      12,
+      0
+     ],
+     [
+      44,
+      0,
+      8,
+      0
+     ],
+     [
+      10,
+      0,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     43,
+     4,
+     9
+    ],
+    [
+     19,
+     3,
+     1
+    ],
+    [
+     46,
+     4,
+     6
+    ]
+   ],
+   "entered": "#9 色0×12",
+   "freed": "#43 色4×9、#19 色3×1、#9 色0×12",
+   "before": 3,
+   "after": 1,
+   "removed": 24,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "9",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       9,
+       0,
+       12
+      ]
+     ],
+     "cue": 12,
+     "canWin": true,
+     "maxRemoved": 24
+    }
+   ]
+  },
+  {
+   "step": 54,
+   "column": 4,
+   "top": [
+    7,
+    4,
+    10,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      44,
+      0,
+      8,
+      0
+     ],
+     [
+      10,
+      0,
+      12,
+      0
+     ],
+     [
+      52,
+      2,
+      12,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     46,
+     4,
+     4
+    ]
+   ],
+   "entered": "#44 色0×8",
+   "freed": "",
+   "before": 1,
+   "after": 2,
+   "removed": 7,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "44",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       44,
+       0,
+       8
+      ]
+     ],
+     "cue": 7,
+     "canWin": true,
+     "maxRemoved": 7
+    }
+   ]
+  },
+  {
+   "step": 55,
+   "column": 4,
+   "top": [
+    0,
+    4,
+    10,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      10,
+      0,
+      12,
+      0
+     ],
+     [
+      52,
+      2,
+      12,
+      0
+     ],
+     [
+      56,
+      1,
+      7,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     46,
+     4,
+     4
+    ],
+    [
+     44,
+     0,
+     1
+    ]
+   ],
+   "entered": "#10 色0×12",
+   "freed": "",
+   "before": 2,
+   "after": 3,
+   "removed": 0,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "10",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       10,
+       0,
+       12
+      ]
+     ],
+     "cue": 0,
+     "canWin": true,
+     "maxRemoved": 0
+    }
+   ]
+  },
+  {
+   "step": 56,
+   "column": 4,
+   "top": [
+    0,
+    4,
+    10,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      52,
+      2,
+      12,
+      0
+     ],
+     [
+      56,
+      1,
+      7,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     46,
+     4,
+     4
+    ],
+    [
+     44,
+     0,
+     1
+    ],
+    [
+     10,
+     0,
+     12
+    ]
+   ],
+   "entered": "#52 色2×12",
+   "freed": "#46 色4×4、#44 色0×1",
+   "before": 3,
+   "after": 2,
+   "removed": 23,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "52",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       52,
+       2,
+       12
+      ]
+     ],
+     "cue": 10,
+     "canWin": true,
+     "maxRemoved": 23
+    }
+   ]
+  },
+  {
+   "step": 57,
+   "column": 4,
+   "top": [
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   "view": [
+    [],
+    [],
+    [],
+    [
+     [
+      56,
+      1,
+      7,
+      0
+     ]
+    ]
+   ],
+   "ss": [
+    [
+     10,
+     0,
+     4
+    ],
+    [
+     52,
+     2,
+     2
+    ]
+   ],
+   "entered": "#56 色1×7",
+   "freed": "#10 色0×4、#52 色2×2、#56 色1×7",
+   "before": 2,
+   "after": 0,
+   "removed": 13,
+   "unique": false,
+   "blocked": false,
+   "misleading": false,
+   "lure": false,
+   "options": [
+    {
+     "key": "56",
+     "columns": [
+      4
+     ],
+     "balls": [
+      [
+       56,
+       1,
+       7
+      ]
+     ],
+     "cue": 7,
+     "canWin": true,
+     "maxRemoved": 13
+    }
+   ]
+  }
+ ]
+}

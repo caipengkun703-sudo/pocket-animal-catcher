@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>口袋动物捕捉 · 难度对照</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<main>
+<header><img id="logo" alt="口袋动物捕捉"><div><h1>关卡对照</h1><small>V1.2.0 · Stage 3.1</small></div><button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出备注</button></header>
+<div id="layout">
+<aside class="panel">
+<div id="titles"><strong>试玩关卡</strong><span id="tally"></span></div>
+<nav id="levels" aria-label="试玩关卡"></nav>
+<p class="hint">仅在本机记录，不影响正式进度。</p>
+</aside>
+<div id="content">
+<section class="panel" id="hero">
+<button id="art" aria-label="放大像素图"><img alt="" id="sprite"><span>放大</span></button>
+<div class="info"><div id="identity"></div><h2 id="animal"></h2><p id="brief"></p><div id="actions"></div></div>
+</section>
+<div id="bottom">
+<section class="panel" id="analysis">
+<h3>难度对照</h3><div id="table"></div>
+<p class="hint">通关率来自策略模拟，每版每种策略 2,000 局。槽压与连续步数取自五槽无道具证明。</p>
+</section>
+<section class="panel" id="journal">
+<h3>验收备注</h3><div id="remarks"></div>
+</section>
+</div></div>
+</div>
+</main>
+<dialog><button id="close">关闭</button><img id="large" alt=""></dialog>
+<script type="application/json" id="pack">/* DATA */</script>
+<script>/* BUNDLE */</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "side": "proposal",
+  "levels": 7,
+  "split": [
+    0,
+    0,
+    3,
+    4
+  ],
+  "actualRuns": 56000,
+  "groups": 14,
+  "checks": [
+    "protocol",
+    "art id+matrix+palette",
+    "six-color conservation",
+    "native 5-slot proof replay",
+    "witnessed diagonal activations",
+    "branch decisions",
+    "group SHA-256",
+    "trial totals",
+    "all trial seeds unique",
+    "V1 score from native replay",
+    "V2 score from saved evidence"
+  ]
+}

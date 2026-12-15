@@ -1,0 +1,6 @@
+#switch{color:#14534f;background:#dbf4ef;border:1px solid #95c4bc;border-radius:10px;padding:7px 9px;text-decoration:none;font-size:14px;font-weight:bold}
+#tier:before{content:attr(data-label) " · "}
+#mode{flex-wrap:nowrap;letter-spacing:0}
+#mode a,#mode #tier{white-space:nowrap}
+@media(max-width:415px){#mode #tier,#mode #switch,#mode #chart{font-size:12px;padding:6px}}
+@media(max-width:340px){#mode{margin-inline:0}#mode #tier,#mode #switch,#mode #chart{font-size:11px;padding:6px 4px}}
