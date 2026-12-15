@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>210 关内容基线 · 口袋动物捕捉</title>
+<style>
+:root{--ink:#173f3b;--muted:#506c68;--line:#dce6dc;--mint:#d7efdc}
+*{box-sizing:border-box}body{margin:0;background:#f4f6ee;color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1240px,94vw);margin:28px auto 70px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;background:#184c44;border-radius:24px;padding:28px 32px}header small{letter-spacing:2px;color:#ccf3d4}header h1{font-size:clamp(25px,3.1vw,40px);letter-spacing:1px;margin:6px 0}header p{color:#e2f3e8;margin:0}header .art{width:31%;display:flex;align-items:end;justify-content:center;gap:10px}header img{width:49%;height:120px;object-fit:contain;filter:drop-shadow(0 5px #112e2a55)}img{image-rendering:pixelated}nav,.tabs,.links,.fields{display:flex;gap:9px;align-items:center;flex-wrap:wrap}nav{margin:12px 0 26px}button,select,input,a{font:inherit;color:inherit}button,select,input,nav a,.links a{border-radius:11px;background:#fff;border:1px solid var(--line);padding:8px 13px;cursor:pointer;text-decoration:none}input{cursor:text;flex:1;min-width:140px}a{font-weight:600;color:#14594d}a:hover,button:hover{border-color:#58a783}button[aria-pressed=true]{color:#fff;background:#18755a;border-color:#18755a}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b8811a;outline-offset:2px}.panel{border-radius:18px;background:white;border:1px solid var(--line);padding:20px;margin-bottom:20px}.bars{display:flex;gap:5px;margin:12px 0 18px}.bars button{border:0;white-space:nowrap;min-width:0;padding:10px 0;font-size:15px;font-weight:bold}.r1{background:#e0f6d9;color:#1a673c}.r2{background:#dcebff;color:#184d84}.r3{background:#ffebc8;color:#8b430b}.r4{background:#ffe1ed;color:#a1244a}h2,h3{margin:0}h2{font-size:22px}h3{font-size:17px}aside,.minor{font-size:14px;color:var(--muted)}.sum{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fields{margin:12px 0}.tabs button{padding:7px 12px}.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:14px 0}.list button{text-align:left;padding:13px;border-radius:16px;min-width:0}.picture{height:130px;display:flex;align-items:center;justify-content:center}.list .picture img{max-width:100%;max-height:126px;object-fit:contain}.list strong{font-size:18px}.badge{display:inline-block;border-radius:9px;font-size:13px;font-weight:600;padding:4px 8px}.list button:hover{box-shadow:0 4px 12px #2140300c}.list button p{margin:8px 0 0}.id{font:bold 15px/1.3 monospace;color:#558079}dialog{width:min(570px,94vw);border:1px solid var(--line);background:#f9fbf4;border-radius:20px;padding:22px;color:var(--ink)}dialog::backdrop{background:#08232496}.shot{border-radius:14px;background:#fff4dc;display:flex;align-items:center;justify-content:center;height:min(28vh,235px);margin:15px 0}.shot img{object-fit:contain;width:90%;height:90%}.ident{overflow-wrap:anywhere;color:#56716a}.links a{padding:6px 10px}#close{font-weight:600}details{padding:12px 0 0}summary{cursor:pointer;font-weight:600;color:#24765a}summary+img{width:100%;image-rendering:auto}strong{font-weight:700}footer{font-size:13px;overflow-wrap:anywhere;color:var(--muted)}#more{margin:auto;display:block}#more[hidden]{display:none}
+@media(max-width:700px){main{margin:12px auto 60px}header{padding:18px}.panel{padding:12px}header .art{display:none}.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.list button{padding:9px}.list strong{font-size:16px}.list .picture{height:108px}.list .picture img{max-height:102px}.bars button{font-size:13px;flex:1!important}.tabs button{font-size:14px;padding:6px 9px}.fields input{flex-basis:100%}nav a,select{padding:7px 9px;font-size:14px}h2{font-size:19px}.minor{font-size:13px}.id{font-size:14px}.list .badge{font-size:12px;padding:3px 6px}}
+</style></head>
+<body><main>
+<header><div><small>口袋动物捕捉　 /　 V1.2.0　 STAGE 3.4</small><h1>210 关正式内容基线</h1><p>七类动物 · 每类 30 关　｜　五槽无道具复演 210 / 210</p><p>内容已冻结，尚未接入生产工程。</p></div><div class="art"><img alt="赤狐" src="@@FOX@@"><img alt="龙猫" src="@@CHIN@@"></div></header>
+<nav><a href="REPORT.md">冻结报告</a><a href="reports/compare-2018.csv">逐文件对照</a><a href="reports/replay-210.csv">全量复演表</a><a href="reports/difficulty-210.csv">难度明细</a><a href="gallery/gallery-210.csv">图鉴总表</a><a href="gallery/stage4-80.csv">Stage4 清单</a><a href="SHA256SUMS.txt">文件校验值</a></nav>
+<section class="panel"><div class="sum"><h2>难度分布</h2><aside>点击色块筛选档位</aside></div><div class="bars" id="bands"></div>
+<div class="minor">保持 Stage3.3 已验收的评分和顺序。第 182、207 关等历史关注项仅留档。策略模拟数据沿用此前记录。</div>
+<details><summary>展开 210 关 V2 难度曲线</summary><img alt="按关号顺序绘制的 V2 曲线" src="reports/curve.png"></details>
+</section>
+<div class="sum"><h2>动物与关卡</h2><button id="reset">重置筛选</button></div>
+<div class="fields"><input aria-label="搜索" placeholder="搜索动物、全局关号、动物或关卡 ID" type="search" id="query">
+<select aria-label="难度" id="grade"><option value="">全部难度</option><option>轻松</option><option>普通</option><option>困难</option><option>挑战</option></select>
+<select aria-label="高清图鉴状态" id="state"><option value="">高清图鉴 · 全部</option><option value="approved">已验收 · 130</option><option value="pending_review">样例待验收 · 4</option><option value="to_create">待制作 · 76</option></select></div>
+<div class="tabs" id="groups"></div><p class="minor" id="notice" aria-live="polite"></p><section class="list" id="list"></section><button id="more">显示更多</button>
+<footer>animal-catcher-210-v1.2.0-final　 /　 只读查阅 · 所有素材与记录均在本地</footer>
+<dialog id="details"><div class="sum"><h2 id="name"></h2><button id="close">关闭</button></div><div id="info"></div></dialog></main>
+<script>
+const data=@@DATA@@,cats=@@CATS@@
+const el=id=>document.getElementById(id),states={approved:'已验收',pending_review:'样例待验收',to_create:'待制作'}
+const names=['轻松','普通','困难','挑战'],labels=[32,48,83,47]
+let group='',limit=30
+el('bands').innerHTML=names.map((x,i)=>'<button class="r'+(i+1)+'" style="flex:'+labels[i]+'" onclick="pickGrade('+i+')">'+x+' '+labels[i]+'</button>').join('')
+function pickGrade(i){el('grade').value=names[i];show()}
+function badge(r){return '<span class="badge r'+r.rank+'">'+r.label+' '+r.V2+'</span>'}
+function pickCat(x){group=x;show()}
+function show(extra=false){
+ if(!extra)limit=30
+ el('groups').innerHTML=['全部',...cats].map((x,i)=>'<button aria-pressed="'+(group===(i?x:''))+'" onclick="pickCat(\''+(i?x:'')+'\')">'+x+'</button>').join('')
+ const q=el('query').value.trim().toLowerCase(),grade=el('grade').value,state=el('state').value
+ const selected=data.filter(r=>(!q||(/^\d+$/.test(q)?r.displayOrder===Number(q):[r.name,r.animalId,r.levelId,r.id].some(k=>k.toLowerCase().includes(q))))&&(!grade||grade===r.label)&&(!group||group===r.categoryName)&&(!state||state===r.status))
+ el('notice').textContent=selected.length?'匹配 '+selected.length+' 关，按全局关号展示。点击动物查看矩阵、原画、关卡和证明。':'没有匹配项，请调整筛选。'
+ el('list').innerHTML=selected.slice(0,limit).map(r=>{
+  const k=Math.floor(Math.min(135/r.width,102/r.height))
+  return '<button onclick="inspect('+r.displayOrder+')"><div class="sum"><span class="id">#'+String(r.displayOrder).padStart(3,'0')+'</span>'+badge(r)+'</div><div class="picture"><img alt="" width="'+(k*r.width)+'" height="'+(k*r.height)+'" src="'+r.art.pixel.file+'"></div><strong>'+r.name+'</strong><div class="minor">'+r.categoryName+' · '+r.categoryOrder+' / 30</div><p class="minor">图鉴 · '+states[r.status]+'</p></button>'
+ }).join('')
+ el('more').hidden=limit>=selected.length
+}
+function inspect(n){
+ const r=data[n-1]
+ el('name').textContent='第 '+n+' 关　'+r.name
+ const links=[[r.art.pixel,'原生 PNG'],[r.art.large,'12 倍图'],[r.art.matrix,'矩阵'],[r.data,'关卡配置'],[r.proof,'通关证明'],[r.stats,'评分记录'],[r.art.hd,'高清图鉴'],[r.art.shadow,'剪影']]
+ el('info').innerHTML='<div class="sum">'+r.categoryName+' · 类内第 '+r.categoryOrder+' 关　'+badge(r)+'</div><div class="shot"><img alt="'+r.name+'" src="'+r.art.large.file+'"></div><p>'+r.width+' × '+r.height+' 画布 · '+r.pixels+' 格 · '+r.balls+' 颗球 · '+r.doublePicks+' 次双选<br>五槽通关 '+r.steps+' 步，剩余 0 格。高清图鉴'+states[r.status]+'。</p><p class="ident">'+r.animalId+'<br>'+r.levelId+'</p><div class="links">'+links.filter(x=>x[0]).map(([x,y])=>'<a href="'+x.file+'">'+y+'</a>').join('')+'</div>'
+ el('details').showModal()
+}
+el('close').onclick=()=>el('details').close()
+el('more').onclick=()=>{limit+=30;show(true)}
+el('reset').onclick=()=>{for(const x of ['query','grade','state'])el(x).value='';pickCat('')}
+for(const x of ['query','grade','state'])el(x).oninput=()=>show()
+show()
+</script></body></html>
