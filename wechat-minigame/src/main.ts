@@ -23,6 +23,7 @@ import {TestVideo,rewardedAds,makeReceiptId} from './rewarded-ads';
 import type {AdScene,AdState,EconomyPresentation,Tool} from './view-model';
 declare const __WECHAT_DEV_ADS__:boolean;
 declare const __WECHAT_ENERGY__:boolean;
+declare const __WECHAT_TRIAL54__:boolean;
 import {CapturePractice,practiceCard} from './capture-practice';
 import {trialClock} from './trial-report';
 import {GameView} from './view';
@@ -77,7 +78,11 @@ function startGame(host:WxPlatform,review?:Review) {
     onRescueSettlement:(summary,receipt)=>{
       analytics.record('rescue-'+summary.status,'revive',receipt.id,summary,receipt.provider,{adUnitId:receipt.adUnitId,environment:receipt.environment??'unknown'});
     },
-    config:{...DEFAULT_CONFIG,energy:{...DEFAULT_CONFIG.energy,enabled},simulatedAds:development}
+    config:{...DEFAULT_CONFIG,
+      energy:typeof __WECHAT_TRIAL54__!=='undefined'&&__WECHAT_TRIAL54__
+        ?{...DEFAULT_CONFIG.energy,enabled,adAmount:1}
+        :{...DEFAULT_CONFIG.energy,enabled},
+      simulatedAds:development}
   });
   if(content210 && session.recoveryRequired){
     host.showModal?.({title:'进度已保护',content:session.notice||'无法安全读取存档，原记录已保留，请重新打开。',showCancel:false});
@@ -580,8 +585,9 @@ function startGame(host:WxPlatform,review?:Review) {
   if(review?.direct)enter(session.start(review.direct));
   resize(false);redraw();syncTracking();
 }
+const reviewLauncher=local210?chooseStage:null;
 try{
-  if(local210){ensureRuntimeCompatibility();chooseStage(wx,stages,review=>startGame(wx,review));}
+  if(reviewLauncher){ensureRuntimeCompatibility();reviewLauncher(wx,stages,review=>startGame(wx,review));}
   else startGame(wx);
 }catch(error){
   if(typeof __WECHAT_DEV_ADS__!=='undefined'&&__WECHAT_DEV_ADS__)console.error('口袋动物捕捉启动失败',error);
