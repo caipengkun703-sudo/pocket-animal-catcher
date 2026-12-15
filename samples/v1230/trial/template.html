@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>口袋动物捕捉 · Stage2.3 · 难度复核</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<main>
+  <aside id="catalog">
+    <img id="logo" alt="口袋动物捕捉">
+    <div class="catalog-title"><b>队列复核</b><span>V1.2.0 · Stage 2.3</span></div>
+    <div id="filters">
+      <select id="theme" aria-label="按复核组或分类浏览"></select><select id="jump" aria-label="按关号选关"></select>
+    </div>
+    <nav id="samples" aria-label="样例关卡"></nav>
+    <footer>独立试玩 · 不计入正式收藏</footer>
+  </aside>
+  <section id="arena" aria-label="捕捉挑战">
+    <header>
+      <button id="sound" class="mini" aria-label="关闭音效"></button>
+      <h1><span id="level-id"></span><span id="title"></span></h1>
+      <button id="restart" class="mini" aria-label="重新挑战" title="重新挑战"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.1 7M3 4v6h6"/></svg>重来</button>
+    </header>
+    <nav id="mode" aria-label="切换配置或回到曲线">
+      <div><button data-mode="old">当前配置</button><button data-mode="new">建议配置</button></div>
+      <a id="chart" href="index.html">难度曲线 ↗</a>
+    </nav>
+    <div id="progress"><label>捕捉进度</label><div class="progress-track"><i></i></div><b>0%</b></div>
+    <div id="field">
+      <canvas id="canvas" aria-label="像素画、五个槽位与捕捉球"></canvas>
+      <div id="picks"></div>
+      <div id="toast" role="status" hidden></div>
+      <div id="curtain" hidden>
+        <article><img id="prize" alt=""><h2></h2><p></p>
+          <div class="actions"><button id="again">重新挑战</button><button id="next">下一关</button></div>
+        </article>
+      </div>
+    </div>
+    <div id="bottom">
+      <span><b id="steps">0</b> 步</span><span>剩余 <b id="balls">0</b> 球</span>
+      <button id="journal-button"><img id="journal-icon" alt="">试玩手册</button>
+      <span id="rule">选取首排同色球</span>
+    </div>
+  </section>
+  <aside id="journal">
+    <div class="journal-title"><img id="book" alt=""><b>试玩手册</b><span id="area"></span><button id="close" class="mini" aria-label="关闭手册"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
+    <nav id="tabs" aria-label="试玩手册"><button data-tab="art">队列</button><button data-tab="difficulty">难度</button><button data-tab="proof">证明</button><button data-tab="record">记录</button><button data-tab="review">验收</button></nav>
+    <div id="panel" tabindex="0"></div>
+  </aside>
+</main>
+<script type="application/json" id="pack">/* DATA */</script>
+<script>/* BUNDLE */</script>
+</body>
+</html>

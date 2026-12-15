@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>125 关难度复核 · 口袋动物捕捉</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b403e;--fg:#395d58;--mut:#58716e;--teal:#087669;--pale:#dff1e9;--line:#dbe6dd;--leaf:#108074;--st:#bd562a}
+body{margin:0;background:#f4f5ed;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#163f3b;color:white}
+main,.top{max-width:1460px;width:95%;margin:auto}
+.top,.flex,.sub,.nav,.head,.hero,.acts,.pill,.small,.numbers,.legend{display:flex;align-items:center;gap:12px}
+.top{min-height:63px;justify-content:space-between}
+.top b{letter-spacing:1px;font-size:17px}
+.brand{width:19px;height:19px;background:#88dbc0;box-shadow:inset -6px -6px #288470;display:inline-block;border-radius:4px;transform:rotate(-9deg);border:1px solid #fff9ba}
+a{text-decoration:none;color:var(--teal);font-weight:600}
+.top a{color:#d9f4e4;font-size:14px}
+.top .main{color:#234b3f;background:#ffe4a3;padding:8px 17px;border-radius:22px}
+h1,h2,p,h3{margin:0}h1{font-size:30px;letter-spacing:1px}h2{font-size:20px}h3{font-size:16px}
+small,.sub,.small,.tag{font-size:13px;color:var(--mut)}.top small{color:#a6dace}
+button,input{font:inherit;color:inherit}
+button{border:none;cursor:pointer;color:var(--fg);background:transparent;padding:7px 12px;font-size:14px;border-radius:9px}
+button:hover{background:#e6f0e8}button[aria-pressed=true]{background:var(--ink);color:#fff}
+.head{padding:23px 0 19px;justify-content:space-between;flex-wrap:wrap}
+.numbers{gap:25px}.numbers b{font-size:23px;line-height:1.2;display:block;color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,28%);gap:17px;align-items:start}
+.card{background:#fffefa;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 5px #36563706;padding:20px}
+.left{min-width:0}.card+.card{margin-top:16px}
+.flex{justify-content:space-between;flex-wrap:wrap}.legend{font-size:13px;color:var(--fg);flex-wrap:wrap;gap:8px 16px;margin:12px 0 1px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.small{flex-wrap:wrap}.sub{flex-wrap:wrap;gap:6px 15px;margin-top:4px}
+.nav{gap:2px;flex-wrap:wrap}
+#chart{height:236px;position:relative;touch-action:pan-y;cursor:crosshair;margin-top:4px}
+#chart svg{display:block;height:100%;width:100%}
+svg text{fill:var(--mut);font-family:inherit;font-size:12px}
+.note{margin-top:8px;padding:11px 14px;border-radius:10px;color:#425f57;background:#f2f6ed;font-size:14px}
+.note b{color:#a14b21}
+aside{position:sticky;top:12px;overflow:auto;max-height:calc(100vh - 24px)}
+.hero{margin:16px 0 12px;gap:17px}
+.hero img,td img{image-rendering:pixelated;object-fit:contain}
+.hero img{width:89px;height:86px;border-radius:14px;padding:5px;background:#eef4ee}
+.hero h2{font-size:24px;margin-bottom:5px;line-height:1.3}
+.tag{display:inline-block;background:var(--pale);color:#246650;border-radius:7px;padding:2px 6px;margin:3px 3px 0 0;font-size:12px}
+.orange{color:#98400d;background:#ffebd4}
+.controls button{background:#f2f6ef;min-width:36px;font-size:18px;padding:3px}
+#detail p{color:var(--fg);font-size:14px}
+.metrics{margin:15px 0 10px;font-size:13px}
+.metrics div{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-bottom:1px solid #e3ebe5;padding:4px 0;align-items:baseline}
+.metrics .single{grid-template-columns:1.5fr 1fr}
+.metrics span{color:var(--mut)}.metrics b,.metrics em{text-align:right;font-weight:600;font-style:normal}
+.metrics em{color:var(--teal)}
+.acts{margin-top:12px;gap:8px}
+.acts a{flex:1;border-radius:10px;padding:11px 4px;text-align:center;color:white;background:#1a7464}
+.acts a+a{color:#713710;background:#ffdfaa}
+.acts a:hover,.top a:hover{filter:brightness(.93)}
+.list{overflow-x:auto;max-height:60vh;margin-top:12px}
+table{width:100%;font-size:14px;border-spacing:0;white-space:nowrap;text-align:right}
+td,th{padding:7px 8px;border-bottom:1px solid #e6eee7}
+th{position:sticky;top:0;font-weight:500;background:#f3f7f2;color:var(--mut);font-size:13px}
+td:nth-child(2),th:nth-child(2){text-align:left}
+td img{width:31px;height:31px;margin-right:8px;vertical-align:middle}
+td button{padding:0;font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.on{background:#e7f5eb}
+td:first-child{border-left:3px solid transparent;color:var(--mut)}
+.on td:first-child{border-color:var(--teal)}
+td.hot{color:var(--st);font-weight:650}
+input{width:146px;max-width:100%;background:#f7faf5;border:1px solid #d6e3d7;border-radius:9px;padding:6px 9px;font-size:14px}
+details{margin:16px 0;color:var(--fg);font-size:14px}
+summary{font-weight:bold;cursor:pointer}details p{margin:10px 0}
+footer{margin:22px 0 30px;font-size:13px;color:var(--mut)}
+#wide{display:none}
+body.print{background:#f4f5ed}body.print main,body.print header{display:none}body.print #wide{display:block;width:1700px;padding:32px}
+#wide section{padding:13px 24px;margin-top:13px;background:#fffefa;border:1px solid var(--line);border-radius:12px}
+#wide svg{display:block;width:100%;height:238px}
+#wide svg text{font-size:15px}
+#wide .legend{font-size:16px;margin:0}
+@media(max-width:1060px){.numbers{gap:13px}.card{padding:14px}.layout{gap:11px}h1{font-size:25px}.numbers b{font-size:19px}button{padding:7px 9px}}
+@media(max-width:850px){.layout,.left{display:contents}main{display:grid;grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;margin-top:12px;order:2}.records{order:3}details,footer{order:4}.top small,.numbers,.top .csv{display:none}.top{min-height:54px}.top b{font-size:15px}.top .main{padding:6px 12px}.head{padding:14px 3px}h1{font-size:22px}#chart{height:190px}#modes button,#filters button{font-size:13px;padding:7px 8px}.list{max-height:450px}.hero img{width:73px;height:73px}.hero{margin:7px 0}.hero h2{font-size:21px}.legend{gap:3px 8px}.card{border-radius:15px}.note{font-size:13px;padding:9px 10px}}
+</style>
+<header><div class="top"><div class="pill"><i class="brand"></i><b>口袋动物捕捉</b><small>V1.2.0　/　Stage 2.3</small></div><div class="pill"><a class="csv" href="review/待人工复核.csv">下载复核表</a><a class="main" href="play.html?group=compare&level=10">进入对照试玩 ↗</a></div></div></header>
+<main><div class="head"><div><h1>125 关重制难度复核</h1><div class="sub">2026.12.15　美术已确认　·　当前队列待策划确认</div></div><div class="numbers"><small><b>125 / 125</b>五槽通关证明</small><small><b>32 关</b>指定偏差复核</small><small><b>8 关</b>可试玩换位建议</small><small><b>64,000 局</b>新跑对照组</small></div></div>
+<div class="layout"><div class="left">
+<section class="card"><div class="flex"><h2>难度曲线</h2><div class="nav" id="modes"></div></div>
+<div id="leg" class="legend"></div><div id="chart" tabindex="0" role="group" aria-label="点击图中关号查看，或按左右键切关"></div>
+<div class="small" id="status"></div><div class="note" id="tip"></div></section>
+<section class="card records"><div class="flex"><div class="nav" id="filters"></div><input type="search" id="search" aria-label="搜索关号或动物" placeholder="关号或动物名称"></div>
+<div class="list"><table><thead><tr><th>关号</th><th>动物</th><th>V1</th><th>V2</th><th>释放</th><th>前瞻</th><th>连续唯一</th><th>可解备选</th><th>建议</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="sub"><span id="found"></span><a href="review/125关难度曲线.csv">全部指标 CSV</a><a href="review/125关难度曲线.png">曲线长图</a><a href="paths/开局两步.csv">开局所有选法</a></div></section>
+<details class="card"><summary>查看统计口径和复核材料</summary><p>图中均为当前 125 个重制关卡。V1 与 V2 是同一关的两种评分，V2 为两组均分。四策略胜率各取两组共 2,000 局，激活和双选按全部 8,000 局统计。压力为主证明平均占槽率。连续唯一只统计有多种合法操作但恰有一种可解的相邻决策。</p>
+<p>开局穷举前两次选列，合并同一绑定两端。可解备选是主证明上各步改选其他合法动作后仍能通关的比例，不代表真人胜率。建议队列尚未采用。历史原版与重制数据已核指纹，另有 8 项独立建议各新跑 8,000 局。</p>
+<p>更正了历史合并统计中的派生值。第 9 关优先释放胜率由原版 31.20% 降至重制版 8.45%，第 40 关复算未超原频率阈值，仍因开局风险保留对照。</p>
+<div class="sub"><a href="review/32关难度偏差复核.md">32 关复核</a><a href="review/新手关卡专项.md">新手专项</a><a href="review/高难度关卡专项.md">高难专项</a><a href="proposals/README.md">建议对照</a><a href="audit/README.md">数据保护</a></div></details></div>
+<aside class="card" id="panel"><div class="flex controls"><button id="prev" aria-label="上一关">‹</button><h3 id="where"></h3><button id="next" aria-label="下一关">›</button></div><div id="detail" aria-live="polite"></div></aside></div>
+<footer>本地独立试玩　·　不写正式存档，不上传成绩，不调用广告。选择图中任意位置或表格行查看关卡。</footer></main>
+<div id="wide"><div class="flex"><h1>口袋动物捕捉　 /　125 关重制难度复核</h1><h3>V1.2.0　Stage 2.3　　 2026.12.15</h3></div><p>原展示顺序 · 当前重制队列 · 淡橙底为相邻两关前瞻胜率均低于 10% 的区间 · 橙色三角对应 8 个独立建议的关号</p><div id="printPlots"></div><p style="margin-top:17px">每种策略每关 2,000 局，非真人胜率。V1、V2 为两种原评分，V2 取两组均分。每局激活、双选取四策略共 8,000 局。压力与步数来自五槽无道具通关证明。</p></div>
+<script>
+const D=__DATA__
+const $=s=>document.querySelector(s), j=new URLSearchParams(location.search)
+let level=+j.get('level'), mode=0,filter=0
+if(!D[level-1])level=10
+const colors=['#16796e','#c66b28','#7a5aa7','#277ba7']
+const modes=[
+['评分',60,['V2 均分','V1 评分'],x=>[x.V2,x.V1],'分','同一关的两种评分，V2 最高为第 60 关的 55 分。<b>第 34–43 关</b>建议连玩，这十关中有六关的前瞻胜率低于 10%。'],
+['胜率',100,['三步前瞻','优先释放','优先消除','随机'],x=>[x.win[3],x.win[1],x.win[2],x.win[0]],'%','三步前瞻低于 10% 的相邻组合有 <b>34–35、40–41、83–84</b>。共 16 关低于观察线，没有连续三关。'],
+['槽压',100,['平均占槽率','其他选择可解率'],x=>[x.pressure,x.path.recoverPct],'%','压力看证明中实际占槽，可解备选看偏离证明后仍有解的动作占比。第 60 关其他动作中 <b>29 个可解</b>，可通过换位对照检验是否应增加回旋余地。'],
+['绑定',Math.max(1,Math.ceil(Math.max(...D.map(r=>r.all.avgActivation)))),['每局激活','每局双选'],x=>[x.all.avgActivation,x.all.avgPair],'次','激活后不一定能选到。<b>第 40 关</b>的两项增幅均小于每局 0.5 次，但首选第一列无解，仍列为重点。'],
+['步数',70,['证明步数','最长连续唯一'],x=>[x.steps,x.path.uniqueRun],'步','所有证明共 <b>6,236 步</b>。第 34 关第 10–21 步连续十二次只有一个可通关动作，建议版本缩至七步。']]
+
+const filt=[['全部 125',()=>true],['建议 8',x=>x.suggested],['复核 32',x=>x.group32],['新手 10',x=>x.beginner],['高难 10',x=>x.hard]]
+const leg=m=>modes[m][2].map((s,k)=>'<span><i style="background:'+colors[k]+'"></i>'+s+'</span>').join('')+'<span style="color:#ac5724">▲ 建议关号</span>'
+function plot(m,w,h,print=false){
+ const [caption,top,names,fn,unit]=modes[m],W=w-55,H=h-53,X=i=>35+(i-1)*W/124,Y=v=>15+H*(1-v/top)
+ let a='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" aria-label="'+caption+'">'
+ for(let n of [34,40,83])a+='<rect x="'+(X(n)-W/248)+'" y="15" width="'+(W/62)+'" height="'+H+'" fill="#f9dfc6" opacity=".55"/>'
+ for(let t=0;t<=4;t++){
+ const v=t*top/4,y=Y(v);a+='<path d="M35 '+y+'H'+(w-20)+'" stroke="#dae6e0"/><text text-anchor="end" x="29" y="'+(y+4)+'">'+v+(unit==='%'?'%':'')+'</text>'}
+ const labels=print?[1,...Array.from({length:24},(_,i)=>(i+1)*5),125]:w>620?[1,10,20,30,40,50,60,70,80,90,100,110,125]:[1,25,50,75,100,125]
+ for(let n of labels)a+='<text x="'+X(n)+'" y="'+(h-5)+'" text-anchor="middle">'+n+'</text>'
+ for(let x of D.filter(x=>x.suggested))a+='<path fill="#bc632d" d="M'+X(x.order)+' '+(H+19)+'l-4 7h8Z"/>'
+ for(let k=names.length-1;k>=0;k--){
+ a+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="'+(k===0?2.4:1.65)+'" stroke-linejoin="round" opacity="'+(k===0?1:.86)+'" points="'+D.map(x=>X(x.order)+','+Y(fn(x)[k])).join(' ')+'"/>'
+ if(print)a+=D.map(x=>'<circle cx="'+X(x.order)+'" cy="'+Y(fn(x)[k])+'" r="2.3" fill="'+colors[k]+'"/>').join('')
+ }
+ if(!print){
+ let cx=X(level)
+ a+='<path d="M'+cx+' 5V'+(H+15)+'" stroke="#284e49" stroke-dasharray="3,3"/>'
+ fn(D[level-1]).forEach((v,i)=>a+='<circle cx="'+cx+'" cy="'+Y(v)+'" r="4.5" fill="'+colors[i]+'" stroke="white" stroke-width="1.5"/>')}
+ return a+'</svg>'
+}
+function chart(){
+ let c=$('#chart'),x=D[level-1],[title,max,names,fn,u,tip]=modes[mode]
+ c.innerHTML=plot(mode,c.clientWidth,c.clientHeight)
+ $('#status').innerHTML='<b>'+x.id+' '+x.name+'</b>　'+fn(x).map((n,i)=>names[i]+' '+(+n.toFixed(3))+u).join('　')
+ $('#tip').innerHTML=tip
+ $('#leg').innerHTML=leg(mode)
+}
+function panel(){
+ const x=D[level-1],t=x.option,p=x.path
+ $('#where').textContent='第 '+level+' / 125 关'
+ $('#prev').disabled=level===1;$('#next').disabled=level===125
+ const link='play.html?level='+level+(t?'&group=compare':'')
+ const tags=[x.prior?'已锁定':'',x.group32?'偏差复核':'',x.hard?'高难 '+x.type:'',x.beginner?'新手':''].filter(Boolean)
+ const rows=[['V1 / V2 评分',a=>a.V1+' / '+a.V2],...['随机','优先释放','优先消除','三步前瞻'].map((l,i)=>[l,a=>a.win[i]+'%']),['前两步可解',a=>a.path.twoSafe+' / '+a.path.twoTotal],['可解备选',a=>a.path.recoverPct+'%'],['连续唯一',a=>a.path.uniqueRun+' 步'],['最长四槽压力',a=>a.path.highRun+' 步'],['双选时机受阻',a=>a.path.blockedTurns+' 处'],['证明步数',a=>a.steps+' 步']]
+ $('#detail').innerHTML='<div class="hero"><img src="remaster-125-v2-candidate/art/'+x.id+'.png" alt="'+x.name+'"><div><h2>'+x.name+'</h2>'+tags.map(s=>'<span class="tag">'+s+'</span>').join('')+'<span class="tag '+(t?'orange':'')+'">'+(t?'换位对照':'保持当前')+'</span></div></div><p>'+(x.why||'已通过五槽无道具回放，保持当前配置。开局可解动作 '+p.openingSafe+' / '+p.openingLegal+'，证明中实际双选 '+p.pairs+' 次。')+'</p>'+
+ '<div class="acts"><a href="'+link+'">试玩当前</a>'+(t?'<a href="'+link+'&v=compare">试玩建议</a>':'')+'</div>'+
+ (t?'<div class="sub">建议只交换第 '+x.swap[0]+' 列的第 '+x.swap[1]+'、'+x.swap[2]+' 颗球</div>':'')+
+ '<div class="metrics"><div class="'+(t?'':'single')+'"><span>指标</span><b>当前</b>'+(t?'<em>建议</em>':'')+'</div>'+rows.map(([s,f])=>'<div class="'+(t?'':'single')+'"><span>'+s+'</span><b>'+f(x)+'</b>'+(t?'<em>'+f(t)+'</em>':'')+'</div>').join('')+'</div>'+
+ '<div class="sub"><a href="paths/current/'+x.id+'.json">逐步分支</a><a href="remaster-125-v2-candidate/proofs/'+x.id+'.proof.json">通关证明</a>'+(t?'<a href="paths/proposals/'+x.id+'.json">建议分支</a>':'')+'</div>'
+}
+function act(n,focus=false){
+ level=Math.max(1,Math.min(125,n))
+ chart();panel()
+ for(let t of document.querySelectorAll('#rows tr'))t.classList.toggle('on',+t.dataset.n===level)
+ if(focus&&innerWidth<=850)$('#panel').scrollIntoView({block:'start',behavior:'smooth'})
+ try{history.replaceState(null,'','#R'+level)}catch{}
+}
+function list(){
+ const key=$('#search').value.trim().toUpperCase()
+ const data=D.filter(filt[filter][1]).filter(x=>!key||x.name.includes(key)||(isNaN(+key)?x.id.includes(key):x.order===+key))
+ $('#found').textContent=data.length+' 关　·　按原始顺序'
+ $('#rows').innerHTML=data.map(x=>'<tr data-n="'+x.order+'" class="'+(x.order===level?'on':'')+'"><td>'+x.id+'</td><td><button><img src="remaster-125-v2-candidate/art/'+x.id+'.png" alt="">'+x.name+'</button></td><td>'+x.V1+'</td><td>'+x.V2+'</td><td>'+x.win[1]+'%</td><td class="'+(x.win[3]<10?'hot':'')+'">'+x.win[3]+'%</td><td>'+x.path.uniqueRun+' 步</td><td>'+x.path.recoverPct+'%</td><td>'+(x.suggested?'<span class="tag orange">对照</span>':x.prior?'锁定':'保留')+'</td></tr>').join('')||'<tr><td colspan="9" style="text-align:left">当前分组没有匹配项，请切换到全部或更换关键词。</td></tr>'
+ $('.list').scrollTop=0
+}
+function nav(k,a,cb){
+ const node=$(k)
+ a.forEach(([name],i)=>{
+ const button=document.createElement('button');button.textContent=name;button.setAttribute('aria-pressed',!i)
+ button.onclick=()=>{for(let b of node.children)b.setAttribute('aria-pressed',b===button);cb(i)}
+ node.appendChild(button)})
+}
+if(j.has('print')){
+ document.body.classList.add('print')
+ $('#printPlots').innerHTML=modes.map((m,i)=>'<section><div class="flex"><h2>'+['难度评分','四种策略通关率','占槽和改选空间','绑定频率','通关与决策步数'][i]+'</h2><div class="legend">'+leg(i)+'</div></div>'+plot(i,1586,238,true)+'</section>').join('')
+}else{
+ nav('#modes',modes,i=>{mode=i;chart()})
+ nav('#filters',filt,i=>{filter=i;$('#search').value='';list()})
+ $('#prev').onclick=()=>act(level-1);$('#next').onclick=()=>act(level+1)
+ $('#search').oninput=()=>list()
+ $('#rows').onclick=e=>{const r=e.target.closest('tr[data-n]');if(r)act(+r.dataset.n,true)}
+ $('#chart').onclick=e=>{const r=$('#chart').getBoundingClientRect();act(Math.round((e.clientX-r.left-35)/(r.width-55)*124)+1)}
+ $('#chart').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();act(level+(e.key==='ArrowRight'?1:-1))}}
+ if(/^#R\d+$/.test(location.hash)&&D[+location.hash.slice(2)-1])level=+location.hash.slice(2)
+ list();panel();chart();new ResizeObserver(chart).observe($('#chart'))
+}
+</script></html>
