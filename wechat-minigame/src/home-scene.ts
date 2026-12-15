@@ -1,3 +1,4 @@
+import expansion from '../art/stage52/bounds.json';
 import visible from '../art/rc2/home-bounds.json';
 import {homeHeaderLayout} from './game-club';
 import {homeSpacing as space} from './rc2-theme';
@@ -24,7 +25,7 @@ export class HomeVisit {
     const owned=cards.filter(a=>a.collected);
     this.collected=owned.length;
     const fox=cards.find(a=>a.animalId==='animal-forest-001');
-    // Keep the full collection count. The content-only build has no new portrait or island assets.
+    // Content-only builds can count animals without a portrait but may not display them.
     const available=owned.filter(a=>a.portrait!=='');
     this.choices=fox?[fox,...available.filter(a=>a.animalId!==fox.animalId)]:available;
     this.featured=this.choices.find(a=>a.animalId===retained)??this.choices[0];
@@ -66,13 +67,13 @@ export function homeLayout(w:number,h:number,id='animal-domestic-001',biome='dom
   const sceneTop=logo.y+logo.h+space.logoSceneGap;
   const sceneBottom=caption-nameSize*.65-space.textGap;
   const room=Math.max(1,sceneBottom-sceneTop);
-  const ib=(visible.islands as Record<string,number[]>)[biome]??visible.islands.domestic;
+  const ib=(visible.islands as Record<string,number[]>)[biome]??(expansion.islands as Record<string,number[]>)[biome]??visible.islands.domestic;
   const [il,it,ir,ibot,iw,ih]=ib;
   const scale=Math.min(w*space.islandWidth/(ir-il),room*space.islandHeight/(ibot-it));
   const island={x:w/2-(il+ir)*.5*scale,y:sceneBottom-ibot*scale,w:iw*scale,h:ih*scale};
   const islandInk=visibleWithin(ib,island);
   const ground=islandInk.y+islandInk.h*space.islandContact;
-  const ab=(visible.animals as Record<string,number[]>)[id]??[0,0,512,512,512,512];
+  const ab=(visible.animals as Record<string,number[]>)[id]??(expansion.animals as Record<string,number[]>)[id]??[0,0,512,512,512,512];
   const [al,at,ar,abottom,aw,ah]=ab;
   // The live actor draws on a 512-square rig. Reserve the jump/rotation envelope above its feet.
   const side=Math.min(w*space.actorMaxWidth,(ground-sceneTop)/((abottom-at)/ah+space.motionHeadroom));

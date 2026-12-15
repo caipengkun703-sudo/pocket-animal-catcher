@@ -1,4 +1,4 @@
-import {victoryTitle,palePixel,paleEdges} from './polish-paint';
+import {victoryTitle,palePixel,paleEdges,uiFont} from './polish-paint';
 import {Iris} from './iris';
 import {badgeForEntry,badgeForScore} from '../../game/level-badges.mjs';
 import {NativeActor} from './rc2-actor.mjs';
@@ -6,18 +6,18 @@ import {art,theme,contain} from './rc2-theme';
 import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
 import {BallAtlas} from './ball-atlas';
 import {BoardTexture,type LayerFactory} from './board-texture';
-import {drawSymbol} from './web-symbols';
 import {fitPage} from './layout';
 import {webBattleLayout} from './web-layout';
 import {guide} from './capture-practice';
 import {CardList} from './card-list';
+import {CategoryStrip} from './category-strip';
 import {CaptureTimeline,drawCaptureMotion,type CaptureCue} from './capture-timeline';
 import {NetMotion} from './net-motion';
 import {albumCategories,economyPanel,PanelScroll} from './economy-panels';
-import {circle,label,roundPath,star,type Ctx} from './paint';
+import {circle,label,line,roundPath,star,type Ctx} from './paint';
 import {surface,webBall,webButton,slotRing,occupiedBonusRim,vertical} from './web-paint';
 import {HomeVisit} from './home-scene';
-import {homeImages,homeScreen,frontHeader,headerIcon,energyBadge,stageTitle} from './web-front';
+import {homeImages,homeScreen,headerIcon,energyBadge,stageTitle} from './web-front';
 import type {AnimalCard,FlightEvent,HitRegion,Rect,Screen,Tool,ViewAction,ViewModel,Viewport} from './view-model';
 
 type Runtime=NonNullable<ViewModel['runtime']>;
@@ -37,8 +37,18 @@ const tools:Tool[]=['undo','extra','grab','net'];
 const toolNames=['撤回','增加槽位','随手拿','捕捉网'];
 const toolbarColors=[['#eaf8ed','#b5d7be','#395d43'],['#f3eaff','#d5bcec','#7554a1'],['#fff2d8','#e7bd65','#8c6224'],['#e7f4ff','#8eb8d6','#37617f']];
 
-declare const __ZOO_STAGE2_REVIEW__:boolean;
-const zooChapterReview=typeof __ZOO_STAGE2_REVIEW__!=='undefined'&&__ZOO_STAGE2_REVIEW__;
+declare const __STAGE51_LOCAL__:boolean;
+declare const __STAGE52_ART__:boolean;
+const reviewWithoutArt=typeof __STAGE51_LOCAL__!=='undefined'&&__STAGE51_LOCAL__&&
+  !(typeof __STAGE52_ART__!=='undefined'&&__STAGE52_ART__);
+
+// Tabs follow the category index. The three card numbers belong to different
+// domains: progression, position in a category and the permanent album number.
+const tabNames:Record<string,string>={domestic:'家养',forest:'森林',grassland:'草原',ocean:'海洋',zoo:'动物园',prehistoric:'史前',insect:'昆虫'};
+const categoryIds=Object.keys(tabNames);
+const tabOrder=(a:string,b:string)=>categoryIds.indexOf(a)-categoryIds.indexOf(b);
+const categoryOf=(a:AnimalCard)=>a.categoryId||a.category||'domestic';
+const levelNumber=(a:AnimalCard)=>a.sortOrder??a.level.order;
 
 export class GameView {
   private ctx:Ctx;
@@ -49,8 +59,10 @@ export class GameView {
   private w=360;
   private h=650;
   private targets:HitRegion[]=[];
-  private stageList=new CardList();
+  private stageList=new CardList(5);
   private albumList=new CardList();
+  private stageTabs=new CategoryStrip();
+  private albumTabs=new CategoryStrip();
   private current:Screen|null=null;
   private homeVisit=new HomeVisit();
   private actor:NativeActor;
@@ -91,8 +103,15 @@ export class GameView {
     const {x,y}=this.frame;this.targets.push({...r,x:r.x+x,y:r.y+y,action});
   };
   scrollBy(distance:number){const list=this.current==='levels'?this.stageList:this.current==='album'?this.albumList:this.current==='rewards'?this.rewardList:null;return list?.scroll(distance)??false;}
+  private get currentTabs(){return this.current==='levels'?this.stageTabs:this.current==='album'?this.albumTabs:null;}
+  isTabStrip(x:number,y:number){return this.currentTabs?.contains(x-this.frame.x,y-this.frame.y)??false;}
+  scrollTabsBy(distance:number){return this.currentTabs?.scroll(distance)??false;}
+  finishTabScroll(){return this.currentTabs?.snap()??false;}
   private chapter='';
-  chooseChapter(id:string){this.chapter=id;this.locate=false;}
+  chooseChapter(id:string){
+    if(id!==this.chapter)this.stageList.locate(0);
+    this.chapter=id;this.locate=false;
+  }
   locateCurrent(){this.locate=true;}
   flyingPixels=false;
   resetEffects(){this.flyingPixels=false;this.motion.reset();this.net.reset();this.revealAt=null;}
@@ -114,11 +133,11 @@ export class GameView {
   }
   animatePick(before:Runtime,after:Runtime,events:readonly FlightEvent[],now:number){this.motion.pick(before,after,events,now);}
   animate(events:readonly FlightEvent[],now:number){this.motion.enqueue(events,now,this.net.resolvedAt);}
-  private picture=(path:string,area:Rect)=>{
-    const img=this.lookup(path);
+  private picture=(path:string,area:Rect,pending='')=>{
+    const img=path&&this.lookup(path);
     if(!img){
-      const status=this.pictureStatus?.(path);
-      if(status)label(this.ctx,status,area.x+area.w/2,area.y+area.h/2,12,'#527e63',500,'center');
+      const status=path?this.pictureStatus?.(path)||pending:'图片暂不可用';
+      if(status)label(this.ctx,status,area.x+area.w/2,area.y+area.h/2,Math.min(12,area.w/status.length),'#527e63',500,'center');
       return false;
     }
     const b=contain(img,area);this.ctx.drawImage(img,b.x,b.y,b.w,b.h);
@@ -170,14 +189,18 @@ export class GameView {
 
     }
     c.save();c.translate(this.frame.x,this.frame.y);
-    const a=m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId||x.animalId===m.selectedId)??m.cards[0];
+    const a=m.screen==='detail'?m.cards.find(x=>x.animalId===m.selectedId):
+      m.practice?.card??m.cards.find(x=>x.levelId===m.selectedId)??m.cards[0];
     let active=false;
-    if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
+    if(!a&&m.screen==='detail'){
+      label(c,'暂时找不到这只动物',this.w/2,this.h/2,16,theme.ink,650,'center');
+      this.button(rect(this.w/2-65,this.h/2+28,130,40),'返回图鉴',{type:'album'});
+    }else if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
     else switch(m.screen){
       case 'home':homeScreen(this.front(m),this.homeVisit,now,this.lookup,this.actor,composing&&this.clubSeen);break;
       case 'levels':case 'album':this.list(m);break;
       case 'detail':
-        if(a.categoryId||a.category){this.list({...m,screen:'album'});this.targets=[];}
+        if(a.categoryId||a.category){this.list({...m,screen:'album',categoryId:categoryOf(a)});this.targets=[];}
         this.albumDialog(a);
         break;
       case 'settings':case 'rules':case 'energy':case 'rewards':case 'rescue':case 'exit-confirm':case 'advert':{
@@ -212,114 +235,189 @@ export class GameView {
     });
     c.restore();
   }
+  private animalPicture(a:AnimalCard,area:Rect,collected=a.collected){
+    if(reviewWithoutArt&&!a.portrait)this.preview(a,area,!collected);
+    else this.picture(collected?a.portrait:a.silhouette,area,'加载中…');
+  }
+  private scrollTrack(list:CardList,x:number){
+    if(list.maxOffset<=0||!list.height)return;
+    const thumb=list.height*list.height/(list.height+list.maxOffset);
+    surface(this.ctx,rect(x,list.top,3,list.height),1.5,'rgba(75,110,126,.12)');
+    surface(this.ctx,rect(x,list.top+list.progress*(list.height-thumb),3,thumb),1.5,'rgba(65,105,123,.54)');
+  }
+  private tabs(area:Rect,type:'chapter'|'category',groups:{id:string;name:string}[],selected:string,locate=false){
+    const {ctx:c}=this,album=type==='category',strip=album?this.albumTabs:this.stageTabs;
+    strip.layout(area,groups.length,groups.findIndex(g=>g.id===selected),locate);
+    const clipped=strip.moreLeft||strip.moreRight;
+    if(clipped){c.save();roundPath(c,area.x,area.y,area.w,area.h,0);c.clip();}
+    groups.forEach(({id,name},i)=>{
+      const cell=strip.button(i);if(!cell)return;
+      const title=tabNames[id]??name,active=id===selected;
+      const bg=album?(active?'#498866':theme.cream):(active?'#ffcc64':'#fff5d8');
+      webButton(c,cell.box,title,bg,album&&active?'#fff':theme.ink,Math.min(12,(cell.box.w-5)/title.length),
+        undefined,0,9,album?'#c3d0be':'#d9b672');
+      this.target(cell.hit,{type,categoryId:id});
+    });
+    if(clipped){
+      c.restore();
+      const cy=area.y+area.h/2;
+      if(strip.moreLeft)line(c,[[area.x-4,cy-4],[area.x-7,cy],[area.x-4,cy+4]],'#457082',2);
+      const right=area.x+area.w;
+      if(strip.moreRight)line(c,[[right+4,cy-4],[right+7,cy],[right+4,cy+4]],'#457082',2);
+    }
+  }
   private chapters(m:ViewModel){
-    const {ctx:c,w,h}=this,catOf=(a:AnimalCard)=>a.categoryId||a.category||'domestic';
+    const {ctx:c,w,h,stageList:list}=this;
     const current=m.cards.find(a=>a.unlocked&&!a.completed)??m.cards[m.cards.length-1];
-    const groups=[...new Set(m.cards.map(catOf))];
-    if(this.locate||!groups.includes(this.chapter)){this.chapter=catOf(current);this.locate=false;}
-    const cards=m.cards.filter(a=>catOf(a)===this.chapter);
-    const short:Record<string,string>={domestic:'家养',forest:'森林',grassland:'草原',ocean:'海洋',zoo:'动物园'};
-    const expanded=cards.length>25;
-    const number=(a:AnimalCard)=>a.sortOrder??a.level.order;
+    const groups=[...new Set(m.cards.map(categoryOf))].sort(tabOrder);
+    const locate=this.locate||!groups.includes(this.chapter);
+    if(locate){this.chapter=categoryOf(current);this.locate=false;}
+    const cards=m.cards.filter(a=>categoryOf(a)===this.chapter)
+      .sort((a,b)=>(a.categoryOrder??levelNumber(a))-(b.categoryOrder??levelNumber(b)));
+    const expanded=cards[0].categoryOrder!==undefined;
     const margin=10,inner=w-2*margin,head=46,bannerH=Math.min(134,h*.18);
     this.button(rect(margin,4,48,35),'返回',{type:'back'},'#fff6d9',theme.ink);
     label(c,'关卡选择',w/2,20,21,theme.ink,750,'center');
     label(c,m.cards.filter(a=>a.completed).length+' / '+m.cards.length,w-13,20,13,theme.ink,650,'right');
     surface(c,rect(margin,head,inner,bannerH),19,'#fff8e6','#f4d89e',2,'#9ebdc4',4);
     const scene=this.chapter==='domestic'?'island':'scenes/'+this.chapter;
-    if(short[this.chapter])this.picture(art(scene),rect(16,head+5,w*.44,bannerH-11));
-    else if(expanded)this.preview(cards[0],rect(16,head+5,w*.44,bannerH-11));
-    if(expanded)Object.assign(short,{prehistoric:'史前',insect:'昆虫'});
+    const bannerArt=rect(16,head+5,w*.44,bannerH-11);
+    if(reviewWithoutArt&&['prehistoric','insect'].includes(this.chapter))this.preview(cards[0],bannerArt);
+    else if(tabNames[this.chapter])this.picture(art(scene),bannerArt,'加载中…');
     label(c,'动物世界',w*.50,head+bannerH*.23,13,'#547485',700);
-    label(c,this.chapter==='domestic'?'家畜及家养动物':cards[0].category||short[this.chapter]||this.chapter,w*.50,head+bannerH*.49,18,theme.ink,750);
-    label(c,expanded?'已通过 '+cards.filter(a=>a.completed).length+' / '+cards.length+' 关':'第 '+number(cards[0])+'–'+number(cards[cards.length-1])+' 关 · '+cards.length+' 关',w*.50,head+bannerH*.77,11,'#536878',550);
-    const tabs=head+bannerH+11,tabW=(inner-4*(groups.length-1))/groups.length;
-    groups.forEach((id,i)=>this.button(rect(margin+i*(tabW+4),tabs,tabW,33),short[id]??id,{type:'chapter',categoryId:id},id===this.chapter?'#ffcc64':'#fff5d8',theme.ink,12,'#d9b672'));
-    const gridTop=tabs+47,gap=6,rows=Math.max(5,Math.ceil(cards.length/5)),side=Math.min((inner-gap*4)/5,(h-gridTop-52-gap*(rows-1))/rows);
-    const x=(w-(side*5+gap*4))/2;
-    cards.forEach((a,i)=>{
-      const cell=rect(x+(i%5)*(side+gap),gridTop+Math.floor(i/5)*(side+gap),side,side);
+    const title=!expanded&&this.chapter==='domestic'?'家畜及家养动物':cards[0].category||tabNames[this.chapter]||this.chapter;
+    label(c,title,w*.50,head+bannerH*.49,18,theme.ink,750);
+    const summary=expanded?'已通过 '+cards.filter(a=>a.completed).length+' / '+cards.length+' 关':
+      '第 '+levelNumber(cards[0])+'–'+levelNumber(cards[cards.length-1])+' 关 · '+cards.length+' 关';
+    label(c,summary,w*.50,head+bannerH*.77,12,'#536878',550);
+    const tabs=head+bannerH+11;
+    this.tabs(rect(margin,tabs,inner,36),'chapter',groups.map(id=>({id,name:id})),this.chapter,locate);
+
+    // Keep the legacy five rows on one page. In the expanded catalog give the
+    // name its own band and scroll only the grid, with the tabs and locator fixed.
+    const top=tabs+47,gap=6,rows=Math.max(5,Math.ceil(cards.length/list.columns));
+    const fullWidth=(inner-gap*(list.columns-1))/list.columns;
+    const cardW=expanded?fullWidth:Math.min(fullWidth,(h-top-46)/rows-gap);
+    const cardH=expanded?Math.max(96,Math.min(108,cardW+34)):cardW;
+    const left=(w-list.columns*(cardW+gap)+gap)/2;
+    list.configure(left,top,cardW,cardH+gap,gap);
+    list.resize(cards.length,h,46);
+    if(locate)list.locate(cards.indexOf(current));
+    if(expanded){c.save();roundPath(c,0,top,w,list.height,0);c.clip();}
+    for(const {index,box,hit} of list.visible()){
+      const a=cards[index],mid=box.x+box.w/2;
       const bg=a.completed?'#a8d985':a.unlocked?'#ffcc56':'#d8e3e9',edge=a.completed?'#699850':a.unlocked?'#bb862f':'#9daeb6';
-      surface(c,cell,10,bg,edge,1.5,edge,3);
-      const badge=a.V2===undefined?badgeForEntry(a):badgeForScore(a.V2),mid=cell.x+side/2;
-      label(c,String(number(a)),mid,cell.y+side*(badge ? .242 : .43),Math.min(22,side*(badge ? .33 : .36)),theme.ink,750,'center');
-      if(badge){
-        // Keep the middle band inside the original button, including the shortest five-row layout.
-        const cy=cell.y+side*.556,bh=Math.min(19,side*.281),bw=Math.min(45,side*.74);
-        surface(c,rect(mid-bw/2,cy-bh/2,bw,bh),bh/2,badge.fill,badge.edge,.9);
-        label(c,badge.label,mid,cy,Math.min(12,bh*.73),badge.ink,700,'center');
+      surface(c,box,10,bg,edge,1.5,edge,3);
+      const badge=a.V2===undefined?badgeForEntry(a):badgeForScore(a.V2);
+      const numberY=expanded ? .148 : badge ? .242 : .43;
+      label(c,String(levelNumber(a)),mid,box.y+cardH*numberY,Math.min(22,cardW*(badge ? .33 : .36)),theme.ink,750,'center');
+      if(expanded){
+        const lines=a.name.length>5?[a.name.slice(0,5),a.name.slice(5)]:[a.name];
+        const size=Math.min(12,(cardW-4)/lines[0].length);
+        lines.forEach((name,i)=>label(c,name,mid,box.y+cardH*.39+(i-(lines.length-1)/2)*(size+1),size,theme.ink,600,'center'));
       }
-      label(c,a.completed?'已通关':a.unlocked?'可挑战':'未解锁',mid,cell.y+side*(badge ? .831 : .77),Math.min(10,side*.20),'#405361',500,'center');
-      if(a.unlocked)this.target(cell,{type:'start',levelId:a.levelId});
-    });
+      if(badge){
+        const cy=box.y+cardH*(expanded ? .65 : .556),bh=Math.min(19,cardH*.281),bw=Math.min(45,cardW*.74);
+        surface(c,rect(mid-bw/2,cy-bh/2,bw,bh),bh/2,badge.fill,badge.edge,.9);
+        label(c,a.label??badge.label,mid,cy,Math.min(12,bh*.73),badge.ink,700,'center');
+      }
+      const status=a.completed?'已通关':a.unlocked?'可挑战':'未解锁';
+      label(c,status,mid,box.y+cardH*(expanded ? .864 : badge ? .831 : .77),Math.min(expanded?11:10,cardH*.20),'#405361',500,'center');
+      if(a.unlocked)this.target(hit,{type:'start',levelId:a.levelId});
+    }
+    if(expanded){c.restore();this.scrollTrack(list,w-6);}
     this.button(rect(w/2-48,h-38,96,32),'定位当前关',{type:'locate'},'#fff6dd',theme.ink);
   }
   private list(m:ViewModel){
     if(m.screen==='levels'){this.chapters(m);return;}
-    const {ctx:c,w,h}=this,album=true,list=this.albumList;
-    const done=m.cards.filter(a=>a.collected).length,cats=albumCategories(m.cards);
-    const selected=m.categoryId||cats[0]?.id||'',group=cats.find(v=>v.id===selected);
-    const cards=m.cards.filter(a=>!selected||(a.categoryId||a.category)===selected).sort((a,b)=>a.displayNumber-b.displayNumber);
-    const current=0,compact=h<595;
+    const {ctx:c,w,h,albumList:list}=this;
+    const done=m.cards.filter(a=>a.collected).length;
+    const cats=albumCategories(m.cards).sort((a,b)=>tabOrder(a.id,b.id));
+    const group=cats.find(v=>v.id===m.categoryId)??cats[0],selected=group?.id??'';
+    const cards=m.cards.filter(a=>!selected||categoryOf(a)===selected)
+      .sort((a,b)=>(a.categoryOrder??a.displayNumber)-(b.categoryOrder??b.displayNumber));
     this.button(rect(9,4,46,33),'返回',{type:'back'},theme.cream,theme.ink);
     label(c,'我的动物',w/2,20,20,theme.ink,750,'center');
     label(c,done+' / '+m.cards.length,w-12,20,13,theme.ink,650,'right');
-    const bandH=compact?80:105;
+    const bandH=h<595?80:105;
     surface(c,rect(12,48,w-24,bandH),18,theme.cream,'#d8bf8d',2,'#92b5b5',3);
     this.picture(art('open-album'),rect(18,50,w*.43,bandH-5));
     label(c,group?.name||'动物图鉴',w*.50,48+bandH*.36,16,theme.ink,700);
-    label(c,'已捕捉 '+(group?.collected??done)+' / '+(group?.total??m.cards.length),w*.50,48+bandH*.61,12,theme.ink,500);
-    const track=rect(w*.50,48+bandH*.78,w*.39,5),frac=(group?.collected??done)/(group?.total??m.cards.length);
+    label(c,'已捕捉 '+(group?.collected??done)+' / '+cards.length,w*.50,48+bandH*.61,12,theme.ink,500);
+    const track=rect(w*.50,48+bandH*.78,w*.39,5),frac=(group?.collected??done)/cards.length;
     surface(c,track,3,'#daddce');if(frac)surface(c,{...track,w:track.w*frac},3,'#74af66');
-    if(m.economy?.milestones.length){const b=rect(w-73,48,55,21);this.button(b,'收集奖励',{type:'rewards'},'#fff6d8','#685636',10);}
-    const short:Record<string,string>={domestic:'家养',forest:'森林',grassland:'草原',ocean:'海洋',zoo:'动物园'};
-    if(cats.length>5)Object.assign(short,{prehistoric:'史前',insect:'昆虫'});
-    const tabY=bandH+61,bw=(w-24-(cats.length-1)*4)/Math.max(1,cats.length);
-    cats.forEach((cat,i)=>this.button(rect(12+i*(bw+4),tabY,bw,29),short[cat.id]??cat.name,{type:'category',categoryId:cat.id},cat.id===selected?'#498866':theme.cream,cat.id===selected?'#fff':theme.ink,11));
-    const listTop=tabY+40;
-    const cardW=(w-58-18)/3,cardH=album?Math.min(158,cardW+22):180;
-    list.configure(29,listTop,cardW,cardH+9,9);list.resize(cards.length,h);
-    if(album&&this.albumCategory!==selected){list.locate(0);this.albumCategory=selected;}
-    if(this.locate&&!album){list.locate(current);this.locate=false;}
-    c.save();roundPath(c,24,list.top,w-48,Math.max(1,h-list.top-12),0);c.clip();
+    if(m.economy?.milestones.length)this.button(rect(w-73,48,55,21),'收集奖励',{type:'rewards'},'#fff6d8','#685636',10);
+    const tabY=bandH+61;
+    this.tabs(rect(12,tabY,w-24,36),'category',cats,selected);
+    const listTop=tabY+47,margin=19,gap=9;
+    const cardW=(w-margin*2-(list.columns-1)*gap)/list.columns,side=Math.min(cardW-10,124);
+    list.configure(margin,listTop,cardW,side+49+gap,gap);
+    list.resize(cards.length,h);
+    if(this.albumCategory!==selected){list.locate(0);this.albumCategory=selected;}
+    c.save();roundPath(c,0,list.top,w,list.height,0);c.clip();
     for(const {index,box,hit} of list.visible()){
-      const a=cards[index],locked=!album&&!a.unlocked,mid=box.x+box.w/2;
-      c.save();if(locked)c.globalAlpha=.70;
-      surface(c,box,15,album?vertical(c,box.y,box.h,'#fffdf4','#ebf3e9'):locked?'#eaece7':'#f2f9e9',locked?'#daded6':album&&a.collected?'#9abb93':'#d5e3cb',2);
-      const side=Math.min(cardW-10,100);
-      c.save();if(locked)c.globalAlpha=.62;
-      const area=rect(mid-side/2,box.y+(album?6:locked?13:20),side,side);
-      if(a.portrait==='')this.preview(a,area,!a.collected);else this.picture(a.collected?a.portrait:a.silhouette,area);
-      c.restore();
-      if(album&&!a.collected){surface(c,rect(box.x+box.w-23,box.y+5,18,19),8,'#f6faf4');label(c,'?',box.x+box.w-14,box.y+15,13,'#385448',700,'center');}
-      const ty=album?box.y+side+19:box.y+(locked?126:133);
-      label(c,album?order(a.displayNumber)+' · '+a.name:stageTitle(a),mid,ty,Math.min(13,cardW*.132),locked?'#959c95':'#567961',800,'center');
-      if(locked){label(c,'完成前面的已启用',mid,ty+24,10.8,'#949c94',700,'center');label(c,'关卡后开放',mid,ty+38,10.8,'#949c94',700,'center');}
-      else if(!album)label(c,a.completed?'已通关 · 可重玩':'可以挑战',mid,ty+23,10.8,'#567961',700,'center');
-      c.restore();this.target(hit,album?{type:'detail',animalId:a.animalId}:{type:'start',levelId:a.levelId});
+      const a=cards[index],mid=box.x+box.w/2;
+      surface(c,box,15,vertical(c,box.y,box.h,'#fffdf4','#ebf3e9'),a.collected?'#9abb93':'#d5e3cb',2);
+      label(c,order(a.displayNumber),box.x+10,box.y+14,11,'#567961',650);
+      const mark=box.x+box.w-14,cy=box.y+14;
+      if(a.collected){
+        circle(c,mark,cy,8,'#498866');
+        line(c,[[mark-4,cy],[mark-1,cy+3],[mark+4,cy-3]],'#fff',1.7);
+      }else{
+        circle(c,mark,cy,8,'#e1eae6');
+        label(c,'?',mark,cy+.5,12,'#385448',700,'center');
+      }
+      this.animalPicture(a,rect(mid-side/2,box.y+23,side,side));
+      label(c,a.name,mid,box.y+box.h-15,Math.min(13,(cardW-10)/a.name.length),'#42644e',700,'center');
+      this.target(hit,{type:'detail',animalId:a.animalId});
     }
-    c.restore();
+    c.restore();this.scrollTrack(list,w-10);
   }
   private albumDialog(a:AnimalCard){
-    const {ctx:c,w,h}=this, width=w-24,height=Math.min(h-18,434),x=12,y=(h-height)/2,mid=w/2;
+    const {ctx:c,w,h}=this,width=Math.min(w-24,400),height=Math.min(h-18,544),x=(w-width)/2,y=(h-height)/2,mid=w/2;
     surface(c,rect(0,0,w,h),0,'rgba(22,42,32,.58)');
     surface(c,rect(x,y,width,height),23,theme.cream,'#f4d79e',3,'#a58660',5);
-    label(c,a.category||'图鉴 '+order(a.displayNumber),mid,y+34,13,'#56705b',650,'center');
-    const side=Math.min(w*.64,height*.36,260),artY=y+48;
-    const area=rect(mid-side/2,artY,side,side);
-    if(a.portrait==='')this.preview(a,area,!a.collected);else this.picture(a.collected?a.portrait:a.silhouette,area);
-    const nameY=artY+side+20;
-    label(c,order(a.displayNumber)+' · '+a.name,mid,nameY,17,'#274d36',750,'center');
-    this.paragraph(a.description,nameY+36,width-58,14);
-    const tail=y+height-94;
-    this.paragraph(a.collected?'已收集':'通关任一关联关卡即可首次解锁；使用道具同样有效。',tail-37,width-54,14);
-    label(c,a.collected?'对应关卡：'+stageTitle(a):'通关第 '+(a.sortOrder??a.level.order)+' 关即可收藏',mid,tail+10,14,'#375e42',500,'center');
+    label(c,a.category||'图鉴 '+order(a.displayNumber),x+24,y+28,15,'#56705b',650);
+    const tag=rect(x+width-89,y+15,68,26);
+    surface(c,tag,13,a.collected?'#d5edc5':'#e1eae6');
+    label(c,a.collected?'已收集':'未收集',tag.x+tag.w/2,tag.y+tag.h/2,13,a.collected?'#32643d':'#465f6e',650,'center');
+    const lines=this.wrap(a.description,width-48,14,true);
+    const side=Math.min(width-40,Math.max(1,height-210-lines.length*21)),artY=y+47;
+    this.animalPicture(a,rect(mid-side/2,artY,side,side));
+    const nameY=artY+side+21;
+    label(c,order(a.displayNumber)+' · '+a.name,mid,nameY,19,'#274d36',750,'center');
+    lines.forEach((row,i)=>label(c,row,mid,nameY+30+i*21,14,'#58665e',500,'center'));
+    const hint=a.collected?'对应关卡：'+stageTitle(a):'通关第 '+levelNumber(a)+' 关即可收藏';
+    label(c,hint,mid,y+height-88,14,'#375e42',600,'center');
     this.button(rect(x+26,y+height-60,width-52,42),'返回图鉴',{type:'album'},'#c7a7ea','#473455',16,'#9375b1');
   }
+  private wrap(text:string,width:number,size:number,balance=false){
+    const c=this.ctx,lines:string[]=[];
+    c.font='500 '+size+'px '+uiFont;
+    let row='';
+    for(const ch of text){
+      if(row&&c.measureText(row+ch).width>width){lines.push(row);row='';}
+      row+=ch;
+    }
+    if(row)lines.push(row);
+    // Two-line captions read better at a clause boundary. Never leave a comma
+    // or a full stop at the beginning of the second line.
+    if(balance&&lines.length===2){
+      const stop=/[，。！？；、：]/;
+      let best=Infinity;
+      for(let i=1;i<text.length;i++){
+        const score=Math.abs(i-text.length/2)+(stop.test(text[i-1])?0:4);
+        if(score>=best||stop.test(text[i]))continue;
+        const left=text.slice(0,i),right=text.slice(i);
+        if(c.measureText(left).width<=width&&c.measureText(right).width<=width){
+          best=score;lines[0]=left;lines[1]=right;
+        }
+      }
+    }
+    return lines;
+  }
   private paragraph(text:string,y:number,width:number,size:number){
-    const c=this.ctx;c.font=size+'px sans-serif';let row='';
-    for(const ch of text){if(row&&c.measureText(row+ch).width>=width){label(c,row,this.w/2,y,size,'#58665e',500,'center');y+=22;row='';}row+=ch;}
-    if(row)label(c,row,this.w/2,y,size,'#58665e',500,'center');
+    this.wrap(text,width,size).forEach((row,i)=>label(this.ctx,row,this.w/2,y+i*22,size,'#58665e',500,'center'));
   }
   private pixelBoard(a:AnimalCard,grid:readonly number[],area:Rect,immutable:boolean){
     const {ctx:c,frame:f,ratio:p}=this,{width:cols,height:rows}=a.level.board;
@@ -361,8 +459,11 @@ export class GameView {
     const hy=4,front=this.front(m),mid=w/2;
     if(m.practice){this.button(rect(w-84,hy,77,31),'跳过试玩',{type:'practice-skip'});}
     else{energyBadge(front,rect(6,hy,77,32),true);headerIcon(front,rect(w-41,hy,34,33),'settings');}
-    surface(c,rect(mid-61,hy,122,32),14,'#f2fbff','#a9ccda',1,'#78b4cc',2);
-    label(c,m.practice?'捕捉体验 · 小鸡':'第 '+(a.sortOrder??a.level.order)+' 关 · '+a.name,mid,hy+16,Math.min(15,109/(a.name.length+7)),'#34465c',750,'center');
+    const long=!m.practice&&a.name.length>=5;
+    const titleW=long?Math.min(w-136,90+13*a.name.length):122,titleX=long?Math.max(88,mid-titleW/2):mid-titleW/2;
+    const titleSize=long?Math.min(13,(titleW-12)/(a.name.length+6)):Math.min(15,109/(a.name.length+7));
+    surface(c,rect(titleX,hy,titleW,32),14,'#f2fbff','#a9ccda',1,'#78b4cc',2);
+    label(c,m.practice?'捕捉体验 · 小鸡':'第 '+levelNumber(a)+' 关 · '+a.name,titleX+titleW/2,hy+16,titleSize,'#34465c',750,'center');
     label(c,'捕捉进度',inner,g.field.y+2,10,theme.blue,650);
     const bar=rect(inner+48,g.field.y-1,innerWidth-94,7);
     surface(c,bar,4,'#c4e5ed');if(percent>0)surface(c,{...bar,w:bar.w*captured/total},4,'#69c447');
@@ -465,7 +566,14 @@ export class GameView {
     const final=win&&!m.practice&&m.cards[m.cards.length-1]===a&&m.cards.every(card=>card.completed);
     this.picture(art(win?'ribbon':'heart'),rect(mid-(win?102:26),y+5,win?204:52,win?79:50));
     if(win){const box=rect(mid-102,y+5,204,79),img=this.lookup(art('ribbon'));
-      victoryTitle(c,final?'全部关卡完成！':'捕捉成功！',img?contain(img,box):box);
+      const ribbon=img?contain(img,box):box;
+      if(final){
+        // The seven-character finale uses the same central band as the five-character title.
+        const scale=5/7;
+        c.save();c.scale(scale,scale);
+        victoryTitle(c,'全部关卡完成！',rect(ribbon.x/scale,ribbon.y/scale,ribbon.w/scale,ribbon.h/scale));
+        c.restore();
+      }else victoryTitle(c,'捕捉成功！',ribbon);
     }else label(c,'下次一定行！',mid,y+65,21,'#8b4c49',800,'center');
     if(m.practice){
       this.paragraph(win?'你已经掌握捕捉技巧，快去收集更多动物吧！':'再试一次，先选底部同色的球。',y+98,width-42,14);
@@ -478,29 +586,30 @@ export class GameView {
         if(t<1){for(const side of [-1,1])star(c,mid+side*(34+12*t),y+33-9*t,5*Math.sin(Math.PI*t),'#e6af3c');return true;}}
       return battleAnimating;
     }
-    const last=m.cards[m.cards.length-1]===a;
-    const allWon=win&&last&&m.cards.every(card=>card.completed);
-    if(fresh&&!allWon)label(c,'已加入动物图鉴',mid,y+96,13,'#56675e',400,'center');
-    else this.paragraph(allWon?'已完成全部 '+m.cards.length+' 关'+(fresh?'，已加入动物图鉴。':'！'):fresh?'已加入动物图鉴':win?'成功完成 '+stageTitle(a)+'！收藏记录已保留。':full?'捕捉槽位已满！':'当前没有可继续的捕捉操作。',y+96,width-42,14);
     let animating=battleAnimating;
     if(win){
-      const size=Math.min(175,w*.49,(height-230)*.74),artY=y+108;
-      if(fresh&&(a.portrait===''||this.lookup(a.portrait))&&this.revealAt===null)this.revealAt=now;
-      const t=this.revealAt===null?1:Math.min(1,(now-this.revealAt)/580),zoom=1-.24*(1-t)**3+.045*Math.sin(t*Math.PI*2);
+      const last=m.cards[m.cards.length-1]===a;
+      const collected=m.cards.filter(item=>item.collected).length;
+      const group=m.cards.filter(item=>categoryOf(item)===categoryOf(a));
+      const complete=collected===m.cards.length;
+      label(c,fresh?'已加入动物图鉴':'已收集，收藏进度不变',mid,y+94,14,'#47644f',600,'center');
+      const size=Math.max(1,Math.min(175,w*.49,height-(complete?310:288))),artY=y+108;
+      if(fresh&&this.revealAt===null&&(!a.portrait||this.lookup(a.portrait)))this.revealAt=now;
+      const t=!fresh||this.revealAt===null?1:Math.min(1,(now-this.revealAt)/580),zoom=1-.24*(1-t)**3+.045*Math.sin(t*Math.PI*2);
       const area=rect(mid-size*zoom/2,artY+(size-size*zoom)/2,size*zoom,size*zoom);
-      if(a.portrait==='')this.preview(a,area);else this.picture(a.portrait,area);
+      this.animalPicture(a,area,true);
       if(t<1){star(c,mid-size*.36,artY+size*.20,5*Math.sin(t*Math.PI),'#e6af3c');animating=true;}
       label(c,a.name,mid,artY+size+17,19,'#273a30',700,'center');
-      const group=m.cards.filter(item=>item.category===a.category);
       label(c,'图鉴 '+order(a.displayNumber)+' · '+a.category+' '+group.filter(item=>item.collected).length+' / '+group.length,mid,artY+size+43,13,'#58665e',500,'center');
-    }
-    if(win){
+      label(c,'已捕捉 '+collected+' / '+m.cards.length,mid,artY+size+64,13,'#47644f',600,'center');
+      if(complete)label(c,'全部收集完成',mid,artY+size+85,15,'#94530c',750,'center');
       this.button(rect(x+20,y+height-98,width-40,38),last?'重新挑战':'下一关',{type:last?'retry':'next'},'#71c64b','#fff',15);
       this.button(rect(x+20,y+height-51,width-40,37),'返回首页',{type:'home'},'#fff4d5','#79582e',15);
       return animating;
     }
+    this.paragraph(full?'捕捉槽位已满！':'当前没有可继续的捕捉操作。',y+96,width-42,14);
     const by=y+height-60,gap=8,bw=(width-44-gap)/2;
-    this.button(rect(x+22,by,bw,43),win&&!last?'下一关':'重新挑战',win&&!last?{type:'next'}:{type:'retry'},'#71c64b','#fff',15,'#4a903d');
+    this.button(rect(x+22,by,bw,43),'重新挑战',{type:'retry'},'#71c64b','#fff',15,'#4a903d');
     this.button(rect(x+22+bw+gap,by,bw,43),'返回首页',{type:'home'},'#fff4d5','#79582e',15,'#d7ac61');
     return animating;
   }

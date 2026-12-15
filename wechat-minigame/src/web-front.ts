@@ -42,12 +42,16 @@ export function frontHeader(s:Front){
   headerIcon(s,box(w-108,6,44,44),'book');
   headerIcon(s,box(w-56,6,44,44),'settings');
 }
+function homeIsland(category:string){
+  if(category==='prehistoric'||category==='insect')return art('scenes/'+category);
+  return (registry.islands as Record<string,string>)[category];
+}
 export function homeImages(a?:AnimalCard){
   const paths=['sky','logo','bolt','book','settings','map','album'].map(art);
   if(a){
     const registryBrands=registry.brands as Record<string,{image:string;atlas:string}>;
     const brand=registryBrands[a.animalId],category=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
-    const island=(registry.islands as Record<string,string>)[category];
+    const island=homeIsland(category);
     if(island)paths.push(island);
     paths.push(brand?.image??a.portrait);
     if(brand)paths.push(brand.atlas);
@@ -87,7 +91,7 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
   const a=visit.featured;
   if(a){
     const key=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
-    const scene=(registry.islands as Record<string,string>)[key];
+    const scene=homeIsland(key);
     if(scene)s.picture(scene,island);
     actor.render(c,a,animal,now,lookup);
     s.target(animal,{type:'pet'});

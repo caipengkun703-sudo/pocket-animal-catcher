@@ -14,6 +14,7 @@ export interface AnimalCard {
   sortOrder?: number;
   categoryOrder?: number;
   V2?: number;
+  label?: string;
   /** Packaged resource paths, relative to game.js. */
   portrait: string;
   silhouette: string;
@@ -35,7 +36,7 @@ export interface ViewModel {
   gameClubShown?:boolean;
   practice?:{card:AnimalCard;step:number;book:boolean;resumeOther:boolean};
   cards: AnimalCard[];
-  /** Active level or animal detail ID; the first card is used when absent. */
+  /** Active levelId, or the exact animalId while an album detail is open. */
   selectedId: string;
   runtime: { grid: number[]; queue: Ball[][]; slots: (Ball | null)[]; rescueSlots?: (Ball | null)[] } | null;
   /** True only for a producer that replaces its runtime on every committed change. */

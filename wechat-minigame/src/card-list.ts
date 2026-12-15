@@ -1,8 +1,8 @@
 import type { Rect } from './view-model';
 
-/** Fixed-size virtual rows. Offset and item coordinates are in the common 360px design space. */
+/** Fixed-size virtual rows in the same logical pixels as the canvas and touch events. */
 export class CardList {
-  readonly columns = 3;
+  constructor(readonly columns = 3) {}
   stride = 119;
   top = 58;
   private offset = 0;
@@ -15,12 +15,13 @@ export class CardList {
   private count = 0;
   private bottom = 0;
 
-  resize(count:number,height:number) {
-    this.count=count;this.bottom=height-12;
+  resize(count:number,height:number,bottomInset=12) {
+    this.count=count;this.bottom=height-bottomInset;
     this.offset=Math.min(this.offset,this.maxOffset);
   }
+  get height(){return Math.max(0,this.bottom-this.top);}
   get maxOffset() {
-    return Math.max(0,Math.ceil(this.count/this.columns)*this.stride - (this.bottom-this.top));
+    return Math.max(0,Math.ceil(this.count/this.columns)*this.stride - this.height);
   }
   get progress() { return this.maxOffset===0?0:this.offset/this.maxOffset; }
   scroll(distance:number) {
@@ -36,7 +37,7 @@ export class CardList {
   visible() {
     const result:{index:number;box:Rect;hit:Rect}[]=[];
     const start=Math.floor(this.offset/this.stride);
-    const end=Math.min(Math.ceil(this.count/this.columns),Math.ceil((this.offset+this.bottom-this.top)/this.stride));
+    const end=Math.min(Math.ceil(this.count/this.columns),Math.ceil((this.offset+this.height)/this.stride));
     for(let row=start;row<end;row++)for(let col=0;col<this.columns;col++){
       const index=row*this.columns+col;if(index>=this.count)break;
       const box={x:this.left+col*(this.cardWidth+this.gap),y:this.top+row*this.stride-this.offset,w:this.cardWidth,h:this.stride-this.gap};

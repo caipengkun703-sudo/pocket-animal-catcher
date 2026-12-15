@@ -90,7 +90,10 @@ export class GalleryImages {
     const epoch=this.epoch;
     this.decoding.add(path);
     let image:HTMLImageElement|undefined;
+    let finished=false;
     const done=(ok:boolean)=>{
+      if(finished)return;
+      finished=true;
       if(image){image.onload=null;image.onerror=null;}
       this.decoding.delete(path);
       if(this.epoch===epoch&&this.visible&&this.wanted.has(path)){
@@ -115,7 +118,9 @@ export class GalleryImages {
       const filePath=logical+'.bin',fs=this.host.getFileSystemManager?.();
       if(!fs){image.src=filePath;return;}
       fs.readFile({filePath,encoding:'base64',success:({data})=>{
-        if(!image||this.epoch!==epoch||!this.visible){done(false);return;}
+        // A fast swipe can move the card out of view while reading the file.
+        // Drop those bytes before allocating a native decoder or a data URL.
+        if(finished||!image||this.epoch!==epoch||!this.visible||!this.wanted.has(path)){done(false);return;}
         try{image.src='data:image/webp;base64,'+data;}catch{done(false);}
       },fail:()=>done(false)});
     }catch{done(false);}

@@ -494,7 +494,7 @@ function startGame(host:WxPlatform,review?:Review) {
   function hit(x:number,y:number){
     return view.hit(x,y);
   }
-  let touch:{id:number;x:number;y:number;lastY:number;key:string;dragged:boolean}|null=null;
+  let touch:{id:number;x:number;y:number;lastX:number;lastY:number;key:string;dragged:boolean;tabs?:boolean}|null=null;
   let rankingFrame:ReturnType<typeof setTimeout>|undefined;
   let rankingTouch:{id:number;target:string;y:number;lastY:number;dragged:boolean}|undefined;
   host.onTouchStart((event:Touches)=>{
@@ -507,7 +507,7 @@ function startGame(host:WxPlatform,review?:Review) {
       const target=ranking.hit(point.clientX,point.clientY);
       if(target){touch=null;rankingTouch={id:point.identifier,target,y:point.clientY,lastY:point.clientY,dragged:false};return;}
     }
-    touch={id:point.identifier,x:point.clientX,y:point.clientY,lastY:point.clientY,key:JSON.stringify(hit(point.clientX,point.clientY)),dragged:false};
+    touch={id:point.identifier,x:point.clientX,y:point.clientY,lastX:point.clientX,lastY:point.clientY,key:JSON.stringify(hit(point.clientX,point.clientY)),dragged:false};
   });
   host.onTouchMove?.(event=>{
     if(realRanking?.opened&&rankingTouch){
@@ -521,9 +521,15 @@ function startGame(host:WxPlatform,review?:Review) {
     if(!touch||event.touches.length!==1)return;
     const point=event.touches[0];
     if(point.identifier!==touch.id||!(screen==='levels'||screen==='album'||screen==='rewards'))return;
-    if(!touch.dragged&&Math.abs(point.clientY-touch.y)<7)return;
-    touch.dragged=true;
-    if(view.scrollBy(touch.lastY-point.clientY))invalidate();
+    if(!touch.dragged){
+      const dx=Math.abs(point.clientX-touch.x),dy=Math.abs(point.clientY-touch.y);
+      const tabs=screen!=='rewards'&&view.isTabStrip(touch.x,touch.y);
+      if((tabs?Math.max(dx,dy):dy)<7)return;
+      touch.tabs=tabs&&dx>dy;
+      touch.dragged=true;
+    }
+    if(touch.tabs?view.scrollTabsBy(touch.lastX-point.clientX):view.scrollBy(touch.lastY-point.clientY))invalidate();
+    touch.lastX=point.clientX;
     touch.lastY=point.clientY;
   });
   host.onTouchEnd(event=>{
@@ -537,6 +543,7 @@ function startGame(host:WxPlatform,review?:Review) {
       return;
     }
     const down=touch;touch=null;
+    if(down?.tabs&&view.finishTabScroll())invalidate();
     if(visible&&down?.dragged&&frameId!==null){cancelFrame(frameId);frameId=null;redraw();}
     if(!visible||!down||down.dragged||event.touches.length)return;
     const point=Array.from(event.changedTouches).find(t=>t.identifier===down.id);
@@ -550,11 +557,15 @@ function startGame(host:WxPlatform,review?:Review) {
     audio.unlock();
     handle(action);
   });
-  host.onTouchCancel(()=>{touch=null;rankingTouch=undefined;});
+  host.onTouchCancel(()=>{
+    if(touch?.tabs&&view.finishTabScroll())invalidate();
+    touch=null;rankingTouch=undefined;
+  });
   host.onHide(()=>{
     rankingTouch=undefined;clearTimeout(rankingFrame);rankingFrame=undefined;ranking?.visibility(false);
     haptic.setActive(false);stopHomeMotion();
     gameClub.sync(null);
+    if(touch?.tabs)view.finishTabScroll();
     images.hide();
     visible=false;view.interruptTransition();syncTracking();analytics.event('game_background');touch=null;animationTime.pause('background');if(simulator||(!native?.nativeOverlay&&adState==='loading'))ads.cancel();if(!ads.busy)native?.discard();clearTimeout(countdown);countdown=undefined;
     if(frameId!==null){cancelFrame(frameId);frameId=null;}

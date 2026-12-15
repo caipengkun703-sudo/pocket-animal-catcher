@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' data: file:; media-src 'self' file:">
+  <title>口袋动物捕捉 · 210 种动物离线试玩</title>
+  <link rel="stylesheet" href="local.css">
+</head>
+<body>
+<main>
+  <div id="device"><canvas id="surface" aria-label="口袋动物捕捉游戏画面"></canvas></div>
+  <aside>
+    <small>口袋动物捕捉　/　V1.2.0　/　STAGE 5.2</small>
+    <h1>七大分类，210 种动物</h1>
+    <p>在首页点「我的动物」，按住画面上下拖动浏览图鉴。点卡片查看动物详情，返回时会保留浏览位置。</p>
+    <div class="tips">
+      <h2>选择本地进度</h2>
+      <p><b>新玩家</b>　从第一关开始收集。</p>
+      <p><b>旧档 125</b>　体验旧收藏迁移，对照已收集的立绘和未收集的剪影。</p>
+      <p><b>继续试玩</b>　读取上一次的试玩进度。</p>
+    </div>
+    <p>也可以点分类，再点关号直达任意一关。系统会模拟之前各关已经通关。想看集齐后的图鉴，可从昆虫分类进入第 210 关并通关。</p>
+    <button id="restart" type="button">返回试玩入口</button>
+    <p class="note">新建进度和直达关卡会替换上次试玩。进度只保存在当前浏览器中，正式存档、广告和好友榜均未接入。窄屏可刷新页面返回入口。</p>
+  </aside>
+</main>
+<div id="error" hidden role="alert"></div>
+<script src="host.js"></script>
+<script src="assets.js"></script>
+<script src="../wechat-review/game.js"></script>
+</body>
+</html>
