@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>口袋动物捕捉 · 我的动物</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="app/data.js"></script>
+<script defer src="app/collection.js"></script>
+<script defer src="app/initial.js"></script>
+<script defer src="app/gallery.js"></script>
+</head>
+<body>
+<main>
+  <section id="device" aria-label="动物图鉴">
+    <div id="atlas">
+      <header><button class="btn" id="islands">浮岛</button><h1>我的动物</h1><strong id="total" aria-label="总收藏进度"></strong></header>
+      <section class="summary">
+        <img src="art/ui/open-album.webp" alt="">
+        <div><h2 id="group"></h2><div id="progress" aria-live="polite"></div><div class="track"><i></i></div></div>
+      </section>
+      <nav aria-label="动物分类">
+        <button data-dir="-1" aria-label="上一个分类">‹</button><div id="tabs"></div><button data-dir="1" aria-label="下一个分类">›</button>
+      </nav>
+      <div id="cards" tabindex="0" aria-label="本类动物卡片"></div>
+    </div>
+    <div id="layer" hidden role="dialog" aria-modal="true" aria-labelledby="title"></div>
+  </section>
+</main>
+</body>
+</html>

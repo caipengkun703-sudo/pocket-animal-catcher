@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN">
+<head><title>图鉴资源对照</title><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:1100px;margin:14px auto;color:#2f4657;background:#f3f7f7;padding:12px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:22px;margin-right:auto}a{color:#256a53}button,select{font:inherit;background:white;cursor:pointer;border-radius:10px;border:1px solid #c2d7df;padding:7px;color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;text-align:center}
+img{aspect-ratio:1;width:100%;max-width:512px;object-fit:contain;background:#fff6de;border-radius:16px}
+.dark img{background:#243546} p{font-size:14px;margin-top:6px}
+</style></head><body>
+<header><h1>图鉴资源对照</h1><a href="review.html">返回验收台</a></header>
+<nav><button id="prev">上一个</button><select id="item" aria-label="动物或浮岛"></select><button id="next">下一个</button><select id="kind" aria-label="资源类型"><option value="hd">原画</option><option value="shadow">剪影</option></select><button id="tone">切换深浅背景</button></nav>
+<main><div><img id="a" alt="冻结母版"><strong>冻结母版</strong><p id="left"></p></div><div><img id="b" alt="运行资源"><strong>运行资源</strong><p id="right"></p></div></main>
+<script src="app/proof.js"></script>
+<script>
+const $=id=>document.getElementById(id),item=$('item'),kind=$('kind')
+for(const r of proofList)item.add(new Option(r.name,r.key))
+function show(){
+ const r=proofList[item.selectedIndex]
+ kind.disabled=!!r.island
+ const [a,b]=r.island||r[kind.value]
+ $('a').src=a;$('b').src=b
+ $('left').textContent=a.split('/').pop();$('right').textContent=b.split('/').pop()
+}
+item.onchange=kind.onchange=show
+$('prev').onclick=()=>{item.selectedIndex=(item.selectedIndex+item.length-1)%item.length;show()}
+$('next').onclick=()=>{item.selectedIndex=(item.selectedIndex+1)%item.length;show()}
+$('tone').onclick=()=>document.body.classList.toggle('dark')
+show()
+</script></body></html>

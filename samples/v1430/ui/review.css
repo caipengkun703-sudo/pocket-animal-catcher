@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#b7e7fe,#e7f9ff 55%,#d8f4e0);color:#2f485b;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;gap:clamp(24px,6vw,100px);padding:18px}
+iframe{width:clamp(340px,48vh,415px);height:min(94vh,880px);border:7px solid #fffef2;border-radius:34px;box-shadow:0 3px #a7d2cf,0 24px 75px #37799533;overflow:hidden;background:#aee6ff}
+aside{max-width:min(475px,49vw);padding:30px 32px;background:#fffffff2;border-radius:29px;box-shadow:0 8px 48px #3c777f12}
+.tag{color:#41756d;font-size:12px;letter-spacing:.05em;font-weight:700}
+h1{margin:7px 0 5px;font-size:28px}
+p{margin:0;color:#506a73;font-size:14px}
+.row{display:flex;justify-content:space-between;font-weight:bold;align-items:center;margin:22px 0 10px}
+output{color:#24735a;font-variant-numeric:tabular-nums}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button,select{font:inherit;background:#f3f9fa;color:inherit;min-width:0;padding:9px 2px;border:1px solid #d7e7eb;border-radius:13px;font-size:14px;cursor:pointer}
+button small{display:block;color:#55757a;line-height:1.4}
+[aria-pressed=true]{background:#2c785a;color:white;border-color:#226146}
+[aria-pressed=true] small{color:#e4ffea}
+.hint{padding:13px;background:#fff5db;border-radius:14px;color:#765a39;margin:19px 0}
+.links{display:flex;justify-content:space-between}
+a{color:#226e56;text-underline-offset:4px;font-weight:bold;font-size:14px}
+label,select{display:none}
+@media(max-width:800px){
+ main{height:100vh;height:100dvh;padding:0;gap:0;flex-direction:column-reverse;justify-content:initial}
+ iframe{border:0;border-radius:0;box-shadow:none;width:100%;height:auto;flex:1;min-height:0}
+ aside{max-width:none;width:100%;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;border-radius:0;display:flex;align-items:center;justify-content:space-between}
+ h1,.tag,.row,p,#modes,.links{display:none}
+ label,select{display:block;font-weight:bold}select{background:#e9f5ed;color:#23634c;padding:6px;max-width:72%}
+}
