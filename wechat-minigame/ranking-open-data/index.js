@@ -39,6 +39,7 @@ let offset = 0;
 let scale = 1;
 let ownQueue = Promise.resolve();
 let pendingNativeWrite = null;
+let verifyTimer = null;
 let paintTicket = 0;
 let paintQueued = false;
 const avatars = new Map();
@@ -143,6 +144,38 @@ function writeScore(score) {
   return deadline(operation, 'setUserCloudStorage');
 }
 
+// A second device can submit a lower value after our own read and write.
+// This is bounded reconciliation, not an atomic max. The candidate must still
+// be earned locally. A remote high-water mark only vetoes writes.
+async function reconcile(total, target, current, initialRead) {
+  const eligible = () => current() && !pendingNativeWrite &&
+    desiredScores.get(total) === target && observedScores.get(total) === target;
+  if (!eligible()) return;
+  for (let i = 0; i < 2; i++) {
+    const response = (i === 0 && initialRead) || await call('getUserCloudStorage', { keyList: keysFor(total) });
+    if (!eligible()) return;
+    const best = stored(response.KVDataList, total);
+    if (best === undefined || best >= target) {
+      if (best > target) observedScores.set(total, best);
+      return;
+    }
+    // A missing key alone is not evidence of a competing lower write.
+    if (field(response.KVDataList, target > LEGACY_TOTAL ? EXTENDED_KEY : KEY) === undefined) return;
+  }
+  // At most one correction. Do not schedule another check from this write.
+  await writeScore(target);
+}
+
+function verifyWrite(total, target, current) {
+  if (total !== EXPANDED_TOTAL) return;
+  if (verifyTimer !== null) clearTimeout(verifyTimer);
+  verifyTimer = setTimeout(() => {
+    verifyTimer = null;
+    if (!current()) return;
+    ownQueue = ownQueue.then(() => reconcile(total, target, current)).catch(() => {});
+  }, 1200);
+}
+
 function mergeScore(local, total, current) {
   desiredScores.set(total, Math.max(desiredScores.get(total) || 0, local));
   const job = ownQueue.then(async () => {
@@ -158,11 +191,20 @@ function mergeScore(local, total, current) {
     const highest = Math.max(best === undefined ? -1 : best, observedScores.has(total) ? observedScores.get(total) : -1);
     observedScores.set(total, highest);
     if (highest >= target) {
+      // Repair a late conflicting write on a subsequent authorized refresh,
+      // even when this client remembers its earlier successful upload.
+      if (total === EXPANDED_TOTAL && highest === target && best < target) {
+        await reconcile(total, target, current, before);
+        return observedScores.get(total);
+      }
       record('setUserCloudStorage','跳过（托管成绩已达标）');
       return highest;
     }
     await writeScore(target);
-    if (current()) observedScores.set(total, target);
+    if (current()) {
+      observedScores.set(total, target);
+      verifyWrite(total, target, current);
+    }
     return target;
   });
   ownQueue = job.catch(() => {});
@@ -489,6 +531,8 @@ function resize(msg) {
 }
 
 function stop() {
+  if (verifyTimer !== null) clearTimeout(verifyTimer);
+  verifyTimer = null;
   visible = false;
   syncGeneration++;
   backgroundJob++;

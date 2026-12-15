@@ -10,6 +10,7 @@
   "scripts": {
     "build:wechat:test": "node wechat-minigame/build.mjs --test-ads",
     "preview:wechat:test": "node wechat-minigame/preview.mjs --test-ads",
+    "build:stage53": "node wechat-minigame/build.mjs --stage53",
     "build:stage52": "node wechat-minigame/build.mjs --stage52",
     "build:stage51": "node wechat-minigame/build.mjs --stage51",
     "build:wechat": "node wechat-minigame/build.mjs",

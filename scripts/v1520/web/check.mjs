@@ -60,7 +60,7 @@ writeFileSync(join(reports,'browser-art.csv'),'\ufeff'+csv+'\r\n')
 const {switches,medianMs,p95Ms,maxMs,marks}=report.switching
 const mib=bytes=>(bytes/1048576).toFixed(2)
 const lines=[
-  '# Stage 5.2 离线浏览器验收',
+  '# Stage '+(readFileSync(join(runtime,'game.js'),'utf8').includes('pocket.animals.53.r1:')?'5.3':'5.2')+' 离线浏览器验收',
   '',
   'Chrome '+report.browser+' 使用全新离线环境执行交付版 game.js。'+report.screens.length+' 张截图均取自实际画面。测试过程未访问正式存档，未发起网络请求，未收到脚本错误或素材加载失败。',
   '',

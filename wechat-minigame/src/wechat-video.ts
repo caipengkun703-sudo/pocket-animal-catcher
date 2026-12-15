@@ -28,6 +28,8 @@ export interface VideoHost {
 const unavailable='暂无可用视频，请稍后再试。';
 const failed='视频加载失败，请稍后重试。';
 const timedOut=Symbol('ad-timeout');
+// This is a failure guard for a missing SDK callback, never evidence of a view.
+const PLAYBACK_GUARD_MS=5*60*1000;
 
 function sdkVersion(host:VideoHost){
   try{
@@ -97,6 +99,13 @@ export function wechatVideo(host:VideoHost,units:VideoUnits,
   let message=failed;
   let prepared:ReturnType<typeof prepareVideo>|null=null;
   let active=false,opening=false;
+  let foreground=true;
+  let watchOverlay:(()=>void)|undefined;
+  function setForeground(visible:boolean){
+    if(foreground===visible)return;
+    foreground=visible;
+    watchOverlay?.();
+  }
   function release(){
     const previous=prepared;prepared=null;previous?.dispose();
   }
@@ -151,10 +160,17 @@ export function wechatVideo(host:VideoHost,units:VideoUnits,
           if(done)return;
           try{loaded(scene,rewardId);}catch{/* Playback is independent of local telemetry. */}
           showCalled=true;opening=true;
-          watchdog=setTimeout(()=>error(timedOut),20000);
-          await current.video.show();clearTimeout(watchdog);
+          // A native overlay can outlive onHide. Do not count background time,
+          // and allow a fresh foreground window for a delayed close event.
+          watchOverlay=()=>{
+            clearTimeout(watchdog);
+            if(foreground&&!done)watchdog=setTimeout(()=>error(timedOut),shown?PLAYBACK_GUARD_MS:20000);
+          };
+          watchOverlay();
+          await current.video.show();
           if(done)return;
           shown=true;
+          watchOverlay();
           await onState('playing');
           if(done)return;
           confirmed=true;
@@ -165,11 +181,11 @@ export function wechatVideo(host:VideoHost,units:VideoUnits,
         error(reason);
         return await terminal;
       }finally{
-        signal.removeEventListener('abort',cancel);clearTimeout(watchdog);
+        signal.removeEventListener('abort',cancel);clearTimeout(watchdog);watchOverlay=undefined;
         cleanup(()=>video?.offClose(onClose));
         release();active=false;opening=false;
       }
     }
   };
-  return {adapter,preload,discard(){if(!active)release();},get nativeOverlay(){return opening;},get failure(){return message;}};
+  return {adapter,preload,setForeground,discard(){if(!active)release();},get nativeOverlay(){return opening;},get failure(){return message;}};
 }

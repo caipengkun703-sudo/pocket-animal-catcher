@@ -1,7 +1,10 @@
 import aliases from '../art/rc2/gallery-paths.json';
 import type {WxPlatform} from './platform';
 
-const MAX_IMAGES=18,MAX_DECODE=4,MAX_DOWNLOAD=2;
+declare const __STAGE53__:boolean;
+const optimized=typeof __STAGE53__!=='undefined'&&__STAGE53__;
+const MAX_IMAGES=optimized?16:18,MAX_DECODE=4,MAX_DOWNLOAD=2;
+const IMAGE_TIMEOUT=12000, PACKAGE_IDLE=30000;
 const retryDelays=[1500,6000];
 type Failure={attempts:number;retryAt:number};
 type Download={progress?:number;task?:{onProgressUpdate?(callback:(event:{progress:number})=>void):void}};
@@ -15,6 +18,8 @@ export class GalleryImages {
   private readonly decoding=new Set<string>();
   private readonly failures=new Map<string,Failure>();
   private readonly wanted=new Set<string>();
+  private scheduled=false;
+  private readonly pending=new Map<string,()=>void>();
   private epoch=0;
   private visible=true;
   private timer?:ReturnType<typeof setTimeout>;
@@ -66,20 +71,38 @@ export class GalleryImages {
     this.schedule(next);
   }
 
+  // Let the next visible read use a freed decoder immediately, instead of
+  // waiting one full frame per batch. Invalidation still coalesces Canvas paints.
+  private pump(){
+    if(!optimized||this.scheduled||!this.visible)return;
+    this.scheduled=true;
+    Promise.resolve().then(()=>{this.scheduled=false;if(this.visible)this.endFrame();});
+  }
+
   private download(group:string){
     if(!/^gallery\d{2}$/.test(group)||!this.host.loadSubpackage){this.fail(group);this.refresh();return;}
     const job:Download={};
     this.downloads.set(group,job);
+    let timeout:ReturnType<typeof setTimeout>|undefined, advanced=-1;
     const finish=(ok:boolean)=>{
       if(this.downloads.get(group)!==job)return;
+      if(timeout!==undefined)clearTimeout(timeout);
       this.downloads.delete(group);
       if(ok){this.packages.add(group);this.failures.delete(group);}else this.fail(group);
+      this.pump();
       if(this.visible)this.refresh();
     };
+    const watch=()=>{
+      if(!optimized)return;
+      if(timeout!==undefined)clearTimeout(timeout);
+      timeout=setTimeout(()=>finish(false),PACKAGE_IDLE);
+    };
+    watch();
     try{
       job.task=this.host.loadSubpackage({name:group,success:()=>finish(true),fail:()=>finish(false)}) as Download['task'];
       job.task?.onProgressUpdate?.(({progress})=>{
         if(this.downloads.get(group)!==job||!Number.isFinite(progress))return;
+        if(progress>advanced){advanced=progress;watch();}
         const percent=Math.min(100,Math.max(0,Math.floor(progress/10)*10));
         if(job.progress!==percent){job.progress=percent;if(this.visible)this.refresh();}
       });
@@ -91,9 +114,12 @@ export class GalleryImages {
     this.decoding.add(path);
     let image:HTMLImageElement|undefined;
     let finished=false;
+    let timeout:ReturnType<typeof setTimeout>|undefined;
     const done=(ok:boolean)=>{
       if(finished)return;
       finished=true;
+      if(timeout!==undefined)clearTimeout(timeout);
+      this.pending.delete(path);
       if(image){image.onload=null;image.onerror=null;}
       this.decoding.delete(path);
       if(this.epoch===epoch&&this.visible&&this.wanted.has(path)){
@@ -102,16 +128,23 @@ export class GalleryImages {
           this.ready.set(path,image);
           const limit=Math.max(MAX_IMAGES,Math.min(28,this.wanted.size));
           while(this.ready.size>limit){
-            const oldest=this.ready.keys().next().value!;
+            let oldest:string|undefined;
+            for(const key of this.ready.keys())if(!optimized||!this.wanted.has(key)){oldest=key;break;}
+            if(!oldest)break; // never evict a visible card in favour of an older request
             this.ready.delete(oldest);
           }
         }else this.fail(path);
       }
+      if(this.epoch===epoch)this.pump();
       if(this.visible)this.refresh();
     };
+    if(optimized){
+      this.pending.set(path,()=>done(false));
+      timeout=setTimeout(()=>done(false),IMAGE_TIMEOUT);
+    }
     try{
       image=this.host.createImage();image.onload=()=>done(true);image.onerror=()=>done(false);
-      const logical=(aliases as Record<string,string>)[path]??path;
+      const logical=optimized?path:((aliases as Record<string,string>)[path]??path);
       if(!logical.endsWith('.webp')){image.src=logical;return;}
       // DevTools omits raw .webp files from distributed game packages. Ship the
       // same RIFF bytes as a binary texture and supply the decoder its MIME type.
@@ -135,7 +168,17 @@ export class GalleryImages {
     }
     if(retry)this.refresh();
   }
-  hide(){this.visible=false;this.wanted.clear();this.schedule(Infinity);this.epoch++;}
+  private invalidateDecodes(){
+    this.epoch++;
+    for(const drop of this.pending.values())drop();
+    this.pending.clear();
+  }
+  hide(){this.visible=false;this.wanted.clear();this.schedule(Infinity);this.invalidateDecodes();}
   resume(){this.visible=true;this.failures.clear();}
-  trim(){this.epoch++;this.ready.clear();}
+  trim(){
+    // A queued decoder pump or a late package callback must not repopulate
+    // the old viewport between a memory warning and the next actual paint.
+    if(optimized){this.wanted.clear();this.schedule(Infinity);}
+    this.invalidateDecodes();this.ready.clear();
+  }
 }

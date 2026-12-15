@@ -6,9 +6,10 @@ import {observe} from './probe.mjs'
 import {animals,find,cards,expectLabels,groupOf,pathFor} from './catalog.mjs'
 import {readStage51Proof} from '../../v1510/content/index.mjs'
 
-const prefix='pocket.animals.52.r1:'
+import {readFileSync} from 'node:fs'
 const standard={width:390,height:844}
 export async function launch(out,report) {
+  const prefix=readFileSync(join(out,'wechat-review/game.js'),'utf8').includes('pocket.animals.53.r1:')?'pocket.animals.53.r1:':'pocket.animals.52.r1:'
   const browser=await chromium.launch({headless:true,
     executablePath:process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'})
   const context=await browser.newContext({offline:true})

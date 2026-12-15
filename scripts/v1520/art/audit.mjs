@@ -1,5 +1,5 @@
-// Offline image audit of the packed Stage 5.2 files. Run after the WeChat review build.
-// node scripts/v1520/art/audit.mjs <frozen-art> <reports-directory> [path-to-sharp]
+// Offline image audit of the packed Stage 5.2 or 5.3 files. Run after the WeChat review build.
+// node scripts/v1520/art/audit.mjs <frozen-art> <reports-directory> [path-to-sharp] [--stage53]
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -8,15 +8,18 @@ import {join} from 'node:path'
 import {prepareArt52} from './prepare.mjs'
 import visuals from '../../../wechat-minigame/art/rc2/visuals.json' with {type:'json'}
 
-const [source,reports,modulePath='sharp']=process.argv.slice(2)
+const [source,reports,modulePath='sharp']=process.argv.slice(2).filter(arg=>arg!=='--stage53')
+const stage53=process.argv.includes('--stage53'),stage=stage53?'53':'52'
+const version=stage53?'5.3':'5.2'
 assert(source && reports,'Specify the frozen Stage 4.3 art directory and report directory')
 const sharp=createRequire(import.meta.url)(modulePath)
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const read=path=>readFile(new URL('../../../'+path,import.meta.url))
 const art=await read('campaign/v120-stage52-art/index.json')
 const index=JSON.parse(art)
-const runtime=JSON.parse(await read('wechat-minigame/generated/runtime-stage52.json'))
-const packed=path=>read('wechat-minigame/dist-stage52/'+path)
+const runtime=JSON.parse(await read('wechat-minigame/generated/runtime-stage'+stage+'.json'))
+const packed=path=>read('wechat-minigame/dist-stage'+stage+'/'+path)
+assert.equal(JSON.parse(await packed('project.config.json')).projectname,'animal-catcher-stage'+stage+'-review')
 const packages=JSON.parse(await packed('game.json')).subpackages
 const groups=new Set(['assets',...packages.map(s=>s.name)])
 const expected=await prepareArt52(runtime)
@@ -154,15 +157,15 @@ const packageRows=Object.entries(grouped).map(([key,r])=>[
 ])
 const table=rows=>rows.map(cells=>'| '+cells.join(' | ')+' |').join('\n')
 await save('art.md',[
-  '# Stage 5.2 图鉴与浮岛验收',
+  '# Stage '+version+' 图鉴与浮岛验收',
   '',
-  '**210 组原画和剪影、7 座浮岛全部通过文件与图像检查。** 从本地验收构建的 dist-stage52 逐张读取 427 份文件，与 Stage 4.3 冻结母版及运行副本记录核对。图像文件共 '+fmt(summary.bytes)+' 字节，约 '+(summary.bytes/1048576).toFixed(2)+' MiB。所有原件与运行副本均保持原始宽高。',
+  '**210 组原画和剪影、7 座浮岛全部通过文件与图像检查。** 从本地验收构建的 dist-stage'+stage+' 逐张读取 427 份文件，与 Stage 4.3 冻结母版及运行副本记录核对。图像文件共 '+fmt(summary.bytes)+' 字节，约 '+(summary.bytes/1048576).toFixed(2)+' MiB。所有原件与运行副本均保持原始宽高。',
   '',
   '[逐项文件对应表](art-manifest.csv) · [逐图检查记录](art-audit.json)',
   '',
   '## 如何对应动物与关卡',
   '',
-  '按 runtime-stage52.json 中的 animalId 查找冻结清单，逐项核对关卡 ID、全局关号、名称、分类键、类内顺序和资源 ID。每条记录有一张高清原画和一张剪影，均为 512 × 512。五个历史 sample ID 保持原值。浮岛按分类键对应。427 个打包路径和 427 个运行文件摘要分别唯一。',
+  '按 runtime-stage'+stage+'.json 中的 animalId 查找冻结清单，逐项核对关卡 ID、全局关号、名称、分类键、类内顺序和资源 ID。每条记录有一张高清原画和一张剪影，均为 512 × 512。五个历史 sample ID 保持原值。浮岛按分类键对应。427 个打包路径和 427 个运行文件摘要分别唯一。',
   '',
   '本次使用 Stage 4.3 的 '+frozen.baseline+'，美术清单 SHA-256 为 '+summary.manifestHash+'。逐项读取冻结原件与实际运行文件，用 SHA-256 复核内容，并将 427 对摘要排序后比对 Stage 4.3 运行副本记录。全部一致。表中 source 为冻结基线内的相对路径，physical 为小游戏打包相对路径。剪影与原画的对应关系可按 animalId 筛选。',
   '',
@@ -183,9 +186,9 @@ await save('art.md',[
   '',
   '## 离线复核',
   '',
-  '先生成本地 Stage 5.2 验收构建。将以下路径换为本机实际目录。前一条命令只在内存中重现压缩结果并比较已保存文件。后一条读取构建目录中的实际图片，重新生成本报告与逐项记录。日常构建直接读取已校验的运行副本，无需图像编码器。',
+  '先生成本地 Stage '+version+' 验收构建。将以下路径换为本机实际目录。前一条命令只在内存中重现压缩结果并比较已保存文件。后一条读取构建目录中的实际图片，重新生成本报告与逐项记录。日常构建直接读取已校验的运行副本，无需图像编码器。',
   '',
   '    node scripts/v1520/art/rebuild.mjs "<美术冻结目录>" "<sharp 模块目录>" --check',
-  '    node scripts/v1520/art/audit.mjs "<美术冻结目录>" "<报告目录>" "<sharp 模块目录>"',
+  '    node scripts/v1520/art/audit.mjs "<美术冻结目录>" "<报告目录>" "<sharp 模块目录>"'+(stage53?' --stage53':''),
   ''
 ].join('\n'))

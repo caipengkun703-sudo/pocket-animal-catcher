@@ -562,6 +562,7 @@ function startGame(host:WxPlatform,review?:Review) {
     touch=null;rankingTouch=undefined;
   });
   host.onHide(()=>{
+    native?.setForeground(false);
     rankingTouch=undefined;clearTimeout(rankingFrame);rankingFrame=undefined;ranking?.visibility(false);
     haptic.setActive(false);stopHomeMotion();
     gameClub.sync(null);
@@ -571,7 +572,7 @@ function startGame(host:WxPlatform,review?:Review) {
     if(frameId!==null){cancelFrame(frameId);frameId=null;}
     audio.hide(screen==='home');
   });
-  host.onShow(()=>{animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();ranking?.visibility(true);audio.show(screen==='home');haptic.setActive(!ads.busy&&(screen==='play'||screen==='win'));useEarnedTool();});
+  host.onShow(()=>{native?.setForeground(true);animationTime.resume('background');visible=true;syncTracking();analytics.event('game_foreground');images.resume();resize();ranking?.visibility(true);audio.show(screen==='home');haptic.setActive(!ads.busy&&(screen==='play'||screen==='win'));useEarnedTool();});
   host.onMemoryWarning?.(()=>{view.interruptTransition();images.trim();audio.trim();view.releaseResources();invalidate();});
   host.onWindowResize?.(()=>{touch=null;view.interruptTransition();resize();});
   if(review?.direct)enter(session.start(review.direct));

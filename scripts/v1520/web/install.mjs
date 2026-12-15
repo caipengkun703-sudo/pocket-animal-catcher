@@ -11,7 +11,8 @@ const source = join(out, 'wechat-review')
 const web = join(out, 'web')
 const game = JSON.parse(readFileSync(join(source, 'game.json')))
 const js = readFileSync(join(source, 'game.js'), 'utf8')
-assert(js.includes('pocket.animals.52.r1:'), 'The isolated review build is required')
+const is53=js.includes('pocket.animals.53.r1:')
+assert(is53||js.includes('pocket.animals.52.r1:'), 'The isolated review build is required')
 assert(!game.openDataContext && !/adunit-[0-9a-f]{16}|XMLHttpRequest|\bfetch\s*\(|\bWebSocket\b/i.test(js))
 const packs = {assets: {}}
 for (const {name, root} of game.subpackages) {
@@ -30,6 +31,9 @@ mkdirSync(web, {recursive:true})
 for (const [name, files] of Object.entries(packs)) {
   writeFileSync(join(web, name + '.js'), 'Object.assign(window.stage52Textures,' + JSON.stringify(files) + ')\n')
 }
-for (const file of ['index.html', 'local.css', 'host.js']) copyFileSync(join(here,file), join(web,file))
+for (const file of ['index.html', 'local.css', 'host.js']) {
+  if(!is53) copyFileSync(join(here,file), join(web,file))
+  else writeFileSync(join(web,file),readFileSync(join(here,file),'utf8').replace('STAGE 5.2','STAGE 5.3').replace('pocket.animals.52.r1:', 'pocket.animals.53.r1:'))
+}
 console.log({web, gameSha256:createHash('sha256').update(js).digest('hex'),
   textures:Object.fromEntries(Object.entries(packs).map(([k,v])=>[k, Object.keys(v).length]))})

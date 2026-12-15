@@ -23,7 +23,11 @@ export async function withGallery(source){
 }
 
 // Keep a second, independent capability boundary around the entire local entry.
-export function isolate(code){
+export function reviewBoundary(stage53=false){
+  const host=read('review-host.js')
+  return stage53?host.replace('pocket.animals.52.r1:', 'pocket.animals.53.r1:'):host
+}
+export function isolate(code,stage53=false){
   assert(!/(?:globalThis|GameGlobal|window)\s*(?:\.wx|\[\s*['"]wx)|adunit-[a-f\d]{16}|XMLHttpRequest|\bfetch\s*\(|\bWebSocket\b/.test(code))
-  return ';(function(wx){\n'+code+'\n})(('+read('review-host.js')+')(wx));\n'
+  return ';(function(wx){\n'+code+'\n})(('+reviewBoundary(stage53)+')(wx));\n'
 }
