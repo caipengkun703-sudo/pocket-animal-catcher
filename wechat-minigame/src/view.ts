@@ -1,5 +1,6 @@
 import {victoryTitle,palePixel,paleEdges} from './polish-paint';
 import {Iris} from './iris';
+import {badgeForEntry} from '../../game/level-badges.mjs';
 import {NativeActor} from './rc2-actor.mjs';
 import {art,theme,contain} from './rc2-theme';
 import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
@@ -222,8 +223,15 @@ export class GameView {
       const cell=rect(x+(i%5)*(side+gap),gridTop+Math.floor(i/5)*(side+gap),side,side);
       const bg=a.completed?'#a8d985':a.unlocked?'#ffcc56':'#d8e3e9',edge=a.completed?'#699850':a.unlocked?'#bb862f':'#9daeb6';
       surface(c,cell,10,bg,edge,1.5,edge,3);
-      label(c,String(number(a)),cell.x+side/2,cell.y+side*.43,Math.min(22,side*.36),theme.ink,750,'center');
-      label(c,a.completed?'已通关':a.unlocked?'可挑战':'未解锁',cell.x+side/2,cell.y+side*.77,Math.min(10,side*.20),'#405361',500,'center');
+      const badge=badgeForEntry(a),mid=cell.x+side/2;
+      label(c,String(number(a)),mid,cell.y+side*(badge ? .242 : .43),Math.min(22,side*(badge ? .33 : .36)),theme.ink,750,'center');
+      if(badge){
+        // Keep the middle band inside the original button, including the shortest five-row layout.
+        const cy=cell.y+side*.556,bh=Math.min(19,side*.281),bw=Math.min(45,side*.74);
+        surface(c,rect(mid-bw/2,cy-bh/2,bw,bh),bh/2,badge.fill,badge.edge,.9);
+        label(c,badge.label,mid,cy,Math.min(12,bh*.73),badge.ink,700,'center');
+      }
+      label(c,a.completed?'已通关':a.unlocked?'可挑战':'未解锁',mid,cell.y+side*(badge ? .831 : .77),Math.min(10,side*.20),'#405361',500,'center');
       if(a.unlocked)this.target(cell,{type:'start',levelId:a.levelId});
     });
     this.button(rect(w/2-48,h-38,96,32),'定位当前关',{type:'locate'},'#fff6dd',theme.ink);

@@ -65,6 +65,9 @@ body.screen-game #front{display:none}
 .animal-card,.level-card{border:2px solid #d5e3cb;border-radius:15px;background:#f2f9e9;min-height:117px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:#567961}
 .animal-card.locked,.level-card.locked{background:#eaece7;filter:saturate(.25);color:#949c94}
 .animal-icon{font-size:45px;line-height:1.2}.level-card:disabled{opacity:.7}
+.level-card .level-difficulty{border:1px solid;border-radius:999px;padding:1px 10px;font:700 12px/16px system-ui,sans-serif;white-space:nowrap}
+.level-card.locked:has(.level-difficulty){opacity:1;filter:none}
+.level-card.locked .album-art{filter:saturate(.25);opacity:.7}
 .collect-progress{height:12px;background:#e4ebdd;border-radius:15px;overflow:hidden;margin:12px 0 4px}.collect-progress i{display:block;background:#76bf91;height:100%;width:0;transition:width .25s}
 .rule{background:#f2f9ec;padding:12px 14px;border-radius:13px;margin:10px 0;line-height:1.7;color:#527762}
 .game-home{background:#d5efdb;font-weight:800;color:#447e5c;margin-right:6px}

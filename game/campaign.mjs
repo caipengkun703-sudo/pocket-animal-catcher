@@ -1,4 +1,5 @@
 import {openEconomy} from '../packages/economy/store.mjs';
+import {badgeForEntry} from './level-badges.mjs';
 
 import {bundledPlayer,publicPlayer,usesOnlineContent} from './content-mode.mjs';
 import {activeEntries,levelAccess,collection,emptyPlayer} from '../packages/operations/model.mjs';
@@ -83,7 +84,14 @@ export async function loadCampaign(){
     $('levelCards').replaceChildren(...access.map((entry,i)=>{
       const e=testProfile?.anyLevel?{...entry,accessible:true}:entry;
       const b=element('button','','level-card'+(e.accessible?'':' locked')),a=library.animals.find(a=>a.animalId===e.animalId);
-      b.dataset.levelId=e.levelId;b.append(picture(library,a,!e.completed),element('b',e.name),element('small',e.completed?'已通关 · 可重复挑战':e.accessible?'可以挑战':'完成前面的已启用关卡后开放'));
+      b.dataset.levelId=e.levelId;b.append(picture(library,a,!e.completed),element('b',e.name));
+      const badge=badgeForEntry(e);
+      if(badge){
+        const chip=element('span',badge.label,'level-difficulty');
+        Object.assign(chip.style,{color:badge.ink,backgroundColor:badge.fill,borderColor:badge.edge});
+        b.append(chip);
+      }
+      b.append(element('small',e.completed?'已通关 · 可重复挑战':e.accessible?'可以挑战':'完成前面的已启用关卡后开放'));
       b.disabled=!e.accessible;b.onclick=()=>enter(i);return b;
     }));
     if(!entries.length)$('levelCards').append(element('p','新关卡准备中','empty-catalog'));

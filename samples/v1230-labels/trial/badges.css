@@ -1,0 +1,26 @@
+/* Keep the animal name, ID and status marker visible on every tile. */
+#filters #jump[data-difficulty]{background-color:var(--badge-bg);color:var(--badge-fg);border-color:var(--badge-line)}
+#filters #jump option{background:#fffef7;color:#164b53}
+#filters #jump{font-size:13px}
+#filters select{padding-inline:6px}
+@media(min-width:686px){
+  #filters{flex-direction:column}
+  #filters #jump,#filters #theme{flex:none;width:100%}
+  #samples .sample:not([data-blind=true]){height:clamp(110px,12.8vh,126px);gap:2px;padding:17px 2px 5px}
+  #samples .sample img{height:calc(100% - 41px);max-width:88%;min-height:0}
+  #samples .sample span{justify-items:center;align-items:center;width:100%;text-align:center;gap:4px}
+  #samples .sample b{font-size:clamp(12px,1vw,13px);line-height:1.1}
+  #samples .sample em{padding:1px 8px;border:1px solid var(--badge-line);border-radius:20px;font:700 11px/15px "Microsoft YaHei","PingFang SC",system-ui,sans-serif;white-space:nowrap;color:var(--badge-fg);background:var(--badge-bg)}
+  #samples .sample small{line-height:13px;top:3px;padding-inline:2px}
+}
+@media(max-width:685px){
+  #filters #theme{flex:1}
+  #filters #jump{flex:1.95}
+}
+@media(max-width:370px){
+  #filters #jump,#filters #theme{font-size:12px;padding-inline:4px}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:685px){
+  #samples{display:none}
+  #filters #jump,#filters #theme{width:100%;flex:none;padding-inline:2px}
+}

@@ -3,6 +3,7 @@ import type { Ball } from '../../packages/core/index.js';
 export type Screen = 'home' | 'levels' | 'play' | 'album' | 'detail' | 'win' | 'lose' | 'settings' | 'rules' | 'energy' | 'rewards' | 'rescue' | 'advert' | 'exit-confirm';
 export type Tool = 'undo' | 'extra' | 'grab' | 'net';
 export interface AnimalCard {
+  fingerprint?:string;
   levelId: string;
   animalId: string;
   name: string;
