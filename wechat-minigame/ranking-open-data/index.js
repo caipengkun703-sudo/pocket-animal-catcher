@@ -5,7 +5,43 @@ const KEY = 'animal_collection_count_v1';
 const EXTENDED_KEY = 'animal_collection_count_v2';
 const LEGACY_TOTAL = 125;
 const EXPANDED_TOTAL = 210;
-const keysFor = total => total === EXPANDED_TOTAL ? [KEY, EXTENDED_KEY] : [KEY];
+// A 210-client never mirrors an intermediate score to either blind-overwrite
+// legacy field. Even a delayed write must be harmless to an unseen older client.
+// 2 legacy + 86 single-score + 37 shared keys = 125 possible fields per player.
+const SINGLE_FROM = LEGACY_TOTAL;
+const PREFIX = 'acr1_';
+const keys = [KEY, EXTENDED_KEY];
+const slots = [];
+for (let k = 0; k < 25; k++) keys.push(PREFIX + 'p' + k);
+for (let k = 0; k < 12; k++) keys.push(PREFIX + 'g' + k);
+for (let n = 0; n <= EXPANDED_TOTAL; n++) {
+  if (n >= SINGLE_FROM) {
+    const key = PREFIX + 's' + n;
+    keys.push(key);
+    slots.push([key]);
+  } else {
+    // Distinct degree <= 2 polynomials over F5 agree in <= 2 of 5
+    // coordinates. A lower score from the same 25-score band c can
+    // overwrite at most one of these. From the same b,c it overlaps none.
+    const a = n % 5, b = Math.floor(n / 5) % 5, c = Math.floor(n / 25);
+    const row = [];
+    for (let x = 0; x < 5; x++) {
+      row.push(PREFIX + 'p' + (5 * x + (a + b * x + c * x * x) % 5));
+    }
+    // An earlier b never contains all the guard bits of a later b.
+    // Erasing the guards needs two writes in this band, or a same-b
+    // write. Either leaves >=1 of five coordinates after three lower
+    // scores in all. Band zero has no lower bands. Not an atomic max.
+    if (c > 0) {
+      const mask = b + 1;
+      for (let bit = 0; bit < 3; bit++) {
+        if (mask & (1 << bit)) row.push(PREFIX + 'g' + ((c - 1) * 3 + bit));
+      }
+    }
+    slots.push(row);
+  }
+}
+const keysFor = total => total === EXPANDED_TOTAL ? keys.slice() : [KEY];
 const CHANNEL = 'friend-ranking-v1';
 const TIMEOUT = 8000;
 const AVATAR_LIMIT = 40;
@@ -39,7 +75,6 @@ let offset = 0;
 let scale = 1;
 let ownQueue = Promise.resolve();
 let pendingNativeWrite = null;
-let verifyTimer = null;
 let paintTicket = 0;
 let paintQueued = false;
 const avatars = new Map();
@@ -63,8 +98,18 @@ function stored(kvs, total) {
   const legacy = field(kvs, KEY);
   if (total !== EXPANDED_TOTAL) return legacy;
   const expanded = field(kvs, EXTENDED_KEY);
-  if (expanded === undefined) return legacy;
-  return legacy === undefined ? expanded : Math.max(legacy, expanded);
+  let best = legacy;
+  if (expanded !== undefined && (best === undefined || expanded > best)) best = expanded;
+  const seen = new Set();
+  for (const item of kvs) {
+    if (!item || typeof item.key !== 'string' || !item.key.startsWith(PREFIX)) continue;
+    const n = Number(item.value);
+    if (seen.has(item.key) || !validScore(n, EXPANDED_TOTAL) || item.value !== String(n) ||
+        !slots[n].includes(item.key)) throw Error('已有成绩格式无效，已保留原成绩');
+    seen.add(item.key);
+    if (best === undefined || n > best) best = n;
+  }
+  return best;
 }
 
 function ordered(records, total) {
@@ -132,48 +177,29 @@ function call(method, params) {
   return deadline(native(method, params), method);
 }
 
-// A timed-out write can still land at WeChat. Keep the native operation locked until
-// its own callback settles, so a later higher score isn't overwritten by a late write.
-function writeScore(score) {
-  // Preserve the last score readable by V1.1.0. Never send a fabricated, capped score.
-  const key = score > LEGACY_TOTAL ? EXTENDED_KEY : KEY;
-  const operation = native('setUserCloudStorage', { KVDataList: [{ key, value: String(score) }] });
+// Preserve both older fields. Only their true ceilings are safe to write from
+// a 210-client. Never invent a 125 for a device that jumped straight to 126+.
+function changes(score, total, snapshot) {
+  const value = String(score);
+  if (total === LEGACY_TOTAL) return [{ key: KEY, value }];
+  const list = slots[score].map(key => ({ key, value }));
+  if (score === LEGACY_TOTAL || score === EXPANDED_TOTAL) {
+    list.push({ key: score === LEGACY_TOTAL ? KEY : EXTENDED_KEY, value });
+  }
+  const present = row => snapshot.some(item => item && item.key === row.key && item.value === value);
+  return list.every(present) ? [] : list;
+}
+
+function writeScore(KVDataList, total) {
+  const operation = native('setUserCloudStorage', { KVDataList });
   pendingNativeWrite = operation;
   const release = () => { if (pendingNativeWrite === operation) pendingNativeWrite = null; };
   operation.then(release, release);
-  return deadline(operation, 'setUserCloudStorage');
-}
-
-// A second device can submit a lower value after our own read and write.
-// This is bounded reconciliation, not an atomic max. The candidate must still
-// be earned locally. A remote high-water mark only vetoes writes.
-async function reconcile(total, target, current, initialRead) {
-  const eligible = () => current() && !pendingNativeWrite &&
-    desiredScores.get(total) === target && observedScores.get(total) === target;
-  if (!eligible()) return;
-  for (let i = 0; i < 2; i++) {
-    const response = (i === 0 && initialRead) || await call('getUserCloudStorage', { keyList: keysFor(total) });
-    if (!eligible()) return;
-    const best = stored(response.KVDataList, total);
-    if (best === undefined || best >= target) {
-      if (best > target) observedScores.set(total, best);
-      return;
-    }
-    // A missing key alone is not evidence of a competing lower write.
-    if (field(response.KVDataList, target > LEGACY_TOTAL ? EXTENDED_KEY : KEY) === undefined) return;
-  }
-  // At most one correction. Do not schedule another check from this write.
-  await writeScore(target);
-}
-
-function verifyWrite(total, target, current) {
-  if (total !== EXPANDED_TOTAL) return;
-  if (verifyTimer !== null) clearTimeout(verifyTimer);
-  verifyTimer = setTimeout(() => {
-    verifyTimer = null;
-    if (!current()) return;
-    ownQueue = ownQueue.then(() => reconcile(total, target, current)).catch(() => {});
-  }, 1200);
+  const result = deadline(operation, 'setUserCloudStorage');
+  // A callback can be lost altogether. On R1's isolated fields a later
+  // authorized attempt may proceed. A late native callback owns only its lock.
+  if (total === EXPANDED_TOTAL) result.catch(release);
+  return result;
 }
 
 function mergeScore(local, total, current) {
@@ -190,21 +216,15 @@ function mergeScore(local, total, current) {
     // A high-water mark can suppress a write, never create a score to upload.
     const highest = Math.max(best === undefined ? -1 : best, observedScores.has(total) ? observedScores.get(total) : -1);
     observedScores.set(total, highest);
-    if (highest >= target) {
-      // Repair a late conflicting write on a subsequent authorized refresh,
-      // even when this client remembers its earlier successful upload.
-      if (total === EXPANDED_TOTAL && highest === target && best < target) {
-        await reconcile(total, target, current, before);
-        return observedScores.get(total);
-      }
+    // Only a genuine local score can seed or repair its own missing fields.
+    // A legacy high seen on a lower device never becomes an upload source.
+    if (highest > target || (total === LEGACY_TOTAL && highest === target)) {
       record('setUserCloudStorage','跳过（托管成绩已达标）');
       return highest;
     }
-    await writeScore(target);
-    if (current()) {
-      observedScores.set(total, target);
-      verifyWrite(total, target, current);
-    }
+    const update = changes(target, total, before.KVDataList);
+    if (update.length) await writeScore(update, total);
+    if (current()) observedScores.set(total, target);
     return target;
   });
   ownQueue = job.catch(() => {});
@@ -531,8 +551,6 @@ function resize(msg) {
 }
 
 function stop() {
-  if (verifyTimer !== null) clearTimeout(verifyTimer);
-  verifyTimer = null;
   visible = false;
   syncGeneration++;
   backgroundJob++;

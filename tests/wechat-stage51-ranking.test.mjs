@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {keyList,marker} from '../scripts/v1531/expected.mjs';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -84,7 +85,7 @@ test('Stage5.1 full page wiring emits the expanded size only for a 210-entry cat
     assert.deepEqual(s.events,['network','privacy','scope','domain']);
     assert.equal(s.messages[0].localCount,count);
     assert.equal(s.messages[0].catalogTotal,total===210?210:undefined);
-    assert.deepEqual(board.calls.at(-1),['write',count>125?expanded:legacy,String(count)]);
+    assert.deepEqual(board.calls.at(-1),['write',count===210?expanded:count===126?marker(126):legacy,String(count)]);
     p.act('share');assert.deepEqual(s.shares,[]);
     const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(t,k)=>k in t?t[k]:()=>{}});
     p.draw(ctx,{width:390,height:844,top:47,bottom:32,left:0,right:0},2);
@@ -99,7 +100,9 @@ test('Stage5.1 domain honors score boundaries and retains the last value visible
   const b=domain();
   for(const n of [0,19,124,125,126,175,176,209,210]){
     b.send(n);await tick();
-    assert.equal(b.cloud.get(n>125?expanded:legacy),String(n));
+    assert.equal(b.cloud.get(marker(n)),String(n));
+    assert.equal(b.cloud.get(legacy),n<125?undefined:'125');
+    assert.equal(b.cloud.get(expanded),n<210?undefined:'210');
   }
   assert.equal(b.cloud.get(legacy),'125');
   assert.equal(b.cloud.get(expanded),'210');
@@ -117,7 +120,7 @@ test('Stage5.1 old and new records compete in one board, duplicate IDs merge, ti
     person('peer',kv(expanded,210)),person('old',kv(legacy,5)),person('invalid',kv(expanded,211))
   ]);
   b.send(126,'show');await tick();
-  assert.deepEqual(b.calls,[['own',legacy,expanded],['friends',legacy,expanded],['identity']]);
+  assert.deepEqual(b.calls,[['own',...keyList],['friends',...keyList],['identity']]);
   assert.deepEqual(b.texts.filter(t=>/^第 \d 名$/.test(t)),['第 1 名','第 1 名','第 3 名']);
   assert.ok(b.texts.includes('我的排名：第1名')&&b.texts.includes('已捕捉 126/210'));
   assert.ok(!b.texts.includes('invalid'));
@@ -130,14 +133,14 @@ test('Stage5.1 prior desired count is retained locally but never grants animals 
   p.observe(19);await tick();
   assert.deepEqual(s.stored(),{participating:true,desired:125});
   assert.equal(s.messages[0].localCount,19);
-  assert.deepEqual(b.calls,[['own',legacy,expanded]]);
+  assert.deepEqual(b.calls,[['own',...keyList]]);
   s.model.score=126;
   p.observe(126);p.observe(126);await tick();
   assert.deepEqual(s.stored(),{participating:true,desired:126});
   assert.equal(b.calls.filter(x=>x[0]==='write').length,1);
   const next=s.create();s.model.score=125;next.observe(125);await tick();
   assert.equal(s.stored().desired,126);
-  assert.equal(b.cloud.get(expanded),'126');
+  assert.equal(b.cloud.get(marker(126)),'126');assert(!b.cloud.has(expanded));
 });
 
 test('Stage5.1 no opt-in, revoked permissions and offline conditions never invoke the cloud or prompt passively',async()=>{
@@ -148,7 +151,7 @@ test('Stage5.1 no opt-in, revoked permissions and offline conditions never invok
     assert.equal(s.stored().participating,options.participating!==false);
     if(options.net==='none'){
       s.model.net='wifi';p.visibility(false);p.visibility(true);await tick();
-      assert.equal(b.cloud.get(expanded),'126');
+      assert.equal(b.cloud.get(marker(126)),'126');assert(!b.cloud.has(expanded));
     }
   }
 });
@@ -184,7 +187,7 @@ test('Stage5.1 a stale low read cannot trigger a write below an observed record 
   b.send(176);await tick();
   assert.deepEqual(b.calls,[]);
   b.send(210);await tick();
-  assert.deepEqual(b.calls,[['write',expanded,'210']]);
+  assert.deepEqual(b.calls,[['write',marker(210),'210'],['write',expanded,'210']]);
 });
 
 test('Stage5.1 the extended score never enters a legacy message or becomes a fictitious capped score',async()=>{
@@ -192,6 +195,6 @@ test('Stage5.1 the extended score never enters a legacy message or becomes a fic
   b.send(210);await tick();
   assert.equal(b.cloud.has(legacy),false);
   b.handler({type:'sync',channel:'friend-ranking-v1',localCount:19});await tick();
-  assert.deepEqual(b.calls,[['own',legacy,expanded],['write',expanded,'210'],['own',legacy],['write',legacy,'19']]);
+  assert.deepEqual(b.calls,[['own',...keyList],['write',marker(210),'210'],['write',expanded,'210'],['own',legacy],['write',legacy,'19']]);
   assert.equal(b.cloud.get(expanded),'210');
 });

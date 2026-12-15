@@ -49,7 +49,9 @@ export function device(shared,name,{code=current,file=source,peers=[],hooks={}}=
     },
     setUserCloudStorage(o){
       const [{key,value}]=o.KVDataList
-      trace('submit',{key,value})
+      const batch=Array.from(o.KVDataList,row=>({key:row.key,value:row.value}))
+      trace('submit',{key,value,batch})
+      if(hooks.write)return hooks.write(o,batch)
       const finish=ok=>{
         trace(ok?'apply':'fail',{key,value})
         if(!ok)return o.fail({errMsg:'network timeout'})
