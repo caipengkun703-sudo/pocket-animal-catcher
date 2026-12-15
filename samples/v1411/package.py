@@ -104,15 +104,15 @@ Stage3.4 的 2,202 份文件通过原包校验。冻结验证工具重新完成 
 
 [逐项保护记录](guard.json) · [复演输出](frozen-replay.txt) · [图鉴技术校验](assets.md)
 ''')
-for f in out.rglob('*.md'):
-    for path in re.findall(r'\]\(([^)]+)\)',f.read_text('utf8')):
-        assert (f.parent/path).is_file(),(f,path)
 assert len(list((out/'art/animals').glob('*.png')))==268
 assert len(list((out/'art/pixels').glob('*.png')))==210
 manifest=out/'SHA256SUMS.txt'
 files=sorted(p for p in out.rglob('*') if p.is_file() and p!=manifest)
 dump(manifest,'\n'.join(digest(p)+'  '+p.relative_to(out).as_posix() for p in files))
 assert verify(out.resolve())==len(files)
+for f in out.rglob('*.md'):
+    for path in re.findall(r'\]\(([^)]+)\)',f.read_text('utf8')):
+        assert (f.parent/path).is_file(),(f,path)
 with tempfile.TemporaryDirectory(dir=root,prefix='review-stage41-') as temp:
     staged=Path(temp)/dest.name
     with zipfile.ZipFile(staged,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
