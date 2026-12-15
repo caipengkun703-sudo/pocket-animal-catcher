@@ -1,0 +1,31 @@
+#mode{justify-content:space-between}
+#tier{font-size:14px;border:1px solid;border-radius:14px;padding:5px 12px;font-weight:750}
+#art-card{display:flex;flex-direction:column;gap:10px;align-items:center;background:#fffdf4;padding:22px 6px;border:3px solid white;border-radius:22px;box-shadow:var(--lift);text-align:center}
+#sprite{width:88%;height:clamp(120px,24dvh,210px);padding:9px;image-rendering:pixelated}
+#prize{image-rendering:pixelated}
+#world,#spec{color:#4d7079;font-size:13px;font-weight:650}
+#species{font-size:22px}
+#swatches{display:flex;gap:7px;margin-top:4px}
+#swatches i{width:17px;height:17px;border:1px solid #153a5733;border-radius:6px}
+#panel .label{display:block;font-size:13px;font-weight:600;margin:18px 0 6px}
+#verdict,#tags{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#panel button{padding:8px 2px;font-size:13px;border:1px solid #bed8d2;border-radius:11px;line-height:1.4;color:#315e62;background:#fff}
+#panel button[aria-pressed=true]{background:#d8f8df;color:#155b41;border-color:#63b999;font-weight:bold}
+#panel #save{width:100%;margin:15px 0 8px;background:#238065;color:#fff;padding:10px;font-size:15px;font-weight:700}
+#memo{border:1px solid #a3cebf;border-radius:10px;padding:9px;font-family:inherit;font-size:14px;line-height:1.5;color:var(--ink);min-height:86px;resize:vertical}
+#panel dd{margin-left:0}
+#saved{font-size:12px}
+@media(max-width:685px){
+  #catalog{display:none}
+  #tier{font-size:13px;padding:4px 10px}
+  #mode{margin-top:9px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #catalog{display:none}main{width:min(90vw,460px)}
+}
+@media(max-width:350px){
+  #title{font-size:14px}
+  #restart{padding:0 5px}
+}
+
+#tabs button[aria-pressed=true]:hover{background:var(--teal);color:white}

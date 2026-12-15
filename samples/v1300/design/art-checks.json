@@ -1,0 +1,6161 @@
+{
+  "baseline": "remaster-125-v2-final",
+  "manifestSha256": "f3863c6d958109ddd3be26ad8b649a4cd0ec26d77bc7c71511069f340f19fd80",
+  "orderSha256": "dd1a7e51931ddc6428174ba476d3f46d51e3d7a517b204dfb5419dd581159891",
+  "summary": {
+    "all": {
+      "count": 50,
+      "themes": {
+        "史前动物": 25,
+        "昆虫": 25
+      },
+      "pixels": 39333,
+      "minimum": 466,
+      "maximum": 996,
+      "minimumDeltaE00": 20.28101619985523,
+      "pass20": 50,
+      "pass30": 30,
+      "files": 165
+    },
+    "new": {
+      "count": 45,
+      "themes": {
+        "史前动物": 22,
+        "昆虫": 23
+      },
+      "pixels": 35822,
+      "minimum": 623,
+      "maximum": 996,
+      "minimumDeltaE00": 20.28101619985523,
+      "pass20": 45,
+      "pass30": 25,
+      "files": 135
+    },
+    "samples": {
+      "count": 5,
+      "themes": {
+        "史前动物": 3,
+        "昆虫": 2
+      },
+      "pixels": 3511,
+      "minimum": 466,
+      "maximum": 976,
+      "minimumDeltaE00": 30.222619973816066,
+      "pass20": 5,
+      "pass30": 5,
+      "files": 30
+    }
+  },
+  "uniqueness": {
+    "id": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    },
+    "name": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    },
+    "levelId": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    },
+    "animalId": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    },
+    "pixelSha256": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    },
+    "matrixRowsSha256": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    },
+    "rgbaSha256": {
+      "baseline": 125,
+      "expansion": 50,
+      "union": 175,
+      "overlaps": 0
+    }
+  },
+  "namingNote": "第 139 关「厚头龙」、第 143 关「肿头龙」保留策划指定的两个展示名。二者采用不同姿态、配色、矩阵和 ID。此处仅核对名称、身份和图像，不据此判定二者是不同生物物种。",
+  "records": [
+    {
+      "id": "S01",
+      "name": "三角龙",
+      "levelId": "S01",
+      "animalId": "sample-S01",
+      "pixelSha256": "d34cd431897dd950ef977e64cf5569a9fd6f20d73c48909230b8241a2a698b8b",
+      "matrixRowsSha256": "c1189a2f3ed49d8a328e5ebafeae0758dddcbed98c6420724a7fb838b075fb6d",
+      "rgbaSha256": "5d84f6d8631e519fc0d727aaabd9624eb926ee95f9a2c2832a755ccc06678ec6",
+      "order": 126,
+      "theme": "史前动物",
+      "sample": true,
+      "width": 35,
+      "height": 22,
+      "valid": 466,
+      "perColor": [
+        143,
+        70,
+        161,
+        53,
+        30,
+        9
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "三角与头盾、低身四足",
+      "palette": [
+        "#101532",
+        "#067489",
+        "#24C08D",
+        "#FFFEED",
+        "#F98E0D",
+        "#DF3662"
+      ],
+      "minDeltaE00": 30.222619973816066,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101532",
+          "b": "#067489",
+          "deltaE00": 36.10887596464883
+        },
+        {
+          "a": "#101532",
+          "b": "#24C08D",
+          "deltaE00": 63.86598639294339
+        },
+        {
+          "a": "#101532",
+          "b": "#FFFEED",
+          "deltaE00": 91.96570916555382
+        },
+        {
+          "a": "#101532",
+          "b": "#F98E0D",
+          "deltaE00": 67.32215070012835
+        },
+        {
+          "a": "#101532",
+          "b": "#DF3662",
+          "deltaE00": 44.82192432217109
+        },
+        {
+          "a": "#067489",
+          "b": "#24C08D",
+          "deltaE00": 34.60482159991795
+        },
+        {
+          "a": "#067489",
+          "b": "#FFFEED",
+          "deltaE00": 47.22761285979129
+        },
+        {
+          "a": "#067489",
+          "b": "#F98E0D",
+          "deltaE00": 51.291899926766064
+        },
+        {
+          "a": "#067489",
+          "b": "#DF3662",
+          "deltaE00": 59.50761190123661
+        },
+        {
+          "a": "#24C08D",
+          "b": "#FFFEED",
+          "deltaE00": 30.222619973816066
+        },
+        {
+          "a": "#24C08D",
+          "b": "#F98E0D",
+          "deltaE00": 50.34938518787631
+        },
+        {
+          "a": "#24C08D",
+          "b": "#DF3662",
+          "deltaE00": 76.61619171518835
+        },
+        {
+          "a": "#FFFEED",
+          "b": "#F98E0D",
+          "deltaE00": 33.96812789325064
+        },
+        {
+          "a": "#FFFEED",
+          "b": "#DF3662",
+          "deltaE00": 49.19911209577822
+        },
+        {
+          "a": "#F98E0D",
+          "b": "#DF3662",
+          "deltaE00": 39.614516405361805
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v120/art",
+      "files": {
+        "originals/S01.png": "70c10dd7ba6a71ca13ebf33126314b47da4783bbac915da1c72d425622589ffe",
+        "S01-hd.png": "d9a1723fa6b6f48fe051d939f1e9947a5051056e0e4f1e65a680637a745606c3",
+        "S01-large.png": "d303b0eb20d3ae91873d1458977246b62e03d7d11e778dc87ab850587243894c",
+        "S01-shadow.png": "e8b42ae989a46849dcca4c8e0eca9f631134b558c3161b62d447bf5b34bbee41",
+        "S01.json": "24600ab60c4c93e13330f8243ba29bcbf7cffbb983cd126eb9b8c44967c1845c",
+        "S01.png": "d34cd431897dd950ef977e64cf5569a9fd6f20d73c48909230b8241a2a698b8b"
+      }
+    },
+    {
+      "id": "S03",
+      "name": "剑龙",
+      "levelId": "S03",
+      "animalId": "sample-S03",
+      "pixelSha256": "8a5f5500098dccb29256701d8a96e700d9b729760787fd616218b5d7c8bec893",
+      "matrixRowsSha256": "271e469af79dacebfca10e5c9c9ba8e5ff6bd91ac684b4c8ff3416a59e95fc57",
+      "rgbaSha256": "7781ac8bdaa6cb2342337de3782aa8ed2186fcbf8d8242e15ccb94f3a66affdf",
+      "order": 127,
+      "theme": "史前动物",
+      "sample": true,
+      "width": 45,
+      "height": 25,
+      "valid": 684,
+      "perColor": [
+        194,
+        85,
+        237,
+        64,
+        72,
+        32
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "阶梯形背部骨板和尾刺",
+      "palette": [
+        "#141532",
+        "#046342",
+        "#65BB2C",
+        "#FFFEEF",
+        "#E93744",
+        "#FF9415"
+      ],
+      "minDeltaE00": 32.16172353924737,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#141532",
+          "b": "#046342",
+          "deltaE00": 38.26757644263922
+        },
+        {
+          "a": "#141532",
+          "b": "#65BB2C",
+          "deltaE00": 68.67060705788423
+        },
+        {
+          "a": "#141532",
+          "b": "#FFFEEF",
+          "deltaE00": 91.24156615203145
+        },
+        {
+          "a": "#141532",
+          "b": "#E93744",
+          "deltaE00": 47.62962317909658
+        },
+        {
+          "a": "#141532",
+          "b": "#FF9415",
+          "deltaE00": 69.23126196967567
+        },
+        {
+          "a": "#046342",
+          "b": "#65BB2C",
+          "deltaE00": 35.72292844027442
+        },
+        {
+          "a": "#046342",
+          "b": "#FFFEEF",
+          "deltaE00": 53.49700566693184
+        },
+        {
+          "a": "#046342",
+          "b": "#E93744",
+          "deltaE00": 64.38178713780515
+        },
+        {
+          "a": "#046342",
+          "b": "#FF9415",
+          "deltaE00": 55.84510890625837
+        },
+        {
+          "a": "#65BB2C",
+          "b": "#FFFEEF",
+          "deltaE00": 32.16172353924737
+        },
+        {
+          "a": "#65BB2C",
+          "b": "#E93744",
+          "deltaE00": 72.74336478254376
+        },
+        {
+          "a": "#65BB2C",
+          "b": "#FF9415",
+          "deltaE00": 45.947361323440134
+        },
+        {
+          "a": "#FFFEEF",
+          "b": "#E93744",
+          "deltaE00": 47.14757104134606
+        },
+        {
+          "a": "#FFFEEF",
+          "b": "#FF9415",
+          "deltaE00": 33.09298175278056
+        },
+        {
+          "a": "#E93744",
+          "b": "#FF9415",
+          "deltaE00": 32.70931629046047
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v120/art",
+      "files": {
+        "originals/S03.png": "56e49fa0449487951bcc8ef2795fbdde37cc5935429654707028de292cf5ee33",
+        "S03-hd.png": "0dbaa027199ad7ba220d2422e8392ebddfe7f76a893d621a5bd82e547f46842e",
+        "S03-large.png": "1886a81ddd17ed239157dbd71f0e76f466dd23c58d76fca04945e32f9c7124f3",
+        "S03-shadow.png": "70ff3eef81ba6abbed5ceade120a89424a21d9e999211f043bd2f164516d6864",
+        "S03.json": "16c7b34747e98a156e719c1444cae735dbc4a6e0255b82626687631cb748232f",
+        "S03.png": "8a5f5500098dccb29256701d8a96e700d9b729760787fd616218b5d7c8bec893"
+      }
+    },
+    {
+      "id": "N01",
+      "name": "迅猛龙",
+      "levelId": "expansion-prehistoric-003",
+      "animalId": "animal-prehistoric-003",
+      "pixelSha256": "a5ca0189ebadecc76e63d7d41b05cae5364cd091992f902fcd00de70a5497f5d",
+      "matrixRowsSha256": "ea7057517f3bc0f3396f06e373fd3f4318bddfb4626c7458b7d8974fbe88d633",
+      "rgbaSha256": "4723467b22758f4764b66c440eaee0ad3883b9a6503c0b6ea6926c8b0d37a365",
+      "order": 128,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 53,
+      "height": 33,
+      "valid": 681,
+      "perColor": [
+        203,
+        126,
+        209,
+        31,
+        81,
+        31
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "羽冠、翼羽、镰爪与拉长的平衡尾",
+      "palette": [
+        "#060B20",
+        "#3A60B4",
+        "#12B9AD",
+        "#FFFDDF",
+        "#FC4873",
+        "#AAC2FF"
+      ],
+      "minDeltaE00": 30.242649186327927,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#060B20",
+          "b": "#3A60B4",
+          "deltaE00": 31.19998088071471
+        },
+        {
+          "a": "#060B20",
+          "b": "#12B9AD",
+          "deltaE00": 60.07995077751959
+        },
+        {
+          "a": "#060B20",
+          "b": "#FFFDDF",
+          "deltaE00": 98.02241241467807
+        },
+        {
+          "a": "#060B20",
+          "b": "#FC4873",
+          "deltaE00": 53.2760024037683
+        },
+        {
+          "a": "#060B20",
+          "b": "#AAC2FF",
+          "deltaE00": 67.96462233496638
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#12B9AD",
+          "deltaE00": 41.4765822043628
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#FFFDDF",
+          "deltaE00": 59.07219028416319
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#FC4873",
+          "deltaE00": 41.9913714187085
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#AAC2FF",
+          "deltaE00": 32.23276001013369
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#FFFDDF",
+          "deltaE00": 31.569170018088602
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#FC4873",
+          "deltaE00": 68.26696435177276
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#AAC2FF",
+          "deltaE00": 30.242649186327927
+        },
+        {
+          "a": "#FFFDDF",
+          "b": "#FC4873",
+          "deltaE00": 48.33157222070087
+        },
+        {
+          "a": "#FFFDDF",
+          "b": "#AAC2FF",
+          "deltaE00": 36.74704140663092
+        },
+        {
+          "a": "#FC4873",
+          "b": "#AAC2FF",
+          "deltaE00": 41.37277345772246
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N01.json": "590be085ca6717cb58be4767d31b1f4ca5ca3428aa32acd49f81328c47a0e170",
+        "N01.png": "a5ca0189ebadecc76e63d7d41b05cae5364cd091992f902fcd00de70a5497f5d",
+        "N01-large.png": "5c926cebc10c9c33ce2992fb3d0d80552c1d52fdee303f45127ab0a0357a3d38"
+      }
+    },
+    {
+      "id": "N02",
+      "name": "腕龙",
+      "levelId": "expansion-prehistoric-004",
+      "animalId": "animal-prehistoric-004",
+      "pixelSha256": "d62f80eea79d2bff3bef8302b4f93e4e9888ced2c71d3c046b29966bea55e989",
+      "matrixRowsSha256": "10e6c6a035ed5fbc04cba58975429fbc15f9dc1a83cba79ab7d284844ef35b55",
+      "rgbaSha256": "09606dd9e0f0ec3be73290d3ce7bd179c4c2f6e4a5527fd61e1bcce89b90a2f3",
+      "order": 129,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 45,
+      "height": 39,
+      "valid": 684,
+      "perColor": [
+        162,
+        108,
+        240,
+        114,
+        5,
+        55
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "高肩、长直颈、拱鼻与粗壮前肢",
+      "palette": [
+        "#14122B",
+        "#24665E",
+        "#84CA21",
+        "#FFFFF3",
+        "#F03570",
+        "#FF8D16"
+      ],
+      "minDeltaE00": 30.509141276590512,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#14122B",
+          "b": "#24665E",
+          "deltaE00": 36.26166609458332
+        },
+        {
+          "a": "#14122B",
+          "b": "#84CA21",
+          "deltaE00": 74.95433652418565
+        },
+        {
+          "a": "#14122B",
+          "b": "#FFFFF3",
+          "deltaE00": 92.91067547439035
+        },
+        {
+          "a": "#14122B",
+          "b": "#F03570",
+          "deltaE00": 46.69722457105918
+        },
+        {
+          "a": "#14122B",
+          "b": "#FF8D16",
+          "deltaE00": 67.15221140782711
+        },
+        {
+          "a": "#24665E",
+          "b": "#84CA21",
+          "deltaE00": 42.76576574518284
+        },
+        {
+          "a": "#24665E",
+          "b": "#FFFFF3",
+          "deltaE00": 50.5489243978552
+        },
+        {
+          "a": "#24665E",
+          "b": "#F03570",
+          "deltaE00": 59.06914714946133
+        },
+        {
+          "a": "#24665E",
+          "b": "#FF8D16",
+          "deltaE00": 52.087508578351255
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FFFFF3",
+          "deltaE00": 30.509141276590512
+        },
+        {
+          "a": "#84CA21",
+          "b": "#F03570",
+          "deltaE00": 78.6665468739085
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FF8D16",
+          "deltaE00": 46.04241451431915
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#F03570",
+          "deltaE00": 46.961991690042964
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#FF8D16",
+          "deltaE00": 34.53144112480656
+        },
+        {
+          "a": "#F03570",
+          "b": "#FF8D16",
+          "deltaE00": 39.61624195363419
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N02.json": "1050cbfaadcaf807619d60924386d632a0e3db032ecc7fc4e1b0e5e66c2e6deb",
+        "N02.png": "d62f80eea79d2bff3bef8302b4f93e4e9888ced2c71d3c046b29966bea55e989",
+        "N02-large.png": "334de6708347bd4472256a0f498d198f998e6ab1adf608df94506246ebdc0de4"
+      }
+    },
+    {
+      "id": "S05",
+      "name": "霸王龙",
+      "levelId": "S05",
+      "animalId": "sample-S05",
+      "pixelSha256": "56e1af2d3441593fdde051721cc6f1d3bd9955a9c22135fb0b6f24118dd44ab4",
+      "matrixRowsSha256": "a161455bf23b0b7c47bdb75773c2460520e55a37e78942a0ca83f4f11b912871",
+      "rgbaSha256": "11fb71d9b7872b994b1f856091083bc2150dc81093a36aa74219e26d20b78853",
+      "order": 130,
+      "theme": "史前动物",
+      "sample": true,
+      "width": 52,
+      "height": 35,
+      "valid": 976,
+      "perColor": [
+        279,
+        258,
+        288,
+        132,
+        14,
+        5
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "大头、短前肢、粗尾和健壮后腿",
+      "palette": [
+        "#160E25",
+        "#842D16",
+        "#FF8215",
+        "#FFF6D1",
+        "#F4358B",
+        "#428CA4"
+      ],
+      "minDeltaE00": 33.2679666135163,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#160E25",
+          "b": "#842D16",
+          "deltaE00": 33.7919167221036
+        },
+        {
+          "a": "#160E25",
+          "b": "#FF8215",
+          "deltaE00": 64.3444407554708
+        },
+        {
+          "a": "#160E25",
+          "b": "#FFF6D1",
+          "deltaE00": 95.48745636337253
+        },
+        {
+          "a": "#160E25",
+          "b": "#F4358B",
+          "deltaE00": 46.702190815970425
+        },
+        {
+          "a": "#160E25",
+          "b": "#428CA4",
+          "deltaE00": 46.54970611180883
+        },
+        {
+          "a": "#842D16",
+          "b": "#FF8215",
+          "deltaE00": 38.597814846015346
+        },
+        {
+          "a": "#842D16",
+          "b": "#FFF6D1",
+          "deltaE00": 60.047848025306344
+        },
+        {
+          "a": "#842D16",
+          "b": "#F4358B",
+          "deltaE00": 33.857303659962874
+        },
+        {
+          "a": "#842D16",
+          "b": "#428CA4",
+          "deltaE00": 51.87524496578653
+        },
+        {
+          "a": "#FF8215",
+          "b": "#FFF6D1",
+          "deltaE00": 33.2679666135163
+        },
+        {
+          "a": "#FF8215",
+          "b": "#F4358B",
+          "deltaE00": 41.59935389888911
+        },
+        {
+          "a": "#FF8215",
+          "b": "#428CA4",
+          "deltaE00": 47.33266458497561
+        },
+        {
+          "a": "#FFF6D1",
+          "b": "#F4358B",
+          "deltaE00": 52.603118238192074
+        },
+        {
+          "a": "#FFF6D1",
+          "b": "#428CA4",
+          "deltaE00": 41.99558523875554
+        },
+        {
+          "a": "#F4358B",
+          "b": "#428CA4",
+          "deltaE00": 54.166001347630235
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v120/art",
+      "files": {
+        "originals/S05.png": "aa63df0a01f9a9072942fdd7200a21b7cdda6f62414888281328043948d9804b",
+        "S05-hd.png": "503711f09d45c6626e1724063b95ea7b5c283a5de7b87e3a544e0fa429c5492b",
+        "S05-large.png": "eaeb1ce099fe0f0d4a5b2ab352b667f2b41eb020a4691ebe2eea094804be776f",
+        "S05-shadow.png": "d793d2ee26aec8bef041b51a2a37b836837aad833ea216f0369b4dc5a317e6e1",
+        "S05.json": "c8cb1f69ad02fa87d4edf45eedb046002401c3b945ceadcfb037bb93d1204d80",
+        "S05.png": "56e1af2d3441593fdde051721cc6f1d3bd9955a9c22135fb0b6f24118dd44ab4"
+      }
+    },
+    {
+      "id": "N03",
+      "name": "甲龙",
+      "levelId": "expansion-prehistoric-006",
+      "animalId": "animal-prehistoric-006",
+      "pixelSha256": "065f0df5cec7eb72b441bb0cb6842c53c2cc2a9a9f735c47f0e51d37a1dc1d0e",
+      "matrixRowsSha256": "4d947f12ba063231cf5c9d6d639fb46dcf52423166eb5d9f80f0c887520a2b54",
+      "rgbaSha256": "04888f79a688fa72dd09678590a30f76d5c4675049d7fcd77d862730eca0dd33",
+      "order": 131,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 51,
+      "height": 25,
+      "valid": 758,
+      "perColor": [
+        151,
+        145,
+        82,
+        205,
+        20,
+        155
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "尾锤、层叠重甲、骨钉与低伏四肢",
+      "palette": [
+        "#1D1028",
+        "#80311C",
+        "#E57D21",
+        "#FFF1B5",
+        "#F53379",
+        "#6879A6"
+      ],
+      "minDeltaE00": 30.779038561645482,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#1D1028",
+          "b": "#80311C",
+          "deltaE00": 31.725157371813506
+        },
+        {
+          "a": "#1D1028",
+          "b": "#E57D21",
+          "deltaE00": 59.013094541734425
+        },
+        {
+          "a": "#1D1028",
+          "b": "#FFF1B5",
+          "deltaE00": 94.74184608856892
+        },
+        {
+          "a": "#1D1028",
+          "b": "#F53379",
+          "deltaE00": 45.219301631372076
+        },
+        {
+          "a": "#1D1028",
+          "b": "#6879A6",
+          "deltaE00": 36.08863891967396
+        },
+        {
+          "a": "#80311C",
+          "b": "#E57D21",
+          "deltaE00": 33.657245331667276
+        },
+        {
+          "a": "#80311C",
+          "b": "#FFF1B5",
+          "deltaE00": 59.666068335364535
+        },
+        {
+          "a": "#80311C",
+          "b": "#F53379",
+          "deltaE00": 30.779038561645482
+        },
+        {
+          "a": "#80311C",
+          "b": "#6879A6",
+          "deltaE00": 38.85691405295373
+        },
+        {
+          "a": "#E57D21",
+          "b": "#FFF1B5",
+          "deltaE00": 32.73387772242242
+        },
+        {
+          "a": "#E57D21",
+          "b": "#F53379",
+          "deltaE00": 37.139657334641576
+        },
+        {
+          "a": "#E57D21",
+          "b": "#6879A6",
+          "deltaE00": 43.69195232159215
+        },
+        {
+          "a": "#FFF1B5",
+          "b": "#F53379",
+          "deltaE00": 55.58987139883571
+        },
+        {
+          "a": "#FFF1B5",
+          "b": "#6879A6",
+          "deltaE00": 50.60241246023492
+        },
+        {
+          "a": "#F53379",
+          "b": "#6879A6",
+          "deltaE00": 35.79007568559555
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N03.json": "59720adbdbb1932e4e1d14b5cabc86d95b91de895a6d17c1c248cb7e2cfede21",
+        "N03.png": "065f0df5cec7eb72b441bb0cb6842c53c2cc2a9a9f735c47f0e51d37a1dc1d0e",
+        "N03-large.png": "562a3f2c65b4ffc609777ad425711bd65e25ea05143c827698f9100433c713e5"
+      }
+    },
+    {
+      "id": "N04",
+      "name": "棘龙",
+      "levelId": "expansion-prehistoric-007",
+      "animalId": "animal-prehistoric-007",
+      "pixelSha256": "4350f5f1eb4dcbc3b8aa935ed556fdd29f4b4b633cdb65d32fac0854af45568a",
+      "matrixRowsSha256": "84005cd0ae581e6540ba295da039c0cc7f3a581483985e0b4479bf54555708a0",
+      "rgbaSha256": "9efe5faa7ee4b06c5aab689638d6bbce91ea1ee6fc223278208fdee8ae23a618",
+      "order": 132,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 54,
+      "height": 29,
+      "valid": 775,
+      "perColor": [
+        169,
+        131,
+        231,
+        75,
+        130,
+        39
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "高背帆、细长吻、桨状长尾",
+      "palette": [
+        "#0C0521",
+        "#7351C6",
+        "#0EB49D",
+        "#FFF6FF",
+        "#EA3270",
+        "#FFB31A"
+      ],
+      "minDeltaE00": 30.848472191268154,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#0C0521",
+          "b": "#7351C6",
+          "deltaE00": 33.85259437641774
+        },
+        {
+          "a": "#0C0521",
+          "b": "#0EB49D",
+          "deltaE00": 60.552261898632615
+        },
+        {
+          "a": "#0C0521",
+          "b": "#FFF6FF",
+          "deltaE00": 95.50098519312016
+        },
+        {
+          "a": "#0C0521",
+          "b": "#EA3270",
+          "deltaE00": 47.17785964800229
+        },
+        {
+          "a": "#0C0521",
+          "b": "#FFB31A",
+          "deltaE00": 79.15378165919435
+        },
+        {
+          "a": "#7351C6",
+          "b": "#0EB49D",
+          "deltaE00": 47.32449912908745
+        },
+        {
+          "a": "#7351C6",
+          "b": "#FFF6FF",
+          "deltaE00": 48.2163332701382
+        },
+        {
+          "a": "#7351C6",
+          "b": "#EA3270",
+          "deltaE00": 30.848472191268154
+        },
+        {
+          "a": "#7351C6",
+          "b": "#FFB31A",
+          "deltaE00": 67.82948899027815
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#FFF6FF",
+          "deltaE00": 41.10233881126251
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#EA3270",
+          "deltaE00": 72.83434960590183
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#FFB31A",
+          "deltaE00": 44.277250925194814
+        },
+        {
+          "a": "#FFF6FF",
+          "b": "#EA3270",
+          "deltaE00": 41.50986575558087
+        },
+        {
+          "a": "#FFF6FF",
+          "b": "#FFB31A",
+          "deltaE00": 35.847732789317675
+        },
+        {
+          "a": "#EA3270",
+          "b": "#FFB31A",
+          "deltaE00": 52.63570941463785
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N04.json": "36077fafaa45202ee635692bd31a112afa16a5ffbb647a45ad4e2bba9a5aee18",
+        "N04.png": "4350f5f1eb4dcbc3b8aa935ed556fdd29f4b4b633cdb65d32fac0854af45568a",
+        "N04-large.png": "c29360ca99c0ccfb2a1c025eae1b0c19b0933f4ab2bc87de2b5b28a77daed383"
+      }
+    },
+    {
+      "id": "N05",
+      "name": "双脊龙",
+      "levelId": "expansion-prehistoric-008",
+      "animalId": "animal-prehistoric-008",
+      "pixelSha256": "3535019a7f216b813509331e339ed31c8b1cdac5b0a7877f22c0c1695a0119ba",
+      "matrixRowsSha256": "8ef4d3c03650006a83149f081c7c1e292445fa6c9a80e6b40e3a1cbcb6d81723",
+      "rgbaSha256": "6bd57a633fad520b583c85c6233e194f835de998085bdcb5d27d3ecbc04d9f68",
+      "order": 133,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 46,
+      "height": 31,
+      "valid": 663,
+      "perColor": [
+        184,
+        86,
+        235,
+        61,
+        57,
+        40
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "错开双冠、弯颈、抬起的利爪",
+      "palette": [
+        "#14122B",
+        "#24665E",
+        "#84CA21",
+        "#FFFFF3",
+        "#F03570",
+        "#FF8D16"
+      ],
+      "minDeltaE00": 30.509141276590512,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#14122B",
+          "b": "#24665E",
+          "deltaE00": 36.26166609458332
+        },
+        {
+          "a": "#14122B",
+          "b": "#84CA21",
+          "deltaE00": 74.95433652418565
+        },
+        {
+          "a": "#14122B",
+          "b": "#FFFFF3",
+          "deltaE00": 92.91067547439035
+        },
+        {
+          "a": "#14122B",
+          "b": "#F03570",
+          "deltaE00": 46.69722457105918
+        },
+        {
+          "a": "#14122B",
+          "b": "#FF8D16",
+          "deltaE00": 67.15221140782711
+        },
+        {
+          "a": "#24665E",
+          "b": "#84CA21",
+          "deltaE00": 42.76576574518284
+        },
+        {
+          "a": "#24665E",
+          "b": "#FFFFF3",
+          "deltaE00": 50.5489243978552
+        },
+        {
+          "a": "#24665E",
+          "b": "#F03570",
+          "deltaE00": 59.06914714946133
+        },
+        {
+          "a": "#24665E",
+          "b": "#FF8D16",
+          "deltaE00": 52.087508578351255
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FFFFF3",
+          "deltaE00": 30.509141276590512
+        },
+        {
+          "a": "#84CA21",
+          "b": "#F03570",
+          "deltaE00": 78.6665468739085
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FF8D16",
+          "deltaE00": 46.04241451431915
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#F03570",
+          "deltaE00": 46.961991690042964
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#FF8D16",
+          "deltaE00": 34.53144112480656
+        },
+        {
+          "a": "#F03570",
+          "b": "#FF8D16",
+          "deltaE00": 39.61624195363419
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N05.json": "6904f9a501791e2e99ec80547124f322fd93d3ce30e576f1d498de8f7636e086",
+        "N05.png": "3535019a7f216b813509331e339ed31c8b1cdac5b0a7877f22c0c1695a0119ba",
+        "N05-large.png": "7a6e6a202010d40e7ded871689d964b4632dec2128d763a352d8c10b156d6703"
+      }
+    },
+    {
+      "id": "N06",
+      "name": "无齿翼龙",
+      "levelId": "expansion-prehistoric-009",
+      "animalId": "animal-prehistoric-009",
+      "pixelSha256": "743041660ecccf99e05175d2706984dee324251dc3b63cf8b5a162d92e08a21c",
+      "matrixRowsSha256": "aee4f784cbe5ee38052fc9cecdfcb184f0f43c993d1e002e25fb99f57459c34c",
+      "rgbaSha256": "3ce39e14842ff8a40f2f58c99145397cac82b1300372ad2869cc861b20f0830c",
+      "order": 134,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 54,
+      "height": 31,
+      "valid": 827,
+      "perColor": [
+        205,
+        98,
+        233,
+        53,
+        177,
+        61
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "后掠长冠、无齿长喙、弯折翼指与膜翼",
+      "palette": [
+        "#160925",
+        "#7553B5",
+        "#E22A5B",
+        "#FAFFF4",
+        "#FEBCCB",
+        "#FF9C19"
+      ],
+      "minDeltaE00": 30.25218976391773,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#160925",
+          "b": "#7553B5",
+          "deltaE00": 31.37191168768425
+        },
+        {
+          "a": "#160925",
+          "b": "#E22A5B",
+          "deltaE00": 43.84798363728152
+        },
+        {
+          "a": "#160925",
+          "b": "#FAFFF4",
+          "deltaE00": 96.12698173776592
+        },
+        {
+          "a": "#160925",
+          "b": "#FEBCCB",
+          "deltaE00": 73.84274718446598
+        },
+        {
+          "a": "#160925",
+          "b": "#FF9C19",
+          "deltaE00": 72.03883024838444
+        },
+        {
+          "a": "#7553B5",
+          "b": "#E22A5B",
+          "deltaE00": 31.279241177041275
+        },
+        {
+          "a": "#7553B5",
+          "b": "#FAFFF4",
+          "deltaE00": 55.48539363343593
+        },
+        {
+          "a": "#7553B5",
+          "b": "#FEBCCB",
+          "deltaE00": 40.39974906744829
+        },
+        {
+          "a": "#7553B5",
+          "b": "#FF9C19",
+          "deltaE00": 60.29715323012576
+        },
+        {
+          "a": "#E22A5B",
+          "b": "#FAFFF4",
+          "deltaE00": 50.39305010453611
+        },
+        {
+          "a": "#E22A5B",
+          "b": "#FEBCCB",
+          "deltaE00": 30.25218976391773
+        },
+        {
+          "a": "#E22A5B",
+          "b": "#FF9C19",
+          "deltaE00": 42.792136495467176
+        },
+        {
+          "a": "#FAFFF4",
+          "b": "#FEBCCB",
+          "deltaE00": 30.40954162288885
+        },
+        {
+          "a": "#FAFFF4",
+          "b": "#FF9C19",
+          "deltaE00": 33.84972653449668
+        },
+        {
+          "a": "#FEBCCB",
+          "b": "#FF9C19",
+          "deltaE00": 35.14824557309986
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N06.json": "5200f6ad2b5665fb6f07e37110ca783544fb7b75d036dd4f9d5551e6a17f7564",
+        "N06.png": "743041660ecccf99e05175d2706984dee324251dc3b63cf8b5a162d92e08a21c",
+        "N06-large.png": "f509bc4ec53f9fbdf110fd4c84c2ca48ba066be07924d08c7aebfb97e3190bf3"
+      }
+    },
+    {
+      "id": "N07",
+      "name": "异特龙",
+      "levelId": "expansion-prehistoric-010",
+      "animalId": "animal-prehistoric-010",
+      "pixelSha256": "a06163d04fc4c688036a169402ab7d5dea94997b7aae8885cbf08a64b3de408e",
+      "matrixRowsSha256": "8b60716bca746622c4eea2192801339ce882ea0514c1265d013a70ba7e86740e",
+      "rgbaSha256": "34b9a78f1acac90395c5304b86c562a236b8e1e6de6c08c7a1a9cb67e3abdb35",
+      "order": 135,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 48,
+      "height": 30,
+      "valid": 659,
+      "perColor": [
+        193,
+        175,
+        166,
+        68,
+        36,
+        21
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "眼上双嵴、张开的大口、三指前爪",
+      "palette": [
+        "#1E1430",
+        "#943014",
+        "#FF7911",
+        "#FFF9DE",
+        "#F13C88",
+        "#597994"
+      ],
+      "minDeltaE00": 32.222929146294476,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#1E1430",
+          "b": "#943014",
+          "deltaE00": 36.2815919478333
+        },
+        {
+          "a": "#1E1430",
+          "b": "#FF7911",
+          "deltaE00": 61.97902104297489
+        },
+        {
+          "a": "#1E1430",
+          "b": "#FFF9DE",
+          "deltaE00": 91.11151379846127
+        },
+        {
+          "a": "#1E1430",
+          "b": "#F13C88",
+          "deltaE00": 44.58489875373953
+        },
+        {
+          "a": "#1E1430",
+          "b": "#597994",
+          "deltaE00": 36.00127412036474
+        },
+        {
+          "a": "#943014",
+          "b": "#FF7911",
+          "deltaE00": 32.844845910087436
+        },
+        {
+          "a": "#943014",
+          "b": "#FFF9DE",
+          "deltaE00": 57.25926379941952
+        },
+        {
+          "a": "#943014",
+          "b": "#F13C88",
+          "deltaE00": 32.222929146294476
+        },
+        {
+          "a": "#943014",
+          "b": "#597994",
+          "deltaE00": 40.99588831260567
+        },
+        {
+          "a": "#FF7911",
+          "b": "#FFF9DE",
+          "deltaE00": 35.65212754716327
+        },
+        {
+          "a": "#FF7911",
+          "b": "#F13C88",
+          "deltaE00": 38.54884988067258
+        },
+        {
+          "a": "#FF7911",
+          "b": "#597994",
+          "deltaE00": 45.0704910242654
+        },
+        {
+          "a": "#FFF9DE",
+          "b": "#F13C88",
+          "deltaE00": 49.68596225447127
+        },
+        {
+          "a": "#FFF9DE",
+          "b": "#597994",
+          "deltaE00": 43.99339124126578
+        },
+        {
+          "a": "#F13C88",
+          "b": "#597994",
+          "deltaE00": 41.26031998424489
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N07.json": "7425f85914e2aaf819cdf41f530ad575fa8c0e47da12d6a666414a8aba2d7d6b",
+        "N07.png": "a06163d04fc4c688036a169402ab7d5dea94997b7aae8885cbf08a64b3de408e",
+        "N07-large.png": "e9073f23a212e6b11debfd96898dd2d71cace8910d0d3099b51d3d194a898c4d"
+      }
+    },
+    {
+      "id": "N08",
+      "name": "梁龙",
+      "levelId": "expansion-prehistoric-011",
+      "animalId": "animal-prehistoric-011",
+      "pixelSha256": "6a603176acbd9eb17925d666271eea846bfb450b648b1cae45a13b0392ddda86",
+      "matrixRowsSha256": "0258437793356b2187b452ccebe1974ae43c8d51097c7c49a2ca4944fa739360",
+      "rgbaSha256": "0b6edf6f37e5f15ea8521d451a8ffc41b7d078501b6f3f59a0b17460f54c67dd",
+      "order": 136,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 60,
+      "height": 28,
+      "valid": 676,
+      "perColor": [
+        170,
+        77,
+        258,
+        109,
+        34,
+        28
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "水平颈、小头与鞭状尾",
+      "palette": [
+        "#06081D",
+        "#3863A5",
+        "#54C2FE",
+        "#FFFFE0",
+        "#F64267",
+        "#FF9913"
+      ],
+      "minDeltaE00": 31.472122881569497,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#06081D",
+          "b": "#3863A5",
+          "deltaE00": 31.472122881569497
+        },
+        {
+          "a": "#06081D",
+          "b": "#54C2FE",
+          "deltaE00": 66.15615269697366
+        },
+        {
+          "a": "#06081D",
+          "b": "#FFFFE0",
+          "deltaE00": 99.1739438688825
+        },
+        {
+          "a": "#06081D",
+          "b": "#F64267",
+          "deltaE00": 51.67271300972282
+        },
+        {
+          "a": "#06081D",
+          "b": "#FF9913",
+          "deltaE00": 70.27851294453596
+        },
+        {
+          "a": "#3863A5",
+          "b": "#54C2FE",
+          "deltaE00": 32.300452641781625
+        },
+        {
+          "a": "#3863A5",
+          "b": "#FFFFE0",
+          "deltaE00": 57.77029704387254
+        },
+        {
+          "a": "#3863A5",
+          "b": "#F64267",
+          "deltaE00": 43.20162506653308
+        },
+        {
+          "a": "#3863A5",
+          "b": "#FF9913",
+          "deltaE00": 56.823215435094674
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#FFFFE0",
+          "deltaE00": 38.993310147519495
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#F64267",
+          "deltaE00": 58.964919446783675
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#FF9913",
+          "deltaE00": 51.20478379286494
+        },
+        {
+          "a": "#FFFFE0",
+          "b": "#F64267",
+          "deltaE00": 49.86207513739498
+        },
+        {
+          "a": "#FFFFE0",
+          "b": "#FF9913",
+          "deltaE00": 32.14020958146801
+        },
+        {
+          "a": "#F64267",
+          "b": "#FF9913",
+          "deltaE00": 38.904011853399446
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N08.json": "fb3e2c63bf909571632611d37a1ffc5ddae884692737a3a0a2ed1511f1f1dbd4",
+        "N08.png": "6a603176acbd9eb17925d666271eea846bfb450b648b1cae45a13b0392ddda86",
+        "N08-large.png": "632aa95d24eefc5a608b08db870c8d4c7ad9f6975e030e1d66b7d0dd9cb7ad33"
+      }
+    },
+    {
+      "id": "N09",
+      "name": "食肉牛龙",
+      "levelId": "expansion-prehistoric-012",
+      "animalId": "animal-prehistoric-012",
+      "pixelSha256": "62b8ddfb66299995db4b6ab2a5d54d3c50f9c010f97661a33a650a6d335f37e0",
+      "matrixRowsSha256": "e784bef7ce21f027b344237fa7b8c83153f2eeba3c9b0509bd3a1d61ec9bb945",
+      "rgbaSha256": "e1b1dbbc4d966fe09e8228884a5045f5fa7372904dcdafed05e92adf73849b71",
+      "order": 137,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 46,
+      "height": 30,
+      "valid": 650,
+      "perColor": [
+        175,
+        163,
+        169,
+        67,
+        43,
+        33
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "双牛角、短鼻、超短手和强壮后肢",
+      "palette": [
+        "#260E1B",
+        "#A53416",
+        "#FF8614",
+        "#FFEEEB",
+        "#FADB2F",
+        "#B85697"
+      ],
+      "minDeltaE00": 30.253216126693587,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#260E1B",
+          "b": "#A53416",
+          "deltaE00": 33.578270615554146
+        },
+        {
+          "a": "#260E1B",
+          "b": "#FF8614",
+          "deltaE00": 61.74395073486365
+        },
+        {
+          "a": "#260E1B",
+          "b": "#FFEEEB",
+          "deltaE00": 88.15665708350947
+        },
+        {
+          "a": "#260E1B",
+          "b": "#FADB2F",
+          "deltaE00": 89.54977132594475
+        },
+        {
+          "a": "#260E1B",
+          "b": "#B85697",
+          "deltaE00": 36.332241164276596
+        },
+        {
+          "a": "#A53416",
+          "b": "#FF8614",
+          "deltaE00": 31.693063118357763
+        },
+        {
+          "a": "#A53416",
+          "b": "#FFEEEB",
+          "deltaE00": 50.498618434039834
+        },
+        {
+          "a": "#A53416",
+          "b": "#FADB2F",
+          "deltaE00": 55.45930340046434
+        },
+        {
+          "a": "#A53416",
+          "b": "#B85697",
+          "deltaE00": 32.48079394711736
+        },
+        {
+          "a": "#FF8614",
+          "b": "#FFEEEB",
+          "deltaE00": 32.16538623597329
+        },
+        {
+          "a": "#FF8614",
+          "b": "#FADB2F",
+          "deltaE00": 30.300056929990507
+        },
+        {
+          "a": "#FF8614",
+          "b": "#B85697",
+          "deltaE00": 46.285934485557625
+        },
+        {
+          "a": "#FFEEEB",
+          "b": "#FADB2F",
+          "deltaE00": 30.253216126693587
+        },
+        {
+          "a": "#FFEEEB",
+          "b": "#B85697",
+          "deltaE00": 40.194777434944164
+        },
+        {
+          "a": "#FADB2F",
+          "b": "#B85697",
+          "deltaE00": 68.6850507820149
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N09.json": "3199114ea2eb440f5a121bd08b9d3fab5e9e8ff7243fdf47cc2f81e9934ec4f2",
+        "N09.png": "62b8ddfb66299995db4b6ab2a5d54d3c50f9c010f97661a33a650a6d335f37e0",
+        "N09-large.png": "8b42948b952106ced4c2f2df6382af6834d59852d558c30d7e7b259e00adee9e"
+      }
+    },
+    {
+      "id": "N10",
+      "name": "偷蛋龙",
+      "levelId": "expansion-prehistoric-013",
+      "animalId": "animal-prehistoric-013",
+      "pixelSha256": "de4fc7912cf5cf99934d04c3eb414cb86440d7107ae97bda6892f84d6a237086",
+      "matrixRowsSha256": "e604a16dbdda7c4be3957d8a8fc409099629b1885875683b48f7db366e90858d",
+      "rgbaSha256": "44704e4768984c0b2c545401b3777b46b452b7d6f753517896d24eb256073459",
+      "order": 138,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 41,
+      "height": 31,
+      "valid": 712,
+      "perColor": [
+        139,
+        57,
+        204,
+        112,
+        87,
+        113
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "高冠、弯喙、长羽尾，环抱斑点蛋",
+      "palette": [
+        "#160E22",
+        "#9E3E1A",
+        "#139060",
+        "#FFF3FF",
+        "#FFB301",
+        "#3C7AE3"
+      ],
+      "minDeltaE00": 37.634822556934786,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#160E22",
+          "b": "#9E3E1A",
+          "deltaE00": 38.489911751063566
+        },
+        {
+          "a": "#160E22",
+          "b": "#139060",
+          "deltaE00": 49.32501602668313
+        },
+        {
+          "a": "#160E22",
+          "b": "#FFF3FF",
+          "deltaE00": 91.35725356546757
+        },
+        {
+          "a": "#160E22",
+          "b": "#FFB301",
+          "deltaE00": 77.54762191356167
+        },
+        {
+          "a": "#160E22",
+          "b": "#3C7AE3",
+          "deltaE00": 42.48951281830634
+        },
+        {
+          "a": "#9E3E1A",
+          "b": "#139060",
+          "deltaE00": 55.08515668439113
+        },
+        {
+          "a": "#9E3E1A",
+          "b": "#FFF3FF",
+          "deltaE00": 52.707376840084436
+        },
+        {
+          "a": "#9E3E1A",
+          "b": "#FFB301",
+          "deltaE00": 42.124891241064525
+        },
+        {
+          "a": "#9E3E1A",
+          "b": "#3C7AE3",
+          "deltaE00": 46.771387860145275
+        },
+        {
+          "a": "#139060",
+          "b": "#FFF3FF",
+          "deltaE00": 46.235722486734616
+        },
+        {
+          "a": "#139060",
+          "b": "#FFB301",
+          "deltaE00": 45.59460389792523
+        },
+        {
+          "a": "#139060",
+          "b": "#3C7AE3",
+          "deltaE00": 43.86506090696642
+        },
+        {
+          "a": "#FFF3FF",
+          "b": "#FFB301",
+          "deltaE00": 37.634822556934786
+        },
+        {
+          "a": "#FFF3FF",
+          "b": "#3C7AE3",
+          "deltaE00": 41.956497943547966
+        },
+        {
+          "a": "#FFB301",
+          "b": "#3C7AE3",
+          "deltaE00": 61.772910008300215
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N10.json": "989586faf5116a2fc02f40ca5545f07eb3c56ae36459e3a9087e0fe82514d341",
+        "N10.png": "de4fc7912cf5cf99934d04c3eb414cb86440d7107ae97bda6892f84d6a237086",
+        "N10-large.png": "725073a5f8d29e66cd1ce04841ee0de5af909e0bb316b492fb49508fb2946206"
+      }
+    },
+    {
+      "id": "N11",
+      "name": "厚头龙",
+      "levelId": "expansion-prehistoric-014",
+      "animalId": "animal-prehistoric-014",
+      "pixelSha256": "d05b11e4b3e3c28a34d444ec89d00cea7873901dddf50cbeb623efb633212d77",
+      "matrixRowsSha256": "db09659ae148c67ab199803d425bb53fea1f1c250979defe4d736300299bde33",
+      "rgbaSha256": "0458a73f72ed3dad3ed50dbb9869520cf52c4a530c95f7ace81920c696a55e8c",
+      "order": 139,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 47,
+      "height": 27,
+      "valid": 751,
+      "perColor": [
+        179,
+        188,
+        203,
+        100,
+        35,
+        46
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "侧身低头前冲，蓝绿背纹与浅色圆顶",
+      "palette": [
+        "#060B20",
+        "#3A60B4",
+        "#12B9AD",
+        "#FFFDDF",
+        "#FC4873",
+        "#AAC2FF"
+      ],
+      "minDeltaE00": 30.242649186327927,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#060B20",
+          "b": "#3A60B4",
+          "deltaE00": 31.19998088071471
+        },
+        {
+          "a": "#060B20",
+          "b": "#12B9AD",
+          "deltaE00": 60.07995077751959
+        },
+        {
+          "a": "#060B20",
+          "b": "#FFFDDF",
+          "deltaE00": 98.02241241467807
+        },
+        {
+          "a": "#060B20",
+          "b": "#FC4873",
+          "deltaE00": 53.2760024037683
+        },
+        {
+          "a": "#060B20",
+          "b": "#AAC2FF",
+          "deltaE00": 67.96462233496638
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#12B9AD",
+          "deltaE00": 41.4765822043628
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#FFFDDF",
+          "deltaE00": 59.07219028416319
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#FC4873",
+          "deltaE00": 41.9913714187085
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#AAC2FF",
+          "deltaE00": 32.23276001013369
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#FFFDDF",
+          "deltaE00": 31.569170018088602
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#FC4873",
+          "deltaE00": 68.26696435177276
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#AAC2FF",
+          "deltaE00": 30.242649186327927
+        },
+        {
+          "a": "#FFFDDF",
+          "b": "#FC4873",
+          "deltaE00": 48.33157222070087
+        },
+        {
+          "a": "#FFFDDF",
+          "b": "#AAC2FF",
+          "deltaE00": 36.74704140663092
+        },
+        {
+          "a": "#FC4873",
+          "b": "#AAC2FF",
+          "deltaE00": 41.37277345772246
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N11.json": "8ef774a09df210a194f14ad07c7bb39f4fb5479aa5bd13ee26f09303d8740a1b",
+        "N11.png": "d05b11e4b3e3c28a34d444ec89d00cea7873901dddf50cbeb623efb633212d77",
+        "N11-large.png": "692ce803d72a3f2fd6267dd007917755a4a287da6fb6df22be734baaddb55869"
+      }
+    },
+    {
+      "id": "N12",
+      "name": "副栉龙",
+      "levelId": "expansion-prehistoric-015",
+      "animalId": "animal-prehistoric-015",
+      "pixelSha256": "4170c85c9dd2894001d3b3da1635a2d06b4472c416acb8f4f5cd4be1cfd61e1e",
+      "matrixRowsSha256": "441e23deef31f0c72ca82d7bf486d41c772a8b5c779b52dd646349815419d5ff",
+      "rgbaSha256": "a775641ece525634fce9beadfc07107febcca021f51504ad85ee9550178731d2",
+      "order": 140,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 54,
+      "height": 32,
+      "valid": 792,
+      "perColor": [
+        210,
+        115,
+        292,
+        63,
+        62,
+        50
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "管状后冠、扁吻与斑纹",
+      "palette": [
+        "#0C0521",
+        "#7351C6",
+        "#0EB49D",
+        "#FFF6FF",
+        "#EA3270",
+        "#FFB31A"
+      ],
+      "minDeltaE00": 30.848472191268154,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#0C0521",
+          "b": "#7351C6",
+          "deltaE00": 33.85259437641774
+        },
+        {
+          "a": "#0C0521",
+          "b": "#0EB49D",
+          "deltaE00": 60.552261898632615
+        },
+        {
+          "a": "#0C0521",
+          "b": "#FFF6FF",
+          "deltaE00": 95.50098519312016
+        },
+        {
+          "a": "#0C0521",
+          "b": "#EA3270",
+          "deltaE00": 47.17785964800229
+        },
+        {
+          "a": "#0C0521",
+          "b": "#FFB31A",
+          "deltaE00": 79.15378165919435
+        },
+        {
+          "a": "#7351C6",
+          "b": "#0EB49D",
+          "deltaE00": 47.32449912908745
+        },
+        {
+          "a": "#7351C6",
+          "b": "#FFF6FF",
+          "deltaE00": 48.2163332701382
+        },
+        {
+          "a": "#7351C6",
+          "b": "#EA3270",
+          "deltaE00": 30.848472191268154
+        },
+        {
+          "a": "#7351C6",
+          "b": "#FFB31A",
+          "deltaE00": 67.82948899027815
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#FFF6FF",
+          "deltaE00": 41.10233881126251
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#EA3270",
+          "deltaE00": 72.83434960590183
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#FFB31A",
+          "deltaE00": 44.277250925194814
+        },
+        {
+          "a": "#FFF6FF",
+          "b": "#EA3270",
+          "deltaE00": 41.50986575558087
+        },
+        {
+          "a": "#FFF6FF",
+          "b": "#FFB31A",
+          "deltaE00": 35.847732789317675
+        },
+        {
+          "a": "#EA3270",
+          "b": "#FFB31A",
+          "deltaE00": 52.63570941463785
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N12.json": "47befd604b8a8afd228b649fd096fd3bbf31b79e14e2db408adf03c80ed0785a",
+        "N12.png": "4170c85c9dd2894001d3b3da1635a2d06b4472c416acb8f4f5cd4be1cfd61e1e",
+        "N12-large.png": "6649ea4803530f11aa572089f29ac350b70477ddb9b81e8c2e928a89715b6bf3"
+      }
+    },
+    {
+      "id": "N13",
+      "name": "禽龙",
+      "levelId": "expansion-prehistoric-016",
+      "animalId": "animal-prehistoric-016",
+      "pixelSha256": "f247666ab1598d8ef3635dfa1d783f13b4b597da8d6f1eb7de6a9eff47f64344",
+      "matrixRowsSha256": "3f246d2ea98e140324f80320a9e5bd6dadd760c9ee56fd21723182ab5e0b7760",
+      "rgbaSha256": "b788a2bddf31b667941b26bb642d24ab39ba5955548c0522c394499771a0e765",
+      "order": 141,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 44,
+      "height": 32,
+      "valid": 665,
+      "perColor": [
+        155,
+        24,
+        266,
+        80,
+        62,
+        78
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "前趾拇指刺、高背、长尾",
+      "palette": [
+        "#181328",
+        "#4E6C8B",
+        "#F6B569",
+        "#FFF3FD",
+        "#D93D66",
+        "#824914"
+      ],
+      "minDeltaE00": 30.302620144744193,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#181328",
+          "b": "#4E6C8B",
+          "deltaE00": 31.20788662076472
+        },
+        {
+          "a": "#181328",
+          "b": "#F6B569",
+          "deltaE00": 73.75217240724555
+        },
+        {
+          "a": "#181328",
+          "b": "#FFF3FD",
+          "deltaE00": 88.70715312291047
+        },
+        {
+          "a": "#181328",
+          "b": "#D93D66",
+          "deltaE00": 42.24578919004458
+        },
+        {
+          "a": "#181328",
+          "b": "#824914",
+          "deltaE00": 37.99495047856216
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#F6B569",
+          "deltaE00": 47.8106333177596
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#FFF3FD",
+          "deltaE00": 43.790635242699416
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#D93D66",
+          "deltaE00": 39.57015836947217
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#824914",
+          "deltaE00": 36.935866823937175
+        },
+        {
+          "a": "#F6B569",
+          "b": "#FFF3FD",
+          "deltaE00": 30.302620144744193
+        },
+        {
+          "a": "#F6B569",
+          "b": "#D93D66",
+          "deltaE00": 42.39872191466168
+        },
+        {
+          "a": "#F6B569",
+          "b": "#824914",
+          "deltaE00": 37.89299863422167
+        },
+        {
+          "a": "#FFF3FD",
+          "b": "#D93D66",
+          "deltaE00": 41.68959352079251
+        },
+        {
+          "a": "#FFF3FD",
+          "b": "#824914",
+          "deltaE00": 54.2434457439813
+        },
+        {
+          "a": "#D93D66",
+          "b": "#824914",
+          "deltaE00": 32.177728816019666
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N13.json": "36f6b733e344efd3c185921b39de34dc4258634878a72f4c0ba9f08b43a5d424",
+        "N13.png": "f247666ab1598d8ef3635dfa1d783f13b4b597da8d6f1eb7de6a9eff47f64344",
+        "N13-large.png": "35cc39afc8a8cd555dd0ca97959a02be2425ac6ccee52d3a4f23892d2079281c"
+      }
+    },
+    {
+      "id": "N14",
+      "name": "冥河龙",
+      "levelId": "expansion-prehistoric-017",
+      "animalId": "animal-prehistoric-017",
+      "pixelSha256": "ee7d19276a242250addf590deec28fa684dabf5da89320c628fadc2cae8a7dab",
+      "matrixRowsSha256": "1c641cfb738be1f5b3a050686f63ef0c1c4d20887ae99f92cfbe58fd7bfc5da0",
+      "rgbaSha256": "879fbb66f7d934caad60865e9387f1b9b262e92728a0f9180859c690f9a8bcc7",
+      "order": 142,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 46,
+      "height": 30,
+      "valid": 627,
+      "perColor": [
+        188,
+        129,
+        186,
+        53,
+        20,
+        51
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "低额、向后延伸的冠刺与星状颊角",
+      "palette": [
+        "#160925",
+        "#7553B5",
+        "#E22A5B",
+        "#FAFFF4",
+        "#FEBCCB",
+        "#FF9C19"
+      ],
+      "minDeltaE00": 30.25218976391773,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#160925",
+          "b": "#7553B5",
+          "deltaE00": 31.37191168768425
+        },
+        {
+          "a": "#160925",
+          "b": "#E22A5B",
+          "deltaE00": 43.84798363728152
+        },
+        {
+          "a": "#160925",
+          "b": "#FAFFF4",
+          "deltaE00": 96.12698173776592
+        },
+        {
+          "a": "#160925",
+          "b": "#FEBCCB",
+          "deltaE00": 73.84274718446598
+        },
+        {
+          "a": "#160925",
+          "b": "#FF9C19",
+          "deltaE00": 72.03883024838444
+        },
+        {
+          "a": "#7553B5",
+          "b": "#E22A5B",
+          "deltaE00": 31.279241177041275
+        },
+        {
+          "a": "#7553B5",
+          "b": "#FAFFF4",
+          "deltaE00": 55.48539363343593
+        },
+        {
+          "a": "#7553B5",
+          "b": "#FEBCCB",
+          "deltaE00": 40.39974906744829
+        },
+        {
+          "a": "#7553B5",
+          "b": "#FF9C19",
+          "deltaE00": 60.29715323012576
+        },
+        {
+          "a": "#E22A5B",
+          "b": "#FAFFF4",
+          "deltaE00": 50.39305010453611
+        },
+        {
+          "a": "#E22A5B",
+          "b": "#FEBCCB",
+          "deltaE00": 30.25218976391773
+        },
+        {
+          "a": "#E22A5B",
+          "b": "#FF9C19",
+          "deltaE00": 42.792136495467176
+        },
+        {
+          "a": "#FAFFF4",
+          "b": "#FEBCCB",
+          "deltaE00": 30.40954162288885
+        },
+        {
+          "a": "#FAFFF4",
+          "b": "#FF9C19",
+          "deltaE00": 33.84972653449668
+        },
+        {
+          "a": "#FEBCCB",
+          "b": "#FF9C19",
+          "deltaE00": 35.14824557309986
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N14.json": "ec681218df2751abded254027dd88f67e17ad97da561d107871a32ea72f108aa",
+        "N14.png": "ee7d19276a242250addf590deec28fa684dabf5da89320c628fadc2cae8a7dab",
+        "N14-large.png": "0c19f479add8bd099de3e73a996fce263e4d3224d686cef7c82ae18336990a33"
+      }
+    },
+    {
+      "id": "N15",
+      "name": "肿头龙",
+      "levelId": "expansion-prehistoric-018",
+      "animalId": "animal-prehistoric-018",
+      "pixelSha256": "3fa0f77cd6ecc648ca4a697b0836c7a53e07bd5a254af07fb86fc212c9d2b9d2",
+      "matrixRowsSha256": "7b141e1a099cb23a3ae5e249b232ae369a1177d572cc9c18ed6b8449b0953801",
+      "rgbaSha256": "d91b47bb60d09491b2b3d96a7c10419c1e70ecb71634628a5268ed980dd5bc58",
+      "order": 143,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 41,
+      "height": 30,
+      "valid": 725,
+      "perColor": [
+        174,
+        122,
+        194,
+        109,
+        94,
+        32
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "正面回望、琥珀高拱颅顶与圆形颊饰",
+      "palette": [
+        "#1D1231",
+        "#B02C16",
+        "#FF8811",
+        "#FFF7F8",
+        "#FAE049",
+        "#FA3999"
+      ],
+      "minDeltaE00": 30.265466594237893,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#1D1231",
+          "b": "#B02C16",
+          "deltaE00": 40.04552273227622
+        },
+        {
+          "a": "#1D1231",
+          "b": "#FF8811",
+          "deltaE00": 66.29772050011589
+        },
+        {
+          "a": "#1D1231",
+          "b": "#FFF7F8",
+          "deltaE00": 88.64961867934225
+        },
+        {
+          "a": "#1D1231",
+          "b": "#FAE049",
+          "deltaE00": 94.610851639234
+        },
+        {
+          "a": "#1D1231",
+          "b": "#FA3999",
+          "deltaE00": 46.1958028655442
+        },
+        {
+          "a": "#B02C16",
+          "b": "#FF8811",
+          "deltaE00": 32.195496237678775
+        },
+        {
+          "a": "#B02C16",
+          "b": "#FFF7F8",
+          "deltaE00": 52.369561461995445
+        },
+        {
+          "a": "#B02C16",
+          "b": "#FAE049",
+          "deltaE00": 57.25061461786117
+        },
+        {
+          "a": "#B02C16",
+          "b": "#FA3999",
+          "deltaE00": 32.33993289820984
+        },
+        {
+          "a": "#FF8811",
+          "b": "#FFF7F8",
+          "deltaE00": 34.75155275317181
+        },
+        {
+          "a": "#FF8811",
+          "b": "#FAE049",
+          "deltaE00": 30.440511272341084
+        },
+        {
+          "a": "#FF8811",
+          "b": "#FA3999",
+          "deltaE00": 45.11301184970093
+        },
+        {
+          "a": "#FFF7F8",
+          "b": "#FAE049",
+          "deltaE00": 30.265466594237893
+        },
+        {
+          "a": "#FFF7F8",
+          "b": "#FA3999",
+          "deltaE00": 39.088936510319826
+        },
+        {
+          "a": "#FAE049",
+          "b": "#FA3999",
+          "deltaE00": 69.67947198622961
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N15.json": "00f4c94dcf7c506256aeebba92e8a8018882ef7d26084072359ad52045813332",
+        "N15.png": "3fa0f77cd6ecc648ca4a697b0836c7a53e07bd5a254af07fb86fc212c9d2b9d2",
+        "N15-large.png": "12b8c76500e50adf6cf7643aec201d0542f18bb02c5b5f7339b3a88253c8c65d"
+      }
+    },
+    {
+      "id": "N16",
+      "name": "沧龙",
+      "levelId": "expansion-prehistoric-019",
+      "animalId": "animal-prehistoric-019",
+      "pixelSha256": "f02bd06674c9aadbf41da1031f7d1a53aa6f8a3d8c43fc5d65e3c638b5b3f0dc",
+      "matrixRowsSha256": "4ec5065b133f7b912b1576eebebe1641099538825a28281e9d752bff13b0fdfe",
+      "rgbaSha256": "9202f88b661ade8f3a5f36dee63fedc96f2782922e643b4d242065832d9a130b",
+      "order": 144,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 57,
+      "height": 28,
+      "valid": 804,
+      "perColor": [
+        227,
+        176,
+        178,
+        179,
+        24,
+        20
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "张口上冲、粗颈、成对鳍肢、下弯尾叶",
+      "palette": [
+        "#060B20",
+        "#3A60B4",
+        "#12B9AD",
+        "#FFFDDF",
+        "#FC4873",
+        "#AAC2FF"
+      ],
+      "minDeltaE00": 30.242649186327927,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#060B20",
+          "b": "#3A60B4",
+          "deltaE00": 31.19998088071471
+        },
+        {
+          "a": "#060B20",
+          "b": "#12B9AD",
+          "deltaE00": 60.07995077751959
+        },
+        {
+          "a": "#060B20",
+          "b": "#FFFDDF",
+          "deltaE00": 98.02241241467807
+        },
+        {
+          "a": "#060B20",
+          "b": "#FC4873",
+          "deltaE00": 53.2760024037683
+        },
+        {
+          "a": "#060B20",
+          "b": "#AAC2FF",
+          "deltaE00": 67.96462233496638
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#12B9AD",
+          "deltaE00": 41.4765822043628
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#FFFDDF",
+          "deltaE00": 59.07219028416319
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#FC4873",
+          "deltaE00": 41.9913714187085
+        },
+        {
+          "a": "#3A60B4",
+          "b": "#AAC2FF",
+          "deltaE00": 32.23276001013369
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#FFFDDF",
+          "deltaE00": 31.569170018088602
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#FC4873",
+          "deltaE00": 68.26696435177276
+        },
+        {
+          "a": "#12B9AD",
+          "b": "#AAC2FF",
+          "deltaE00": 30.242649186327927
+        },
+        {
+          "a": "#FFFDDF",
+          "b": "#FC4873",
+          "deltaE00": 48.33157222070087
+        },
+        {
+          "a": "#FFFDDF",
+          "b": "#AAC2FF",
+          "deltaE00": 36.74704140663092
+        },
+        {
+          "a": "#FC4873",
+          "b": "#AAC2FF",
+          "deltaE00": 41.37277345772246
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N16.json": "e3aacb9f97f1a41a74c4f1e27ae3866fe6fe4dc4da52ecbc36ec9a310a9a4de7",
+        "N16.png": "f02bd06674c9aadbf41da1031f7d1a53aa6f8a3d8c43fc5d65e3c638b5b3f0dc",
+        "N16-large.png": "a341509703bd9f6f25ccdc5ba3b494a925f0b8f1ef2ae5097dd5960a10bb3caa"
+      }
+    },
+    {
+      "id": "N17",
+      "name": "蛇颈龙",
+      "levelId": "expansion-prehistoric-020",
+      "animalId": "animal-prehistoric-020",
+      "pixelSha256": "027d8b538c12a0d9a0adabd91893642bd2a30ed205ee6103d7b7632feab4b542",
+      "matrixRowsSha256": "46c96465579a32f65b66c88912004311c9f4399539684779a95aa5358d3d8d2d",
+      "rgbaSha256": "4c3a91440040027a743dad61706100a7294eebae61b6f70c492ecacd2f4784c0",
+      "order": 145,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 45,
+      "height": 35,
+      "valid": 623,
+      "perColor": [
+        162,
+        103,
+        217,
+        102,
+        10,
+        29
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "S 形颈与四只桨鳍",
+      "palette": [
+        "#0C0521",
+        "#7351C6",
+        "#0EB49D",
+        "#FFF6FF",
+        "#EA3270",
+        "#FFB31A"
+      ],
+      "minDeltaE00": 30.848472191268154,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#0C0521",
+          "b": "#7351C6",
+          "deltaE00": 33.85259437641774
+        },
+        {
+          "a": "#0C0521",
+          "b": "#0EB49D",
+          "deltaE00": 60.552261898632615
+        },
+        {
+          "a": "#0C0521",
+          "b": "#FFF6FF",
+          "deltaE00": 95.50098519312016
+        },
+        {
+          "a": "#0C0521",
+          "b": "#EA3270",
+          "deltaE00": 47.17785964800229
+        },
+        {
+          "a": "#0C0521",
+          "b": "#FFB31A",
+          "deltaE00": 79.15378165919435
+        },
+        {
+          "a": "#7351C6",
+          "b": "#0EB49D",
+          "deltaE00": 47.32449912908745
+        },
+        {
+          "a": "#7351C6",
+          "b": "#FFF6FF",
+          "deltaE00": 48.2163332701382
+        },
+        {
+          "a": "#7351C6",
+          "b": "#EA3270",
+          "deltaE00": 30.848472191268154
+        },
+        {
+          "a": "#7351C6",
+          "b": "#FFB31A",
+          "deltaE00": 67.82948899027815
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#FFF6FF",
+          "deltaE00": 41.10233881126251
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#EA3270",
+          "deltaE00": 72.83434960590183
+        },
+        {
+          "a": "#0EB49D",
+          "b": "#FFB31A",
+          "deltaE00": 44.277250925194814
+        },
+        {
+          "a": "#FFF6FF",
+          "b": "#EA3270",
+          "deltaE00": 41.50986575558087
+        },
+        {
+          "a": "#FFF6FF",
+          "b": "#FFB31A",
+          "deltaE00": 35.847732789317675
+        },
+        {
+          "a": "#EA3270",
+          "b": "#FFB31A",
+          "deltaE00": 52.63570941463785
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N17.json": "750971f704af2d29d0845ac69fb87824714001d77e82d491d6af8835f2bfa40f",
+        "N17.png": "027d8b538c12a0d9a0adabd91893642bd2a30ed205ee6103d7b7632feab4b542",
+        "N17-large.png": "dbb914663817bdf71d39d7a7e94d6a3f0d84c87bb2c3ce7caf267d30347dcfaa"
+      }
+    },
+    {
+      "id": "N18",
+      "name": "鱼龙",
+      "levelId": "expansion-prehistoric-021",
+      "animalId": "animal-prehistoric-021",
+      "pixelSha256": "3de384163de7d25eda876d03a0256efd6eceb16e39c1975fc2f9a9433d0e6a6a",
+      "matrixRowsSha256": "5709a05a506c991cf8894c617c3396db19f357330acef14453f2ec206f56475e",
+      "rgbaSha256": "e8d47a14378b154aaa29c4f3caa2d056fa52778653257c5b16958362e148288e",
+      "order": 146,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 57,
+      "height": 27,
+      "valid": 716,
+      "perColor": [
+        191,
+        188,
+        210,
+        101,
+        5,
+        21
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "剑状尖吻、大眼、背鳍与月牙尾",
+      "palette": [
+        "#06081D",
+        "#3863A5",
+        "#54C2FE",
+        "#FFFFE0",
+        "#F64267",
+        "#FF9913"
+      ],
+      "minDeltaE00": 31.472122881569497,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#06081D",
+          "b": "#3863A5",
+          "deltaE00": 31.472122881569497
+        },
+        {
+          "a": "#06081D",
+          "b": "#54C2FE",
+          "deltaE00": 66.15615269697366
+        },
+        {
+          "a": "#06081D",
+          "b": "#FFFFE0",
+          "deltaE00": 99.1739438688825
+        },
+        {
+          "a": "#06081D",
+          "b": "#F64267",
+          "deltaE00": 51.67271300972282
+        },
+        {
+          "a": "#06081D",
+          "b": "#FF9913",
+          "deltaE00": 70.27851294453596
+        },
+        {
+          "a": "#3863A5",
+          "b": "#54C2FE",
+          "deltaE00": 32.300452641781625
+        },
+        {
+          "a": "#3863A5",
+          "b": "#FFFFE0",
+          "deltaE00": 57.77029704387254
+        },
+        {
+          "a": "#3863A5",
+          "b": "#F64267",
+          "deltaE00": 43.20162506653308
+        },
+        {
+          "a": "#3863A5",
+          "b": "#FF9913",
+          "deltaE00": 56.823215435094674
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#FFFFE0",
+          "deltaE00": 38.993310147519495
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#F64267",
+          "deltaE00": 58.964919446783675
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#FF9913",
+          "deltaE00": 51.20478379286494
+        },
+        {
+          "a": "#FFFFE0",
+          "b": "#F64267",
+          "deltaE00": 49.86207513739498
+        },
+        {
+          "a": "#FFFFE0",
+          "b": "#FF9913",
+          "deltaE00": 32.14020958146801
+        },
+        {
+          "a": "#F64267",
+          "b": "#FF9913",
+          "deltaE00": 38.904011853399446
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N18.json": "0a6cdd77ad01d907a8f5ce6270882e4ce588fa6cdebac92c25b87c275b7ca726",
+        "N18.png": "3de384163de7d25eda876d03a0256efd6eceb16e39c1975fc2f9a9433d0e6a6a",
+        "N18-large.png": "8b64406bcece2dbebfc58a98e40242bddbae77c88774c5ab95c4599184f580b6"
+      }
+    },
+    {
+      "id": "N19",
+      "name": "帝鳄",
+      "levelId": "expansion-prehistoric-022",
+      "animalId": "animal-prehistoric-022",
+      "pixelSha256": "0415f4bb9b3bff8be41f357eec3dea14c863a5983de035f4f7d48333c77f85f4",
+      "matrixRowsSha256": "826b3ac7da116d38aac7dceb5f0dfb56514f90b31afd78c52c9bf2bf6d8f1423",
+      "rgbaSha256": "38011478898ae766089abce1235dcc7991cd0a0c31304fa728191c15785ebda2",
+      "order": 147,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 56,
+      "height": 24,
+      "valid": 715,
+      "perColor": [
+        183,
+        125,
+        219,
+        119,
+        5,
+        64
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "膨大的鼻端、长颌、背甲和宽尾",
+      "palette": [
+        "#14122B",
+        "#24665E",
+        "#84CA21",
+        "#FFFFF3",
+        "#F03570",
+        "#FF8D16"
+      ],
+      "minDeltaE00": 30.509141276590512,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#14122B",
+          "b": "#24665E",
+          "deltaE00": 36.26166609458332
+        },
+        {
+          "a": "#14122B",
+          "b": "#84CA21",
+          "deltaE00": 74.95433652418565
+        },
+        {
+          "a": "#14122B",
+          "b": "#FFFFF3",
+          "deltaE00": 92.91067547439035
+        },
+        {
+          "a": "#14122B",
+          "b": "#F03570",
+          "deltaE00": 46.69722457105918
+        },
+        {
+          "a": "#14122B",
+          "b": "#FF8D16",
+          "deltaE00": 67.15221140782711
+        },
+        {
+          "a": "#24665E",
+          "b": "#84CA21",
+          "deltaE00": 42.76576574518284
+        },
+        {
+          "a": "#24665E",
+          "b": "#FFFFF3",
+          "deltaE00": 50.5489243978552
+        },
+        {
+          "a": "#24665E",
+          "b": "#F03570",
+          "deltaE00": 59.06914714946133
+        },
+        {
+          "a": "#24665E",
+          "b": "#FF8D16",
+          "deltaE00": 52.087508578351255
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FFFFF3",
+          "deltaE00": 30.509141276590512
+        },
+        {
+          "a": "#84CA21",
+          "b": "#F03570",
+          "deltaE00": 78.6665468739085
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FF8D16",
+          "deltaE00": 46.04241451431915
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#F03570",
+          "deltaE00": 46.961991690042964
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#FF8D16",
+          "deltaE00": 34.53144112480656
+        },
+        {
+          "a": "#F03570",
+          "b": "#FF8D16",
+          "deltaE00": 39.61624195363419
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N19.json": "6683ea0ad36e93ee5e036f657e0a3bfb4e3f9206f5ad1c0013947e4135e5441d",
+        "N19.png": "0415f4bb9b3bff8be41f357eec3dea14c863a5983de035f4f7d48333c77f85f4",
+        "N19-large.png": "bee1e2d44e010821d2c70e70ef95edcf53eb3422ac90a263374d3f02c4ad1914"
+      }
+    },
+    {
+      "id": "N20",
+      "name": "剑齿虎",
+      "levelId": "expansion-prehistoric-023",
+      "animalId": "animal-prehistoric-023",
+      "pixelSha256": "466d954b99a79377ebe6c287b4d6446a94f8b3a7a31ea121f753dd05c7dcb060",
+      "matrixRowsSha256": "ad72229bc425dfacb171cf1aa18a35288bed5c43290fad46be773d3306a3ca7d",
+      "rgbaSha256": "19ae6170574aa5f8572adb12895f97f894f0262cbd1e56d928ca997b701d3687",
+      "order": 148,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 40,
+      "height": 30,
+      "valid": 798,
+      "perColor": [
+        199,
+        175,
+        212,
+        131,
+        45,
+        36
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "两枚长犬齿、肩背条纹与短尾",
+      "palette": [
+        "#260E1B",
+        "#A53416",
+        "#FF8614",
+        "#FFEEEB",
+        "#FADB2F",
+        "#B85697"
+      ],
+      "minDeltaE00": 30.253216126693587,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#260E1B",
+          "b": "#A53416",
+          "deltaE00": 33.578270615554146
+        },
+        {
+          "a": "#260E1B",
+          "b": "#FF8614",
+          "deltaE00": 61.74395073486365
+        },
+        {
+          "a": "#260E1B",
+          "b": "#FFEEEB",
+          "deltaE00": 88.15665708350947
+        },
+        {
+          "a": "#260E1B",
+          "b": "#FADB2F",
+          "deltaE00": 89.54977132594475
+        },
+        {
+          "a": "#260E1B",
+          "b": "#B85697",
+          "deltaE00": 36.332241164276596
+        },
+        {
+          "a": "#A53416",
+          "b": "#FF8614",
+          "deltaE00": 31.693063118357763
+        },
+        {
+          "a": "#A53416",
+          "b": "#FFEEEB",
+          "deltaE00": 50.498618434039834
+        },
+        {
+          "a": "#A53416",
+          "b": "#FADB2F",
+          "deltaE00": 55.45930340046434
+        },
+        {
+          "a": "#A53416",
+          "b": "#B85697",
+          "deltaE00": 32.48079394711736
+        },
+        {
+          "a": "#FF8614",
+          "b": "#FFEEEB",
+          "deltaE00": 32.16538623597329
+        },
+        {
+          "a": "#FF8614",
+          "b": "#FADB2F",
+          "deltaE00": 30.300056929990507
+        },
+        {
+          "a": "#FF8614",
+          "b": "#B85697",
+          "deltaE00": 46.285934485557625
+        },
+        {
+          "a": "#FFEEEB",
+          "b": "#FADB2F",
+          "deltaE00": 30.253216126693587
+        },
+        {
+          "a": "#FFEEEB",
+          "b": "#B85697",
+          "deltaE00": 40.194777434944164
+        },
+        {
+          "a": "#FADB2F",
+          "b": "#B85697",
+          "deltaE00": 68.6850507820149
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N20.json": "f0833f1b108fc7748a97297ba492e70f2f3d7adea3bc872fdd2a98e76ac51232",
+        "N20.png": "466d954b99a79377ebe6c287b4d6446a94f8b3a7a31ea121f753dd05c7dcb060",
+        "N20-large.png": "38d0e92b91ee3a2cc83d0c2bd089dd2f6ca12dfb764f80a54612a2b489398682"
+      }
+    },
+    {
+      "id": "N21",
+      "name": "猛犸象",
+      "levelId": "expansion-prehistoric-024",
+      "animalId": "animal-prehistoric-024",
+      "pixelSha256": "8e02748940ad1ea930dbe8d8d4a2c3ac0a5dafdabd43270823049182962a8165",
+      "matrixRowsSha256": "cf11796702151f398cc88d23e3a4579b2f560517b1ae01bfd8b8451e44cf7232",
+      "rgbaSha256": "d15019b51af6f1a3a16e5664b457d4ea219ae451bbcde8ce147a7013467a92d6",
+      "order": 149,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 44,
+      "height": 30,
+      "valid": 934,
+      "perColor": [
+        242,
+        53,
+        190,
+        93,
+        26,
+        330
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "绒毛披肩、圆耳、卷鼻与上弯长牙",
+      "palette": [
+        "#181328",
+        "#4E6C8B",
+        "#F6B569",
+        "#FFF3FD",
+        "#D93D66",
+        "#824914"
+      ],
+      "minDeltaE00": 30.302620144744193,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#181328",
+          "b": "#4E6C8B",
+          "deltaE00": 31.20788662076472
+        },
+        {
+          "a": "#181328",
+          "b": "#F6B569",
+          "deltaE00": 73.75217240724555
+        },
+        {
+          "a": "#181328",
+          "b": "#FFF3FD",
+          "deltaE00": 88.70715312291047
+        },
+        {
+          "a": "#181328",
+          "b": "#D93D66",
+          "deltaE00": 42.24578919004458
+        },
+        {
+          "a": "#181328",
+          "b": "#824914",
+          "deltaE00": 37.99495047856216
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#F6B569",
+          "deltaE00": 47.8106333177596
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#FFF3FD",
+          "deltaE00": 43.790635242699416
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#D93D66",
+          "deltaE00": 39.57015836947217
+        },
+        {
+          "a": "#4E6C8B",
+          "b": "#824914",
+          "deltaE00": 36.935866823937175
+        },
+        {
+          "a": "#F6B569",
+          "b": "#FFF3FD",
+          "deltaE00": 30.302620144744193
+        },
+        {
+          "a": "#F6B569",
+          "b": "#D93D66",
+          "deltaE00": 42.39872191466168
+        },
+        {
+          "a": "#F6B569",
+          "b": "#824914",
+          "deltaE00": 37.89299863422167
+        },
+        {
+          "a": "#FFF3FD",
+          "b": "#D93D66",
+          "deltaE00": 41.68959352079251
+        },
+        {
+          "a": "#FFF3FD",
+          "b": "#824914",
+          "deltaE00": 54.2434457439813
+        },
+        {
+          "a": "#D93D66",
+          "b": "#824914",
+          "deltaE00": 32.177728816019666
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N21.json": "b739f28591e873d52e8632f9628fe5a558fd9608d7e1b80ec61a9934aea5a5b0",
+        "N21.png": "8e02748940ad1ea930dbe8d8d4a2c3ac0a5dafdabd43270823049182962a8165",
+        "N21-large.png": "a594435254313e239098addf4117497ec4a935d6908e12908f1cf6f181183d5a"
+      }
+    },
+    {
+      "id": "N22",
+      "name": "恐鸟",
+      "levelId": "expansion-prehistoric-025",
+      "animalId": "animal-prehistoric-025",
+      "pixelSha256": "b7374454269f3578c691e8ecb3bd60842e57e94cb48d9047c1fcbabeedd871d2",
+      "matrixRowsSha256": "aed26c4878a93f3de5d422727bfaf0cbabb86b9f5d762e2a46643ea023610958",
+      "rgbaSha256": "b4286f7cb07679c576c15bb3e7b8b57e438538928cc2b46e29542288a1c4cfd6",
+      "order": 150,
+      "theme": "史前动物",
+      "sample": false,
+      "width": 37,
+      "height": 39,
+      "valid": 727,
+      "perColor": [
+        172,
+        141,
+        218,
+        75,
+        12,
+        109
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "无翼梨形躯体、羽篷与健壮长趾",
+      "palette": [
+        "#1D1028",
+        "#80311C",
+        "#E57D21",
+        "#FFF1B5",
+        "#F53379",
+        "#6879A6"
+      ],
+      "minDeltaE00": 30.779038561645482,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#1D1028",
+          "b": "#80311C",
+          "deltaE00": 31.725157371813506
+        },
+        {
+          "a": "#1D1028",
+          "b": "#E57D21",
+          "deltaE00": 59.013094541734425
+        },
+        {
+          "a": "#1D1028",
+          "b": "#FFF1B5",
+          "deltaE00": 94.74184608856892
+        },
+        {
+          "a": "#1D1028",
+          "b": "#F53379",
+          "deltaE00": 45.219301631372076
+        },
+        {
+          "a": "#1D1028",
+          "b": "#6879A6",
+          "deltaE00": 36.08863891967396
+        },
+        {
+          "a": "#80311C",
+          "b": "#E57D21",
+          "deltaE00": 33.657245331667276
+        },
+        {
+          "a": "#80311C",
+          "b": "#FFF1B5",
+          "deltaE00": 59.666068335364535
+        },
+        {
+          "a": "#80311C",
+          "b": "#F53379",
+          "deltaE00": 30.779038561645482
+        },
+        {
+          "a": "#80311C",
+          "b": "#6879A6",
+          "deltaE00": 38.85691405295373
+        },
+        {
+          "a": "#E57D21",
+          "b": "#FFF1B5",
+          "deltaE00": 32.73387772242242
+        },
+        {
+          "a": "#E57D21",
+          "b": "#F53379",
+          "deltaE00": 37.139657334641576
+        },
+        {
+          "a": "#E57D21",
+          "b": "#6879A6",
+          "deltaE00": 43.69195232159215
+        },
+        {
+          "a": "#FFF1B5",
+          "b": "#F53379",
+          "deltaE00": 55.58987139883571
+        },
+        {
+          "a": "#FFF1B5",
+          "b": "#6879A6",
+          "deltaE00": 50.60241246023492
+        },
+        {
+          "a": "#F53379",
+          "b": "#6879A6",
+          "deltaE00": 35.79007568559555
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N22.json": "9c4b924f226f8048238f20c4de6e86366f8731546b14ebe4479b5c6e3c3cbd34",
+        "N22.png": "b7374454269f3578c691e8ecb3bd60842e57e94cb48d9047c1fcbabeedd871d2",
+        "N22-large.png": "355e684ffd6d5bd30621e95722461e70e82867aa7721a9421069b514fcb4e91f"
+      }
+    },
+    {
+      "id": "S02",
+      "name": "七星瓢虫",
+      "levelId": "S02",
+      "animalId": "sample-S02",
+      "pixelSha256": "61bbb24be34a6189db57c9a9ad541aafa1aea604db900ede31c2333968161669",
+      "matrixRowsSha256": "f83f217129e15324f325d64e054a9c2ce2c7ce9f0b5341350bbead2cbb1f5402",
+      "rgbaSha256": "1bdce05328eac8e5dfa98abb750c315c1054d95d4c58a4ff44cf465ceec0002d",
+      "order": 151,
+      "theme": "昆虫",
+      "sample": true,
+      "width": 31,
+      "height": 28,
+      "valid": 557,
+      "perColor": [
+        279,
+        58,
+        142,
+        42,
+        28,
+        8
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "红色鞘翅、七枚黑点和短触角",
+      "palette": [
+        "#0E1124",
+        "#6474A5",
+        "#E92031",
+        "#FF9412",
+        "#FFFEED",
+        "#15C1C6"
+      ],
+      "minDeltaE00": 30.569184764240337,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#0E1124",
+          "b": "#6474A5",
+          "deltaE00": 33.97049178033547
+        },
+        {
+          "a": "#0E1124",
+          "b": "#E92031",
+          "deltaE00": 47.932979224571525
+        },
+        {
+          "a": "#0E1124",
+          "b": "#FF9412",
+          "deltaE00": 68.23573831491315
+        },
+        {
+          "a": "#0E1124",
+          "b": "#FFFEED",
+          "deltaE00": 94.2825330032062
+        },
+        {
+          "a": "#0E1124",
+          "b": "#15C1C6",
+          "deltaE00": 62.566439638898856
+        },
+        {
+          "a": "#6474A5",
+          "b": "#E92031",
+          "deltaE00": 39.7274070500509
+        },
+        {
+          "a": "#6474A5",
+          "b": "#FF9412",
+          "deltaE00": 49.14537705854729
+        },
+        {
+          "a": "#6474A5",
+          "b": "#FFFEED",
+          "deltaE00": 45.791724271597076
+        },
+        {
+          "a": "#6474A5",
+          "b": "#15C1C6",
+          "deltaE00": 32.706541566096966
+        },
+        {
+          "a": "#E92031",
+          "b": "#FF9412",
+          "deltaE00": 32.64562282042914
+        },
+        {
+          "a": "#E92031",
+          "b": "#FFFEED",
+          "deltaE00": 49.482273489078594
+        },
+        {
+          "a": "#E92031",
+          "b": "#15C1C6",
+          "deltaE00": 63.115213725321425
+        },
+        {
+          "a": "#FF9412",
+          "b": "#FFFEED",
+          "deltaE00": 33.05971586247712
+        },
+        {
+          "a": "#FF9412",
+          "b": "#15C1C6",
+          "deltaE00": 48.87735360352113
+        },
+        {
+          "a": "#FFFEED",
+          "b": "#15C1C6",
+          "deltaE00": 30.569184764240337
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v120/art",
+      "files": {
+        "originals/S02.png": "c5a4d1a1ffd9968299d70eb2ef24cb0c53640297d33501ef64f51f9ceba38628",
+        "S02-hd.png": "f0f77419f2d74ae567f7c549100f1a084ea874a41db38daad72ec99c14ceb6c1",
+        "S02-large.png": "a60bb3ed0d780deab15608ba1cf6687efab5b9f8b4afd642b69c3b40438e45b4",
+        "S02-shadow.png": "4ea79db547a4c604b57d010251a0cab9e38bfa516feb1c27628cdc6420de5f73",
+        "S02.json": "451b4798f710d84efe89408169d1ef156c3ede65e2421a69e9e7b53c632e3e64",
+        "S02.png": "61bbb24be34a6189db57c9a9ad541aafa1aea604db900ede31c2333968161669"
+      }
+    },
+    {
+      "id": "N23",
+      "name": "蜜蜂",
+      "levelId": "expansion-insect-002",
+      "animalId": "animal-insect-002",
+      "pixelSha256": "422a6e950b45ae7c3ee2589a8d57144910f17c2ab173c219d497bc23363225d6",
+      "matrixRowsSha256": "2034c1342468c0a819098f871a86cb2625360a8db887861c73bacfd554fa530f",
+      "rgbaSha256": "bf468182c52d80f42b18921bf7dde2191faa639a3c03e83ead34ae69c9f882ab",
+      "order": 152,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 37,
+      "height": 31,
+      "valid": 760,
+      "perColor": [
+        298,
+        28,
+        159,
+        73,
+        107,
+        95
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "花粉篮、杏黄黑带、圆茸胸与透蓝双翅",
+      "palette": [
+        "#171329",
+        "#905027",
+        "#FFE32A",
+        "#FFF9E6",
+        "#F68414",
+        "#72D3FD"
+      ],
+      "minDeltaE00": 24.276728010192866,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#171329",
+          "b": "#905027",
+          "deltaE00": 38.65847457318962
+        },
+        {
+          "a": "#171329",
+          "b": "#FFE32A",
+          "deltaE00": 94.54088761155313
+        },
+        {
+          "a": "#171329",
+          "b": "#FFF9E6",
+          "deltaE00": 91.78413623782026
+        },
+        {
+          "a": "#171329",
+          "b": "#F68414",
+          "deltaE00": 63.01471895822812
+        },
+        {
+          "a": "#171329",
+          "b": "#72D3FD",
+          "deltaE00": 73.3294090504984
+        },
+        {
+          "a": "#905027",
+          "b": "#FFE32A",
+          "deltaE00": 48.764567662871755
+        },
+        {
+          "a": "#905027",
+          "b": "#FFF9E6",
+          "deltaE00": 48.6615841645137
+        },
+        {
+          "a": "#905027",
+          "b": "#F68414",
+          "deltaE00": 26.974047274801322
+        },
+        {
+          "a": "#905027",
+          "b": "#72D3FD",
+          "deltaE00": 56.441600466268646
+        },
+        {
+          "a": "#FFE32A",
+          "b": "#FFF9E6",
+          "deltaE00": 24.276728010192866
+        },
+        {
+          "a": "#FFE32A",
+          "b": "#F68414",
+          "deltaE00": 31.909989293099734
+        },
+        {
+          "a": "#FFE32A",
+          "b": "#72D3FD",
+          "deltaE00": 52.609405259740875
+        },
+        {
+          "a": "#FFF9E6",
+          "b": "#F68414",
+          "deltaE00": 33.5963328209306
+        },
+        {
+          "a": "#FFF9E6",
+          "b": "#72D3FD",
+          "deltaE00": 30.232586472343304
+        },
+        {
+          "a": "#F68414",
+          "b": "#72D3FD",
+          "deltaE00": 50.71057519985641
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N23.json": "b2223f185c9fe29097e49feffeb67328feeb7784be656e667c16a9bda532b432",
+        "N23.png": "422a6e950b45ae7c3ee2589a8d57144910f17c2ab173c219d497bc23363225d6",
+        "N23-large.png": "5504b834a1c2525ed3036979915f22f173be65f7fd5b1c068b05e373b611336b"
+      }
+    },
+    {
+      "id": "N24",
+      "name": "帝王蝶",
+      "levelId": "expansion-insect-003",
+      "animalId": "animal-insect-003",
+      "pixelSha256": "7665911dd731b1c8ea1fa4b503e5bf2be689dc680e59a7301ed057956dc6a0dd",
+      "matrixRowsSha256": "db474c4e0c47e405f837a2fb95d3c566ac3008a25eee48ce86c2f6fd31e09eea",
+      "rgbaSha256": "7468cd36da28d163f1ad024463f03e4507cf86bdea93c1dc7d2643a56b194cec",
+      "order": 153,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 43,
+      "height": 30,
+      "valid": 922,
+      "perColor": [
+        540,
+        74,
+        175,
+        34,
+        68,
+        31
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "橘黄翅脉、三角前翅、黑底双列白点与圆后翅",
+      "palette": [
+        "#130E26",
+        "#9D3130",
+        "#FF8020",
+        "#FFFBF1",
+        "#FFDA22",
+        "#697FAF"
+      ],
+      "minDeltaE00": 26.94420347284572,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#130E26",
+          "b": "#9D3130",
+          "deltaE00": 35.57738293260664
+        },
+        {
+          "a": "#130E26",
+          "b": "#FF8020",
+          "deltaE00": 64.00080256101178
+        },
+        {
+          "a": "#130E26",
+          "b": "#FFFBF1",
+          "deltaE00": 94.13915903231482
+        },
+        {
+          "a": "#130E26",
+          "b": "#FFDA22",
+          "deltaE00": 92.32457266087671
+        },
+        {
+          "a": "#130E26",
+          "b": "#697FAF",
+          "deltaE00": 38.38916588481035
+        },
+        {
+          "a": "#9D3130",
+          "b": "#FF8020",
+          "deltaE00": 35.47707024186709
+        },
+        {
+          "a": "#9D3130",
+          "b": "#FFFBF1",
+          "deltaE00": 55.15607726989531
+        },
+        {
+          "a": "#9D3130",
+          "b": "#FFDA22",
+          "deltaE00": 60.49518256394278
+        },
+        {
+          "a": "#9D3130",
+          "b": "#697FAF",
+          "deltaE00": 38.89651143068318
+        },
+        {
+          "a": "#FF8020",
+          "b": "#FFFBF1",
+          "deltaE00": 34.60368580211565
+        },
+        {
+          "a": "#FF8020",
+          "b": "#FFDA22",
+          "deltaE00": 32.0182292060335
+        },
+        {
+          "a": "#FF8020",
+          "b": "#697FAF",
+          "deltaE00": 45.36038733303137
+        },
+        {
+          "a": "#FFFBF1",
+          "b": "#FFDA22",
+          "deltaE00": 26.94420347284572
+        },
+        {
+          "a": "#FFFBF1",
+          "b": "#697FAF",
+          "deltaE00": 40.154182983405555
+        },
+        {
+          "a": "#FFDA22",
+          "b": "#697FAF",
+          "deltaE00": 56.967953939270416
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N24.json": "86a28daa6028aab962224dfd8e4dcd05e47f8d11863e87fabd4b702c148f77e5",
+        "N24.png": "7665911dd731b1c8ea1fa4b503e5bf2be689dc680e59a7301ed057956dc6a0dd",
+        "N24-large.png": "bb39eaef2b8c016f918e7e57ff07e9d60658c2db08de6313c730995b1bdee9bc"
+      }
+    },
+    {
+      "id": "N25",
+      "name": "蜻蜓",
+      "levelId": "expansion-insect-004",
+      "animalId": "animal-insect-004",
+      "pixelSha256": "20e3d44afb397d37756fac60728f6c1614e689d071474af2e4c25289a40e2dec",
+      "matrixRowsSha256": "0fd7e7ddcaa1d5fa7495692612a47baf1e690d7ef8ec9b2e76a60b19665d9436",
+      "rgbaSha256": "0fcab763eec8ae4c49a6efccc012d4aa587371eea66fde7a213485447d072c71",
+      "order": 154,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 47,
+      "height": 36,
+      "valid": 829,
+      "perColor": [
+        280,
+        173,
+        209,
+        86,
+        65,
+        16
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "亮红节腹、蓝色复眼、两对横展长翅与翅痣",
+      "palette": [
+        "#06081D",
+        "#3863A5",
+        "#54C2FE",
+        "#FFFFE0",
+        "#F64267",
+        "#FF9913"
+      ],
+      "minDeltaE00": 31.472122881569497,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#06081D",
+          "b": "#3863A5",
+          "deltaE00": 31.472122881569497
+        },
+        {
+          "a": "#06081D",
+          "b": "#54C2FE",
+          "deltaE00": 66.15615269697366
+        },
+        {
+          "a": "#06081D",
+          "b": "#FFFFE0",
+          "deltaE00": 99.1739438688825
+        },
+        {
+          "a": "#06081D",
+          "b": "#F64267",
+          "deltaE00": 51.67271300972282
+        },
+        {
+          "a": "#06081D",
+          "b": "#FF9913",
+          "deltaE00": 70.27851294453596
+        },
+        {
+          "a": "#3863A5",
+          "b": "#54C2FE",
+          "deltaE00": 32.300452641781625
+        },
+        {
+          "a": "#3863A5",
+          "b": "#FFFFE0",
+          "deltaE00": 57.77029704387254
+        },
+        {
+          "a": "#3863A5",
+          "b": "#F64267",
+          "deltaE00": 43.20162506653308
+        },
+        {
+          "a": "#3863A5",
+          "b": "#FF9913",
+          "deltaE00": 56.823215435094674
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#FFFFE0",
+          "deltaE00": 38.993310147519495
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#F64267",
+          "deltaE00": 58.964919446783675
+        },
+        {
+          "a": "#54C2FE",
+          "b": "#FF9913",
+          "deltaE00": 51.20478379286494
+        },
+        {
+          "a": "#FFFFE0",
+          "b": "#F64267",
+          "deltaE00": 49.86207513739498
+        },
+        {
+          "a": "#FFFFE0",
+          "b": "#FF9913",
+          "deltaE00": 32.14020958146801
+        },
+        {
+          "a": "#F64267",
+          "b": "#FF9913",
+          "deltaE00": 38.904011853399446
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N25.json": "f9c511bf96968da5e211e0746bab95d34c77d94d54cc9d3cfdb616c78972aeaa",
+        "N25.png": "20e3d44afb397d37756fac60728f6c1614e689d071474af2e4c25289a40e2dec",
+        "N25-large.png": "5d0f42744f56e979ddbe42c361d0c0e989e60afbcab643e83836e4759fe3c4fa"
+      }
+    },
+    {
+      "id": "N26",
+      "name": "独角仙",
+      "levelId": "expansion-insect-005",
+      "animalId": "animal-insect-005",
+      "pixelSha256": "ec6ffd1fdc8a45cd9fcb2a0958c016e78299e74d70054621b7d8023b57623a9f",
+      "matrixRowsSha256": "85a3b972ac0da2b673c87d34542b8c1cac9b7701a329e9f2e3477fe1aa051df1",
+      "rgbaSha256": "e1cbb7d40cc7d869a2ccccaa255acddf0885d4a13588c426b97e088526052204",
+      "order": 155,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 35,
+      "height": 37,
+      "valid": 770,
+      "perColor": [
+        249,
+        320,
+        134,
+        9,
+        41,
+        17
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "枝状四叉头角、短胸角与栗褐色亮壳",
+      "palette": [
+        "#181126",
+        "#7A3951",
+        "#CB6D29",
+        "#FFF7C3",
+        "#6D84BE",
+        "#FDBC45"
+      ],
+      "minDeltaE00": 20.28101619985523,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#181126",
+          "b": "#7A3951",
+          "deltaE00": 24.39271097398458
+        },
+        {
+          "a": "#181126",
+          "b": "#CB6D29",
+          "deltaE00": 51.521946927099435
+        },
+        {
+          "a": "#181126",
+          "b": "#FFF7C3",
+          "deltaE00": 95.29052152115423
+        },
+        {
+          "a": "#181126",
+          "b": "#6D84BE",
+          "deltaE00": 40.83611981439744
+        },
+        {
+          "a": "#181126",
+          "b": "#FDBC45",
+          "deltaE00": 79.10756592108592
+        },
+        {
+          "a": "#7A3951",
+          "b": "#CB6D29",
+          "deltaE00": 36.28115662105012
+        },
+        {
+          "a": "#7A3951",
+          "b": "#FFF7C3",
+          "deltaE00": 63.72063155384129
+        },
+        {
+          "a": "#7A3951",
+          "b": "#6D84BE",
+          "deltaE00": 34.200003103108436
+        },
+        {
+          "a": "#7A3951",
+          "b": "#FDBC45",
+          "deltaE00": 59.388800693981636
+        },
+        {
+          "a": "#CB6D29",
+          "b": "#FFF7C3",
+          "deltaE00": 38.384696509577104
+        },
+        {
+          "a": "#CB6D29",
+          "b": "#6D84BE",
+          "deltaE00": 42.60308917642156
+        },
+        {
+          "a": "#CB6D29",
+          "b": "#FDBC45",
+          "deltaE00": 24.58852882537729
+        },
+        {
+          "a": "#FFF7C3",
+          "b": "#6D84BE",
+          "deltaE00": 49.96464455251575
+        },
+        {
+          "a": "#FFF7C3",
+          "b": "#FDBC45",
+          "deltaE00": 20.28101619985523
+        },
+        {
+          "a": "#6D84BE",
+          "b": "#FDBC45",
+          "deltaE00": 51.83810620826073
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N26.json": "7bb05f8729f8a6532cd4019fdcd01596d03eeb8ab1bc622b52f4ec89d2413153",
+        "N26.png": "ec6ffd1fdc8a45cd9fcb2a0958c016e78299e74d70054621b7d8023b57623a9f",
+        "N26-large.png": "3776d3eaccacee50fdbcb2b1d600a31dafb8e76b1f9456530f528905a771c188"
+      }
+    },
+    {
+      "id": "N27",
+      "name": "螳螂",
+      "levelId": "expansion-insect-006",
+      "animalId": "animal-insect-006",
+      "pixelSha256": "53d7884c835902e3b7eafc1da08826b96dfab31247e8aaeb023165a29d53b720",
+      "matrixRowsSha256": "83ac604a45997f6f587ba2f1e3de273b39b115ce70f44fba06027ed197159c68",
+      "rgbaSha256": "b318635153e4ee59f953ab896ab93350501c29fd393e58a58d2a3a42095312f4",
+      "order": 156,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 48,
+      "height": 38,
+      "valid": 854,
+      "perColor": [
+        259,
+        243,
+        303,
+        15,
+        10,
+        24
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "绿三角头、细长前胸、锯齿镰足与长翅",
+      "palette": [
+        "#14122B",
+        "#24665E",
+        "#84CA21",
+        "#FFFFF3",
+        "#F03570",
+        "#FF8D16"
+      ],
+      "minDeltaE00": 30.509141276590512,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#14122B",
+          "b": "#24665E",
+          "deltaE00": 36.26166609458332
+        },
+        {
+          "a": "#14122B",
+          "b": "#84CA21",
+          "deltaE00": 74.95433652418565
+        },
+        {
+          "a": "#14122B",
+          "b": "#FFFFF3",
+          "deltaE00": 92.91067547439035
+        },
+        {
+          "a": "#14122B",
+          "b": "#F03570",
+          "deltaE00": 46.69722457105918
+        },
+        {
+          "a": "#14122B",
+          "b": "#FF8D16",
+          "deltaE00": 67.15221140782711
+        },
+        {
+          "a": "#24665E",
+          "b": "#84CA21",
+          "deltaE00": 42.76576574518284
+        },
+        {
+          "a": "#24665E",
+          "b": "#FFFFF3",
+          "deltaE00": 50.5489243978552
+        },
+        {
+          "a": "#24665E",
+          "b": "#F03570",
+          "deltaE00": 59.06914714946133
+        },
+        {
+          "a": "#24665E",
+          "b": "#FF8D16",
+          "deltaE00": 52.087508578351255
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FFFFF3",
+          "deltaE00": 30.509141276590512
+        },
+        {
+          "a": "#84CA21",
+          "b": "#F03570",
+          "deltaE00": 78.6665468739085
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FF8D16",
+          "deltaE00": 46.04241451431915
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#F03570",
+          "deltaE00": 46.961991690042964
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#FF8D16",
+          "deltaE00": 34.53144112480656
+        },
+        {
+          "a": "#F03570",
+          "b": "#FF8D16",
+          "deltaE00": 39.61624195363419
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N27.json": "dae971d6e2d383dfa8a6a9ee597785ef780393ee1a1640460efcae485b0477f1",
+        "N27.png": "53d7884c835902e3b7eafc1da08826b96dfab31247e8aaeb023165a29d53b720",
+        "N27-large.png": "3bbc9fa76e09442e52ad5b27c1563de76969440bac220a9f45452a49088e9dbc"
+      }
+    },
+    {
+      "id": "N28",
+      "name": "萤火虫",
+      "levelId": "expansion-insect-007",
+      "animalId": "animal-insect-007",
+      "pixelSha256": "eb1a95124318897fc971e0cb2e8648106ab743fe2a272d2f8d2258b94e69efd6",
+      "matrixRowsSha256": "80f7ad4cfc8a75d3e3024bfe70472a45c41416428637b43b5d4c395ecbd750e4",
+      "rgbaSha256": "a430250c4ad3e10dfbdd0de1d5076fa73abb05322ffa2150f25d933b520713b6",
+      "order": 157,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 35,
+      "height": 36,
+      "valid": 729,
+      "perColor": [
+        313,
+        158,
+        51,
+        68,
+        32,
+        107
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "珊瑚色前胸盾、蓝紫分翅与发亮的三节黄腹",
+      "palette": [
+        "#12102D",
+        "#6350BC",
+        "#F7EA22",
+        "#FFFEF5",
+        "#F2425C",
+        "#20C5AC"
+      ],
+      "minDeltaE00": 27.436742364035933,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#12102D",
+          "b": "#6350BC",
+          "deltaE00": 28.8946083016647
+        },
+        {
+          "a": "#12102D",
+          "b": "#F7EA22",
+          "deltaE00": 98.83592886800658
+        },
+        {
+          "a": "#12102D",
+          "b": "#FFFEF5",
+          "deltaE00": 93.69064691012942
+        },
+        {
+          "a": "#12102D",
+          "b": "#F2425C",
+          "deltaE00": 49.410102568935685
+        },
+        {
+          "a": "#12102D",
+          "b": "#20C5AC",
+          "deltaE00": 65.89445227378101
+        },
+        {
+          "a": "#6350BC",
+          "b": "#F7EA22",
+          "deltaE00": 82.13640585488027
+        },
+        {
+          "a": "#6350BC",
+          "b": "#FFFEF5",
+          "deltaE00": 55.852942252922006
+        },
+        {
+          "a": "#6350BC",
+          "b": "#F2425C",
+          "deltaE00": 37.74401980306688
+        },
+        {
+          "a": "#6350BC",
+          "b": "#20C5AC",
+          "deltaE00": 50.422233630621534
+        },
+        {
+          "a": "#F7EA22",
+          "b": "#FFFEF5",
+          "deltaE00": 27.436742364035933
+        },
+        {
+          "a": "#F7EA22",
+          "b": "#F2425C",
+          "deltaE00": 63.635655359734855
+        },
+        {
+          "a": "#F7EA22",
+          "b": "#20C5AC",
+          "deltaE00": 37.81258705599478
+        },
+        {
+          "a": "#FFFEF5",
+          "b": "#F2425C",
+          "deltaE00": 43.86766633915433
+        },
+        {
+          "a": "#FFFEF5",
+          "b": "#20C5AC",
+          "deltaE00": 29.88756301080657
+        },
+        {
+          "a": "#F2425C",
+          "b": "#20C5AC",
+          "deltaE00": 70.45806656537859
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N28.json": "18a998ff6075377310a9339314968247b739b8c690444e16a93d4e909ca87aad",
+        "N28.png": "eb1a95124318897fc971e0cb2e8648106ab743fe2a272d2f8d2258b94e69efd6",
+        "N28-large.png": "64fad25c587826dd891c5f95694810be01b1cb2039a8ff5f3b29bc0df851b705"
+      }
+    },
+    {
+      "id": "N29",
+      "name": "锹形虫",
+      "levelId": "expansion-insect-008",
+      "animalId": "animal-insect-008",
+      "pixelSha256": "9185242e50270df86f05a34ccdef1affe8ce0c5eb192c8bd1b3c31272e9bc7d7",
+      "matrixRowsSha256": "4b6858b0b8ba2d99e670afebf1d6765aafd5e19cce91a5b068aa25f268669d4c",
+      "rgbaSha256": "e5aefb78ca39c7fc33751c73250263037cc0a607da4e060528b64ec6546f7377",
+      "order": 158,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 37,
+      "height": 40,
+      "valid": 853,
+      "perColor": [
+        362,
+        224,
+        133,
+        9,
+        104,
+        21
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "鹿角形大颚、向内的锯状齿与硬质方胸",
+      "palette": [
+        "#101124",
+        "#4C6094",
+        "#C75828",
+        "#FFF4DA",
+        "#FEAB23",
+        "#29C8BF"
+      ],
+      "minDeltaE00": 25.55927827151317,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101124",
+          "b": "#4C6094",
+          "deltaE00": 27.53538932352338
+        },
+        {
+          "a": "#101124",
+          "b": "#C75828",
+          "deltaE00": 47.65315679855017
+        },
+        {
+          "a": "#101124",
+          "b": "#FFF4DA",
+          "deltaE00": 93.17528545610865
+        },
+        {
+          "a": "#101124",
+          "b": "#FEAB23",
+          "deltaE00": 74.10874438765181
+        },
+        {
+          "a": "#101124",
+          "b": "#29C8BF",
+          "deltaE00": 65.60400370892698
+        },
+        {
+          "a": "#4C6094",
+          "b": "#C75828",
+          "deltaE00": 41.54287915973737
+        },
+        {
+          "a": "#4C6094",
+          "b": "#FFF4DA",
+          "deltaE00": 53.396508114012306
+        },
+        {
+          "a": "#4C6094",
+          "b": "#FEAB23",
+          "deltaE00": 56.998437608180794
+        },
+        {
+          "a": "#4C6094",
+          "b": "#29C8BF",
+          "deltaE00": 41.394137465103846
+        },
+        {
+          "a": "#C75828",
+          "b": "#FFF4DA",
+          "deltaE00": 41.599649566084835
+        },
+        {
+          "a": "#C75828",
+          "b": "#FEAB23",
+          "deltaE00": 28.450904152407798
+        },
+        {
+          "a": "#C75828",
+          "b": "#29C8BF",
+          "deltaE00": 56.000579945605594
+        },
+        {
+          "a": "#FFF4DA",
+          "b": "#FEAB23",
+          "deltaE00": 25.55927827151317
+        },
+        {
+          "a": "#FFF4DA",
+          "b": "#29C8BF",
+          "deltaE00": 30.777862990956628
+        },
+        {
+          "a": "#FEAB23",
+          "b": "#29C8BF",
+          "deltaE00": 45.33391466197333
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N29.json": "46cdbdeba59f042106979be7aba0f924562a30c0f5564a489d812a2a7d9f058c",
+        "N29.png": "9185242e50270df86f05a34ccdef1affe8ce0c5eb192c8bd1b3c31272e9bc7d7",
+        "N29-large.png": "f1c4d44e9dd6e8bd689db7af7f3106614e603872bf3d874bc6ffc35589117680"
+      }
+    },
+    {
+      "id": "N30",
+      "name": "蚂蚁",
+      "levelId": "expansion-insect-009",
+      "animalId": "animal-insect-009",
+      "pixelSha256": "6db45b9a48caf5257d56175309c19f5279c98ca74b8577a97a845f07c838ce0e",
+      "matrixRowsSha256": "22c16c872df1967a5d7543ddb6950c6cb69210248cc91e303637a1c18e9af5da",
+      "rgbaSha256": "6405111dcb72729fab9d3d6defb122db00beb16247ddf73477be80858a12c58f",
+      "order": 159,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 43,
+      "height": 35,
+      "valid": 937,
+      "perColor": [
+        306,
+        258,
+        326,
+        9,
+        28,
+        10
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "折膝触角、大颚、节状细腰和六条长足",
+      "palette": [
+        "#270E1B",
+        "#993421",
+        "#FB621F",
+        "#FFF7DA",
+        "#F5BB36",
+        "#7981DC"
+      ],
+      "minDeltaE00": 23.08978496357661,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#270E1B",
+          "b": "#993421",
+          "deltaE00": 30.11333263210683
+        },
+        {
+          "a": "#270E1B",
+          "b": "#FB621F",
+          "deltaE00": 52.92056357329243
+        },
+        {
+          "a": "#270E1B",
+          "b": "#FFF7DA",
+          "deltaE00": 91.8305361207056
+        },
+        {
+          "a": "#270E1B",
+          "b": "#F5BB36",
+          "deltaE00": 76.23433240655758
+        },
+        {
+          "a": "#270E1B",
+          "b": "#7981DC",
+          "deltaE00": 45.460102325752025
+        },
+        {
+          "a": "#993421",
+          "b": "#FB621F",
+          "deltaE00": 26.209536094498528
+        },
+        {
+          "a": "#993421",
+          "b": "#FFF7DA",
+          "deltaE00": 55.336556969527265
+        },
+        {
+          "a": "#993421",
+          "b": "#F5BB36",
+          "deltaE00": 48.297866843501986
+        },
+        {
+          "a": "#993421",
+          "b": "#7981DC",
+          "deltaE00": 44.04897460456751
+        },
+        {
+          "a": "#FB621F",
+          "b": "#FFF7DA",
+          "deltaE00": 38.995182473362874
+        },
+        {
+          "a": "#FB621F",
+          "b": "#F5BB36",
+          "deltaE00": 30.227183341590337
+        },
+        {
+          "a": "#FB621F",
+          "b": "#7981DC",
+          "deltaE00": 46.26950033602157
+        },
+        {
+          "a": "#FFF7DA",
+          "b": "#F5BB36",
+          "deltaE00": 23.08978496357661
+        },
+        {
+          "a": "#FFF7DA",
+          "b": "#7981DC",
+          "deltaE00": 48.72630550793725
+        },
+        {
+          "a": "#F5BB36",
+          "b": "#7981DC",
+          "deltaE00": 58.95249724509505
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N30.json": "2b5fc56ee6be9b6131a4602bdd440753ac7a035d0f9e97d2210067868c888f0e",
+        "N30.png": "6db45b9a48caf5257d56175309c19f5279c98ca74b8577a97a845f07c838ce0e",
+        "N30-large.png": "48b4655d9661c8a99149a15f5499e83911d2bfdf8e0a7be7a7fb8198fa3f6583"
+      }
+    },
+    {
+      "id": "N31",
+      "name": "大黄蜂",
+      "levelId": "expansion-insect-010",
+      "animalId": "animal-insect-010",
+      "pixelSha256": "f6f28d45f97cd5b5781ba6ef9341b3780650bd41582055f97090add15fe364ff",
+      "matrixRowsSha256": "b33b82a5c76e010426b3b903a3e73386a96ab69a52abfc0787854ecd39c8ff0e",
+      "rgbaSha256": "0520ad5794b101ccd89439fc2a3c0a16ee8fba4ebb48c4415d3db39e1f6deb26",
+      "order": 160,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 47,
+      "height": 33,
+      "valid": 940,
+      "perColor": [
+        441,
+        97,
+        129,
+        29,
+        94,
+        150
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "长尖腹、细蜂腰、橙色大颚和烟灰披翅",
+      "palette": [
+        "#171327",
+        "#844022",
+        "#FFA424",
+        "#FFFBE8",
+        "#F9E439",
+        "#829BD9"
+      ],
+      "minDeltaE00": 23.237853075636533,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#171327",
+          "b": "#844022",
+          "deltaE00": 34.13310186150768
+        },
+        {
+          "a": "#171327",
+          "b": "#FFA424",
+          "deltaE00": 71.93422650147423
+        },
+        {
+          "a": "#171327",
+          "b": "#FFFBE8",
+          "deltaE00": 92.03944243564128
+        },
+        {
+          "a": "#171327",
+          "b": "#F9E439",
+          "deltaE00": 93.73096259038542
+        },
+        {
+          "a": "#171327",
+          "b": "#829BD9",
+          "deltaE00": 49.54824626237586
+        },
+        {
+          "a": "#844022",
+          "b": "#FFA424",
+          "deltaE00": 40.924063948573135
+        },
+        {
+          "a": "#844022",
+          "b": "#FFFBE8",
+          "deltaE00": 55.275374588104405
+        },
+        {
+          "a": "#844022",
+          "b": "#F9E439",
+          "deltaE00": 56.316305370781826
+        },
+        {
+          "a": "#844022",
+          "b": "#829BD9",
+          "deltaE00": 47.314235426375085
+        },
+        {
+          "a": "#FFA424",
+          "b": "#FFFBE8",
+          "deltaE00": 29.271941722938692
+        },
+        {
+          "a": "#FFA424",
+          "b": "#F9E439",
+          "deltaE00": 23.237853075636533
+        },
+        {
+          "a": "#FFA424",
+          "b": "#829BD9",
+          "deltaE00": 48.69292637215747
+        },
+        {
+          "a": "#FFFBE8",
+          "b": "#F9E439",
+          "deltaE00": 23.852879869025532
+        },
+        {
+          "a": "#FFFBE8",
+          "b": "#829BD9",
+          "deltaE00": 38.06873769413088
+        },
+        {
+          "a": "#F9E439",
+          "b": "#829BD9",
+          "deltaE00": 57.374250440561156
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N31.json": "063df7772f77e5860a031421785f582de7ee617d41c3866267469e6e7d3a79e1",
+        "N31.png": "f6f28d45f97cd5b5781ba6ef9341b3780650bd41582055f97090add15fe364ff",
+        "N31-large.png": "ea487d7e6286dc4f78ae45f835ddf25cc2edc43eb70e70e51107890bb665d50f"
+      }
+    },
+    {
+      "id": "N32",
+      "name": "蚱蜢",
+      "levelId": "expansion-insect-011",
+      "animalId": "animal-insect-011",
+      "pixelSha256": "b05f8f472bd75e02cf17e769a1be00a9166d59187f24f8ff53464ea371ba8860",
+      "matrixRowsSha256": "8faec3dd9173304e9016632e43462d835cb2d4af03903d5068dc79aca8e563bf",
+      "rgbaSha256": "2997ea0d033fc358910a6b827fe037f6c52ee8984003bab9a33338d5c51cb8c7",
+      "order": 161,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 46,
+      "height": 31,
+      "valid": 798,
+      "perColor": [
+        250,
+        237,
+        182,
+        46,
+        16,
+        67
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "纺锤头、盾形前胸、折叠大腿和带刺后胫",
+      "palette": [
+        "#14122B",
+        "#24665E",
+        "#84CA21",
+        "#FFFFF3",
+        "#F03570",
+        "#FF8D16"
+      ],
+      "minDeltaE00": 30.509141276590512,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#14122B",
+          "b": "#24665E",
+          "deltaE00": 36.26166609458332
+        },
+        {
+          "a": "#14122B",
+          "b": "#84CA21",
+          "deltaE00": 74.95433652418565
+        },
+        {
+          "a": "#14122B",
+          "b": "#FFFFF3",
+          "deltaE00": 92.91067547439035
+        },
+        {
+          "a": "#14122B",
+          "b": "#F03570",
+          "deltaE00": 46.69722457105918
+        },
+        {
+          "a": "#14122B",
+          "b": "#FF8D16",
+          "deltaE00": 67.15221140782711
+        },
+        {
+          "a": "#24665E",
+          "b": "#84CA21",
+          "deltaE00": 42.76576574518284
+        },
+        {
+          "a": "#24665E",
+          "b": "#FFFFF3",
+          "deltaE00": 50.5489243978552
+        },
+        {
+          "a": "#24665E",
+          "b": "#F03570",
+          "deltaE00": 59.06914714946133
+        },
+        {
+          "a": "#24665E",
+          "b": "#FF8D16",
+          "deltaE00": 52.087508578351255
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FFFFF3",
+          "deltaE00": 30.509141276590512
+        },
+        {
+          "a": "#84CA21",
+          "b": "#F03570",
+          "deltaE00": 78.6665468739085
+        },
+        {
+          "a": "#84CA21",
+          "b": "#FF8D16",
+          "deltaE00": 46.04241451431915
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#F03570",
+          "deltaE00": 46.961991690042964
+        },
+        {
+          "a": "#FFFFF3",
+          "b": "#FF8D16",
+          "deltaE00": 34.53144112480656
+        },
+        {
+          "a": "#F03570",
+          "b": "#FF8D16",
+          "deltaE00": 39.61624195363419
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N32.json": "ec472e06b816fa0b1608371917aec9bf855146dd138375edf7d95a60ff09fbb1",
+        "N32.png": "b05f8f472bd75e02cf17e769a1be00a9166d59187f24f8ff53464ea371ba8860",
+        "N32-large.png": "dfa888f5b761585396fd2a8bb42fb09b241cbd51ebcc2eaafc62747efd7f8189"
+      }
+    },
+    {
+      "id": "N33",
+      "name": "凤蝶",
+      "levelId": "expansion-insect-012",
+      "animalId": "animal-insect-012",
+      "pixelSha256": "9ae15ec2e27ff4983515e2d70be6c6d148a3b0366adfd5689ab99a21aadfa7ad",
+      "matrixRowsSha256": "cb1f0a672debbd46f5abc8b32cff47adaf1a12b225cf7d75bc121175bebcdc97",
+      "rgbaSha256": "7d4dd3888c939b802de99eb66d6db522557144f18ad4ea6ba33fd3a80c4e02b5",
+      "order": 162,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 45,
+      "height": 35,
+      "valid": 961,
+      "perColor": [
+        532,
+        174,
+        145,
+        40,
+        16,
+        54
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "燕尾突、黄斑带、红蓝眼斑与黑色翅缘",
+      "palette": [
+        "#15132A",
+        "#3554A6",
+        "#FFCE17",
+        "#FFFBDE",
+        "#F04A38",
+        "#33D7E2"
+      ],
+      "minDeltaE00": 23.766222756951553,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#15132A",
+          "b": "#3554A6",
+          "deltaE00": 26.619324040512662
+        },
+        {
+          "a": "#15132A",
+          "b": "#FFCE17",
+          "deltaE00": 87.16387434285522
+        },
+        {
+          "a": "#15132A",
+          "b": "#FFFBDE",
+          "deltaE00": 93.43782711400279
+        },
+        {
+          "a": "#15132A",
+          "b": "#F04A38",
+          "deltaE00": 50.8825440043698
+        },
+        {
+          "a": "#15132A",
+          "b": "#33D7E2",
+          "deltaE00": 73.01267176799655
+        },
+        {
+          "a": "#3554A6",
+          "b": "#FFCE17",
+          "deltaE00": 71.94450756934427
+        },
+        {
+          "a": "#3554A6",
+          "b": "#FFFBDE",
+          "deltaE00": 62.14245092845708
+        },
+        {
+          "a": "#3554A6",
+          "b": "#F04A38",
+          "deltaE00": 46.48298889268653
+        },
+        {
+          "a": "#3554A6",
+          "b": "#33D7E2",
+          "deltaE00": 47.71694397758043
+        },
+        {
+          "a": "#FFCE17",
+          "b": "#FFFBDE",
+          "deltaE00": 23.766222756951553
+        },
+        {
+          "a": "#FFCE17",
+          "b": "#F04A38",
+          "deltaE00": 45.969423966190135
+        },
+        {
+          "a": "#FFCE17",
+          "b": "#33D7E2",
+          "deltaE00": 44.904134128111096
+        },
+        {
+          "a": "#FFFBDE",
+          "b": "#F04A38",
+          "deltaE00": 45.19390299872283
+        },
+        {
+          "a": "#FFFBDE",
+          "b": "#33D7E2",
+          "deltaE00": 29.888532604371143
+        },
+        {
+          "a": "#F04A38",
+          "b": "#33D7E2",
+          "deltaE00": 60.03230466023535
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N33.json": "1200862f517908885c5e1d9ec174c70b4c71e802caa1b7f9f6843f88d3e89eaa",
+        "N33.png": "9ae15ec2e27ff4983515e2d70be6c6d148a3b0366adfd5689ab99a21aadfa7ad",
+        "N33-large.png": "95a36d2c0bdf9dc3dcd5e8755ecb0f4a3cc3c9dd9d1acd9372d78c200f567f77"
+      }
+    },
+    {
+      "id": "N34",
+      "name": "蚕蛾",
+      "levelId": "expansion-insect-013",
+      "animalId": "animal-insect-013",
+      "pixelSha256": "d9b5f06efba76dfd47e12dbb1539325e2dc64e96a23ed87513395e1ae825eb16",
+      "matrixRowsSha256": "60c875dce761c671cf1b61f6a998cd1ba011d3c520401280cc0d33e61f29e2ad",
+      "rgbaSha256": "b99bd485d3392ef6828c2681110e5fb88da38f276ae7be152392651022efb346",
+      "order": 163,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 41,
+      "height": 30,
+      "valid": 748,
+      "perColor": [
+        177,
+        56,
+        234,
+        259,
+        6,
+        16
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "羽状触角、绒白领、厚节短腹与奶油色波纹翅",
+      "palette": [
+        "#221526",
+        "#87503F",
+        "#F8C96E",
+        "#FFFFF9",
+        "#D57185",
+        "#6878AC"
+      ],
+      "minDeltaE00": 24.46939803768703,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#221526",
+          "b": "#87503F",
+          "deltaE00": 29.986015946392996
+        },
+        {
+          "a": "#221526",
+          "b": "#F8C96E",
+          "deltaE00": 80.13433227392838
+        },
+        {
+          "a": "#221526",
+          "b": "#FFFFF9",
+          "deltaE00": 88.19239833632766
+        },
+        {
+          "a": "#221526",
+          "b": "#D57185",
+          "deltaE00": 44.95398818610856
+        },
+        {
+          "a": "#221526",
+          "b": "#6878AC",
+          "deltaE00": 35.70554403396524
+        },
+        {
+          "a": "#87503F",
+          "b": "#F8C96E",
+          "deltaE00": 42.78942915673318
+        },
+        {
+          "a": "#87503F",
+          "b": "#FFFFF9",
+          "deltaE00": 50.92861631367529
+        },
+        {
+          "a": "#87503F",
+          "b": "#D57185",
+          "deltaE00": 24.46939803768703
+        },
+        {
+          "a": "#87503F",
+          "b": "#6878AC",
+          "deltaE00": 32.85111046159299
+        },
+        {
+          "a": "#F8C96E",
+          "b": "#FFFFF9",
+          "deltaE00": 24.542381394821373
+        },
+        {
+          "a": "#F8C96E",
+          "b": "#D57185",
+          "deltaE00": 42.039768455947005
+        },
+        {
+          "a": "#F8C96E",
+          "b": "#6878AC",
+          "deltaE00": 51.48371379932091
+        },
+        {
+          "a": "#FFFFF9",
+          "b": "#D57185",
+          "deltaE00": 38.786967771547964
+        },
+        {
+          "a": "#FFFFF9",
+          "b": "#6878AC",
+          "deltaE00": 41.82777889232431
+        },
+        {
+          "a": "#D57185",
+          "b": "#6878AC",
+          "deltaE00": 30.725907882476275
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N34.json": "b38cc548fd08c9b4b7ef56f80edf75e2adc8a39f96da37829e044e0973207c1c",
+        "N34.png": "d9b5f06efba76dfd47e12dbb1539325e2dc64e96a23ed87513395e1ae825eb16",
+        "N34-large.png": "a94edeb6cb7ea3472097ed49a02727661ea635c1591f1856c747a1e69941ddec"
+      }
+    },
+    {
+      "id": "N35",
+      "name": "天牛",
+      "levelId": "expansion-insect-014",
+      "animalId": "animal-insect-014",
+      "pixelSha256": "191755aa625fba60b5bca4351e6c233bb91e0c8edd7c058dd5f06dcbe8d2943e",
+      "matrixRowsSha256": "6bcb05123d0a078c12d26fc66dfee71753c584af8678704f8946182ce5876f65",
+      "rgbaSha256": "9e89ca362b713b1cff29044780738f253ad1f89485567879a1c699e845881736",
+      "order": 164,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 47,
+      "height": 36,
+      "valid": 810,
+      "perColor": [
+        452,
+        234,
+        46,
+        50,
+        12,
+        16
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "黑白相间的超长触角、侧刺与白斑硬鞘",
+      "palette": [
+        "#10152D",
+        "#3F5EAB",
+        "#5ED2FA",
+        "#FFFDED",
+        "#E83559",
+        "#F99720"
+      ],
+      "minDeltaE00": 27.566931440537417,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#10152D",
+          "b": "#3F5EAB",
+          "deltaE00": 27.566931440537417
+        },
+        {
+          "a": "#10152D",
+          "b": "#5ED2FA",
+          "deltaE00": 70.76102555064047
+        },
+        {
+          "a": "#10152D",
+          "b": "#FFFDED",
+          "deltaE00": 91.7024018876786
+        },
+        {
+          "a": "#10152D",
+          "b": "#E83559",
+          "deltaE00": 46.90616190200376
+        },
+        {
+          "a": "#10152D",
+          "b": "#F99720",
+          "deltaE00": 68.42200704475334
+        },
+        {
+          "a": "#3F5EAB",
+          "b": "#5ED2FA",
+          "deltaE00": 38.88952712516053
+        },
+        {
+          "a": "#3F5EAB",
+          "b": "#FFFDED",
+          "deltaE00": 55.368886710495616
+        },
+        {
+          "a": "#3F5EAB",
+          "b": "#E83559",
+          "deltaE00": 40.32879809433226
+        },
+        {
+          "a": "#3F5EAB",
+          "b": "#F99720",
+          "deltaE00": 57.638783262481
+        },
+        {
+          "a": "#5ED2FA",
+          "b": "#FFFDED",
+          "deltaE00": 29.612078205804504
+        },
+        {
+          "a": "#5ED2FA",
+          "b": "#E83559",
+          "deltaE00": 67.84883125326068
+        },
+        {
+          "a": "#5ED2FA",
+          "b": "#F99720",
+          "deltaE00": 50.1688076530476
+        },
+        {
+          "a": "#FFFDED",
+          "b": "#E83559",
+          "deltaE00": 47.57013063557249
+        },
+        {
+          "a": "#FFFDED",
+          "b": "#F99720",
+          "deltaE00": 31.980742023094077
+        },
+        {
+          "a": "#E83559",
+          "b": "#F99720",
+          "deltaE00": 38.2872602604119
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N35.json": "cde9e861428113ba3fdcc621c08c4a00af089f7f39f882d50948bc08153bf50e",
+        "N35.png": "191755aa625fba60b5bca4351e6c233bb91e0c8edd7c058dd5f06dcbe8d2943e",
+        "N35-large.png": "3a1e400ace7ddaa0957c30869ef73e0ae512223fccf8711d926432250488e343"
+      }
+    },
+    {
+      "id": "N36",
+      "name": "蝉",
+      "levelId": "expansion-insect-015",
+      "animalId": "animal-insect-015",
+      "pixelSha256": "21b6357ca4ecca49e49da7119d3ad903afb65d4e78ecb343b647983389f330fa",
+      "matrixRowsSha256": "322b81eaebf14f45968b0ec1f1b30cedb68e94f2643200ad80f3bcb319f25a73",
+      "rgbaSha256": "3f6cad1b94d0653cc0185d6e51f9f5a8adc6cd3b339560f3d435eb2801dd00be",
+      "order": 165,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 37,
+      "height": 35,
+      "valid": 843,
+      "perColor": [
+        279,
+        170,
+        171,
+        27,
+        44,
+        152
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "外突红色复眼、短粗胸腹和屋脊式透明翅脉",
+      "palette": [
+        "#101126",
+        "#425980",
+        "#11AA82",
+        "#FDF5C6",
+        "#F65C29",
+        "#ACCEF6"
+      ],
+      "minDeltaE00": 24.011483716961997,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#101126",
+          "b": "#425980",
+          "deltaE00": 24.011483716961997
+        },
+        {
+          "a": "#101126",
+          "b": "#11AA82",
+          "deltaE00": 55.556682201793166
+        },
+        {
+          "a": "#101126",
+          "b": "#FDF5C6",
+          "deltaE00": 95.15216616007812
+        },
+        {
+          "a": "#101126",
+          "b": "#F65C29",
+          "deltaE00": 55.538067458481784
+        },
+        {
+          "a": "#101126",
+          "b": "#ACCEF6",
+          "deltaE00": 71.43258260181662
+        },
+        {
+          "a": "#425980",
+          "b": "#11AA82",
+          "deltaE00": 40.78581431532244
+        },
+        {
+          "a": "#425980",
+          "b": "#FDF5C6",
+          "deltaE00": 59.46547079018034
+        },
+        {
+          "a": "#425980",
+          "b": "#F65C29",
+          "deltaE00": 46.648840364113646
+        },
+        {
+          "a": "#425980",
+          "b": "#ACCEF6",
+          "deltaE00": 39.17010193922813
+        },
+        {
+          "a": "#11AA82",
+          "b": "#FDF5C6",
+          "deltaE00": 33.40457234068931
+        },
+        {
+          "a": "#11AA82",
+          "b": "#F65C29",
+          "deltaE00": 61.089222177988376
+        },
+        {
+          "a": "#11AA82",
+          "b": "#ACCEF6",
+          "deltaE00": 34.15308278967465
+        },
+        {
+          "a": "#FDF5C6",
+          "b": "#F65C29",
+          "deltaE00": 42.01885653638328
+        },
+        {
+          "a": "#FDF5C6",
+          "b": "#ACCEF6",
+          "deltaE00": 36.25604906007606
+        },
+        {
+          "a": "#F65C29",
+          "b": "#ACCEF6",
+          "deltaE00": 46.48152297549022
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N36.json": "63b283881cf9ea34a7c9359ed6c95d1cce83f7244346aea94f0232e40bdfc184",
+        "N36.png": "21b6357ca4ecca49e49da7119d3ad903afb65d4e78ecb343b647983389f330fa",
+        "N36-large.png": "db6da7e832c1ae0daa1b3550a33d93de292c2f1e41295cc76162c2f4357e91bb"
+      }
+    },
+    {
+      "id": "N37",
+      "name": "蟋蟀",
+      "levelId": "expansion-insect-016",
+      "animalId": "animal-insect-016",
+      "pixelSha256": "e41241d28fdf60c4f56dcd7daf6018ce382ed6b1b1a317fc6d932d6df51913ba",
+      "matrixRowsSha256": "1d0325bda9d7b8d5b2c12a429a06b1c14f685f4add824629fadaf0cc907a1319",
+      "rgbaSha256": "415a382646c54ec2aa32e53ee831670fed1b187c742ca438a4688047ab5353a8",
+      "order": 166,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 45,
+      "height": 34,
+      "valid": 889,
+      "perColor": [
+        348,
+        256,
+        211,
+        8,
+        41,
+        25
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "长丝状触角、圆头、鸣翅、粗后腿和一对尾须",
+      "palette": [
+        "#181025",
+        "#754055",
+        "#C87220",
+        "#FFF5D7",
+        "#EABF3D",
+        "#618ACA"
+      ],
+      "minDeltaE00": 21.44909197092198,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#181025",
+          "b": "#754055",
+          "deltaE00": 23.64874196403217
+        },
+        {
+          "a": "#181025",
+          "b": "#C87220",
+          "deltaE00": 53.01472793600632
+        },
+        {
+          "a": "#181025",
+          "b": "#FFF5D7",
+          "deltaE00": 93.52145251160542
+        },
+        {
+          "a": "#181025",
+          "b": "#EABF3D",
+          "deltaE00": 78.72151079331563
+        },
+        {
+          "a": "#181025",
+          "b": "#618ACA",
+          "deltaE00": 44.149054274797095
+        },
+        {
+          "a": "#754055",
+          "b": "#C87220",
+          "deltaE00": 38.25548345656973
+        },
+        {
+          "a": "#754055",
+          "b": "#FFF5D7",
+          "deltaE00": 58.90987391104622
+        },
+        {
+          "a": "#754055",
+          "b": "#EABF3D",
+          "deltaE00": 59.66453234164941
+        },
+        {
+          "a": "#754055",
+          "b": "#618ACA",
+          "deltaE00": 36.33791351370632
+        },
+        {
+          "a": "#C87220",
+          "b": "#FFF5D7",
+          "deltaE00": 35.91241843395366
+        },
+        {
+          "a": "#C87220",
+          "b": "#EABF3D",
+          "deltaE00": 25.207979845602704
+        },
+        {
+          "a": "#C87220",
+          "b": "#618ACA",
+          "deltaE00": 45.44735770952334
+        },
+        {
+          "a": "#FFF5D7",
+          "b": "#EABF3D",
+          "deltaE00": 21.44909197092198
+        },
+        {
+          "a": "#FFF5D7",
+          "b": "#618ACA",
+          "deltaE00": 44.47584791056229
+        },
+        {
+          "a": "#EABF3D",
+          "b": "#618ACA",
+          "deltaE00": 53.582367437435984
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N37.json": "6814f1772b81590cdbdea3d918feae1e2426e222c9f9a6acebb085f6fd4fe540",
+        "N37.png": "e41241d28fdf60c4f56dcd7daf6018ce382ed6b1b1a317fc6d932d6df51913ba",
+        "N37-large.png": "5b217fc192a170351138e26e27b9f183922571e04e2de4934451db5320b49512"
+      }
+    },
+    {
+      "id": "N38",
+      "name": "蝼蛄",
+      "levelId": "expansion-insect-017",
+      "animalId": "animal-insect-017",
+      "pixelSha256": "ea3831419942b8c19b2b1857888fe9ead7103fc26b5248f3262d5091fd84205c",
+      "matrixRowsSha256": "7f225e0b59cd79ce4c3f973ba088cae35dee696cd59733d19ae1277af87cd059",
+      "rgbaSha256": "502a2fa3d901ff2101fd610e2f104e7e4d34428e7ae747fa7770657dfe31918d",
+      "order": 167,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 39,
+      "height": 39,
+      "valid": 885,
+      "perColor": [
+        293,
+        325,
+        181,
+        43,
+        8,
+        35
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "向外的梳齿状掘土前足、厚前胸背板与双尾须",
+      "palette": [
+        "#21142A",
+        "#8C4231",
+        "#E78A28",
+        "#FFF6D7",
+        "#F74371",
+        "#6680AC"
+      ],
+      "minDeltaE00": 25.8765648177045,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#21142A",
+          "b": "#8C4231",
+          "deltaE00": 31.554745391861207
+        },
+        {
+          "a": "#21142A",
+          "b": "#E78A28",
+          "deltaE00": 61.11989466054738
+        },
+        {
+          "a": "#21142A",
+          "b": "#FFF6D7",
+          "deltaE00": 90.39219276903964
+        },
+        {
+          "a": "#21142A",
+          "b": "#F74371",
+          "deltaE00": 46.14884032156399
+        },
+        {
+          "a": "#21142A",
+          "b": "#6680AC",
+          "deltaE00": 38.2598661903428
+        },
+        {
+          "a": "#8C4231",
+          "b": "#E78A28",
+          "deltaE00": 33.4364068182161
+        },
+        {
+          "a": "#8C4231",
+          "b": "#FFF6D7",
+          "deltaE00": 53.1540888977021
+        },
+        {
+          "a": "#8C4231",
+          "b": "#F74371",
+          "deltaE00": 25.8765648177045
+        },
+        {
+          "a": "#8C4231",
+          "b": "#6680AC",
+          "deltaE00": 37.46190493669111
+        },
+        {
+          "a": "#E78A28",
+          "b": "#FFF6D7",
+          "deltaE00": 30.812825797073017
+        },
+        {
+          "a": "#E78A28",
+          "b": "#F74371",
+          "deltaE00": 36.373771494253084
+        },
+        {
+          "a": "#E78A28",
+          "b": "#6680AC",
+          "deltaE00": 44.44461654625525
+        },
+        {
+          "a": "#FFF6D7",
+          "b": "#F74371",
+          "deltaE00": 46.91756574709223
+        },
+        {
+          "a": "#FFF6D7",
+          "b": "#6680AC",
+          "deltaE00": 45.32926509702678
+        },
+        {
+          "a": "#F74371",
+          "b": "#6680AC",
+          "deltaE00": 38.66774295687252
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N38.json": "3a01402a8bedf1d1196ee585a0fc5ee27a6e56eb09ede6052812afa3e0bf3caf",
+        "N38.png": "ea3831419942b8c19b2b1857888fe9ead7103fc26b5248f3262d5091fd84205c",
+        "N38-large.png": "90987e3aa9c0ddf1bd5cfde3f677c230eb4a2d6de2200f8ae186d6e7f90ecc42"
+      }
+    },
+    {
+      "id": "N39",
+      "name": "竹节虫",
+      "levelId": "expansion-insect-018",
+      "animalId": "animal-insect-018",
+      "pixelSha256": "50658c03af4149118730303eb1bf8a0f66cad007e0d4af9d11e05277cffcd2ed",
+      "matrixRowsSha256": "432f922aaf34908d82b6e77286927dbb29ca15d9ed0ccfb24e45b73798fbf3e3",
+      "rgbaSha256": "0e428430c4b7e591684ca8737cf327485e4e7fc23860fe4e285c27f65313b3d0",
+      "order": 168,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 44,
+      "height": 51,
+      "valid": 826,
+      "perColor": [
+        310,
+        323,
+        124,
+        15,
+        28,
+        26
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "瘦长节状腹、直举拟枝前足与屈折中后足",
+      "palette": [
+        "#192034",
+        "#396451",
+        "#A9D32A",
+        "#FFF6D1",
+        "#C47625",
+        "#E84954"
+      ],
+      "minDeltaE00": 23.12707701685014,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#192034",
+          "b": "#396451",
+          "deltaE00": 31.394563739275036
+        },
+        {
+          "a": "#192034",
+          "b": "#A9D32A",
+          "deltaE00": 77.82764780588394
+        },
+        {
+          "a": "#192034",
+          "b": "#FFF6D1",
+          "deltaE00": 84.57168891501853
+        },
+        {
+          "a": "#192034",
+          "b": "#C47625",
+          "deltaE00": 50.8848480069051
+        },
+        {
+          "a": "#192034",
+          "b": "#E84954",
+          "deltaE00": 46.993591003854256
+        },
+        {
+          "a": "#396451",
+          "b": "#A9D32A",
+          "deltaE00": 43.24458741286409
+        },
+        {
+          "a": "#396451",
+          "b": "#FFF6D1",
+          "deltaE00": 49.066805227652225
+        },
+        {
+          "a": "#396451",
+          "b": "#C47625",
+          "deltaE00": 40.347127479985396
+        },
+        {
+          "a": "#396451",
+          "b": "#E84954",
+          "deltaE00": 53.74856557111699
+        },
+        {
+          "a": "#A9D32A",
+          "b": "#FFF6D1",
+          "deltaE00": 23.12707701685014
+        },
+        {
+          "a": "#A9D32A",
+          "b": "#C47625",
+          "deltaE00": 40.06142702381616
+        },
+        {
+          "a": "#A9D32A",
+          "b": "#E84954",
+          "deltaE00": 66.68920077060419
+        },
+        {
+          "a": "#FFF6D1",
+          "b": "#C47625",
+          "deltaE00": 35.110676443335144
+        },
+        {
+          "a": "#FFF6D1",
+          "b": "#E84954",
+          "deltaE00": 46.47738621079205
+        },
+        {
+          "a": "#C47625",
+          "b": "#E84954",
+          "deltaE00": 26.749720480656762
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N39.json": "4e68f064cf6d3be069f141ca030677c644ddf620014856ba44ba7c9cd112d1ca",
+        "N39.png": "50658c03af4149118730303eb1bf8a0f66cad007e0d4af9d11e05277cffcd2ed",
+        "N39-large.png": "4620ba9e341c733024ccd8894476f2eb36227b6a381361fe5740325e5134d06f"
+      }
+    },
+    {
+      "id": "N40",
+      "name": "叶䗛",
+      "levelId": "expansion-insect-019",
+      "animalId": "animal-insect-019",
+      "pixelSha256": "c6bb13dde2463d7a4a63a9762c15b7cdb6ea6021526f7112194236966363be1a",
+      "matrixRowsSha256": "4859751e3a9b7c1e330d5fccd99f6c0582110937f4f84c526fa2dfc0689e8ab1",
+      "rgbaSha256": "d5128907fee62990041ad89c1f35f49729deec7e48b6d9aa231981cfea9bf9fd",
+      "order": 169,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 35,
+      "height": 39,
+      "valid": 918,
+      "perColor": [
+        224,
+        312,
+        313,
+        13,
+        30,
+        26
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "叶片状足叶、侧扁叶腹、绿色叶脉和枯斑",
+      "palette": [
+        "#111F29",
+        "#226B5A",
+        "#83C522",
+        "#FFFFDF",
+        "#B66121",
+        "#F7C328"
+      ],
+      "minDeltaE00": 24.514320996852398,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#111F29",
+          "b": "#226B5A",
+          "deltaE00": 29.81421823067973
+        },
+        {
+          "a": "#111F29",
+          "b": "#83C522",
+          "deltaE00": 67.67687783701379
+        },
+        {
+          "a": "#111F29",
+          "b": "#FFFFDF",
+          "deltaE00": 85.7829443706208
+        },
+        {
+          "a": "#111F29",
+          "b": "#B66121",
+          "deltaE00": 45.0524143837153
+        },
+        {
+          "a": "#111F29",
+          "b": "#F7C328",
+          "deltaE00": 77.75598780710179
+        },
+        {
+          "a": "#226B5A",
+          "b": "#83C522",
+          "deltaE00": 38.53085354249176
+        },
+        {
+          "a": "#226B5A",
+          "b": "#FFFFDF",
+          "deltaE00": 48.815405986782814
+        },
+        {
+          "a": "#226B5A",
+          "b": "#B66121",
+          "deltaE00": 43.01394064106365
+        },
+        {
+          "a": "#226B5A",
+          "b": "#F7C328",
+          "deltaE00": 49.82438328078338
+        },
+        {
+          "a": "#83C522",
+          "b": "#FFFFDF",
+          "deltaE00": 27.049426846236134
+        },
+        {
+          "a": "#83C522",
+          "b": "#B66121",
+          "deltaE00": 48.484909461408336
+        },
+        {
+          "a": "#83C522",
+          "b": "#F7C328",
+          "deltaE00": 26.641792154011927
+        },
+        {
+          "a": "#FFFFDF",
+          "b": "#B66121",
+          "deltaE00": 43.900607511974265
+        },
+        {
+          "a": "#FFFFDF",
+          "b": "#F7C328",
+          "deltaE00": 24.514320996852398
+        },
+        {
+          "a": "#B66121",
+          "b": "#F7C328",
+          "deltaE00": 32.45903929470737
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N40.json": "15b59deefb2d803d8a0d72a230ec55ef05b619a762b30db720329501579332e2",
+        "N40.png": "c6bb13dde2463d7a4a63a9762c15b7cdb6ea6021526f7112194236966363be1a",
+        "N40-large.png": "f856f54ba71586fa151e829a4f144e50d83c0874ece2cbca2ce038e72fb6d2ef"
+      }
+    },
+    {
+      "id": "S04",
+      "name": "兰花螳螂",
+      "levelId": "S04",
+      "animalId": "sample-S04",
+      "pixelSha256": "fa57e9a60d9e871ecce6d84c9d68df4754bb5de20e583bebf3f1ed5fe1689ade",
+      "matrixRowsSha256": "81b4bd1e6afbcd0742c7bcba93185dd17e1b2d77bc17507373b606f637fbd2d6",
+      "rgbaSha256": "12ef9fee534a30dc0eac214444d2edd530b3ec34286feebaad2d773bcb8639f6",
+      "order": 170,
+      "theme": "昆虫",
+      "sample": true,
+      "width": 39,
+      "height": 38,
+      "valid": 828,
+      "perColor": [
+        271,
+        77,
+        184,
+        123,
+        138,
+        35
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "粉白花瓣状足叶、三角头和折叠镰足",
+      "palette": [
+        "#130E2D",
+        "#6452C5",
+        "#EC1656",
+        "#FFBCDC",
+        "#FFFFE9",
+        "#62B541"
+      ],
+      "minDeltaE00": 30.28589471254998,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#130E2D",
+          "b": "#6452C5",
+          "deltaE00": 30.28589471254998
+        },
+        {
+          "a": "#130E2D",
+          "b": "#EC1656",
+          "deltaE00": 45.731328055335965
+        },
+        {
+          "a": "#130E2D",
+          "b": "#FFBCDC",
+          "deltaE00": 74.10856129879052
+        },
+        {
+          "a": "#130E2D",
+          "b": "#FFFFE9",
+          "deltaE00": 96.34719392525105
+        },
+        {
+          "a": "#130E2D",
+          "b": "#62B541",
+          "deltaE00": 66.77580357493748
+        },
+        {
+          "a": "#6452C5",
+          "b": "#EC1656",
+          "deltaE00": 35.634065693208846
+        },
+        {
+          "a": "#6452C5",
+          "b": "#FFBCDC",
+          "deltaE00": 41.11636319891932
+        },
+        {
+          "a": "#6452C5",
+          "b": "#FFFFE9",
+          "deltaE00": 60.435489917575566
+        },
+        {
+          "a": "#6452C5",
+          "b": "#62B541",
+          "deltaE00": 60.93590488693348
+        },
+        {
+          "a": "#EC1656",
+          "b": "#FFBCDC",
+          "deltaE00": 32.06472765546503
+        },
+        {
+          "a": "#EC1656",
+          "b": "#FFFFE9",
+          "deltaE00": 51.91929172317679
+        },
+        {
+          "a": "#EC1656",
+          "b": "#62B541",
+          "deltaE00": 77.26563417081825
+        },
+        {
+          "a": "#FFBCDC",
+          "b": "#FFFFE9",
+          "deltaE00": 33.73514162207429
+        },
+        {
+          "a": "#FFBCDC",
+          "b": "#62B541",
+          "deltaE00": 61.62387339280824
+        },
+        {
+          "a": "#FFFFE9",
+          "b": "#62B541",
+          "deltaE00": 30.9140491954957
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": true,
+      "assetRoot": "samples/v120/art",
+      "files": {
+        "originals/S04.png": "16362602957bd8cff70ea5efb3f7ad71cd2d883e011c3c2fe1ed4e6c92564e56",
+        "S04-hd.png": "cfb3a26ee1a4bea5d4e4990eb0f0f220e1dbe2b7dd0b7c3d38d2ecb013a6d855",
+        "S04-large.png": "9a2cdb359e5c0f4d55a36f9003f684746479832bea670e02a7fff2abe0067273",
+        "S04-shadow.png": "9d45851b9079e238883f7e110503793811e29206f4e9b4303d5b22028ae301ca",
+        "S04.json": "25aadca493243fb742cb118e873af6532d545248ef28e41a952e87dd5c2b9351",
+        "S04.png": "fa57e9a60d9e871ecce6d84c9d68df4754bb5de20e583bebf3f1ed5fe1689ade"
+      }
+    },
+    {
+      "id": "N41",
+      "name": "绿金龟",
+      "levelId": "expansion-insect-021",
+      "animalId": "animal-insect-021",
+      "pixelSha256": "4e0f15e254289ec4bbd818d09ae4ddc59ea8a6297298dd6aa09f4cd8a9c0abd2",
+      "matrixRowsSha256": "32548d8939d9ab43f71df712063487e02ef0d38de2ae8c359405d4314f428a65",
+      "rgbaSha256": "0d7c51be9a9535cf0068c108e18c4ddf0d6b7dc304c577f502ec4637cb478818",
+      "order": 171,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 39,
+      "height": 32,
+      "valid": 796,
+      "perColor": [
+        213,
+        301,
+        165,
+        17,
+        68,
+        32
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "扇片触角、金绿鞘翅和盾形小盾片",
+      "palette": [
+        "#0D1832",
+        "#19655D",
+        "#61C728",
+        "#F3FFFD",
+        "#FFB81D",
+        "#42DADB"
+      ],
+      "minDeltaE00": 23.056401165749577,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#0D1832",
+          "b": "#19655D",
+          "deltaE00": 33.14258900931146
+        },
+        {
+          "a": "#0D1832",
+          "b": "#61C728",
+          "deltaE00": 72.14492369453603
+        },
+        {
+          "a": "#0D1832",
+          "b": "#F3FFFD",
+          "deltaE00": 88.54485433628358
+        },
+        {
+          "a": "#0D1832",
+          "b": "#FFB81D",
+          "deltaE00": 79.055616776912
+        },
+        {
+          "a": "#0D1832",
+          "b": "#42DADB",
+          "deltaE00": 71.92239118494034
+        },
+        {
+          "a": "#19655D",
+          "b": "#61C728",
+          "deltaE00": 41.369342510045044
+        },
+        {
+          "a": "#19655D",
+          "b": "#F3FFFD",
+          "deltaE00": 49.9878244948571
+        },
+        {
+          "a": "#19655D",
+          "b": "#FFB81D",
+          "deltaE00": 53.16702752089806
+        },
+        {
+          "a": "#19655D",
+          "b": "#42DADB",
+          "deltaE00": 37.76146395779641
+        },
+        {
+          "a": "#61C728",
+          "b": "#F3FFFD",
+          "deltaE00": 33.52323836970751
+        },
+        {
+          "a": "#61C728",
+          "b": "#FFB81D",
+          "deltaE00": 36.15770597685239
+        },
+        {
+          "a": "#61C728",
+          "b": "#42DADB",
+          "deltaE00": 32.839816136857515
+        },
+        {
+          "a": "#F3FFFD",
+          "b": "#FFB81D",
+          "deltaE00": 33.09473416748325
+        },
+        {
+          "a": "#F3FFFD",
+          "b": "#42DADB",
+          "deltaE00": 23.056401165749577
+        },
+        {
+          "a": "#FFB81D",
+          "b": "#42DADB",
+          "deltaE00": 44.68709164342627
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N41.json": "d8144a86507dedb2e3e43d9e44d0e9b0855d169fce6753eea8e054076e6f3a08",
+        "N41.png": "4e0f15e254289ec4bbd818d09ae4ddc59ea8a6297298dd6aa09f4cd8a9c0abd2",
+        "N41-large.png": "963fe8391095a336a3dc6f6af550b21c076e41deb395f3df9d3939c498c0010d"
+      }
+    },
+    {
+      "id": "N42",
+      "name": "象鼻虫",
+      "levelId": "expansion-insect-022",
+      "animalId": "animal-insect-022",
+      "pixelSha256": "30c2f28c0fa0d650cea00219f22c0a76e1bf6a8188d1f9b6ebfb92e59af4714f",
+      "matrixRowsSha256": "31ae1d8f727690c68da7bc5187350795a23ac061f19eb9789e0b376f5d6d94e4",
+      "rgbaSha256": "618265105494538afa005c1d99ad2be61e1bf342c48a97026c94cbe1bffc0482",
+      "order": 172,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 42,
+      "height": 29,
+      "valid": 924,
+      "perColor": [
+        265,
+        320,
+        203,
+        12,
+        82,
+        42
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "细长下弯口吻、肘状触角和斑点拱背",
+      "palette": [
+        "#19102B",
+        "#613D96",
+        "#1693AA",
+        "#FFFAEB",
+        "#FB7832",
+        "#FFCC29"
+      ],
+      "minDeltaE00": 22.967865753483235,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#19102B",
+          "b": "#613D96",
+          "deltaE00": 22.967865753483235
+        },
+        {
+          "a": "#19102B",
+          "b": "#1693AA",
+          "deltaE00": 49.80069474232585
+        },
+        {
+          "a": "#19102B",
+          "b": "#FFFAEB",
+          "deltaE00": 92.87241875061265
+        },
+        {
+          "a": "#19102B",
+          "b": "#FB7832",
+          "deltaE00": 60.69742318187434
+        },
+        {
+          "a": "#19102B",
+          "b": "#FFCC29",
+          "deltaE00": 87.55932275231872
+        },
+        {
+          "a": "#613D96",
+          "b": "#1693AA",
+          "deltaE00": 37.25830832739517
+        },
+        {
+          "a": "#613D96",
+          "b": "#FFFAEB",
+          "deltaE00": 62.353328311820746
+        },
+        {
+          "a": "#613D96",
+          "b": "#FB7832",
+          "deltaE00": 54.26791144623425
+        },
+        {
+          "a": "#613D96",
+          "b": "#FFCC29",
+          "deltaE00": 76.59056277494197
+        },
+        {
+          "a": "#1693AA",
+          "b": "#FFFAEB",
+          "deltaE00": 39.022046109062885
+        },
+        {
+          "a": "#1693AA",
+          "b": "#FB7832",
+          "deltaE00": 48.81477530867926
+        },
+        {
+          "a": "#1693AA",
+          "b": "#FFCC29",
+          "deltaE00": 50.796719931387926
+        },
+        {
+          "a": "#FFFAEB",
+          "b": "#FB7832",
+          "deltaE00": 35.2436998829614
+        },
+        {
+          "a": "#FFFAEB",
+          "b": "#FFCC29",
+          "deltaE00": 25.80182696573414
+        },
+        {
+          "a": "#FB7832",
+          "b": "#FFCC29",
+          "deltaE00": 30.841288652888743
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N42.json": "94c17bf6f792a021256aa602dbe0feb8ff99dae4517699ad403ac8d5445c9cc7",
+        "N42.png": "30c2f28c0fa0d650cea00219f22c0a76e1bf6a8188d1f9b6ebfb92e59af4714f",
+        "N42-large.png": "bf7af1577cb353d9cc6893706dd501943152611bcc239a9797e9daea1da2cac9"
+      }
+    },
+    {
+      "id": "N43",
+      "name": "枯叶蝶",
+      "levelId": "expansion-insect-023",
+      "animalId": "animal-insect-023",
+      "pixelSha256": "06bb25cecd42bb4f0ac3b95f941dc5e1bffbd646eac40df9d2e0f784ab0d62ab",
+      "matrixRowsSha256": "5f3439517b75e51f22268b2e1999396f1f0116421b4e854fee540fddcb799997",
+      "rgbaSha256": "763840d4149d9f0f7fee49b3e616b462e9de4ab76d13de298281b105abe8ee50",
+      "order": 173,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 42,
+      "height": 35,
+      "valid": 923,
+      "perColor": [
+        272,
+        316,
+        248,
+        28,
+        49,
+        10
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "合翅侧姿、叶尖叶柄、枯脉和微露的蓝橙翅面",
+      "palette": [
+        "#16132F",
+        "#8A452F",
+        "#ECA12B",
+        "#FFF3C7",
+        "#5563D2",
+        "#EC446F"
+      ],
+      "minDeltaE00": 24.617144621760012,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#16132F",
+          "b": "#8A452F",
+          "deltaE00": 35.37567774950796
+        },
+        {
+          "a": "#16132F",
+          "b": "#ECA12B",
+          "deltaE00": 70.38638147867493
+        },
+        {
+          "a": "#16132F",
+          "b": "#FFF3C7",
+          "deltaE00": 93.63528751466468
+        },
+        {
+          "a": "#16132F",
+          "b": "#5563D2",
+          "deltaE00": 33.14770423687166
+        },
+        {
+          "a": "#16132F",
+          "b": "#EC446F",
+          "deltaE00": 46.70077367859667
+        },
+        {
+          "a": "#8A452F",
+          "b": "#ECA12B",
+          "deltaE00": 38.39596160921034
+        },
+        {
+          "a": "#8A452F",
+          "b": "#FFF3C7",
+          "deltaE00": 52.04248650419556
+        },
+        {
+          "a": "#8A452F",
+          "b": "#5563D2",
+          "deltaE00": 40.03133675707333
+        },
+        {
+          "a": "#8A452F",
+          "b": "#EC446F",
+          "deltaE00": 25.512309706598575
+        },
+        {
+          "a": "#ECA12B",
+          "b": "#FFF3C7",
+          "deltaE00": 24.617144621760012
+        },
+        {
+          "a": "#ECA12B",
+          "b": "#5563D2",
+          "deltaE00": 60.61922409807984
+        },
+        {
+          "a": "#ECA12B",
+          "b": "#EC446F",
+          "deltaE00": 43.95438034273877
+        },
+        {
+          "a": "#FFF3C7",
+          "b": "#5563D2",
+          "deltaE00": 60.86425409643201
+        },
+        {
+          "a": "#FFF3C7",
+          "b": "#EC446F",
+          "deltaE00": 49.740335258699396
+        },
+        {
+          "a": "#5563D2",
+          "b": "#EC446F",
+          "deltaE00": 36.438156818487364
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N43.json": "2334351a7660944f0fb42fc9b67f637543d70983d8af7ce40e97bdddd635bd69",
+        "N43.png": "06bb25cecd42bb4f0ac3b95f941dc5e1bffbd646eac40df9d2e0f784ab0d62ab",
+        "N43-large.png": "c61cbcc9fe6b4197e05acd3f8313fc60c9e619e5e819a051bd655095e2fd829d"
+      }
+    },
+    {
+      "id": "N44",
+      "name": "月神蛾",
+      "levelId": "expansion-insect-024",
+      "animalId": "animal-insect-024",
+      "pixelSha256": "e5818fa28c6d7d6e8aca787731ee815b9f6a0d81df8133173bd42f78235645cc",
+      "matrixRowsSha256": "6a1cdc2199c957245053c367337977cbece94ed947cae1af9f3f0e0fada956d3",
+      "rgbaSha256": "c08bdc154bc1b680fe33392603ad23c260fdacd61624d8ad415721185a655b2d",
+      "order": 174,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 41,
+      "height": 41,
+      "valid": 996,
+      "perColor": [
+        216,
+        180,
+        296,
+        88,
+        173,
+        43
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "淡绿绢翅、紫红前缘、四枚月眼斑和飘带长尾",
+      "palette": [
+        "#241238",
+        "#216657",
+        "#92E573",
+        "#FFFCEE",
+        "#A73868",
+        "#FFBB38"
+      ],
+      "minDeltaE00": 25.4735673600759,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#241238",
+          "b": "#216657",
+          "deltaE00": 38.95409889231448
+        },
+        {
+          "a": "#241238",
+          "b": "#92E573",
+          "deltaE00": 84.33399195931375
+        },
+        {
+          "a": "#241238",
+          "b": "#FFFCEE",
+          "deltaE00": 89.62457802987579
+        },
+        {
+          "a": "#241238",
+          "b": "#A73868",
+          "deltaE00": 29.29748305045436
+        },
+        {
+          "a": "#241238",
+          "b": "#FFBB38",
+          "deltaE00": 81.9454412291079
+        },
+        {
+          "a": "#216657",
+          "b": "#92E573",
+          "deltaE00": 43.68995942030875
+        },
+        {
+          "a": "#216657",
+          "b": "#FFFCEE",
+          "deltaE00": 50.97674752297718
+        },
+        {
+          "a": "#216657",
+          "b": "#A73868",
+          "deltaE00": 54.70609531985788
+        },
+        {
+          "a": "#216657",
+          "b": "#FFBB38",
+          "deltaE00": 51.90234785429525
+        },
+        {
+          "a": "#92E573",
+          "b": "#FFFCEE",
+          "deltaE00": 25.4735673600759
+        },
+        {
+          "a": "#92E573",
+          "b": "#A73868",
+          "deltaE00": 79.14011522311544
+        },
+        {
+          "a": "#92E573",
+          "b": "#FFBB38",
+          "deltaE00": 34.3228725483125
+        },
+        {
+          "a": "#FFFCEE",
+          "b": "#A73868",
+          "deltaE00": 54.23168772196568
+        },
+        {
+          "a": "#FFFCEE",
+          "b": "#FFBB38",
+          "deltaE00": 26.894282893961563
+        },
+        {
+          "a": "#A73868",
+          "b": "#FFBB38",
+          "deltaE00": 58.77331212115182
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N44.json": "93eba107f078bf0b30903a4077b38cc97830d70254600d90773d9b3747a8d510",
+        "N44.png": "e5818fa28c6d7d6e8aca787731ee815b9f6a0d81df8133173bd42f78235645cc",
+        "N44-large.png": "8f80ca5a1649e56a50bc3b396d84351a0952de42b3a8f313086db079c75bfaba"
+      }
+    },
+    {
+      "id": "N45",
+      "name": "光明女神蝶",
+      "levelId": "expansion-insect-025",
+      "animalId": "animal-insect-025",
+      "pixelSha256": "f3a0146b1b8001691ab6a3c2c0206eedc585b4a28727ad6241dd14b559baa6e5",
+      "matrixRowsSha256": "cb0118d778b19246fa0ca10637b53c02018adce193b6cfbe31a78cccf18913e8",
+      "rgbaSha256": "3c2c0f4b94ad6b4786606ffd28e3558c83f6c963799bf489336285cb4a65b864",
+      "order": 175,
+      "theme": "昆虫",
+      "sample": false,
+      "width": 45,
+      "height": 29,
+      "valid": 949,
+      "perColor": [
+        404,
+        174,
+        163,
+        26,
+        172,
+        10
+      ],
+      "components4": 1,
+      "rgbaMismatch": 0,
+      "largeMismatch": 0,
+      "traits": "宝蓝宽圆飞翅、青色放射纹和黑白斑点翅缘",
+      "palette": [
+        "#0B1229",
+        "#3F43AB",
+        "#0595D2",
+        "#FFFBED",
+        "#65E5E7",
+        "#E76B32"
+      ],
+      "minDeltaE00": 24.048336264954415,
+      "pairwiseDeltaE00": [
+        {
+          "a": "#0B1229",
+          "b": "#3F43AB",
+          "deltaE00": 24.048336264954415
+        },
+        {
+          "a": "#0B1229",
+          "b": "#0595D2",
+          "deltaE00": 46.522817007601674
+        },
+        {
+          "a": "#0B1229",
+          "b": "#FFFBED",
+          "deltaE00": 93.41328748718013
+        },
+        {
+          "a": "#0B1229",
+          "b": "#65E5E7",
+          "deltaE00": 78.84305419803063
+        },
+        {
+          "a": "#0B1229",
+          "b": "#E76B32",
+          "deltaE00": 56.019216996484666
+        },
+        {
+          "a": "#3F43AB",
+          "b": "#0595D2",
+          "deltaE00": 31.95386869480409
+        },
+        {
+          "a": "#3F43AB",
+          "b": "#FFFBED",
+          "deltaE00": 63.171246785814326
+        },
+        {
+          "a": "#3F43AB",
+          "b": "#65E5E7",
+          "deltaE00": 56.35780450120678
+        },
+        {
+          "a": "#3F43AB",
+          "b": "#E76B32",
+          "deltaE00": 52.223958251254594
+        },
+        {
+          "a": "#0595D2",
+          "b": "#FFFBED",
+          "deltaE00": 41.13772012928119
+        },
+        {
+          "a": "#0595D2",
+          "b": "#65E5E7",
+          "deltaE00": 27.85852022337427
+        },
+        {
+          "a": "#0595D2",
+          "b": "#E76B32",
+          "deltaE00": 50.67809939335209
+        },
+        {
+          "a": "#FFFBED",
+          "b": "#65E5E7",
+          "deltaE00": 25.878098138510953
+        },
+        {
+          "a": "#FFFBED",
+          "b": "#E76B32",
+          "deltaE00": 38.16164865979188
+        },
+        {
+          "a": "#65E5E7",
+          "b": "#E76B32",
+          "deltaE00": 54.44494135777978
+        }
+      ],
+      "passesMinimum20": true,
+      "meetsStretch30": false,
+      "assetRoot": "samples/v1300/art",
+      "files": {
+        "N45.json": "f8c44c757b0bf5112d7db314f509e344c0c49c2f71b3d713d88ae051b3985c27",
+        "N45.png": "f3a0146b1b8001691ab6a3c2c0206eedc585b4a28727ad6241dd14b559baa6e5",
+        "N45-large.png": "bc79a6f14da6ce6c0729cc7bc48c2ea3b6c4849dd22fbc704569eff27bc162a8"
+      }
+    }
+  ]
+}

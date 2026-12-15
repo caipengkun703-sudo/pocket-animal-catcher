@@ -1,0 +1,25 @@
+{
+  "levels": 45,
+  "split": [
+    5,
+    10,
+    20,
+    10
+  ],
+  "actualRuns": 360000,
+  "groups": 90,
+  "checks": [
+    "protocol",
+    "art id+matrix+palette",
+    "six-color conservation",
+    "native 5-slot proof replay",
+    "witnessed diagonal activations",
+    "branch decisions",
+    "group SHA-256",
+    "trial totals",
+    "all trial seeds unique",
+    "V1 score from native replay",
+    "V2 score from saved evidence"
+  ],
+  "mismatches": []
+}
