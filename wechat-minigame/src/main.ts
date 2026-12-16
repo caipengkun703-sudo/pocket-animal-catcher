@@ -436,7 +436,6 @@ function startGame(host:WxPlatform,review?:Review) {
         catch{note('声音设置保存失败，请重试。');}
         break;
       }
-      case 'practice-book':if(screen==='rules')startPractice('book');break;
       case 'practice-skip':if(practice.game)exitPractice(true);break;
       case 'practice-formal':if(practice.game?.outcome==='win')exitPractice(false);break;
       case 'practice-home':practice.close();leave('home');break;

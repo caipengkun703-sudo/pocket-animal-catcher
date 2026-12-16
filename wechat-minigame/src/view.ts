@@ -1,7 +1,6 @@
 import {victoryTitle,palePixel,paleEdges,uiFont} from './polish-paint';
 import {Iris} from './iris';
 import {badgeForEntry,badgeForScore} from '../../game/level-badges.mjs';
-import {NativeActor} from './rc2-actor.mjs';
 import {art,theme,contain} from './rc2-theme';
 import {queueBondDisplay,partnerMarker,bondRoute,roundedBond,type PaintedBall} from '../../game/bond-display.mjs';
 import {BallAtlas} from './ball-atlas';
@@ -65,7 +64,6 @@ export class GameView {
   private albumTabs=new CategoryStrip();
   private current:Screen|null=null;
   private homeVisit=new HomeVisit();
-  private actor:NativeActor;
   private iris=new Iris();
   private lastScene:ViewModel|null=null;
   private clubSeen=false;
@@ -73,10 +71,10 @@ export class GameView {
   private get homeOverlay(){return this.lastScene?.modalBase==='home'&&['settings','energy','rules','advert'].includes(this.lastScene.screen);}
   interruptTransition(){
     this.iris.reset();
-    if(this.current!=='home'&&!this.homeOverlay){this.homeVisit.leave();this.actor.release('TRANSITION');}
+    if(this.current!=='home'&&!this.homeOverlay){this.homeVisit.leave();}
   }
   resetHomeSelection(){this.homeVisit.leave();}
-  pet(now:number){const ok=this.current==='home'&&this.homeVisit.tap(now);if(ok)this.actor.action('JUMP');return ok;}
+  pet(now:number){return this.current==='home'&&this.homeVisit.tap(now);}
   cycle(direction:number){return this.current==='home'&&this.homeVisit.cycle(direction);}
 
   private locate=true;
@@ -91,7 +89,7 @@ export class GameView {
   private originalBoard:{cells:number[];total:number}|null=null;
   private geometry:{w:number;h:number;slots:number;rescueWidths:number[];cols:number;rows:number;layout:ReturnType<typeof webBattleLayout>}|null=null;
   constructor(ctx:Ctx,lookup:PictureLookup,private sound?:(cue:CaptureCue,lastCompletion?:boolean)=>void,createLayer?:LayerFactory,private pictureStatus?:(path:string)=>string){
-    this.actor=new NativeActor(createLayer);this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
+    this.ctx=ctx;this.lookup=lookup;this.motion=new CaptureTimeline(sound);this.texture=new BoardTexture(createLayer);this.spheres=new BallAtlas(createLayer);
   }
   get regions():readonly HitRegion[]{return this.targets;}
   hit(x:number,y:number){
@@ -117,7 +115,7 @@ export class GameView {
   resetEffects(){this.flyingPixels=false;this.motion.reset();this.net.reset();this.revealAt=null;}
   releaseResources(){
     this.queueInfo=null;this.originalBoard=null;this.geometry=null;
-    this.actor.release();this.texture.release();this.spheres.release();
+    this.texture.release();this.spheres.release();
   }
   effectsActive(now:number){return this.motion.active(now)||this.net.active(now);}
   hasRoom(state:Runtime,col:number,row:number,now:number){
@@ -152,7 +150,7 @@ export class GameView {
     if(changed){
       this.iris.change(this.lastScene,m,now);
       if(this.current==='home'&&!this.iris.active&&(['levels','album'].includes(m.screen)||m.modalBase!=='home')){
-        this.homeVisit.leave();this.actor.release('TRANSITION');
+        this.homeVisit.leave();
       }
       this.revealAt=null;this.locate ||=m.screen==='levels';
       this.current=m.screen;if(m.screen==='rewards')this.rewardList.reset();
@@ -170,7 +168,7 @@ export class GameView {
       if(this.iris.compose(this.ctx,v,now,m,ready,scene=>{this.paintScene(scene,v,now,true);})){
         this.targets=[];return true;
       }
-      if(m.screen!=='home'){this.homeVisit.leave();this.actor.release('TRANSITION');}
+      if(m.screen!=='home'){this.homeVisit.leave();}
     }
     if(!m.runtime&&this.queueInfo){
       this.queueInfo=null;this.originalBoard=null;this.geometry=null;this.texture.release();this.spheres.release();
@@ -197,7 +195,7 @@ export class GameView {
       this.button(rect(this.w/2-65,this.h/2+28,130,40),'返回图鉴',{type:'album'});
     }else if(!a)label(c,'关卡暂未加载',this.w/2,this.h/2,19,'#273a30',700,'center');
     else switch(m.screen){
-      case 'home':homeScreen(this.front(m),this.homeVisit,now,this.lookup,this.actor,composing&&this.clubSeen);break;
+      case 'home':homeScreen(this.front(m),this.homeVisit,now,composing&&this.clubSeen);break;
       case 'levels':case 'album':this.list(m);break;
       case 'detail':
         if(a.categoryId||a.category){this.list({...m,screen:'album',categoryId:categoryOf(a)});this.targets=[];}
@@ -208,7 +206,7 @@ export class GameView {
         if(['rescue','exit-confirm'].includes(m.screen)||base==='rescue'||base==='play'||m.modalBase==='play'||m.modalBase==='rescue')active=this.battle(m,a,now);
         else if(m.modalBase==='levels')this.list({...m,screen:'levels'});
         else if(m.screen==='rewards'||m.modalBase==='album')this.list({...m,screen:'album'});
-        else homeScreen(this.front(m),this.homeVisit,0,this.lookup,this.actor);
+        else homeScreen(this.front(m),this.homeVisit,0);
         const viewport=rect(-this.frame.x,-this.frame.y,v.width,v.height);
         if(base==='rescue'||base==='energy')economyPanel({...this.front({...m,screen:base}),viewport});
         this.targets=[];economyPanel({...this.front(m),viewport},this.rewardList);break;

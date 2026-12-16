@@ -144,7 +144,7 @@ async function boot(state, env, platform='ios') {
   return {calls,scopes,reads,writes,keys,events,access,io,ui,board,flags,tap,drawn:()=>drawn}
 }
 
-test('RC1 / one shared host, distinct develop, trial and release saves, consent, collection, 112 keys and re-entry',async()=>{
+test('RC2 / one shared host, distinct develop, trial and release saves, consent, collection, 112 keys and re-entry',async()=>{
   const state=memory()
   for(const [env,platform,score] of [['develop','devtools',1],['trial','ios',125],['release','android',175]]){
     // DevTools must never select a release journal, even with release metadata.
@@ -181,7 +181,7 @@ test('RC1 / one shared host, distinct develop, trial and release saves, consent,
   assert.equal(state.cloud.size,21)
 })
 
-test('RC1 / release opt-in, rejected 1026, no offline access, retry and recovery from quota or friend read failure',async()=>{
+test('RC2 / release opt-in, rejected 1026, no offline access, retry and recovery from quota or friend read failure',async()=>{
   const state=memory(), f=await boot(state,'release')
   await f.tap('trophy')
   f.flags.deny=true;await f.tap('retry')
@@ -200,7 +200,7 @@ test('RC1 / release opt-in, rejected 1026, no offline access, retry and recovery
   assert.deepEqual(localSave(state,'release').read().player.unlocked,{})
 })
 
-test('RC1 / release top score 210 uses only acf12_111, no unverified environment fallback',async()=>{
+test('RC2 / release top score 210 uses only acf12_111, no unverified environment fallback',async()=>{
   const state=memory()
   await boot(state,'release')
   collect(state,'release',210)

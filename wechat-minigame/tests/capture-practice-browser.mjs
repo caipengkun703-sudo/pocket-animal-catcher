@@ -21,7 +21,14 @@ const h=await newHost();
 const size={width:390,height:844,left:0,right:0,top:69,bottom:18},f=fitPage(size);
 const g=webBattleLayout(360*f.scale,f.h*f.scale,5,0);
 const ball=async col=>{const b=g.queue[col][0];await h.page.touchscreen.tap(Math.round(f.x+b.x+b.w/2),Math.round(f.y+b.y+b.h/2));};
-async function book(host){await host.tap('玩法');await host.tap('重新体验捕捉');await host.label('捕捉体验 · 小鸡');}
+async function inspectRules(host){
+  await host.tap('玩法');await host.label('玩法说明');
+  assert(!(await host.labels()).some(l=>l.t==='重新体验捕捉'));
+  const close=await host.label('关闭');
+  assert(Math.abs(close.x-size.width/2)<1);
+  await host.page.touchscreen.tap(Math.round(close.x-52),Math.round(close.y));
+  await host.label('玩法说明');await host.tap('关闭');
+}
 async function observeRecording(){
   // RC2 paints the queue from a 6-by-4 sphere atlas. Count the actual displayed tiles.
   const surface=document.querySelector('canvas').getContext('2d'),draw=surface.drawImage,label=surface.fillText;
@@ -75,7 +82,7 @@ try{
   report.recordingLUFS=Number(summary.match(/I:\s*([-\d.]+) LUFS/)[1]);report.recordingDbTP=Number(summary.match(/Peak:\s*([-\d.]+) dBFS/)[1]);
   assert(report.recordingLUFS>-70&&report.recordingDbTP<0);
   await h.page.reload();await h.label('继续上次挑战');
-  await book(h);await h.tap('跳过试玩');await h.label('继续上次挑战');
+  await inspectRules(h);await h.label('继续上次挑战');
   assert.equal(await h.page.evaluate(k=>localStorage.getItem(k),marker),'completed');
   const skip=await newHost();try{await skip.tap('开始捕捉');await skip.page.waitForTimeout(650);await skip.tap('跳过试玩');await skip.label(title(1));
     await skip.page.reload();await skip.tap('继续上次挑战');await skip.label(title(1));

@@ -20,7 +20,7 @@ test('trophy has a safe tap target beneath energy and clears the logo, collectio
     const header=homeHeaderLayout(w,true);
     assert(tap.x>=v.left&&tap.y>=inside(header.energy).y+header.energy.h&&tap.w>=44&&tap.h>=44);
     for(const [id,biome] of Object.entries(catalog.animals)){
-      const layout=homeLayout(w,h,id,biome),arrow={x:8,y:layout.animal.y+layout.animal.h*.5,w:34,h:38};
+      const layout=homeLayout(w,h,id,biome),arrow={x:8,y:layout.arrowY,w:34,h:38};
       for(const protectedRect of [layout.logo,layout.animalInk,layout.islandInk,arrow,header.book,header.settings]){
         assert(!overlaps(tap,inside(protectedRect)),`${width}×${height}/${id}: ${JSON.stringify(protectedRect)}`);
       }

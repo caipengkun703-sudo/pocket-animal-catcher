@@ -16,7 +16,7 @@ const base=readFrozenIndex().levels.map(a=>({...a,categoryId:a.category,sortOrde
 const {entries,images}=await withGallery({entries:base})
 const cards=entries.map(a=>({...a,portrait:a.collection,collected:true}))
 
-test('Stage5.2 · 210 个稳定 ID 关联双图、说明及首页场景，原版角色仍使用原动画',()=>{
+test('Stage5.2 · 210 个稳定 ID 关联双图、说明及首页场景，原版角色也只加载各自图鉴原画',()=>{
   assert.equal(images.size,422)
   for(const a of cards){
     const r=registry.byAnimalId[a.animalId],paths=homeImages(a)
@@ -24,7 +24,9 @@ test('Stage5.2 · 210 个稳定 ID 关联双图、说明及首页场景，原版
     assert.equal(a.silhouette,r.silhouette.path)
     assert(!paths.includes(a.silhouette))
     assert(paths.includes(registry.islands[a.categoryId].path))
-    assert(paths.includes(brands[a.animalId]?.image??a.portrait))
+    assert.equal(paths.filter(p=>p===a.portrait).length,1)
+    const legacyActor=brands[a.animalId]
+    if(legacyActor)assert(!paths.includes(legacyActor.image)&&!paths.includes(legacyActor.atlas))
     if(legacy.has(a.animalId))assert.equal(legacy.get(a.animalId),a.caption)
     assert(a.caption.trim())
   }

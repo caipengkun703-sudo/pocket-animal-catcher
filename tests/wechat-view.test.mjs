@@ -59,7 +59,8 @@ test('微信首页画框紧随立绘收边，开始及继续按钮通栏，下�
         resumable,resumeLevelId:cards[0].levelId},{width,height,top,bottom,left:0,right:0},0);
       assert.ok(images.includes('assets/rc2/logo.webp')&&images.includes('assets/rc2/sky.webp'));
       assert.ok(images.includes('assets/rc2/islands/forest.webp'));
-      assert.ok(images.includes('assets/rc2/mascots/fox.webp'));
+      assert.equal(images.filter(p=>p===owned.portrait).length,1);
+      assert.ok(!images.includes('assets/rc2/mascots/fox.webp'));
       assert.ok(!surfaces.some(r=>r.fill==='#fffdf2'));
       const targets=view.regions.slice(-3),[start,levels,album]=targets;
       assert.deepEqual(targets.map(r=>r.action.type),[resumable?'resume':'start','levels','album']);

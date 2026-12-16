@@ -52,6 +52,22 @@ for(const [width,height,top,bottom] of [[320,568,66,16],[390,844,88,34]]){
     }
   });
 }
+test('玩法说明保留六条原文，仅居中关闭可点击，原两侧热区均失效',()=>{
+  const expected=['玩法说明','三行四列：从每列最上方选择捕捉球。','按颜色捕捉：球的数字表示剩余容量。',
+    '同色像素从暴露的外层飞入对应的球。','五个槽位：未装满的球会留在槽中。',
+    '绑定球须双双露出，并有两个空槽。','捕捉完所有像素，即可收集对应动物。','关闭'];
+  const {view,draw,labels}=mounted();
+  for(const [width,height,top,bottom] of [[320,568,66,16],[360,640,66,16],[390,844,88,34],[430,932,92,34]]){
+    const area={width,height,top,bottom,left:0,right:0};
+    draw('home',{},area);
+    assert.deepEqual(draw('rules',{modalBase:'home'},area),[{type:'back'}]);
+    assert.deepEqual(labels.slice(labels.indexOf('玩法说明')),expected);
+    const [close]=view.regions,midY=close.y+close.h/2;
+    assert.ok(Math.abs(close.x+close.w/2-width/2)<.01);
+    assert.deepEqual(view.hit(width/2,midY),{type:'back'});
+    for(const dx of [-52,52])assert.equal(view.hit(width/2+dx,midY),null);
+  }
+});
 test('图鉴独立于关卡顺序，按编号展示，切换分类后只展示本分类立绘与剪影',()=>{
   const {view,labels,images,draw}=mounted();
   const all=draw('album');

@@ -1,6 +1,5 @@
-import type {NativeActor} from './rc2-actor.mjs';
 import {art,theme,homeSpacing} from './rc2-theme';
-import registry from '../art/rc2/visuals.json';
+import {animals,islands} from '../art/rc2/visuals.json';
 import {homeLayout,HomeVisit} from './home-scene';
 import {homeHeaderLayout} from './game-club';
 import {drawSymbol} from './web-symbols';
@@ -44,24 +43,22 @@ export function frontHeader(s:Front){
 }
 function homeIsland(category:string){
   if(category==='prehistoric'||category==='insect')return art('scenes/'+category);
-  return (registry.islands as Record<string,string>)[category];
+  return (islands as Record<string,string>)[category];
 }
 export function homeImages(a?:AnimalCard){
   const paths=['sky','logo','bolt','book','settings','map','album'].map(art);
   if(a){
-    const registryBrands=registry.brands as Record<string,{image:string;atlas:string}>;
-    const brand=registryBrands[a.animalId],category=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
+    const category=a.categoryId||(animals as Record<string,string>)[a.animalId];
     const island=homeIsland(category);
     if(island)paths.push(island);
-    paths.push(brand?.image??a.portrait);
-    if(brand)paths.push(brand.atlas);
+    if(a.portrait)paths.push(a.portrait);
   }
   return paths;
 }
-export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:string)=>CanvasImageSource|null|undefined,actor:NativeActor,clubSnapshot=false){
+export function homeScreen(s:Front,visit:HomeVisit,now:number,clubSnapshot=false){
   const {c,w,h,m}=s;
   const featured=visit.featured;
-  const biome=featured&&(featured.categoryId||(registry.animals as Record<string,string>)[featured.animalId]);
+  const biome=featured&&(featured.categoryId||(animals as Record<string,string>)[featured.animalId]);
   const layout=homeLayout(w,h,featured?.animalId,biome);
   const header=homeHeaderLayout(w,m.screen==='home' && (!!m.gameClubShown||clubSnapshot));
   if(clubSnapshot&&header.club){
@@ -90,13 +87,17 @@ export function homeScreen(s:Front,visit:HomeVisit,now:number,lookup:(path:strin
   s.picture(art('logo'),logo);
   const a=visit.featured;
   if(a){
-    const key=a.categoryId||(registry.animals as Record<string,string>)[a.animalId];
+    const key=a.categoryId||(animals as Record<string,string>)[a.animalId];
     const scene=homeIsland(key);
     if(scene)s.picture(scene,island);
-    actor.render(c,a,animal,now,lookup);
-    s.target(animal,{type:'pet'});
+    // Read just the selected gallery key each frame. Never keep a previous animal
+    // as a fallback while a subpackage or image decoder is still in flight.
+    const motion=visit.motion(now);
+    const lift=homeSpacing.float*(1+motion.breath)+homeSpacing.tapLift*motion.jump;
+    if(a.portrait)s.picture(a.portrait,{...animal,y:animal.y-lift});
+    s.target(layout.animalInk,{type:'pet'});
     if(visit.choiceCount>1)for(const dir of [-1,1] as const){
-      const r=box(dir<0?8:w-42,animal.y+animal.h*.50,34,38);
+      const r=box(dir<0?8:w-42,layout.arrowY,34,38);
       webButton(c,r,dir<0?'‹':'›','#fff9e4','#43758a',24,'#7ba5b1',2,14);
       s.target(r,{type:'cycle-animal',direction:dir});
     }

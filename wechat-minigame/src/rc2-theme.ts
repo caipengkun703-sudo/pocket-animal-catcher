@@ -20,7 +20,7 @@ export function contain(image:CanvasImageSource,box:Rect):Rect{
 export const homeSpacing = {
   textGap: 12, logoScale: .94, logoSceneGap: 6, nameOffset: 44, countOffset: 20,
   islandWidth: .98, islandHeight: .65, islandContact: .45,
-  actorMaxWidth: .60, motionHeadroom: .27, captionFontMax: 19,
+  portraitMaxWidth: .56, float: 1.5, tapLift: 5, motionHeadroom: .21, captionFontMax: 19,
 } as const;
 export const panelAction = {widthRatio: .75, gap: 6, depth: 3} as const;
 export const irisLimits = {edge: 2, prepareMs: 1200} as const;

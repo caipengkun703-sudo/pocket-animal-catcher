@@ -34,6 +34,7 @@ export class HomeVisit {
     const owned=this.choices;
     if(owned.length<2)return false;
     const at=owned.findIndex(a=>a.animalId===this.featured?.animalId);
+    this.started=-Infinity;
     this.featured=owned[(at+direction+owned.length)%owned.length];return true;
   }
   leave(){this.arrived=false;this.started=-Infinity;this.message='';}
@@ -75,9 +76,13 @@ export function homeLayout(w:number,h:number,id='animal-domestic-001',biome='dom
   const ground=islandInk.y+islandInk.h*space.islandContact;
   const ab=(visible.animals as Record<string,number[]>)[id]??(expansion.animals as Record<string,number[]>)[id]??[0,0,512,512,512,512];
   const [al,at,ar,abottom,aw,ah]=ab;
-  // The live actor draws on a 512-square rig. Reserve the jump/rotation envelope above its feet.
-  const side=Math.min(w*space.actorMaxWidth,(ground-sceneTop)/((abottom-at)/ah+space.motionHeadroom));
-  const animal={x:w/2-side*(al+ar)/(2*aw),y:ground-side*abottom/ah,w:side,h:side};
-  return {card:{x:0,y:top,w,h:caption-top},animal,island,logo,animalInk:visibleWithin(ab,animal),islandInk,
+  // Fit nontransparent bounds, not the square canvas. Use a single scale and
+  // translate the entire original so the lowest visible row rests on the island.
+  const portraitScale=Math.min(w*space.portraitMaxWidth/(ar-al),
+    (ground-sceneTop)/(abottom-at+ah*space.motionHeadroom));
+  const animal={x:w/2-(al+ar)*.5*portraitScale,y:ground-abottom*portraitScale,w:aw*portraitScale,h:ah*portraitScale};
+  const animalInk=visibleWithin(ab,animal);
+  const arrowY=Math.max(logo.y+logo.h+62,animalInk.y+animalInk.h*.5);
+  return {card:{x:0,y:top,w,h:caption-top},animal,island,logo,animalInk,arrowY,islandInk,
     headerBottom,sceneTop,sceneBottom,nameSize,caption,gap,x,width,btnH,linkH,start,links};
 }

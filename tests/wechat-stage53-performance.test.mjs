@@ -41,7 +41,10 @@ function rig(t){
 
 test('Stage5.3 · 默认狐狸首屏只请求主包，按当前帧补位解码且重复取图命中',async t=>{
   const h=rig(t);
-  const home=homeImages({animalId:'animal-forest-001',categoryId:'forest'});
+  const portrait='assets/R002-hd.webp';
+  const home=homeImages({animalId:'animal-forest-001',categoryId:'forest',portrait});
+  assert.deepEqual(home.filter(p=>p.endsWith('-hd.webp')),[portrait]);
+  assert(!home.some(p=>/mascots|animation/.test(p)));
   assert(home.length>=9&&home.every(p=>p.startsWith('assets/')));
   h.frame(...home,...home);
   assert.equal(h.images.length,4);

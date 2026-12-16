@@ -24,7 +24,7 @@ const candidate=process.env.STAGE6_RC_DIR
 const bundle=candidate?join(candidate,'game.js'):process.env.WECHAT_STAGE54_AD_BUNDLE
 const envVersion=candidate?'release':'trial'
 const appId='wx56489b7ba013ff7a'
-const label=candidate?'Stage6 RC1':'Stage5.4'
+const label=candidate?'Stage6 RC2':'Stage5.4'
 async function entry(){
   if(bundle)return readFileSync(bundle,'utf8')
   const result=await build({

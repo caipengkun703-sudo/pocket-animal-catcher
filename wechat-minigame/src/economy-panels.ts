@@ -115,7 +115,7 @@ export function economyPanel(s:Panel,scroll?:PanelScroll){
       surface(c,box(left,ry,inner,row-4),9,'#f2f9ec');
       label(c,text,left+8,ry+(row-4)/2,Math.min(14,(inner-16)/text.length),secondary,500);
     });
-    pair('重新体验捕捉',{type:'practice-book'},'关闭',{type:'back'});return;
+    close();return;
   }
   if(!e){wrapped(c,'运营存档尚未读取。',left,y+72,inner);close();return;}
   const centered=(message:string,at:number,size=14)=>wrapped(c,message,center,at,inner,size,20,secondary,'center');

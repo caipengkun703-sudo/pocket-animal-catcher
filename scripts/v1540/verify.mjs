@@ -47,7 +47,7 @@ function inventory(dir) {
   return {project:config.projectname,total,bytes,files:Object.keys(hashes).length,hashes}
 }
 const live=inventory(trial),offline=inventory(lab)
-assert.equal(live.project,rc?'animal-catcher-120-rc1':'animal-catcher-120-wechat-trial')
+assert.equal(live.project,rc?'animal-catcher-120-rc2':'animal-catcher-120-wechat-trial')
 if(rc){
   const {verifyCandidate}=await import('../v1600/candidate.mjs')
   await verifyCandidate(new Map(Object.keys(live.hashes).map(p=>[p,read(join(trial,p))])),trial)
@@ -56,11 +56,13 @@ if(rc){
   assert.equal(metadata.displayVersion,metadata.version)
   assert.equal(policy.networkProfile,'networked')
   assert.equal(policy.friendRankingEnabled,true)
-  assert.equal(live.hashes[script],'ea6e4d2acfbd3cfb6994ae5966a5b09a2a6f9517eae04150ddf68991ca4449d2')
+  assert.equal(live.hashes[script],'d2b65bb0af67568b6c532b9475793c2d764477b8eb572331ad92905885b72445')
   assert.equal(live.hashes[odc],'d7298c836cdb189915509ab594afbf31cc074326d89d4bbe318e8d84ef1d07c2')
 }
 assert.equal(offline.project,'animal-catcher-120-r2-local')
-assert.deepEqual(Object.keys(live.hashes),Object.keys(offline.hashes))
+const retired=rc?(await import('../../wechat-minigame/rc2-assets.mjs')).retiredHomeFiles:[]
+for(const p of retired)assert(offline.hashes[p]&&!live.hashes[p],p)
+assert.deepEqual(Object.keys(live.hashes),Object.keys(offline.hashes).filter(k=>!retired.includes(k)))
 const changed=Object.keys(live.hashes).filter(k=>live.hashes[k]!==offline.hashes[k])
 assert.deepEqual(changed.sort(),[script,odc,cfg].sort())
 const code=read(join(trial,script),'utf8'),domain=read(join(trial,odc),'utf8')
@@ -105,6 +107,6 @@ assert.equal(replay.summary.wins,210)
 assert.equal(replay.summary.remaining,0)
 assert.equal(replay.summary.peak,5)
 save('replay.json',replay)
-const result={timestamp:new Date().toISOString(),catalog:digest,labels,categories,registeredGallery:paths.size,guards,changed,...replay.summary}
+const result={timestamp:new Date().toISOString(),catalog:digest,labels,categories,registeredGallery:paths.size,guards,changed,retired,...replay.summary}
 save('build-check.json',{...result,live,offline})
 console.log(JSON.stringify(result),live.files,live.total,offline.files,offline.total)

@@ -13,7 +13,7 @@ for(const e of readdirSync(dir,{recursive:true,withFileTypes:true})){
   const file=join(e.parentPath,e.name);
   files.set(relative(dir,file).replaceAll('\\','/'),readFileSync(file));
 }
-test('RC1 original output passes checks, with no unknown files',async()=>verifyCandidate(files,dir));
+test('RC2 original output passes checks, with no unknown files',async()=>verifyCandidate(files,dir));
 for(const [name,path,transform] of [
   ['wrong AppID','project.config.json',s=>s.replace('wx56489b7ba013ff7a','touristappid')],
   ['debug switch','game.json',s=>JSON.stringify({...JSON.parse(s),debug:true})],
@@ -24,7 +24,7 @@ for(const [name,path,transform] of [
   ['old namespace','ranking-open-data/index.js',s=>s.replaceAll('acf12_','old_')],
   ['unexpected source map','game.js',s=>s+'\n//# sourceMappingURL=game.js.map']
 ]){
-  test('RC1 rejects '+name,async()=>{
+  test('RC2 rejects '+name,async()=>{
     const altered=new Map(files);
     const actual=files.get(path).toString();
     const value=transform(actual);
@@ -33,6 +33,6 @@ for(const [name,path,transform] of [
     await assert.rejects(verifyCandidate(altered,dir),{code:'ERR_ASSERTION'});
   });
 }
-test('RC1 rejects a stale file in an existing output location',async()=>{
+test('RC2 rejects a stale file in an existing output location',async()=>{
   await assert.rejects(verifyCandidate(files,resolve('scripts/v1600')),/非构建文件/);
 });

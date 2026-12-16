@@ -54,7 +54,7 @@ try{
   assert(await page.evaluate(n=>clubProbe.effectPlays>n,effectsBefore));report.checks.push('操作按钮可再次播放音效');
   await host.tap('关闭');await shown(true,'关闭说明恢复入口');
   await headerTap(2);await host.label('设置');await shown(false,'设置可点击，弹窗隐藏原生按钮');
-  await host.tap('背景音乐：开');await host.tap('关闭');await shown(true,'音乐关闭后返回首页');
+  await host.tap('背景音乐');await host.tap('完成');await shown(true,'音乐关闭后返回首页');
   const plays=await page.evaluate(()=>clubProbe.musicPlays);
   await page.evaluate(()=>{testProbe.hide.forEach(f=>f());testProbe.show.forEach(f=>f());});
   await shown(true,'开关和前后台状态保持一致');
@@ -67,10 +67,17 @@ try{
   const oldLeft=await page.evaluate(()=>clubProbe.style.left);
   await page.setViewportSize({width:360,height:740});
   await page.waitForFunction(x=>clubProbe.style.left!==x,oldLeft);
-  await headerTap(1);await host.label('玩法说明');await host.tap('重新体验捕捉');
-  await host.label('捕捉体验 · 小鸡');await shown(false,'改变窗口后书本仍可用，体验关隐藏入口');
+  await headerTap(1);await host.label('玩法说明');await shown(false,'改变窗口后书本仍可用，玩法弹窗隐藏入口');
+  assert(!(await host.labels()).some(l=>l.t==='重新体验捕捉'));
+  await host.tap('关闭');await shown(true,'改变窗口后关闭说明恢复入口');
   assert.deepEqual(await assets(),playerBefore);
   report.checks.push('导入旧存档后的通关、收藏、道具和体力与进入游戏圈前一致');
+  const fresh=await openHost(browser,{beforeGame:installClubProbe,output,report,practiceStatus:null});
+  try{
+    await fresh.tap('开始捕捉');await fresh.label('捕捉体验 · 小鸡');
+    await fresh.page.waitForFunction(()=>clubProbe.visible===false);
+    assert.equal(await fresh.page.evaluate(()=>clubProbe.created),1);report.checks.push('新玩家首次体验关隐藏入口');
+  }finally{await fresh.close();}
   assert.deepEqual(report.errors,[]);
   report.browser=browser.version();
   report.mediaPlayingEvents=await page.evaluate(()=>clubProbe.playing);
