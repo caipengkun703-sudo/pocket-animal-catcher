@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {createContext,runInContext} from 'node:vm'
 import {build} from 'esbuild'
@@ -18,7 +19,12 @@ const legacyFingerprints=Object.fromEntries(readLegacyIndex().map(row=>[row.leve
 const scenes=['energy','revive',...TOOLS]
 const when=Date.UTC(2026,11,16,4)
 const next=()=>new Promise(resolve=>setImmediate(resolve))
-const bundle=process.env.WECHAT_STAGE54_AD_BUNDLE
+// The candidate must always exercise its actual game.js, never a source fallback.
+const candidate=process.env.STAGE6_RC_DIR
+const bundle=candidate?join(candidate,'game.js'):process.env.WECHAT_STAGE54_AD_BUNDLE
+const envVersion=candidate?'release':'trial'
+const appId='wx56489b7ba013ff7a'
+const label=candidate?'Stage6 RC1':'Stage5.4'
 async function entry(){
   if(bundle)return readFileSync(bundle,'utf8')
   const result=await build({
@@ -36,14 +42,15 @@ async function entry(){
 }
 const code=await entry()
 console.log(bundle?'Compiled game.js':'Source VM',createHash('sha256').update(code).digest('hex'))
-test('Stage5.4 / three established placement IDs, no global economy change',()=>{
+test(label+' / three established placement IDs, no global economy change',()=>{
+  if(candidate)assert.equal(JSON.parse(readFileSync(join(candidate,'project.config.json'),'utf8')).appid,appId)
   assert.equal(units.energy,'adunit-8134d6da97655b4f')
   assert.equal(units.revive,'adunit-d5ee38cba21d4393')
   for(const tool of TOOLS)assert.equal(units[tool],'adunit-9d77862b76061ebd')
   assert.deepEqual(DEFAULT_CONFIG.energy,{enabled:true,initial:5,maximum:5,intervalMinutes:10,protectedLevels:5,adAmount:2,adDailyLimit:5})
 })
 
-async function launch(t,scene,{initial=0,failure}={}){
+async function launch(t,scene,{initial=0,failure,platform='ios'}={}){
   t.mock.timers.enable({apis:['setTimeout','setInterval','Date'],now:when})
   const store=new Map(),config=structuredClone(DEFAULT_CONFIG)
   // Establish the same pre-ad board and inventory in memory for each run.
@@ -67,11 +74,14 @@ async function launch(t,scene,{initial=0,failure}={}){
   const ctx=new Proxy({globalAlpha:1,measureText:text=>({width:String(text).length*9}),fillText:s=>labels.push(s)},
     {get:(obj,k)=>k in obj?obj[k]:k==='createLinearGradient'||k==='createRadialGradient'?undefined:()=>{}})
   ctx.canvas={getContext:()=>ctx}
-  const prefix='pocket.animals.launch.trial:'
-  const scoped=k=>{assert(k.startsWith(prefix),k);return k.slice(prefix.length)}
+  const prefix='pocket.animals.launch.'+envVersion+':'
+  const accessed=new Set()
+  const scoped=k=>{accessed.add(k);assert(k.startsWith(prefix),k);return k.slice(prefix.length)}
+  // Also catch cross-environment accesses suppressed by optional storage readers.
+  t.after(()=>{assert(accessed.size>0);for(const k of accessed)assert(k.startsWith(prefix),k)})
   const wx={
-    getDeviceInfo:()=>({platform:'ios'}),
-    getAccountInfoSync:()=>({miniProgram:{envVersion:'trial'}}),getAppBaseInfo:()=>({SDKVersion:'3.18.2'}),
+    getDeviceInfo:()=>({platform}),
+    getAccountInfoSync:()=>({miniProgram:{envVersion,appId}}),getAppBaseInfo:()=>({SDKVersion:'3.18.2'}),
     getWindowInfo:()=>({windowWidth:390,windowHeight:844,pixelRatio:2,safeArea:{left:0,top:88,right:390,bottom:810}}),
     getStorageSync:k=>store.get(scoped(k)),setStorageSync:(k,v)=>store.set(scoped(k),v),removeStorageSync:k=>store.delete(scoped(k)),
     createCanvas:()=>ctx.canvas,createImage:()=>({width:512,height:512,set src(path){queueMicrotask(()=>this.onload?.())}}),
@@ -150,14 +160,16 @@ async function launch(t,scene,{initial=0,failure}={}){
     const receipt=s.economy.ads[rewards[0].id]
     assert.equal(receipt.provider,'platform')
     assert.equal(receipt.adUnitId,units[scene])
-    assert.equal(receipt.environment,'trial')
+    assert.equal(receipt.environment,envVersion)
     assert.equal(receipt.scene,scene)
   }
   return {s,open,step,tap,labels}
 }
+for(const platform of candidate?['ios','android']:['ios']){
+const suite=label+' / VM '+platform+' '+envVersion+' / '
 for(const scene of scenes){
-  test('Stage5.4 / '+scene+' / one explicit tap, rapid repeat, native close twice, foreground and restart',async t=>{
-    const {s,tap,step,open}=await launch(t,scene)
+  test(suite+scene+' / one explicit tap, rapid repeat, native close twice, foreground and restart',async t=>{
+    const {s,tap,step,open}=await launch(t,scene,{platform})
     if(scene==='energy'){
       assert.equal(s.getEnergy().value,1)
       assert.equal(s.economy.ledger.find(row=>row.kind==='ad-energy').energy,1)
@@ -177,18 +189,19 @@ for(const scene of scenes){
       if(scene==='undo')assert.equal(resumed.challenge.history.length,0)
     }
   })
-  test('Stage5.4 / '+scene+' / early close, late completed callback never grants a reward',async t=>{
-    const {s}=await launch(t,scene,{failure:'early'})
+  test(suite+scene+' / early close, late completed callback never grants a reward',async t=>{
+    const {s}=await launch(t,scene,{platform,failure:'early'})
     assert.equal(s.getEnergy().value,scene==='energy'?0:3)
   })
 }
-for(const initial of [2,4])test('Stage5.4 / energy '+initial+' increases by one',async t=>{
-  const {s}=await launch(t,'energy',{initial})
+for(const initial of [2,4])test(suite+'energy '+initial+' increases by one',async t=>{
+  const {s}=await launch(t,'energy',{platform,initial})
   assert.equal(s.getEnergy().value,initial+1)
 })
-for(const failure of ['show','no-fill'])test('Stage5.4 / '+failure+' / audio and retry input recover without grant',async t=>{
-  const {s,tap,labels}=await launch(t,'energy',{failure})
+for(const failure of ['show','no-fill'])test(suite+failure+' / audio and retry input recover without grant',async t=>{
+  const {s,tap,labels}=await launch(t,'energy',{platform,failure})
   assert.equal(s.getEnergy().value,0)
   if(failure==='no-fill')assert(labels.includes('暂无可用视频，请稍后再试。'))
   tap('back')
 })
+}

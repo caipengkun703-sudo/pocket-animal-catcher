@@ -12,6 +12,7 @@ import {withGallery} from '../v1520/integration.mjs'
 
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const project=join(root,'wechat-minigame')
+const rc=process.argv[5]==='--wechat-rc'
 const trial=resolve(process.argv[2]||join(root,'../wechat-trial'))
 const lab=resolve(process.argv[3]||join(root,'../wechat-offline-review'))
 const out=resolve(process.argv[4]||join(root,'var/verify54'))
@@ -46,7 +47,18 @@ function inventory(dir) {
   return {project:config.projectname,total,bytes,files:Object.keys(hashes).length,hashes}
 }
 const live=inventory(trial),offline=inventory(lab)
-assert.equal(live.project,'animal-catcher-120-wechat-trial')
+assert.equal(live.project,rc?'animal-catcher-120-rc1':'animal-catcher-120-wechat-trial')
+if(rc){
+  const {verifyCandidate}=await import('../v1600/candidate.mjs')
+  await verifyCandidate(new Map(Object.keys(live.hashes).map(p=>[p,read(join(trial,p))])),trial)
+  const metadata=json(join(root,'package.json')),policy=json(join(project,'ranking-release.json'))
+  assert.equal(metadata.version,'1.2.0')
+  assert.equal(metadata.displayVersion,metadata.version)
+  assert.equal(policy.networkProfile,'networked')
+  assert.equal(policy.friendRankingEnabled,true)
+  assert.equal(live.hashes[script],'ea6e4d2acfbd3cfb6994ae5966a5b09a2a6f9517eae04150ddf68991ca4449d2')
+  assert.equal(live.hashes[odc],'d7298c836cdb189915509ab594afbf31cc074326d89d4bbe318e8d84ef1d07c2')
+}
 assert.equal(offline.project,'animal-catcher-120-r2-local')
 assert.deepEqual(Object.keys(live.hashes),Object.keys(offline.hashes))
 const changed=Object.keys(live.hashes).filter(k=>live.hashes[k]!==offline.hashes[k])
@@ -59,9 +71,11 @@ assert(!/isolated-self|仅在本机体验|本机查看|pocket\.animals\.lab\.r2|
 assert(read(join(lab,odc),'utf8').includes('isolated-self'))
 assert(read(join(lab,script),'utf8').includes('仅在本机体验'))
 const guards=[]
-for(const conflict of ['--test-ads','--stage53-r2','--friend-ranking-probe']){
- const r=spawnSync(process.execPath,[join(project,'build.mjs'),'--wechat-trial',conflict],{cwd:root,encoding:'utf8'})
- assert(r.status!==0&&r.stderr.includes('微信联调必须独立构建'))
+const conflicts=['--test-ads','--stage53-r2','--friend-ranking-probe']
+if(rc)conflicts.push('--wechat-trial','--stage51','--stage52','--stage53','--prepare','--friend-ranking-review','--zoo-stage2-review','--home-perf','--club-audio')
+for(const conflict of conflicts){
+ const r=spawnSync(process.execPath,[join(project,'build.mjs'),rc?'--wechat-rc':'--wechat-trial',conflict],{cwd:root,encoding:'utf8'})
+ assert(r.status!==0&&r.stderr.includes(rc?'RC 必须独立构建':'微信联调必须独立构建'))
  guards.push(conflict)
 }
 const packedPath=join(project,'generated/runtime-stage53.json')

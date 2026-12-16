@@ -162,9 +162,15 @@ export async function buildWechat({launchR2=false,stage53=false,stage52=false,st
   // Opt in explicitly. The R2 lab and the historical release target keep
   // their original boundaries, including the separate release approval.
   const trial=launchR2==='wechat-trial';
-  const online=trial||launchR2==='authorized';
+  const rc=launchR2==='wechat-rc';
+  const online=rc||trial||launchR2==='authorized';
   const policy=await readJson(join(project,'ranking-release.json'));
-  if(online && (policy.networkProfile!=='networked'||policy.friendRankingEnabled!==true||(trial?policy.friendRankingReviewEnabled:policy.firstLaunchR2OnlineApproved)!==true))
+  // RC uses the release policy, independent of the review permission.
+  if(rc){
+    if(policy.networkProfile!=='networked'||policy.friendRankingEnabled!==true)
+      throw Error('RC 必须开启正式微信好友榜及联网配置');
+    if(prepareOnly||stage51||stage52||stage53)throw Error('RC 禁止与旧版构建参数混用');
+  }else if(online && (policy.networkProfile!=='networked'||policy.friendRankingEnabled!==true||(trial?policy.friendRankingReviewEnabled:policy.firstLaunchR2OnlineApproved)!==true))
     throw Error('R2 在线联调未授权');
   if(!online&&typeof launchR2!=='boolean')throw Error('无效的 R2 构建参数');
   if(launchR2)stage53=true;
@@ -207,7 +213,7 @@ export async function buildWechat({launchR2=false,stage53=false,stage52=false,st
   if(prepareOnly)return;
   const testChannels=[stage51,friendRankingReview,friendRankingEnabled,devAds,clubAudioCheck,homePerf,zooReview].filter(Boolean);
   if(testChannels.length>1)throw Error('请选择一种测试构建');
-  const out = join(project,trial?'dist-wechat-trial':online?'dist-r2-authorized':launchR2?'dist-r2-review':stage53?'dist-stage53':stage52?'dist-stage52':stage51?'dist-stage51':friendRankingReview?'dist-friend-ranking-review':friendRankingEnabled?'dist-ranking-probe':zooStage2Review?'dist-zoo-stage2-review':zooDifficulty?'dist-zoo-difficulty-v2':zooReview?'dist-zoo':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
+  const out = join(project,rc?'dist-wechat-rc':trial?'dist-wechat-trial':online?'dist-r2-authorized':launchR2?'dist-r2-review':stage53?'dist-stage53':stage52?'dist-stage52':stage51?'dist-stage51':friendRankingReview?'dist-friend-ranking-review':friendRankingEnabled?'dist-ranking-probe':zooStage2Review?'dist-zoo-stage2-review':zooDifficulty?'dist-zoo-difficulty-v2':zooReview?'dist-zoo':homePerf?'dist-home-perf':clubAudioCheck?'dist-club-audio':devAds?'dist-test':'dist');
   const template = await readJson(join(project,'templates/project.config.json'));
   const configured = await textIfPresent(join(project,'appid.local.txt'));
   let appid = configured;
@@ -232,10 +238,13 @@ export async function buildWechat({launchR2=false,stage53=false,stage52=false,st
   const boundary=launchR2&&!online?await import('../scripts/v1532/offline.mjs'):null;
   if(launchR2)Object.assign(config,{projectname:'animal-catcher-120-r2-local',description:'口袋动物捕捉 V1.2.0 R2 · 本机隔离验收'});
   if(online)Object.assign(config,{projectname:'animal-catcher-120-r2',description:'口袋动物捕捉 V1.2.0'});
-  if(trial){
+  if(trial||rc){
     assert.equal(config.appid,'wx56489b7ba013ff7a');
     if(configured!==null)assert.equal(configured.trim(),config.appid,'联调项目与已验收 AppID 不一致');
-    Object.assign(config,{projectname:'animal-catcher-120-wechat-trial',description:'口袋动物捕捉 V1.2.0 · 微信真机联调'});
+    if(rc){
+      config.projectname='animal-catcher-120-rc1';
+      config.setting.uploadWithSourceMap=false;
+    }else Object.assign(config,{projectname:'animal-catcher-120-wechat-trial',description:'口袋动物捕捉 V1.2.0 · 微信真机联调'});
   }
   if(friendRankingEnabled)Object.assign(config,{projectname:'pocket-animal-friend-ranking-probe',description:'口袋动物捕捉 V1.1.0 · 好友关系链技术验证'});
   if(friendRankingReview)Object.assign(config,{projectname:'pocket-animal-friend-ranking-review',description:'口袋动物捕捉 V1.1.0 · 好友榜验收'});
@@ -244,9 +253,12 @@ export async function buildWechat({launchR2=false,stage53=false,stage52=false,st
   if(check.status!==0)throw Error('小游戏 TypeScript 检查未通过');
   const commercial = online || !stage51 && !devAds && !zooReview && !clubAudioCheck && !homePerf;
   const units = commercial ? await productionAdUnits() : {};
+  // Stage5.4's compile-time flag selects the accepted +1 energy award.
+  // Runtime storage and score namespaces still come from WeChat itself.
+  const stage54Reward=trial||rc;
   const compiled = await build({
     resolve:{alias:stage51?[{find:'../generated/runtime-campaign.json',replacement:join(project,localModule)}]:zooReview?[{find:'../generated/runtime-campaign.json',replacement:join(project,'generated',sampleCatalog)}]:[]},
-    define:{__WECHAT_TRIAL54__:JSON.stringify(trial),__FIRST_LAUNCH_R2__:JSON.stringify(!!launchR2),__STAGE53__:JSON.stringify(stage53),__STAGE52_ART__:JSON.stringify(stage52),__STAGE51_LOCAL__:JSON.stringify(stage51&&!launchR2),__LEGACY_LEVEL_DIGESTS__:JSON.stringify(legacyFingerprints),__RANK_RELEASE__:JSON.stringify(releaseAllowed||launchR2),__FRIEND_RANK_MODE__:JSON.stringify(rankingMode),__FRIEND_DATA_APPROVED__:'false',__FRIEND_RANK_PROBE__:JSON.stringify(friendRankingEnabled),__ZOO_STAGE2_REVIEW__:JSON.stringify(zooStage2Review),__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(commercial || stage51 || process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
+    define:{__WECHAT_TRIAL54__:JSON.stringify(stage54Reward),__FIRST_LAUNCH_R2__:JSON.stringify(!!launchR2),__STAGE53__:JSON.stringify(stage53),__STAGE52_ART__:JSON.stringify(stage52),__STAGE51_LOCAL__:JSON.stringify(stage51&&!launchR2),__LEGACY_LEVEL_DIGESTS__:JSON.stringify(legacyFingerprints),__RANK_RELEASE__:JSON.stringify(rc||releaseAllowed||launchR2),__FRIEND_RANK_MODE__:JSON.stringify(rankingMode),__FRIEND_DATA_APPROVED__:'false',__FRIEND_RANK_PROBE__:JSON.stringify(friendRankingEnabled),__ZOO_STAGE2_REVIEW__:JSON.stringify(zooStage2Review),__ZOO_REVIEW__:JSON.stringify(zooReview),__HOME_PERF__:JSON.stringify(homePerf),__CLUB_AUDIO_CHECK__:JSON.stringify(clubAudioCheck),__WECHAT_AD_UNITS__:JSON.stringify(units),__WECHAT_DEV_ADS__:JSON.stringify(devAds),__WECHAT_ENERGY__:JSON.stringify(commercial || stage51 || process.env.WECHAT_ENERGY_ENABLED!=='false')},configFile:false,root:project,publicDir:false,logLevel:'warn',plugins:[playerRulesPlugin()],
     build:{target:'es2018',write:false,sourcemap:false,minify:'esbuild',
       commonjsOptions:{include:[/node_modules/,/ranking-open-data[\\/]geometry\.js$/]},
       lib:{entry:join(project,'src/main.ts'),formats:['iife'],name:'AnimalCatcher'},
@@ -297,6 +309,10 @@ export async function buildWechat({launchR2=false,stage53=false,stage52=false,st
   files.set('game.json',Buffer.from(format(game)));
   files.set('project.config.json',Buffer.from(format(config)));
   files.set('game.js',Buffer.from(boundary?boundary.isolateLaunch(chunk.code):integration&&!online?integration.isolate(chunk.code,stage53):chunk.code));
+  if(rc){
+    const {verifyCandidate}=await import('../scripts/v1600/candidate.mjs');
+    await verifyCandidate(files,out);
+  }
   const bytes=[...files.values()].reduce((sum,value)=>sum+value.length,0);
   const mainBytes=[...files].filter(([path])=>!packages.includes(path.split('/')[0])).reduce((sum,[,data])=>sum+data.length,0);
   assert.ok(mainBytes<4*1024*1024,'主包超出 4 MiB');
@@ -319,12 +335,14 @@ export async function buildWechat({launchR2=false,stage53=false,stage52=false,st
   // This file was generated by V0.26.1 and is superseded by the original web recording.
   await rm(join(out,'assets/audio/battle.mp3'),{force:true});
   console.log('微信小游戏目录 '+out);
-  console.log((trial?'V1.2.0 Stage5.4 · '+entries.length+' 关 · ':launchR2?'V1.2.0 Stage5.3-R2 · '+entries.length+' 关 · ':stage53?'V1.2.0 Stage5.3 本地 · '+entries.length+' 关 · ':stage52?'V1.2.0 Stage5.2 本地 · '+entries.length+' 关 · ':stage51?'V1.2.0 Stage5.1 本地 · '+entries.length+' 关 · ':friendRankingReview?'V1.1.0 好友排行榜验收 · '+entries.length+' 关 · ':friendRankingEnabled?'V1.1.0 离线平台检查 · '+entries.length+' 关 · ':zooStage2Review?'V0.30.0 动物园独立试玩 · '+entries.length+' 关 · ':zooReview?'V0.30.0 第一阶段 · 5 个独立样例 · ':'V1.1.0 · 捕捉体验及 '+entries.length+' 关 · '+images.size+' 张图鉴素材 · ')+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
-  console.log(trial?'Stage5.4 微信本地构建完成。已启用原生广告和微信好友榜。':online?'R2 联网构建':stage51?'隔离模拟存档，禁用真实广告和排行联网。':config.appid?'已采用本地配置的 AppID。':'项目未设置 AppID，请在微信开发者工具中填写自己的小游戏 AppID。');
+  console.log((rc?'V1.2.0-RC1 · '+entries.length+' 关 · ':trial?'V1.2.0 Stage5.4 · '+entries.length+' 关 · ':launchR2?'V1.2.0 Stage5.3-R2 · '+entries.length+' 关 · ':stage53?'V1.2.0 Stage5.3 本地 · '+entries.length+' 关 · ':stage52?'V1.2.0 Stage5.2 本地 · '+entries.length+' 关 · ':stage51?'V1.2.0 Stage5.1 本地 · '+entries.length+' 关 · ':friendRankingReview?'V1.1.0 好友排行榜验收 · '+entries.length+' 关 · ':friendRankingEnabled?'V1.1.0 离线平台检查 · '+entries.length+' 关 · ':zooStage2Review?'V0.30.0 动物园独立试玩 · '+entries.length+' 关 · ':zooReview?'V0.30.0 第一阶段 · 5 个独立样例 · ':'V1.1.0 · 捕捉体验及 '+entries.length+' 关 · '+images.size+' 张图鉴素材 · ')+packages.length+' 个普通素材分包 · 主包 '+mainBytes+' 字节 · 总计 '+bytes+' 字节');
+  console.log(rc?'已核验正式广告、好友榜与 Stage5.4 运行文件。仅在本地构建。':trial?'Stage5.4 微信本地构建完成。已启用原生广告和微信好友榜。':online?'R2 联网构建':stage51?'隔离模拟存档，禁用真实广告和排行联网。':config.appid?'已采用本地配置的 AppID。':'项目未设置 AppID，请在微信开发者工具中填写自己的小游戏 AppID。');
 }
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const trial=process.argv.includes('--wechat-trial');
+  const rc=process.argv.includes('--wechat-rc');
+  if(rc&&process.argv.length!==3)throw Error('RC 必须独立构建，禁止混用其他开关');
   if(trial&&process.argv.length!==3)throw Error('微信联调必须独立构建，禁止混用离线或调试开关');
-  await buildWechat({launchR2:trial?'wechat-trial':process.argv.includes('--stage53-r2'),stage53:process.argv.includes('--stage53'),stage52:process.argv.includes('--stage52'),stage51:process.argv.includes('--stage51'),friendRankingReview:process.argv.includes('--friend-ranking-review'),friendRankingEnabled:process.argv.includes('--friend-ranking-probe'),zooStage2Review:process.argv.includes('--zoo-stage2-review'),zooReview:process.argv.includes('--zoo-stage1'),zooDifficulty:process.argv.includes('--zoo-difficulty-v2'),prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
+  await buildWechat({launchR2:rc?'wechat-rc':trial?'wechat-trial':process.argv.includes('--stage53-r2'),stage53:process.argv.includes('--stage53'),stage52:process.argv.includes('--stage52'),stage51:process.argv.includes('--stage51'),friendRankingReview:process.argv.includes('--friend-ranking-review'),friendRankingEnabled:process.argv.includes('--friend-ranking-probe'),zooStage2Review:process.argv.includes('--zoo-stage2-review'),zooReview:process.argv.includes('--zoo-stage1'),zooDifficulty:process.argv.includes('--zoo-difficulty-v2'),prepareOnly:process.argv.includes('--prepare'),devAds:process.argv.includes('--test-ads'),clubAudioCheck:process.argv.includes('--club-audio'),homePerf:process.argv.includes('--home-perf')});
 }
