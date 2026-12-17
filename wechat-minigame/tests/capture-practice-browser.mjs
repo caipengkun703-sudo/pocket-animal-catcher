@@ -59,10 +59,15 @@ try{
   await h.shot('first-guide');
   const labels=await h.labels();for(const name of ['体力','道具','撤回','库存','等待','救援','视频','签到','背包'])
     assert(!labels.some(l=>l.t.includes(name)));
-  const route=[0,1,2,3,0,2,1,0,3,2,1];
+  const route=JSON.parse(await readFile('campaign/v121-chick/trial/proof.json','utf8')).path;
+  const {queue,rules}=JSON.parse(await readFile('wechat-minigame/content/Tutorial-00.json','utf8'));
+  const remaining=queue.map(q=>q.length);
+  assert.equal(route.length,16);
   const began=Date.now(),guide=[];
   for(let i=0;i<route.length;i++){
-    await h.page.waitForFunction(expected=>window.practiceQueueCount===expected,route.length-i);
+    const visible=remaining.reduce((sum,n)=>sum+Math.min(n,rules.visibleRows),0);
+    await h.page.waitForFunction(expected=>window.practiceQueueCount===expected,visible);
+    assert(remaining[route[i]]-- > 0);
     guide.push((await h.labels()).map(l=>l.t).find(s=>s.includes('捕捉同色')||s.includes('每一列的底部')||s.includes('连点')||s.includes('五个槽位')||s.includes('轮到你')));
     await ball(route[i]);await h.page.waitForTimeout(i===2?90:650);
   }

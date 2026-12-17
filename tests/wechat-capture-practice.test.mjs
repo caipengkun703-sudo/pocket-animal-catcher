@@ -8,8 +8,9 @@ const {outputFiles}=await build({entryPoints:['wechat-minigame/src/capture-pract
 const {CapturePractice,practiceCard,practiceFlag}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 const level=practiceCard.level,ctx=context(level);
 test('捕捉体验独立协议数据与共享引擎证明',()=>{
-  assert.equal(level.id,'Tutorial-00');assert.equal(level.board.width,12);assert(ctx.total>=80&&ctx.total<=100);
-  assert.equal(new Set(level.board.cells.filter(c=>c>=0)).size,4);assert.equal(level.palette.length,6);
+  assert.equal(level.id,'Tutorial-00');assert.deepEqual([level.board.width,level.board.height,ctx.total],[15,15,155]);
+  assert.equal(new Set(level.board.cells.filter(c=>c>=0)).size,6);assert.equal(level.palette.length,6);
+  assert.deepEqual([level.queue[0][0].c,level.queue[0][0].n],[2,11]);
   assert(level.queue.flat().every(b=>b.bond===undefined));assert.deepEqual(level.rules.bondMilestones,[]);
   const run=simulateTrial(ctx,'random',28);assert.equal(run.status,'win');assert.equal(replayPath(level,run.path).frames.at(-1).remainingPixels,0);
 });

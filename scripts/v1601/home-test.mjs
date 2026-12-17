@@ -349,17 +349,21 @@ test('RC2 / failed subpackage or failed decoder never paints a substitute. Retry
 })
 
 
-test('RC2 / play all eleven tutorial taps, complete and resume formal level one without collecting a tutorial animal',async()=>{
+test('V1.2.1 / play all sixteen tutorial taps, complete and resume formal level one without collecting a tutorial animal',async()=>{
   const {fitPage}=await importTypeScript('wechat-minigame/src/layout.ts')
   const {webBattleLayout}=await importTypeScript('wechat-minigame/src/web-layout.ts')
   const page=fitPage({width:390,height:844,left:0,top:87,right:0,bottom:34})
   const layout=webBattleLayout(360*page.scale,page.h*page.scale,5,0)
   const host=await boot()
   await host.touch('开始捕捉',0,25)
-  for(const column of [0,1,2,3,0,2,1,0,3,2,1]){
+  const path=JSON.parse(readFileSync(new URL('../../campaign/v121-chick/trial/proof.json',import.meta.url))).path
+  assert.equal(path.length,16)
+  for(const column of path){
     const tile=layout.queue[column][0]
     await host.touch({x:page.x+tile.x+tile.w/2,y:page.y+tile.y+tile.h/2},0,25)
   }
+  // A0 may have several captures still flying at 100%. Wait only for visual settlement.
+  for(let t=0;t<25&&!host.texts().includes('捕捉成功！');t++)await host.render(1)
   host.find('捕捉成功！')
   assert.equal(host.save.get(marker),'completed')
   assert.equal(Object.keys(journal(host.save).read().player.unlocked).length,0)

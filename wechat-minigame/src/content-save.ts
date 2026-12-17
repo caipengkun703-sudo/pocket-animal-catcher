@@ -23,6 +23,17 @@ export function contentJournal(storage:SaveStorage){
   },true);
 }
 
+// The legacy table pins V1.1.0. Only the chick has an intervening board revision.
+// A saved run keeps its own complete board, runtime and undo history until settlement.
+export function challengeFingerprint(entry:GameEntry,version:number,old:Record<string,string>){
+  if(version===entry.version)return entry.fingerprint;
+  if(entry.levelId==='expert-animal-domestic-001'&&entry.animalId==='animal-domestic-001'&&entry.version===4){
+    if(version===3)return 'dcce6db623fede9f0779c58688b5cc772f6f58302b0488bd53663034fdd35cb3';
+    return version===2?old[entry.levelId]:undefined;
+  }
+  return version===entry.version-1?old[entry.levelId]:undefined;
+}
+
 function checkPairs(s:OperationsSave,entries:readonly GameEntry[],old:Record<string,string>){
   const byLevel=new Map(entries.map(e=>[e.levelId,e]));
   const byAnimal=new Map(entries.map(e=>[e.animalId,e]));
@@ -39,8 +50,7 @@ function checkPairs(s:OperationsSave,entries:readonly GameEntry[],old:Record<str
   if(!id)return;
   const v=s.economy.sessions[id],entry=byLevel.get(v.levelId);
   if(!entry||entry.animalId!==v.animalId)throw Error('旧挑战身份无法核实');
-  const expected=v.version===entry.version?entry.fingerprint:
-    v.version===entry.version-1?old[v.levelId]:undefined;
+  const expected=challengeFingerprint(entry,v.version,old);
   if(!expected||saveDigest(canonicalBoard(v.level))!==expected)throw Error('旧挑战版本无法核实');
 }
 

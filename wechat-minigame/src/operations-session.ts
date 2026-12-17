@@ -7,7 +7,7 @@ import {runtimeFor,runtimeOutcome,planRescue,type RuntimeState,type CaptureEvent
 import {GameSession,SAVE_KEY,parseSave,accepted,rejected,type ActionResult,type GameEntry,type SaveStorage,type PlayerStats,type Tool} from './session';
 import {trialHistory} from './trial-report';
 import {SaveJournal,type OperationsSave} from './operations-save';
-import {contentJournal,importContentSave} from './content-save';
+import {challengeFingerprint,contentJournal,importContentSave} from './content-save';
 import type {EconomyPresentation} from './view-model';
 
 type Settled=OperationsSave['settlements'][string];
@@ -270,7 +270,7 @@ export class OperationsSession<T extends GameEntry=GameEntry> extends GameSessio
     if(!v||!entry)return rejected('没有进行中的挑战。');
     if(this.content210&&this.blocked)return rejected(this.notice);
     const stage={...entry,level:v.level,version:v.version};
-    if(this.content210&&v.version<entry.version)stage.fingerprint=this.legacyFingerprints[v.levelId];
+    if(this.content210&&v.version<entry.version)stage.fingerprint=challengeFingerprint(entry,v.version,this.legacyFingerprints);
     this.show(stage,v.runtime,runtimeFor(v.level));return accepted();
   }
   override resume(){return this.openBoard();}

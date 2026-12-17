@@ -1,0 +1,85 @@
+{
+  "fingerprint": "02a9a680617bc25be90f0c28939a543cce4a1809d405759ec55460d57174886d",
+  "seed": 20261130,
+  "runsPerStrategy": 1000,
+  "pathLength": 53,
+  "v1": {
+    "value": 18,
+    "range": [
+      18,
+      19
+    ],
+    "confidence": "完整覆盖",
+    "coverage": 1
+  },
+  "v2": {
+    "value": 9,
+    "rating": "入门",
+    "range": [
+      8.439524885857931,
+      9.297470316062142
+    ],
+    "confidence": "路径分支全覆盖，策略表现为有限样本",
+    "coverage": 1
+  },
+  "pressure": {
+    "steps": 53,
+    "averageOccupancy": 0.21132075471698114,
+    "peakOccupancy": 0.8,
+    "highPressureSteps": 1,
+    "highPressureRatio": 0.018867924528301886,
+    "longestHighPressureRun": 1,
+    "highPressureIntervals": [
+      {
+        "start": 29,
+        "end": 29,
+        "length": 1
+      }
+    ],
+    "doubleSlotChoices": 0,
+    "doubleSlotLoad": 0,
+    "allocationPeak": 5,
+    "instantaneousPeak": null
+  },
+  "uniqueDecisions": 3,
+  "searchBudget": {
+    "mode": "deep",
+    "branchBudget": 1500,
+    "totalBudget": 500000,
+    "runs": 10,
+    "seed": 20261130,
+    "weights": {
+      "pressure": 30,
+      "risk": 30,
+      "decisions": 20,
+      "binding": 10,
+      "length": 10
+    }
+  },
+  "policyResults": [
+    {
+      "strategy": "random",
+      "wins": 504,
+      "runs": 1000,
+      "winRate": 0.504
+    },
+    {
+      "strategy": "release-slots",
+      "wins": 571,
+      "runs": 1000,
+      "winRate": 0.571
+    },
+    {
+      "strategy": "remove-pixels",
+      "wins": 525,
+      "runs": 1000,
+      "winRate": 0.525
+    },
+    {
+      "strategy": "lookahead",
+      "wins": 962,
+      "runs": 1000,
+      "winRate": 0.962
+    }
+  ]
+}
